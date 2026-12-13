@@ -90,7 +90,7 @@ def main():
         "pass", "reason", "notes",
     ]
     with open(csv_path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for x in blind:
             w.writerow({**{k: x[k] for k in ["id", "chart_type", "question", "image"]}, **{k: "" for k in fields[4:]}})
