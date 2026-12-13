@@ -165,6 +165,18 @@ def norm_expr(expr):
     return re.sub(r"\s+", "", str(expr or "").lower())
 
 
+def expr_var_counts(expr):
+    if not expr:
+        return {}
+    tree = parse_expression(expr)
+    function_names = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    counts = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and id(node) not in function_names:
+            counts[node.id] = counts.get(node.id, 0) + 1
+    return counts
+
+
 def remap_expression(expr, mapping):
     tree = parse_expression(expr)
     if tree is None:
@@ -237,13 +249,15 @@ def _gold_absolute(row):
     return is_abs_expr(row.get("expression", ""))
 
 
-def direction_aware_operation(pred_expr, gold_expr, mapping, gold_operation):
+def direction_aware_operation(pred_expr, gold_expr, mapping, gold_operation, gold_evidence=None):
     if not pred_expr or not gold_expr:
         return False
     remapped = remap_expression(pred_expr, mapping)
     pred_op = infer_operation(remapped)
     gold_op = infer_operation(gold_expr) or gold_operation
     if pred_op != gold_op:
+        return False
+    if expr_var_counts(remapped) != expr_var_counts(gold_expr):
         return False
     if gold_op in ("sum", "average"):
         return True
@@ -253,14 +267,23 @@ def direction_aware_operation(pred_expr, gold_expr, mapping, gold_operation):
         gold_abs = is_abs_expr(gold_expr)
         pred_abs = is_abs_expr(remapped)
         if gold_abs:
-            return pred_abs
+            if pred_abs:
+                return True
+            if gold_evidence:
+                env = {g["id"]: g["value"] for g in gold_evidence}
+                try:
+                    value = _node_value(parse_expression(remapped), env)
+                    return value >= -1e-9
+                except Exception:
+                    return False
+            return False
         if pred_abs:
             return False
         return norm_expr(remapped) == norm_expr(gold_expr)
     return False
 
 
-def _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_error, expression_error):
+def _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_error, expression_error, is_synthetic):
     answer = get_tag(pred_text, "answer")
     evidence_tag = get_tag(pred_text, "evidence")
     expression_tag = get_tag(pred_text, "expression")
@@ -270,10 +293,12 @@ def _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_er
         return False
     if prompt == "P0":
         return evidence_tag is None and expression_tag is None
+    if not is_synthetic:
+        return True
     if prompt == "P1":
-        return evidence_tag is not None and expression_tag is None
+        return evidence_tag is not None and bool(evidence_tag.strip()) and expression_tag is None
     if prompt == "P2":
-        return evidence_tag is not None and expression_tag is not None
+        return evidence_tag is not None and bool(evidence_tag.strip()) and expression_tag is not None and bool(expression_tag.strip())
     return False
 
 
@@ -293,9 +318,11 @@ def evaluate(pred_text, gold_row, prompt="P2"):
             parse_expression(pred_expression, allowed_vars={e["var"] for e in pred_evidence})
     except Exception:
         expression_error = True
-    format_ok = _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_error, expression_error)
     gold_evidence = gold_row.get("evidence")
     gold_expression = gold_row.get("expression")
+    source = str(gold_row.get("source", "")).lower()
+    is_synthetic = source.startswith("synthetic") or bool(gold_evidence)
+    format_ok = _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_error, expression_error, is_synthetic)
     has_process = bool(gold_evidence) and bool(gold_expression)
     answer_ok = bool(pred_answer is not None and answer_correct(gold_row.get("answer", ""), pred_answer))
     unit_ok, unit_note, unit_review = unit_aware_correct(gold_row.get("answer", ""), pred_answer or "", gold_row.get("question", ""))
@@ -333,7 +360,7 @@ def evaluate(pred_text, gold_row, prompt="P2"):
     gold_op = gold_row.get("operation") or infer_operation(gold_expression)
     operation_type_ok = bool(pred_op == gold_op)
     direction_ok = (
-        direction_aware_operation(pred_expression, gold_expression, mapping, gold_op)
+        direction_aware_operation(pred_expression, gold_expression, mapping, gold_op, gold_evidence)
         and len(mapping) == len(pred_evidence)
     ) if pred_expression and not expression_error else False
     expression_exact = bool(pred_expression and norm_expr(pred_expression) == norm_expr(gold_expression))

@@ -9,4 +9,5 @@
 - Parser: restricted AST interpreter; no direct eval; supports a/b swap, sum/average commutativity, abs/difference direction and ratio direction.
 - Execution tolerance: half a unit in the last displayed decimal of the gold answer; no global 0.05 absolute tolerance for values < 1.
 - Prompt manifests: `v4/manifests/v3/`; checkpoint selector: `scripts/select_checkpoint.py`.
-- QC: original blind audit v2 is preserved at 0/100 and is not marked as a 95% human-audit pass; AI-assisted review is not human blind audit. Formal training has not started.
+- Training config: 3 epochs, save_steps=25, save_total_limit=20, micro batch 2, grad accumulation 8, optim=adamw_torch, max_grad_norm=1.0, lr=1e-4, warmup=0.05, seeds=42.
+- QC: original blind audit v2 is preserved at 0/100 and is not marked as a 95% human-audit pass; AI-assisted review is not human blind audit. Formal training has not started. See `v4/reports/quality_gate.json`.

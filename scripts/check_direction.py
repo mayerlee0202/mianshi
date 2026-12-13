@@ -9,7 +9,7 @@ def data(n):return ls("data/clean_final/"+n+".jsonl")
 import test_chart_eval as tests
 from chart_eval import evaluate
 unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(tests))
-h=ls('manifests/h_full_P2.jsonl')
+h=ls('manifests/v3/h_full_P2.jsonl')
 def fmt(x,ex=None):
  es='; '.join(f"{e['id']}={e['category']}|{e['series']}|{e['value']}|{e['unit']}" for e in x['evidence'])
  return f"<evidence>{es}</evidence><expression>{ex or x['expression']}</expression><answer>{x['answer']}</answer>"

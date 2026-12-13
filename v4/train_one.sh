@@ -18,8 +18,8 @@ PHASE=${3:-full}
 
 case "$ARM" in E5|E6|E7) ;; *) echo "invalid arm: $ARM" >&2; exit 2 ;; esac
 case "$PHASE" in
-  smoke) DATA=$DATA_DIR/${ARM}_smoke.jsonl; EPOCHS=1; SAVE=5; LIMIT=2 ;;
-  full)  DATA=$DATA_DIR/${ARM}.jsonl; EPOCHS=2; SAVE=25; LIMIT=12 ;;
+  smoke) DATA=$DATA_DIR/${ARM}_smoke.jsonl; EPOCHS=3; SAVE=5; LIMIT=20 ;;
+  full)  DATA=$DATA_DIR/${ARM}.jsonl; EPOCHS=3; SAVE=25; LIMIT=20 ;;
   *) echo "invalid phase: $PHASE" >&2; exit 2 ;;
 esac
 
@@ -65,6 +65,8 @@ nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=c
   --per_device_train_batch_size 2 \
   --gradient_accumulation_steps 8 \
   --learning_rate 1e-4 \
+  --optim adamw_torch \
+  --max_grad_norm 1.0 \
   --lr_scheduler_type cosine \
   --warmup_ratio 0.05 \
   --weight_decay 0.01 \
@@ -91,3 +93,9 @@ nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=c
   --logging_dir "$OUTPUT_DIR/tensorboard" \
   --output_dir "$OUTPUT_DIR" \
   --add_version false
+
+if ! compgen -G "$OUTPUT_DIR/adapter_model.*" >/dev/null && [[ ! -e "$OUTPUT_DIR/last-checkpoint/adapter_model.safetensors" ]]; then
+  echo "missing final adapter in $OUTPUT_DIR or last-checkpoint" >&2
+  exit 1
+fi
+echo "final adapter saved: $OUTPUT_DIR"

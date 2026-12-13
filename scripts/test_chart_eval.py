@@ -10,7 +10,7 @@ from chart_eval import evaluate, execute_expression, parse_evidence  # noqa: E40
 
 DATA = ROOT / "v4/data/clean_final/synthesis_2000_clean_final.jsonl"
 ROWS = {r["id"]: r for r in (json.loads(line) for line in open(DATA))}
-H_ROWS = [json.loads(line) for line in open(ROOT / "v4/data/h_full_300.jsonl") if line.strip()]
+H_ROWS = [json.loads(line) for line in open(ROOT / "v4/manifests/v3/h_full_P2.jsonl") if line.strip()]
 
 
 def num_text(v):
@@ -78,6 +78,25 @@ class ChartEvalTests(unittest.TestCase):
         self.assertFalse(m["execution_consistency"])
         self.assertFalse(m["expression_exact_match"])
 
+    def test_abs_difference_allows_positive_direction_and_abs(self):
+        row = ROWS["v3_syn_0001"]
+        for expr in ("abs(a-b)", "abs(b-a)", "a-b"):
+            m = evaluate(target(row, expression=expr), row)
+            self.assertTrue(m["direction_aware_operation_accuracy"], expr)
+            self.assertTrue(m["execution_accuracy"], expr)
+        m = evaluate(target(row, expression="b-a"), row)
+        self.assertFalse(m["direction_aware_operation_accuracy"])
+        self.assertFalse(m["execution_consistency"])
+
+    def test_operand_usage_counts(self):
+        row = ROWS["v3_syn_0004"]
+        for expr in ("a+a", "a+a+0*b"):
+            m = evaluate(target(row, expression=expr), row)
+            self.assertFalse(m["direction_aware_operation_accuracy"], expr)
+        avg = ROWS["v3_syn_0002"]
+        m = evaluate(target(avg, expression="(a+a)/2"), avg)
+        self.assertFalse(m["direction_aware_operation_accuracy"])
+
     def test_ratio_direction_swap(self):
         row = ROWS["v3_syn_0402"]
         m = evaluate(target(row, expression="a/b"), row)
@@ -139,15 +158,16 @@ class ChartEvalTests(unittest.TestCase):
         self.assertFalse(m["format_validity"])
 
     def test_empty_tags_by_prompt(self):
-        row = ROWS["v3_syn_0004"]
-        p0 = evaluate(f"<answer>{row['answer']}</answer>", row, prompt="P0")
+        natural = {"answer": "yes", "source": "human"}
+        p0 = evaluate("<answer>yes</answer>", natural, prompt="P0")
         self.assertTrue(p0["format_validity"])
-        p1 = evaluate(f"<evidence></evidence><answer>{row['answer']}</answer>", row, prompt="P1")
+        p1 = evaluate("<evidence></evidence><answer>yes</answer>", natural, prompt="P1")
         self.assertTrue(p1["format_validity"])
-        p2 = evaluate(f"<evidence></evidence><expression></expression><answer>{row['answer']}</answer>", row, prompt="P2")
+        p2 = evaluate("<evidence></evidence><expression></expression><answer>yes</answer>", natural, prompt="P2")
         self.assertTrue(p2["format_validity"])
-        self.assertFalse(evaluate(f"<answer>{row['answer']}</answer>", row, prompt="P1")["format_validity"])
-        self.assertFalse(evaluate(f"<evidence></evidence><answer>{row['answer']}</answer>", row, prompt="P2")["format_validity"])
+        synthetic = ROWS["v3_syn_0004"]
+        self.assertFalse(evaluate(f"<evidence></evidence><answer>{synthetic['answer']}</answer>", synthetic, prompt="P1")["format_validity"])
+        self.assertFalse(evaluate(f"<evidence></evidence><expression></expression><answer>{synthetic['answer']}</answer>", synthetic, prompt="P2")["format_validity"])
 
     def test_process_metrics_na_without_gold_process(self):
         row = {"answer": "7.3", "operation": "sum"}

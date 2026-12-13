@@ -1,0 +1,28 @@
+{
+  "audit_dir": "v4/audit_v2",
+  "blind_gate": "FAIL",
+  "n_reviewed": 0,
+  "formal_training": "BLOCKED",
+  "note": "Original blind audit v2 preserved; no human 95% pass is claimed.",
+  "engineering_checks": {
+    "clean_final_validation": "PASS",
+    "export_verification": "PASS",
+    "chart_eval_tests": "PASS",
+    "smoke": "PASS",
+    "checkpoint_selector": "PASS"
+  },
+  "formal_training_config": {
+    "num_train_epochs": 3,
+    "save_steps": 25,
+    "save_total_limit": 20,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "optim": "adamw_torch",
+    "max_grad_norm": 1.0,
+    "learning_rate": 0.0001,
+    "warmup_ratio": 0.05,
+    "seed": 42,
+    "data_seed": 42
+  }
+}

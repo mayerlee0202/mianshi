@@ -2,16 +2,30 @@
   "status": "PASS",
   "source": "v4/data/clean_final",
   "training_config": {
+    "num_train_epochs": 3,
+    "save_steps": 25,
+    "save_total_limit": 20,
     "micro_batch": 2,
     "grad_accum": 8,
-    "effective_batch": 16
+    "effective_batch": 16,
+    "optim": "adamw_torch",
+    "max_grad_norm": 1.0,
+    "learning_rate": 0.0001,
+    "warmup_ratio": 0.05,
+    "seed": 42,
+    "data_seed": 42
+  },
+  "smoke_config": {
+    "num_train_epochs": 3,
+    "save_steps": 5,
+    "save_total_limit": 20
   },
   "arms": {
     "E5": {
-      "train_loss": 2.46763069,
-      "token_acc": 0.72384937,
-      "memory_gib": 8.42,
-      "runtime_s": 34.29,
+      "train_loss": 1.16889257,
+      "token_acc": 0.88636364,
+      "memory_gib": 8.47,
+      "runtime_s": 67.78,
       "max_len": 931,
       "answer_tag": 100,
       "evidence_tag": 0,
@@ -19,10 +33,10 @@
       "over_4096": 0
     },
     "E6": {
-      "train_loss": 1.80977242,
-      "token_acc": 0.70414201,
-      "memory_gib": 8.64,
-      "runtime_s": 35.37,
+      "train_loss": 0.90065899,
+      "token_acc": 0.92929293,
+      "memory_gib": 8.71,
+      "runtime_s": 74.34,
       "max_len": 984,
       "answer_tag": 100,
       "evidence_tag": 100,
@@ -30,16 +44,21 @@
       "over_4096": 0
     },
     "E7": {
-      "train_loss": 1.86006771,
-      "token_acc": 0.70240137,
-      "memory_gib": 8.68,
-      "runtime_s": 37.16,
+      "train_loss": 0.93932558,
+      "token_acc": 0.94298246,
+      "memory_gib": 8.75,
+      "runtime_s": 105.75,
       "max_len": 993,
       "answer_tag": 100,
       "evidence_tag": 100,
       "expression_tag": 100,
       "over_4096": 0
     }
+  },
+  "final_checkpoint": {
+    "E5": "checkpoint-21",
+    "E6": "checkpoint-21",
+    "E7": "checkpoint-21"
   },
   "adapter_load": {
     "E5": {

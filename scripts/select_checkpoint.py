@@ -37,6 +37,20 @@ def load_candidates(args):
 
 def eval_one(path, source, prompt):
     rows = [json.loads(line) for line in open(path) if line.strip()]
+    expected = set(source)
+    if len(rows) != 300:
+        raise ValueError(f"expected 300 predictions, got {len(rows)}")
+    ids = [r.get("id") for r in rows]
+    if len(set(ids)) != 300:
+        raise ValueError("prediction IDs are not unique")
+    if set(ids) != expected:
+        missing = sorted(expected - set(ids))
+        extra = sorted(set(ids) - expected)
+        raise ValueError(f"ID set mismatch; missing={missing[:5]} extra={extra[:5]}")
+    human = sum(1 for i in expected if source[i].get("source") == "human")
+    augmented = sum(1 for i in expected if source[i].get("source") == "augmented")
+    if human != 150 or augmented != 150:
+        raise ValueError(f"source split mismatch: human={human} augmented={augmented}")
     total = 0
     human_total = 0
     answer = 0
@@ -57,13 +71,21 @@ def eval_one(path, source, prompt):
             human_total += 1
             human_answer += int(m["answer_accuracy"])
     return {
+        "eligible": True,
         "n": total,
         "n_human": human_total,
+        "n_augmented": total - human_total,
         "answer_accuracy": answer / total if total else None,
         "human_answer_accuracy": human_answer / human_total if human_total else None,
         "format_validity": fmt / total if total else None,
         "missing_ids": missing,
     }
+
+
+def select_best(results):
+    valid = [r for r in results if r.get("eligible")]
+    valid.sort(key=lambda x: (-(x["answer_accuracy"] or -1), -(x["human_answer_accuracy"] or -1), x["step"]))
+    return valid[0] if valid else None
 
 
 def main():
@@ -80,14 +102,17 @@ def main():
         raise SystemExit("no candidates")
     results = []
     for c in candidates:
-        m = eval_one(c["path"], source, args.prompt)
+        try:
+            m = eval_one(c["path"], source, args.prompt)
+        except Exception as e:
+            m = {"eligible": False, "error": str(e)}
         results.append({**c, **m})
-    results.sort(key=lambda x: (-(x["answer_accuracy"] or -1), -(x["human_answer_accuracy"] or -1), x["step"]))
+    selected = select_best(results)
     report = {
         "source": str(args.source),
         "prompt": args.prompt,
         "candidates": results,
-        "selected": results[0] if results else None,
+        "selected": selected,
         "selection_rule": "Overall Answer Accuracy desc; Human Accuracy desc; earlier step",
     }
     Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2))
