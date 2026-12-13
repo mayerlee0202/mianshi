@@ -1,0 +1,9 @@
+data/
+output/
+qwen/
+*.log
+nohup.out
+**/__pycache__/
+*.pyc
+.cache/
+**/.cache/

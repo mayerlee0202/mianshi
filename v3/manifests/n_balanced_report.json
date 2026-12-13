@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-13T04:40:25",
+  "script": "scripts/build_v3_n_balanced.py",
+  "seed": 42,
+  "target": {
+    "human": 750,
+    "augmented": 750
+  },
+  "questions": 1500,
+  "by_source": {
+    "augmented": 750,
+    "human": 750
+  },
+  "by_source_chart_type": {
+    "human|bar": 483,
+    "human|line": 161,
+    "human|pie": 106,
+    "augmented|bar": 668,
+    "augmented|line": 77,
+    "augmented|pie": 5
+  },
+  "unique_parents": 955,
+  "unique_questions": 1500,
+  "S_overlap": 0,
+  "H_overlap": 0,
+  "eval_overlap": 0,
+  "files": {
+    "questions": "/mnt/hdd/lhy/mianshi/v3/manifests/n_balanced_questions.jsonl",
+    "questions_sha256": "f7e77f226ee4706a1636ef7eb1ac6d543906ab5f45e8dff955c17dac11161b28",
+    "allocation": "/mnt/hdd/lhy/mianshi/v3/manifests/n_balanced_allocation.jsonl",
+    "allocation_sha256": "1788400cf08e3a9d3bf2ff9999578be91641fff4235bd3ca5cca021496c950c3"
+  },
+  "checks": {
+    "human_750": true,
+    "augmented_750": true,
+    "unique_questions": true,
+    "no_S_overlap": true,
+    "no_H_overlap": true,
+    "no_eval_overlap": true
+  },
+  "passed": true
+}

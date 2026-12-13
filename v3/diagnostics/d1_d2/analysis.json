@@ -1,0 +1,121 @@
+{
+  "table": {
+    "E0": {
+      "original": 0.5405405405405406,
+      "full": 0.7567567567567568,
+      "exact": 0.8378378378378378,
+      "d2": 0.8108108108108109,
+      "d4": 0.8648648648648649,
+      "d8": 0.8378378378378378,
+      "wrong": 0.7567567567567568,
+      "D2_evidence": 0.7567567567567568,
+      "D2_expression": 0.7837837837837838,
+      "I4": 0.8918918918918919
+    },
+    "E4": {
+      "original": 0.5945945945945946,
+      "full": 0.6216216216216216,
+      "exact": 0.7837837837837838,
+      "d2": 0.6216216216216216,
+      "d4": 0.6486486486486487,
+      "d8": 0.5675675675675675,
+      "wrong": 0.6216216216216216,
+      "D2_evidence": 0.7027027027027027,
+      "D2_expression": 0.6756756756756757,
+      "I4": 0.7297297297297297
+    }
+  },
+  "runs": {
+    "E0_original": {
+      "accuracy": 0.5405405405405406,
+      "n": 37
+    },
+    "E0_exact": {
+      "accuracy": 0.8378378378378378,
+      "n": 37
+    },
+    "E0_I4": {
+      "accuracy": 0.8918918918918919,
+      "n": 37
+    },
+    "E0_full": {
+      "accuracy": 0.7567567567567568,
+      "n": 0
+    },
+    "E0_d2": {
+      "accuracy": 0.8108108108108109,
+      "n": 0
+    },
+    "E0_d4": {
+      "accuracy": 0.8648648648648649,
+      "n": 0
+    },
+    "E0_d8": {
+      "accuracy": 0.8378378378378378,
+      "n": 0
+    },
+    "E0_wrong": {
+      "accuracy": 0.7567567567567568,
+      "n": 0
+    },
+    "E0_D2_evidence": {
+      "accuracy": 0.7567567567567568,
+      "n": 0
+    },
+    "E0_D2_expression": {
+      "accuracy": 0.7837837837837838,
+      "n": 0
+    },
+    "E4_original": {
+      "accuracy": 0.5945945945945946,
+      "n": 37
+    },
+    "E4_exact": {
+      "accuracy": 0.7837837837837838,
+      "n": 37
+    },
+    "E4_I4": {
+      "accuracy": 0.7297297297297297,
+      "n": 37
+    },
+    "E4_full": {
+      "accuracy": 0.6216216216216216,
+      "n": 0
+    },
+    "E4_d2": {
+      "accuracy": 0.6216216216216216,
+      "n": 0
+    },
+    "E4_d4": {
+      "accuracy": 0.6486486486486487,
+      "n": 0
+    },
+    "E4_d8": {
+      "accuracy": 0.5675675675675675,
+      "n": 0
+    },
+    "E4_wrong": {
+      "accuracy": 0.6216216216216216,
+      "n": 0
+    },
+    "E4_D2_evidence": {
+      "accuracy": 0.7027027027027027,
+      "n": 0
+    },
+    "E4_D2_expression": {
+      "accuracy": 0.6756756756756757,
+      "n": 0
+    }
+  },
+  "decision": {
+    "gate": "G1",
+    "E0_exact_gain_pp": 29.73,
+    "E4_exact_gain_pp": 18.92,
+    "E0_expression_gain_over_evidence_pp": 5.41,
+    "E4_expression_gain_over_evidence_pp": -5.41,
+    "full_table_vs_exact_E0_pp": -8.11,
+    "full_table_vs_exact_E4_pp": -16.22,
+    "decision": "evidence_supported_expression_not_additive",
+    "action": "continue with E5/E6 evidence supervision; keep E7 secondary; do not claim information filtering is the main cause; require manual review before E5/E6 training"
+  }
+}

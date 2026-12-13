@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-13T03:30:37",
+  "script": "scripts/build_v3_parent_pools.py",
+  "seed": 42,
+  "clean_index_sha256": "079ce23a304db8c26b4147e0cf26511711e5142a4f8345b28922eaa551bd4d18",
+  "e4_meta_sha256": "fba57b73cf1b84c4e6ce65d64f6027f56cf506faabba9676d06c53362e36819a",
+  "available_parents": 18256,
+  "synthesis_eligible_parents": 17508,
+  "pools": {
+    "S": {
+      "parents": 1000,
+      "planned_questions": 2000,
+      "by_chart_type": {
+        "bar": 868,
+        "line": 103,
+        "pie": 29
+      }
+    },
+    "H": {
+      "parents": 150,
+      "planned_questions": 300,
+      "by_chart_type": {
+        "bar": 130,
+        "line": 10,
+        "pie": 10
+      },
+      "by_operation": {
+        "difference": 38,
+        "sum": 38,
+        "average": 37,
+        "ratio": 37
+      },
+      "clean_parents": 143,
+      "clean_planned_questions": 286,
+      "clean_by_chart_type": {
+        "bar": 130,
+        "line": 10,
+        "pie": 3
+      }
+    },
+    "N": {
+      "parents": 1051,
+      "questions": 1500,
+      "by_chart_type_questions": {
+        "bar": 1276,
+        "line": 170,
+        "pie": 54
+      },
+      "by_source_questions": {
+        "augmented": 1166,
+        "human": 334
+      }
+    }
+  },
+  "intersections": {
+    "S_N": 0,
+    "S_H": 0,
+    "N_H": 0
+  },
+  "eval_image_overlap": {
+    "S": 0,
+    "N": 0,
+    "H": 0
+  },
+  "e4l600_training_overlap": {
+    "S_parents": 422,
+    "N_parents": 440,
+    "H_parents": 7,
+    "H_clean_parents": 0
+  },
+  "e4l600_synthetic_eval_eligible_full": false,
+  "e4l600_synthetic_eval_eligible_clean": true,
+  "files": {
+    "allocation": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/manifests/parent_allocation.jsonl",
+      "sha256": "f107b8b4f5a241492c714df490f323fa520767d3b541997d48f4be1d9361c3ca"
+    },
+    "natural": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/manifests/natural_questions.jsonl",
+      "sha256": "3b3e85c3a6cd8d5f2d96791a3d50c5021c0cdf30258229dded53c79eba655794"
+    },
+    "templates": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/manifests/template_families.json",
+      "sha256": "b1a9031204b227de2aa16353dbb92fb594e8c5e3a207758b4eb7fdd8aa52f075"
+    }
+  },
+  "checks": {
+    "S_parents_ok": true,
+    "H_parents_ok": true,
+    "N_questions_ok": true,
+    "pools_disjoint": true,
+    "no_eval_overlap": true
+  },
+  "passed": true
+}

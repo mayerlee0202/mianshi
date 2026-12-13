@@ -1,0 +1,39 @@
+{
+  "H_full": {
+    "parents": 150,
+    "questions": 300,
+    "by_chart_type": {
+      "bar": 130,
+      "line": 10,
+      "pie": 10
+    },
+    "by_operation": {
+      "difference": 38,
+      "sum": 38,
+      "average": 37,
+      "ratio": 37
+    },
+    "e4l600_training_overlap": 7,
+    "e4l600_synthetic_eval": false,
+    "source_file": "parent_allocation.jsonl (pool=H)"
+  },
+  "H_clean": {
+    "parents": 143,
+    "questions": 286,
+    "by_chart_type": {
+      "bar": 130,
+      "line": 10,
+      "pie": 3
+    },
+    "by_operation": {
+      "difference": 37,
+      "sum": 35,
+      "average": 36,
+      "ratio": 35
+    },
+    "e4l600_training_overlap": 0,
+    "e4l600_synthetic_eval": true,
+    "source_file": "h_clean_allocation.jsonl"
+  },
+  "note": "H_clean is a subset of H_full, not an independent test set"
+}

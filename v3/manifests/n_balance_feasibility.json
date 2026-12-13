@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-13T03:35:56",
+  "n_original_human_questions": 334,
+  "n_original_augmented_questions": 1166,
+  "available_human_questions": 6935,
+  "available_human_parents": 3429,
+  "available_human_by_chart_type": {
+    "line": 1486,
+    "pie": 984,
+    "bar": 4465
+  },
+  "n_balanced_human_target": 750,
+  "n_balanced_feasible": true,
+  "available_augmented_questions": 19346,
+  "note": "counts exclude S and H parents and val/test images"
+}

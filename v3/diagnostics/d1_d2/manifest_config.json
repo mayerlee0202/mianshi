@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-13T20:16:49",
+  "script": "scripts/build_v3_d1_d2_manifests.py",
+  "seed": 42,
+  "n_verified": 37,
+  "files": {
+    "d1_full_table": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d1_full_table.jsonl",
+      "sha256": "9449081bf5500eacd3c36ecc7cb9f580465a7b569636505e803595626c42429e",
+      "n": 37
+    },
+    "d1_d2": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d1_d2.jsonl",
+      "sha256": "7eb52815b678dbfb6ca9a540a22f771a2e9cb8b6d6419e364586ffc5d3a247ef",
+      "n": 37
+    },
+    "d1_d4": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d1_d4.jsonl",
+      "sha256": "11586f6b4ee03c87c8c154d4292183eb81d893722e8a89e3f87e5ad31cc92b10",
+      "n": 37
+    },
+    "d1_d8": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d1_d8.jsonl",
+      "sha256": "ce6eb165f2c389cf9150fb798b8dacc1e445f249c9a2d39304cf89739ce2727c",
+      "n": 37
+    },
+    "d1_wrong": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d1_wrong.jsonl",
+      "sha256": "5b0ef14de516c2a2e7f1e78604a76f72b9f8f696d35f92db49cd17110588e832",
+      "n": 37
+    },
+    "d2_evidence": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d2_evidence.jsonl",
+      "sha256": "76413c1b2d3c868df5f143fadc37bba0c61c924abb7a004793d61fd24df18573",
+      "n": 37
+    },
+    "d2_expression": {
+      "path": "/mnt/hdd/lhy/mianshi/v3/diagnostics/d1_d2/d2_expression.jsonl",
+      "sha256": "31b784e65a8cc9504f4de216415d0f38ec2474dc111fb46dcb2f75d701b0d12b",
+      "n": 37
+    }
+  }
+}

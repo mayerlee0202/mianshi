@@ -1,0 +1,71 @@
+{
+  "overall": {
+    "n": 37,
+    "relaxed_accuracy": 0.8648648648648649,
+    "exact_match": 0.6486486486486487,
+    "relaxed_ci95": {
+      "low": 0.7567567567567568,
+      "high": 0.972972972972973
+    }
+  },
+  "by_source": {
+    "human": {
+      "n": 37,
+      "relaxed_accuracy": 0.8648648648648649,
+      "exact_match": 0.6486486486486487
+    }
+  },
+  "by_chart_type": {
+    "bar": {
+      "n": 29,
+      "relaxed_accuracy": 0.8620689655172413,
+      "exact_match": 0.6551724137931034
+    },
+    "line": {
+      "n": 3,
+      "relaxed_accuracy": 1.0,
+      "exact_match": 0.3333333333333333
+    },
+    "pie": {
+      "n": 5,
+      "relaxed_accuracy": 0.8,
+      "exact_match": 0.8
+    }
+  },
+  "by_source_chart_type": {
+    "human|bar": {
+      "n": 29,
+      "relaxed_accuracy": 0.8620689655172413,
+      "exact_match": 0.6551724137931034
+    },
+    "human|line": {
+      "n": 3,
+      "relaxed_accuracy": 1.0,
+      "exact_match": 0.3333333333333333
+    },
+    "human|pie": {
+      "n": 5,
+      "relaxed_accuracy": 0.8,
+      "exact_match": 0.8
+    }
+  },
+  "runtime": {
+    "n": 37,
+    "errors": 0,
+    "latency_ms_mean": 3507.7327027027027,
+    "latency_ms_p50": 3339.03,
+    "latency_ms_p95": 6471.762000000001,
+    "latency_ms_max": 7739.57,
+    "preprocess_ms_mean": 25.375405405405406,
+    "image_tokens_mean": 429.7027027027027,
+    "input_tokens_mean": 623.3783783783783,
+    "output_tokens_mean": 184.16216216216216,
+    "parse_empty": 0
+  },
+  "experiment": "D1_d4_E0",
+  "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+  "started_at": "2026-12-13T20:17:23",
+  "finished_at": "2026-12-13T20:19:34",
+  "peak_memory_allocated_gb": 4.441,
+  "peak_memory_reserved_gb": 4.578
+}

@@ -1,0 +1,95 @@
+{
+  "version": "v3.0",
+  "seen_allowed_in_training": true,
+  "unseen_allowed_in_training": false,
+  "operations": {
+    "difference": {
+      "seen": [
+        {
+          "id": "diff_s1",
+          "template": "What is the difference between {a} and {b} in {context}?"
+        },
+        {
+          "id": "diff_s2",
+          "template": "How much more is {a} than {b} in {context}?"
+        }
+      ],
+      "unseen": [
+        {
+          "id": "diff_u1",
+          "template": "What is the gap between {a} and {b} for {context}?"
+        },
+        {
+          "id": "diff_u2",
+          "template": "By how much does {a} exceed {b} in {context}?"
+        }
+      ]
+    },
+    "sum": {
+      "seen": [
+        {
+          "id": "sum_s1",
+          "template": "What is the sum of {a} and {b} in {context}?"
+        },
+        {
+          "id": "sum_s2",
+          "template": "What do {a} and {b} add up to in {context}?"
+        }
+      ],
+      "unseen": [
+        {
+          "id": "sum_u1",
+          "template": "What is the combined value of {a} and {b} in {context}?"
+        },
+        {
+          "id": "sum_u2",
+          "template": "If you add {a} and {b} in {context}, what is the total?"
+        }
+      ]
+    },
+    "average": {
+      "seen": [
+        {
+          "id": "avg_s1",
+          "template": "What is the average of {a} and {b} in {context}?"
+        },
+        {
+          "id": "avg_s2",
+          "template": "What is the mean of {a} and {b} in {context}?"
+        }
+      ],
+      "unseen": [
+        {
+          "id": "avg_u1",
+          "template": "What value lies halfway between {a} and {b} in {context}?"
+        },
+        {
+          "id": "avg_u2",
+          "template": "What is the midpoint value of {a} and {b} for {context}?"
+        }
+      ]
+    },
+    "ratio": {
+      "seen": [
+        {
+          "id": "ratio_s1",
+          "template": "What is the ratio of {a} to {b} in {context}?"
+        },
+        {
+          "id": "ratio_s2",
+          "template": "How many times is {a} compared with {b} in {context}?"
+        }
+      ],
+      "unseen": [
+        {
+          "id": "ratio_u1",
+          "template": "What is {a} divided by {b} in {context}?"
+        },
+        {
+          "id": "ratio_u2",
+          "template": "What is the quotient of {a} and {b} in {context}?"
+        }
+      ]
+    }
+  }
+}

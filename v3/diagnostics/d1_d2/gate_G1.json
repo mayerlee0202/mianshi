@@ -1,0 +1,11 @@
+{
+  "gate": "G1",
+  "E0_exact_gain_pp": 29.73,
+  "E4_exact_gain_pp": 18.92,
+  "E0_expression_gain_over_evidence_pp": 5.41,
+  "E4_expression_gain_over_evidence_pp": -5.41,
+  "full_table_vs_exact_E0_pp": -8.11,
+  "full_table_vs_exact_E4_pp": -16.22,
+  "decision": "evidence_supported_expression_not_additive",
+  "action": "continue with E5/E6 evidence supervision; keep E7 secondary; do not claim information filtering is the main cause; require manual review before E5/E6 training"
+}

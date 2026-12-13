@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-13T04:23:00",
+  "script": "scripts/expand_v3_s_pool.py",
+  "base_allocation": "/mnt/hdd/lhy/mianshi/v3/manifests/parent_allocation.jsonl",
+  "base_allocation_sha256": "f107b8b4f5a241492c714df490f323fa520767d3b541997d48f4be1d9361c3ca",
+  "seed": 42,
+  "requested_extra": 300,
+  "added": 300,
+  "added_by_chart_type": {
+    "bar": 260,
+    "line": 30,
+    "pie": 10
+  },
+  "S_total": 1300,
+  "S_extra_overlap_H": 0,
+  "S_extra_overlap_N": 0,
+  "S_extra_eval_overlap": 0,
+  "files": {
+    "s_extra": "/mnt/hdd/lhy/mianshi/v3/manifests/s_extra_allocation.jsonl",
+    "s_extra_sha256": "a89dd20920096cb66e581600fcf636f08bacbd5a3a37de8b4ce0d194f1d719bc",
+    "expanded": "/mnt/hdd/lhy/mianshi/v3/manifests/parent_allocation_expanded.jsonl",
+    "expanded_sha256": "14f4cba714a083cdad17ea65841b39eb30e83066c8d0bf1192577efb6ba199a9"
+  },
+  "checks": {
+    "added_ok": true,
+    "no_H_overlap": true,
+    "no_N_overlap": true,
+    "no_eval_overlap": true
+  },
+  "passed": true
+}
