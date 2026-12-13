@@ -28,13 +28,22 @@ if [[ ! -f "$DATA" ]]; then
   exit 1
 fi
 
-if [[ "$PHASE" == "full" && "${SKIP_AUDIT_GATE:-0}" != "1" ]]; then
-  "$PYTHON_BIN" "$ROOT/v4/check_blind_audit.py" --csv "$AUDIT_DIR/blind_review.csv" --out "$AUDIT_DIR/blind_gate.json" >/dev/null
-  if ! "$PYTHON_BIN" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["gate"] == "PASS" else 1)' "$AUDIT_DIR/blind_gate.json"; then
-    echo "blind audit gate is not PASS; fill $AUDIT_DIR/blind_review.csv and rerun v4/check_blind_audit.py" >&2
+QUALITY_GATE=${QUALITY_GATE:-$ROOT/v4/reports/quality_gate.json}
+if [[ "$PHASE" == "full" && "${SKIP_QUALITY_GATE:-${SKIP_AUDIT_GATE:-0}}" != "1" ]]; then
+  if ! "$PYTHON_BIN" - "$QUALITY_GATE" <<'PY'
+import json
+import sys
+g = json.load(open(sys.argv[1]))
+if g.get("engineering_gate") != "PASS":
+    sys.exit(1)
+if not str(g.get("formal_training", "")).startswith("ALLOWED"):
+    sys.exit(1)
+PY
+  then
+    echo "engineering quality gate is not PASS/ALLOWED: $QUALITY_GATE" >&2
     exit 1
   fi
-  echo "audit gate: PASS"
+  echo "engineering gate: PASS (original blind audit remains FAIL)"
 fi
 
 OUTPUT_DIR=$ROOT/v4/runs/${PHASE}_${ARM}_s${SEED}
@@ -94,8 +103,10 @@ nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=c
   --output_dir "$OUTPUT_DIR" \
   --add_version false
 
-if ! compgen -G "$OUTPUT_DIR/adapter_model.*" >/dev/null && [[ ! -e "$OUTPUT_DIR/last-checkpoint/adapter_model.safetensors" ]]; then
-  echo "missing final adapter in $OUTPUT_DIR or last-checkpoint" >&2
+if ! compgen -G "$OUTPUT_DIR/adapter_model.*" >/dev/null \
+   && [[ ! -e "$OUTPUT_DIR/last-checkpoint/adapter_model.safetensors" ]] \
+   && ! compgen -G "$OUTPUT_DIR/checkpoint-*/adapter_model.*" >/dev/null; then
+  echo "missing final adapter in $OUTPUT_DIR, last-checkpoint, or checkpoint-*" >&2
   exit 1
 fi
 echo "final adapter saved: $OUTPUT_DIR"

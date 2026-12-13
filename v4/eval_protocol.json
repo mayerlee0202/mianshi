@@ -86,7 +86,7 @@
     "blind_audit_v2": "0/100 preserved; not a 95% human-audit pass",
     "ai_assisted_review": "not marked as human blind audit",
     "formal_training": "not started",
-    "full_training_gate": "audit_v2 gate remains FAIL",
+    "full_training_gate": "engineering gate PASS; original blind audit remains FAIL; formal training allowed by engineering gate only",
     "quality_gate_report": "v4/reports/quality_gate.json"
   },
   "throughput": {

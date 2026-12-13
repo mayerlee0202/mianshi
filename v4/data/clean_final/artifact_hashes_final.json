@@ -101,13 +101,13 @@
   },
   "eval_protocol": {
     "path": "/mnt/hdd/lhy/mianshi/v4/eval_protocol.json",
-    "sha256": "0371b3e8815eb02ffe50fbb5f0eac7e09e4bdd11f391d09dc245077feafd754f",
-    "bytes": 5976
+    "sha256": "fec7a585ffbb22cf4fbe82808458f46d326a7966ff92193ed37456cfa2b3922b",
+    "bytes": 6056
   },
   "eval_protocol_md": {
     "path": "/mnt/hdd/lhy/mianshi/v4/reports/eval_protocol.md",
-    "sha256": "b2f4b22a1fbdbd4237472bdc9ab47004a783942bdd8ab04363cf4489fc4b8085",
-    "bytes": 1423
+    "sha256": "4de7cebd0e44e09d78b1fbf23470f11e100d969f87fb7a4740a7be8a9010a061",
+    "bytes": 1620
   },
   "v3_manifest_report": {
     "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/manifest_report.json",
@@ -116,8 +116,8 @@
   },
   "quality_gate": {
     "path": "/mnt/hdd/lhy/mianshi/v4/reports/quality_gate.json",
-    "sha256": "4229f141071e84dbe4a579c51491caa4079c55a76db858e1aceb561a4f668488",
-    "bytes": 741
+    "sha256": "eb8c152caf794a3d915e617b035dab3ae22b4f246ecdbee270dc322408012d9f",
+    "bytes": 919
   },
   "throughput_report_json": {
     "path": "/mnt/hdd/lhy/mianshi/v4/reports/throughput/throughput_report.json",

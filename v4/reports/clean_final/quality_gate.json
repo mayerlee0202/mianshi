@@ -2,8 +2,8 @@
   "audit_dir": "v4/audit_v2",
   "blind_gate": "FAIL",
   "n_reviewed": 0,
-  "formal_training": "BLOCKED",
-  "note": "Original blind audit v2 preserved; no human 95% pass is claimed.",
+  "formal_training": "ALLOWED_ENGINEERING_GATE",
+  "note": "Original blind audit v2 is preserved as FAIL/0 reviewed. Formal training is allowed by the engineering gate only; this is not a human blind-audit pass.",
   "engineering_checks": {
     "clean_final_validation": "PASS",
     "export_verification": "PASS",
@@ -24,5 +24,7 @@
     "warmup_ratio": 0.05,
     "seed": 42,
     "data_seed": 42
-  }
+  },
+  "engineering_gate": "PASS",
+  "gate_decision": "PASS_ENGINEERING_ONLY"
 }

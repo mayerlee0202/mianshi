@@ -28,7 +28,7 @@
 - 清洗版训练数据：`v4/data/clean/E5.jsonl`、`E6.jsonl`、`E7.jsonl` 及对应 smoke。
 - 清洗版盲审：`v4/audit_clean/`，100 条、100 个唯一父图，含离线 HTML；尚未人工审核。
 - 原始 `v4/data/synthesis_2000_ordered.jsonl`、`v4/data/E5/E6/E7.jsonl` 未覆盖。
-- 正式训练仍暂停；`train_one.sh` 默认读取最新清洗版并检查对应盲审 gate。
+- 正式训练仍暂停；`train_one.sh` 默认读取最新清洗版并检查工程 quality gate；原始盲审 FAIL 记录保留。
 
 ## 第二轮清洗 clean_v2
 
@@ -47,7 +47,7 @@
   - 轻量副本：`v4/reports/cleaning_v2/`
 - clean_v2 哈希：`e8ffdcfa25c04e072c6e156ef4fb53596d37ecab9f4600b6d679bd4c477423ba`。
 - 盲审 v2：`v4/audit_v2/`，100 条、100 父图、饼图 10/折线 10/柱状 80；排除前两轮 128 个父图和本轮修复父图；已修复样本 55 条单列为 `regression_fixed.{jsonl,csv}`。
-- `train_one.sh` 默认读取 `v4/data/clean_v2` 并检查 `v4/audit_v2/blind_gate.json`；当前 gate 仍为 `FAIL`。
+- `train_one.sh` 默认读取 `v4/data/clean_final`；full 模式检查工程 quality gate，原始盲审仍为 `FAIL`。
 - 修复 `export_sft.py` 的 `:g` 六位有效数字截断；重导出后逐条反解析验证 6,000 条记录、8,000 个 evidence、8,000 个单位、2,000 个表达式，全部通过。报告：`v4/data/clean_v2/export_verification_v2.json`。
 
 ## clean_final（最终清洗版）
@@ -78,7 +78,7 @@
   - m4ga4：4.072 samples/s，3806.9 tokens/s，46.5GB 峰值
 - 推荐并已写入 `train_one.sh`：**micro batch 2 / gradient accumulation 8**（2×8 配置保留）；正式配置 epochs=3、save_steps=25、save_total_limit=20、optim=adamw_torch、max_grad_norm=1.0。
 - 选模与评测协议：`v4/eval_protocol.json`、`v4/reports/eval_protocol.md`；val_selection 选模，H/Clean/Official/ChartQAPro 不参与选模。
-- 原始盲审 v2 保持 0/100，未标记为 95% 人工盲审通过；质量放行报告：`v4/reports/quality_gate.json`；正式训练未启动。
+- 原始盲审 v2 保持 0/100，未标记为 95% 人工盲审通过；工程质量 gate 为 PASS，正式训练按工程 gate 放行；报告：`v4/reports/quality_gate.json`。
 
 ## 评分口径
 
@@ -165,9 +165,9 @@
 - 100 条盲审材料：bar 87 / line 11 / pie 2；100 个唯一父图。
 - 当前 `v4/audit/blind_review.csv` 尚未人工填写，gate 为 `FAIL`。
 - 放行要求：100 条完整、每条有独立 `my_answer`、五项全对率 ≥95%。
-- `v4/train_one.sh` 的 full 模式已加入 gate 检查；gate 不是 PASS 时拒绝启动正式训练。
+- `v4/train_one.sh` 的 full 模式检查工程 quality gate；原始盲审 FAIL 不再直接阻断，但记录完整保留。
 
-## 正式训练命令（待盲审通过后）
+## 正式训练命令（工程 gate PASS 后）
 
 ```bash
 cd /mnt/hdd/lhy/mianshi
