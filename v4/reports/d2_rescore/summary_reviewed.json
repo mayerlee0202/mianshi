@@ -1,0 +1,85 @@
+{
+  "runs": {
+    "D2_evidence_E0": {
+      "n_total": 37,
+      "n_scored": 36,
+      "n_excluded": 1,
+      "excluded_ids": [
+        "d2_ev_dev_h_0083"
+      ],
+      "official_relaxed_accuracy": 0.7777777777777778,
+      "answer_accuracy": 0.7777777777777778,
+      "unit_aware_accuracy": 0.7777777777777778,
+      "strict_joint_accuracy": 0.75,
+      "format_compliance_rate": 0.9444444444444444,
+      "answer_correct": 28,
+      "unit_aware_correct": 28,
+      "strict_joint_correct": 27,
+      "review_decisions": {
+        "none": 23,
+        "accept": 10,
+        "reject": 3,
+        "escalate": 1
+      }
+    },
+    "D2_evidence_E4": {
+      "n_total": 37,
+      "n_scored": 37,
+      "n_excluded": 0,
+      "excluded_ids": [],
+      "official_relaxed_accuracy": 0.7027027027027027,
+      "answer_accuracy": 0.7027027027027027,
+      "unit_aware_accuracy": 0.7027027027027027,
+      "strict_joint_accuracy": 0.10810810810810811,
+      "format_compliance_rate": 0.10810810810810811,
+      "answer_correct": 26,
+      "unit_aware_correct": 26,
+      "strict_joint_correct": 4,
+      "review_decisions": {
+        "none": 37
+      }
+    },
+    "D2_expression_E0": {
+      "n_total": 37,
+      "n_scored": 36,
+      "n_excluded": 1,
+      "excluded_ids": [
+        "d2_ex_dev_h_0083"
+      ],
+      "official_relaxed_accuracy": 0.8055555555555556,
+      "answer_accuracy": 0.8055555555555556,
+      "unit_aware_accuracy": 0.8055555555555556,
+      "strict_joint_accuracy": 0.8055555555555556,
+      "format_compliance_rate": 0.9444444444444444,
+      "answer_correct": 29,
+      "unit_aware_correct": 29,
+      "strict_joint_correct": 29,
+      "review_decisions": {
+        "none": 18,
+        "accept": 17,
+        "reject": 1,
+        "escalate": 1
+      }
+    },
+    "D2_expression_E4": {
+      "n_total": 37,
+      "n_scored": 36,
+      "n_excluded": 1,
+      "excluded_ids": [
+        "d2_ex_dev_h_0083"
+      ],
+      "official_relaxed_accuracy": 0.6944444444444444,
+      "answer_accuracy": 0.6944444444444444,
+      "unit_aware_accuracy": 0.6944444444444444,
+      "strict_joint_accuracy": 0.2777777777777778,
+      "format_compliance_rate": 0.4444444444444444,
+      "answer_correct": 25,
+      "unit_aware_correct": 25,
+      "strict_joint_correct": 10,
+      "review_decisions": {
+        "none": 36,
+        "escalate": 1
+      }
+    }
+  }
+}

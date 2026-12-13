@@ -1,192 +1,226 @@
 <!doctype html><html><head><meta charset="utf-8"><title>D2 unit review</title>
 <style>body{font-family:sans-serif;max-width:1200px;margin:20px auto}.card{border:1px solid #ccc;padding:12px;margin:16px 0}img{max-width:100%;max-height:480px}code{white-space:pre-wrap}</style>
-</head><body><h1>D2 单位复核（34 条）</h1><p>27 条为隐式单位差异，核对图中单位后可接受；7 条为数值本身不一致，建议拒绝。请在 unit_review.csv 填 decision 和 review_reason。</p><section class="card"><h3>1. d2_ev_dev_h_0027 · bar · implicit_percent</h3>
+</head><body><h1>D2 单位复核（34 条，已决策）</h1><p>27 accept / 4 reject / 3 escalate。escalate 表示 gold 有歧义，暂不计入分母。</p><section class="card"><h3>1. d2_ev_dev_h_0027 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the difference in % between Poland and Australia for people who are worried about losing their job?</p>
 <p><b>Gold：</b><code>17.05</code> &nbsp; <b>Pred：</b><code>17.05%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Poland 49.31% 减 Australia 32.26% 为 17.05 个百分点。按本次图示百分数差值口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;According to the chart, the share of people who are worried about losing their job in Poland is 49.31% and in Australia is 32.26%. The difference between these two percentages is calculated as 49.31% - 32.26% = 17.05%.&lt;/evidence&gt;&lt;answer&gt;17.05%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/50904014001027.png" loading="lazy"></section><section class="card"><h3>2. d2_ev_dev_h_0047 · bar · implicit_billion</h3>
 <p><b>问题：</b>What is the average value of both the bars?</p>
 <p><b>Gold：</b><code>6.3</code> &nbsp; <b>Pred：</b><code>6.3G</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>两柱标注 6.0G 和 6.6G，平均为 6.3G。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;The chart shows two bars representing infrastructure investment for Korea and Australia. The value for Korea is 6.0G and the value for Australia is 6.6G. To find the average, we add these two values and divide by 2: (6.0 + 6.6) / 2 = 12.6 / 2 = 6.3G.&lt;/evidence&gt;&lt;answer&gt;6.3G&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/OECD_INFRASTRUCTURE_INVESTMENT_AUS_KOR_000006.png" loading="lazy"></section><section class="card"><h3>3. d2_ev_dev_h_0049 · bar · implicit_million</h3>
 <p><b>问题：</b>What&#x27;s the add up value of Australia and France?</p>
 <p><b>Gold：</b><code>40.6</code> &nbsp; <b>Pred：</b><code>40.6M</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Australia 11.6M 加 France 29.0M 等于 40.6M。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Based on the bar chart, the number of people in Australia is 11.6 million and the number of people in France is 29.0 million. The sum of these two values is 11.6 million + 29.0 million = 40.6 million.&lt;/evidence&gt;&lt;answer&gt;40.6M&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/OECD_LABOUR_FORCE_FORECAST_AUS_FRA_000012.png" loading="lazy"></section><section class="card"><h3>4. d2_ev_dev_h_0057 · bar · implicit_percent</h3>
 <p><b>问题：</b>what is the difference between the highest and smallest pharmacy service</p>
 <p><b>Gold：</b><code>10.1</code> &nbsp; <b>Pred：</b><code>10.1%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Pharmacy services 最大 70.7%，最小 60.6%，相差 10.1 个百分点。按本次口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>The relevant evidence is the chart which shows the revenue distribution for pharmacy services from 2015 to 2025. The highest value for pharmacy services is 70.7% in 2017, and the lowest value is 60.6% in 2025. The difference between these two values is 70.7% - 60.6% = 10.1%.
 
 &lt;evidence&gt; The chart shows that the highest pharmacy service revenue was 70.7% in 2017 and the lowest was 60.6% in 2025. The difference between these two values is 10.1%. &lt;/evidence&gt;&lt;answer&gt;10.1%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_1020.png" loading="lazy"></section><section class="card"><h3>5. d2_ev_dev_h_0068 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the total of japan bar?</p>
 <p><b>Gold：</b><code>29</code> &nbsp; <b>Pred：</b><code>29%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Japan 两段 8% 加 21% 等于 29%。</p>
 <p><b>模型原始输出：</b><br><code>The relevant evidence is the bar chart which shows the share of respondents for different countries. For Japan, the chart indicates that 21% of respondents consider it an &quot;Essential&quot; priority and 8% consider it a &quot;High priority&quot;. The total of the two percentages is 21% + 8% = 29%.
 
 &lt;evidence&gt;For Japan, the chart shows 21% for &quot;Essential&quot; and 8% for &quot;High priority&quot;, summing to 29%.&lt;/evidence&gt;&lt;answer&gt;29%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_40845.png" loading="lazy"></section><section class="card"><h3>6. d2_ev_dev_h_0075 · bar · unit_mismatch</h3>
 <p><b>问题：</b>What is the average all grey bar (2 to 5 hours data)?</p>
 <p><b>Gold：</b><code>12.4</code> &nbsp; <b>Pred：</b><code>13.6%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>reject</b></p>
+<p><b>理由：</b>灰色五段 18%、12%、8%、9%、15%，均值 12.4%，预测 13.6% 错误。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Looking at the chart, the grey bars represent the &quot;2 to 5 hours&quot; category. The values for this category are: 18% for &quot;Any Chinese language media&quot;, 12% for &quot;Chinese language TV&quot;, 8% for &quot;Chinese language radio&quot;, 9% for &quot;Chinese language print magazines&quot;, and 15% for &quot;Chinese language print newspapers&quot;. The average of these values is (18 + 12 + 8 + 9 + 15) / 5 = 13.6%. The average of the grey bars is 13.6%.&lt;/evidence&gt;&lt;answer&gt;13.6%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_80249.png" loading="lazy"></section><section class="card"><h3>7. d2_ev_dev_h_0077 · bar · implicit_percent</h3>
 <p><b>问题：</b>WHat is the total value of 30-49 age group?</p>
 <p><b>Gold：</b><code>41</code> &nbsp; <b>Pred：</b><code>41%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>30–49 岁对应 5%、12%、24%，合计 41%。</p>
 <p><b>模型原始输出：</b><br><code>The relevant evidence is the bar chart which shows the percentage of e-reader owners in different age groups. For the 30-49 age group, the chart displays three values: 12% for mid-December 2011, 5% for November 2010, and 24% for mid-January 2012. The total value is the sum of these percentages: 12% + 5% + 24% = 41%.
 
 &lt;evidence&gt;For the 30-49 age group, the chart shows 12% for mid-December 2011, 5% for November 2010, and 24% for mid-January 2012. The total value is the sum of these percentages: 12% + 5% + 24% = 41%.&lt;/evidence&gt;&lt;answer&gt;41%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_80630.png" loading="lazy"></section><section class="card"><h3>8. d2_ev_dev_h_0078 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?</p>
 <p><b>Gold：</b><code>19</code> &nbsp; <b>Pred：</b><code>19%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>两年内接受的最高值 39% 减已接受最低值 20%，相差 19 个百分点。按本次口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Looking at the chart, the minimum already accepted payment method is 20% for Samsung Pay NFC, and the maximum accept within 2 years method is 39% for Google Pay. The difference between these two values is 39% - 20% = 19%.&lt;/evidence&gt;&lt;answer&gt;19%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_869.png" loading="lazy"></section><section class="card"><h3>9. d2_ev_dev_h_0083 · bar · unit_mismatch</h3>
 <p><b>问题：</b>By how much percentage is 2017 higher than 2018?</p>
 <p><b>Gold：</b><code>7166</code> &nbsp; <b>Pred：</b><code>1.55%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>escalate</b></p>
+<p><b>理由：</b>题目问相对百分比。2017 年 468570，2018 年 461404，差 7166 人。按 2018 为基数约高 1.5531%。Gold 给绝对人数差，需复核标注。预测 1.55% 符合题意。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Based on the bar chart, the number of registered golfers in 2017 was 468,570 and in 2018 was 461,404. The difference between these two values is 468,570 - 461,404 = 7,166. To find the percentage increase, we use the formula: (difference / 2018 value) * 100. This gives us (7,166 / 461,404) * 100, which is approximately 1.55%. Therefore, 2017 is 1.55% higher than 2018.&lt;/evidence&gt;&lt;answer&gt;1.55%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_100864.png" loading="lazy"></section><section class="card"><h3>10. d2_ev_dev_h_0087 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the average of &#x27;once a week&#x27; and &#x27; once a month&#x27; ?</p>
 <p><b>Gold：</b><code>9</code> &nbsp; <b>Pred：</b><code>9%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>每周一次 10%，每月一次 8%，均值 9%。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Based on the bar chart, the share of female respondents who reported &quot;Once a week&quot; is 10% and the share who reported &quot;Once a month&quot; is 8%. The average of these two values is calculated as (10% + 8%) / 2 = 9%.&lt;/evidence&gt;&lt;answer&gt;9%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_42912.png" loading="lazy"></section><section class="card"><h3>11. d2_ev_dev_h_0090 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the difference in percentage between the most and the second most adopted eating habits?</p>
 <p><b>Gold：</b><code>18</code> &nbsp; <b>Pred：</b><code>18%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>最高 43% 减次高 25% 为 18 个百分点，按本次口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the share of respondents for different levels of healthfulness. The most common level is &quot;About the same level of healthfulness&quot; at 43%. The second most common level is &quot;Somewhat healthier&quot; at 25%. The difference between these two is 43% - 25% = 18%.
 
 &lt;evidence&gt; The chart shows that &quot;About the same level of healthfulness&quot; is at 43% and &quot;Somewhat healthier&quot; is at 25%. The difference between these two is 43% - 25% = 18%. &lt;/evidence&gt;&lt;answer&gt;18%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_82124.png" loading="lazy"></section><section class="card"><h3>12. d2_ev_dev_h_0138 · pie · unit_mismatch</h3>
 <p><b>问题：</b>How many people didn&#x27;t respond with yes?</p>
 <p><b>Gold：</b><code>38.6</code> &nbsp; <b>Pred：</b><code>75.3%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>reject</b></p>
+<p><b>理由：</b>非 Yes 为 No 24.7% 加 No opinion 13.9%，合计 38.6%。预测 75.3% 与图中计算结果不符。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Based on the pie chart, the percentage of people who responded &quot;Yes&quot; is 61.4%. The percentage of people who responded &quot;No&quot; is 24.7%. To find the number of people who didn&#x27;t respond with &quot;Yes&quot;, we subtract the percentage of &quot;No&quot; responses from 100%. 100% - 24.7% = 75.3%. Therefore, 75.3% of people didn&#x27;t respond with &quot;Yes&quot;.&lt;/evidence&gt;&lt;answer&gt;75.3%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_3197.png" loading="lazy"></section><section class="card"><h3>13. d2_ev_dev_h_0139 · pie · implicit_percent</h3>
 <p><b>问题：</b>What percentage did both wholesale and direct to consumer distribution channels account for?</p>
 <p><b>Gold：</b><code>94</code> &nbsp; <b>Pred：</b><code>94%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Wholesale 53% 加 Direct to consumer 41% 等于 94%。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;According to the pie chart, the &quot;Wholesale&quot; distribution channel accounts for 53% and the &quot;Direct to consumer&quot; distribution channel accounts for 41%. The sum of these two percentages is 53% + 41% = 94%.&lt;/evidence&gt;&lt;answer&gt;94%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_3830.png" loading="lazy"></section><section class="card"><h3>14. d2_ev_dev_h_0150 · pie · unit_mismatch</h3>
 <p><b>问题：</b>What&#x27;s the sum of conditions that have more weights than expected?</p>
 <p><b>Gold：</b><code>55.8</code> &nbsp; <b>Pred：</b><code>98.9%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>reject</b></p>
+<p><b>理由：</b>Overweight 36.9% 加 Obese 18.9% 等于 55.8%。预测 98.9% 与图中计算结果不符。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Based on the pie chart, the conditions with weights greater than expected are &quot;Normal, healthy&quot; (43.1%), &quot;Overweight&quot; (36.9%), and &quot;Obese&quot; (18.9%). The sum of these percentages is 43.1 + 36.9 + 18.9 = 98.9%. The &quot;Too thin&quot; category has a weight of 0.2%, which is the smallest percentage and therefore does not meet the criteria of having a weight greater than expected. The &quot;Thin, healthy&quot; category has a weight of 0.9%, which is also less than the expected value. Therefore, the sum of conditions with weights greater than expected is 98.9%.&lt;/evidence&gt;&lt;answer&gt;98.9%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_81146.png" loading="lazy"></section><section class="card"><h3>15. d2_ex_dev_h_0019 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the total of Bad and Good in the Remain?</p>
 <p><b>Gold：</b><code>100</code> &nbsp; <b>Pred：</b><code>100%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>图标题注明百分数，Remain 的 Bad 60 与 Good 40 合计 100%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows that for the &quot;Remain&quot; category, the percentage of people who say the economic situation is &quot;Bad&quot; is 60% and &quot;Good&quot; is 40%. The total of Bad and Good is 60% + 40% = 100%. &lt;evidence&gt;60% Bad, 40% Good&lt;/evidence&gt;&lt;expression&gt;60% + 40% = 100%&lt;/expression&gt;&lt;answer&gt;100%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/2595.png" loading="lazy"></section><section class="card"><h3>16. d2_ex_dev_h_0027 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the difference in % between Poland and Australia for people who are worried about losing their job?</p>
 <p><b>Gold：</b><code>17.05</code> &nbsp; <b>Pred：</b><code>17.05%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Poland 49.31% 减 Australia 32.26% 为 17.05 个百分点。按本次图示百分数差值口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Poland has a share of 49.31% while Australia has a share of 32.26%.&lt;/evidence&gt;&lt;expression&gt;49.31% - 32.26% = 17.05%&lt;/expression&gt;&lt;answer&gt;17.05%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/50904014001027.png" loading="lazy"></section><section class="card"><h3>17. d2_ex_dev_h_0047 · bar · implicit_billion</h3>
 <p><b>问题：</b>What is the average value of both the bars?</p>
 <p><b>Gold：</b><code>6.3</code> &nbsp; <b>Pred：</b><code>6.3G</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>两柱标注 6.0G 和 6.6G，平均为 6.3G。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows two bars representing infrastructure investment for Korea and Australia. The value for Korea is 6.0G and for Australia is 6.6G. The average value is calculated as (6.0 + 6.6) / 2 = 6.3G. &lt;evidence&gt;6.0G&lt;/evidence&gt;&lt;evidence&gt;6.6G&lt;/evidence&gt;&lt;expression&gt;6.3G&lt;/expression&gt;&lt;answer&gt;6.3G&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/OECD_INFRASTRUCTURE_INVESTMENT_AUS_KOR_000006.png" loading="lazy"></section><section class="card"><h3>18. d2_ex_dev_h_0049 · bar · implicit_million</h3>
 <p><b>问题：</b>What&#x27;s the add up value of Australia and France?</p>
 <p><b>Gold：</b><code>40.6</code> &nbsp; <b>Pred：</b><code>40.6M</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Australia 11.6M 加 France 29.0M 等于 40.6M。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows that Australia has a labour force of 11.6 million and France has a labour force of 29.0 million. The sum of these values is 11.6 million + 29.0 million = 40.6 million. &lt;evidence&gt;11.6M (Australia) + 29.0M (France) = 40.6M&lt;/evidence&gt;&lt;expression&gt;11.6M + 29.0M = 40.6M&lt;/expression&gt;&lt;answer&gt;40.6M&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/OECD_LABOUR_FORCE_FORECAST_AUS_FRA_000012.png" loading="lazy"></section><section class="card"><h3>19. d2_ex_dev_h_0056 · bar · implicit_percent</h3>
 <p><b>问题：</b>The maximum of 0-14 age group minus the mode of 65 years and older equals to what</p>
 <p><b>Gold：</b><code>40.92</code> &nbsp; <b>Pred：</b><code>40.92%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>0–14 岁最大 43.78%，65 岁以上众数 2.86%，相差 40.92 个百分点，按本次口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the share of the total population in different age groups from 2009 to 2019. The 0-14 age group is represented by the blue color, and the 65 years and older group is represented by the gray color. The maximum value for the 0-14 age group is 43.78% (2009), and the mode value for the 65 years and older group is 2.86% (2009). The difference between the maximum of the 0-14 age group and the mode of the 65 years and older group is 43.78% - 2.86% = 40.92%. The evidence is the chart data for the 0-14 age group and the 65 years and older group. The expression is the difference between the maximum of the 0-14 age group and the mode of the 65 years and older group. The answer is 40.92%.
 
 &lt;evidence&gt; The 0-14 age group has a maximum value of 43.78% in 2009, and the 65 years and older group has a mode value of 2.86% in 2009.&lt;/evidence&gt;&lt;expression&gt; The maximum of the 0-14 age group minus the mode of the 65 years and older group is 43.78% - 2.86% = 40.92%.&lt;/expression&gt;&lt;answer&gt;40.92%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_101070.png" loading="lazy"></section><section class="card"><h3>20. d2_ex_dev_h_0057 · bar · implicit_percent</h3>
 <p><b>问题：</b>what is the difference between the highest and smallest pharmacy service</p>
 <p><b>Gold：</b><code>10.1</code> &nbsp; <b>Pred：</b><code>10.1%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Pharmacy services 最大 70.7%，最小 60.6%，相差 10.1 个百分点。按本次口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the revenue distribution for pharmacy services from 2015 to 2025. The highest value for pharmacy services is 70.7% in 2017, and the lowest value is 60.6% in 2025. The difference between these values is 70.7% - 60.6% = 10.1%. &lt;evidence&gt;70.7% - 60.6% = 10.1%&lt;/evidence&gt;&lt;expression&gt;10.1%&lt;/expression&gt;&lt;answer&gt;10.1%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_1020.png" loading="lazy"></section><section class="card"><h3>21. d2_ex_dev_h_0068 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the total of japan bar?</p>
 <p><b>Gold：</b><code>29</code> &nbsp; <b>Pred：</b><code>29%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Japan 两段 8% 加 21% 等于 29%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the share of respondents for &quot;Essential&quot; and &quot;High priority&quot; in Japan, which are 8% and 21% respectively. The total of the two percentages is 8% + 21% = 29%. &lt;evidence&gt;Japan has 8% for Essential and 21% for High priority, totaling 29%.&lt;/evidence&gt;&lt;expression&gt;8% + 21% = 29%&lt;/expression&gt;&lt;answer&gt;29%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_40845.png" loading="lazy"></section><section class="card"><h3>22. d2_ex_dev_h_0071 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the sum of the people of Boomers and Generation X who have used this service?</p>
 <p><b>Gold：</b><code>22</code> &nbsp; <b>Pred：</b><code>22%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Used this service 的 Boomers 3% 加 Generation X 19% 等于 22%。</p>
 <p><b>模型原始输出：</b><br><code>&lt;evidence&gt;Among Boomers, 3% of respondents used the service, and among Generation X, 19% of respondents used the service. The sum is 3% + 19% = 22%.&lt;/evidence&gt;&lt;expression&gt;3% + 19% = 22%&lt;/expression&gt;&lt;answer&gt;22%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_60278.png" loading="lazy"></section><section class="card"><h3>23. d2_ex_dev_h_0074 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?</p>
 <p><b>Gold：</b><code>39.5</code> &nbsp; <b>Pred：</b><code>39.5%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>19–30 岁男女 36% 与 43% 的算术平均是 39.5%。图中未标年份，按题设年龄组均值核对单位。</p>
 <p><b>模型原始输出：</b><br><code>The bar chart shows the percentage of adults who use dietary supplements by age group and gender. The data for the age group 19-30 years is presented as follows: Men (36%) and Women (43%). The average prevalence is the mean of these two values, which is (36% + 43%) / 2 = 39.5%. The evidence for this is the bar chart data for the 19-30 age group, where the percentage of men is 36% and the percentage of women is 43%. The average is calculated as (36 + 43) / 2 = 39.5%.
 
 &lt;evidence&gt; The bar chart shows that in the 19-30 age group, men use dietary supplements at 36% and women at 43%, with an average of 39.5%.&lt;/evidence&gt;&lt;expression&gt; The average prevalence is the mean of the percentages for men and women in the 19-30 age group.&lt;/expression&gt;&lt;answer&gt;39.5%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_60963.png" loading="lazy"></section><section class="card"><h3>24. d2_ex_dev_h_0077 · bar · implicit_percent</h3>
 <p><b>问题：</b>WHat is the total value of 30-49 age group?</p>
 <p><b>Gold：</b><code>41</code> &nbsp; <b>Pred：</b><code>41%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>30–49 岁对应 5%、12%、24%，合计 41%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the percentage of e-reader owners in different age groups for three different time periods. The 30-49 age group has a value of 12% for mid-December 2011, 24% for mid-January 2012, and 5% for November 2010. The total value is the sum of these percentages: 12% + 24% + 5% = 41%. The total value of the 30-49 age group is 41%.
 
 &lt;evidence&gt;For the 30-49 age group, the percentages are 12% (mid-December 2011), 24% (mid-January 2012), and 5% (November 2010). The total value is the sum of these percentages: 12% + 24% + 5% = 41%.&lt;/evidence&gt;&lt;expression&gt;12% + 24% + 5% = 41%&lt;/expression&gt;&lt;answer&gt;41%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_80630.png" loading="lazy"></section><section class="card"><h3>25. d2_ex_dev_h_0078 · bar · unit_mismatch</h3>
 <p><b>问题：</b>What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?</p>
 <p><b>Gold：</b><code>19</code> &nbsp; <b>Pred：</b><code>30%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>reject</b></p>
+<p><b>理由：</b>两年内接受的最高值 39% 减已接受最低值 20%，相差 19 个百分点。按本次口径接受 %。预测 30% 与图中计算结果不符。</p>
 <p><b>模型原始输出：</b><br><code>The minimum already accepted payment method is 20% (Samsung Pay NFC) and the maximum accept within 2 years method is 50% (Apple Pay). The difference is 50% - 20% = 30%.
 &lt;evidence&gt;Apple Pay has 50% already accepted, and Samsung Pay NFC has 20% already accepted.&lt;/evidence&gt;&lt;expression&gt;50% - 20% = 30%&lt;/expression&gt;&lt;answer&gt;30%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/multi_col_869.png" loading="lazy"></section><section class="card"><h3>26. d2_ex_dev_h_0083 · bar · unit_mismatch</h3>
 <p><b>问题：</b>By how much percentage is 2017 higher than 2018?</p>
 <p><b>Gold：</b><code>7166</code> &nbsp; <b>Pred：</b><code>1.55%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>escalate</b></p>
+<p><b>理由：</b>题目问相对百分比。2017 年 468570，2018 年 461404，差 7166 人。按 2018 为基数约高 1.5531%。Gold 给绝对人数差，需复核标注。预测 1.55% 符合题意。</p>
 <p><b>模型原始输出：</b><br><code>The number of registered golfers in 2017 was 468,570, and in 2018 it was 461,404. The difference is 468,570 - 461,404 = 7,166. The percentage increase is calculated as (7,166 / 461,404) * 100, which is approximately 1.55%. &lt;evidence&gt;468570&lt;/evidence&gt;&lt;expression&gt;468,570 - 461,404 = 7,166&lt;/expression&gt;&lt;answer&gt;1.55%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_100864.png" loading="lazy"></section><section class="card"><h3>27. d2_ex_dev_h_0087 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the average of &#x27;once a week&#x27; and &#x27; once a month&#x27; ?</p>
 <p><b>Gold：</b><code>9</code> &nbsp; <b>Pred：</b><code>9.0%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>每周一次 10%，每月一次 8%，均值 9%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows that 10% of female respondents reported &quot;Once a week&quot; and 8% reported &quot;Once a month&quot;. The average of these two values is (10 + 8) / 2 = 9.0%. &lt;evidence&gt;10% and 8% of female respondents reported &quot;Once a week&quot; and &quot;Once a month&quot; respectively.&lt;/evidence&gt;&lt;expression&gt;average of 10% and 8% is 9.0%&lt;/expression&gt;&lt;answer&gt;9.0%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_42912.png" loading="lazy"></section><section class="card"><h3>28. d2_ex_dev_h_0090 · bar · implicit_percent</h3>
 <p><b>问题：</b>What is the difference in percentage between the most and the second most adopted eating habits?</p>
 <p><b>Gold：</b><code>18</code> &nbsp; <b>Pred：</b><code>18%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>最高 43% 减次高 25% 为 18 个百分点，按本次口径接受 %。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows that the most adopted eating habit is &quot;About the same level of healthfulness&quot; at 43%, and the second most adopted is &quot;Somewhat healthier&quot; at 25%. The difference between these two is 43% - 25% = 18%. &lt;evidence&gt;43% - 25% = 18%&lt;/evidence&gt;&lt;expression&gt;18%&lt;/expression&gt;&lt;answer&gt;18%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_82124.png" loading="lazy"></section><section class="card"><h3>29. d2_ex_dev_h_0137 · pie · implicit_percent</h3>
 <p><b>问题：</b>What value we get if we add blue and red color?</p>
 <p><b>Gold：</b><code>42</code> &nbsp; <b>Pred：</b><code>42%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>蓝色 19% 加红色 23% 等于 42%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows that the blue section represents &quot;Someone who does not read&quot; with a value of 19% and the red section represents &quot;A fervent reader&quot; with a value of 23%. Adding these values together: 19 + 23 = 42. &lt;evidence&gt;19% + 23% = 42%&lt;/evidence&gt;&lt;expression&gt;42%&lt;/expression&gt;&lt;answer&gt;42%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_22481.png" loading="lazy"></section><section class="card"><h3>30. d2_ex_dev_h_0138 · pie · implicit_percent</h3>
 <p><b>问题：</b>How many people didn&#x27;t respond with yes?</p>
 <p><b>Gold：</b><code>38.6</code> &nbsp; <b>Pred：</b><code>38.6%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>非 Yes 为 No 24.7% 加 No opinion 13.9%，合计 38.6%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the responses to a survey question, with the &quot;Yes&quot; response being 61.4% and the &quot;No&quot; response being 24.7%. The &quot;No opinion&quot; response is 13.9%. To find the number of people who didn&#x27;t respond with &quot;Yes&quot;, we need to calculate the percentage of people who responded with &quot;No&quot; and &quot;No opinion&quot; and then subtract that from 100%. The total percentage of people who did not respond with &quot;Yes&quot; is 100% - 61.4% = 38.6%. The number of people who didn&#x27;t respond with &quot;Yes&quot; is 38.6% of the total sample size. The total sample size is not provided, so we cannot calculate the exact number of people who didn&#x27;t respond with &quot;Yes&quot;. However, we can express the percentage of people who didn&#x27;t respond with &quot;Yes&quot; as 38.6%. The evidence is the chart showing the percentages of &quot;Yes&quot;, &quot;No&quot;, and &quot;No opinion&quot; responses. The expression is based on the chart&#x27;s data. The final answer is 38.6% of the total sample size.
 
 &lt;evidence&gt;Chart shows &quot;Yes&quot; at 61.4%, &quot;No&quot; at 24.7%, and &quot;No opinion&quot; at 13.9%.&lt;/evidence&gt;&lt;expression&gt;38.6% of the total sample size.&lt;/expression&gt;&lt;answer&gt;38.6%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_3197.png" loading="lazy"></section><section class="card"><h3>31. d2_ex_dev_h_0139 · pie · implicit_percent</h3>
 <p><b>问题：</b>What percentage did both wholesale and direct to consumer distribution channels account for?</p>
 <p><b>Gold：</b><code>94</code> &nbsp; <b>Pred：</b><code>94%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Wholesale 53% 加 Direct to consumer 41% 等于 94%。</p>
 <p><b>模型原始输出：</b><br><code>The pie chart shows the distribution of distribution channels. The &quot;Wholesale&quot; channel accounts for 53% and the &quot;Direct to consumer&quot; channel accounts for 41%. The sum of these two channels is 53% + 41% = 94%. Therefore, the combined percentage of both wholesale and direct to consumer distribution channels is 94%.
 
 &lt;evidence&gt;Wholesale accounts for 53% and Direct to consumer accounts for 41%.&lt;/evidence&gt;&lt;expression&gt;53% + 41% = 94%&lt;/expression&gt;&lt;answer&gt;94%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_3830.png" loading="lazy"></section><section class="card"><h3>32. d2_ex_dev_h_0145 · pie · implicit_percent</h3>
 <p><b>问题：</b>What is the sum total percentage of Canada and U.S country in 2018?</p>
 <p><b>Gold：</b><code>10</code> &nbsp; <b>Pred：</b><code>10%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Canada 3% 加 U.S. 7% 等于 10%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows that Canada accounts for 3% and the U.S. accounts for 7%. The sum of these percentages is 3% + 7% = 10%. &lt;evidence&gt;3% + 7% = 10%&lt;/evidence&gt;&lt;expression&gt;10%&lt;/expression&gt;&lt;answer&gt;10%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_62006.png" loading="lazy"></section><section class="card"><h3>33. d2_ex_dev_h_0150 · pie · implicit_percent</h3>
 <p><b>问题：</b>What&#x27;s the sum of conditions that have more weights than expected?</p>
 <p><b>Gold：</b><code>55.8</code> &nbsp; <b>Pred：</b><code>55.8%</code></p>
-<p><b>建议：</b>accept_unit_variant_pending_image_check</p>
+<p><b>建议：</b>accept_unit_variant_pending_image_check &nbsp; <b>决策：</b><b>accept</b></p>
+<p><b>理由：</b>Overweight 36.9% 加 Obese 18.9% 等于 55.8%。</p>
 <p><b>模型原始输出：</b><br><code>The chart shows the distribution of body weight categories. The categories with more weight than expected are &quot;Overweight&quot; (36.9%) and &quot;Obese&quot; (18.9%). The sum of these percentages is 36.9% + 18.9% = 55.8%. The evidence for this is the chart&#x27;s data, which shows &quot;Overweight&quot; and &quot;Obese&quot; as the two largest categories. The sum of these two categories is 55.8%. &lt;evidence&gt;Overweight 36.9%, Obese 18.9%&lt;/evidence&gt;&lt;expression&gt;36.9% + 18.9% = 55.8%&lt;/expression&gt;&lt;answer&gt;55.8%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_81146.png" loading="lazy"></section><section class="card"><h3>34. d2_ex_dev_h_0083 · bar · unit_mismatch</h3>
 <p><b>问题：</b>By how much percentage is 2017 higher than 2018?</p>
 <p><b>Gold：</b><code>7166</code> &nbsp; <b>Pred：</b><code>15.53%</code></p>
-<p><b>建议：</b>reject_prediction</p>
+<p><b>建议：</b>reject_prediction &nbsp; <b>决策：</b><b>escalate</b></p>
+<p><b>理由：</b>题目问相对百分比。2017 年 468570，2018 年 461404，差 7166 人。按 2018 为基数约高 1.5531%。Gold 给绝对人数差，需复核标注。预测 15.53% 也不符合题意，不应计对。</p>
 <p><b>模型原始输出：</b><br><code>The number of registered golfers in 2017 is 468570 and in 2018 is 461404. The difference is 468570 - 461404 = 7166. The percentage increase is (7166 / 461404) * 100 = 15.53%. &lt;evidence&gt;468570 - 461404 = 7166&lt;/evidence&gt;&lt;expression&gt;15.53%&lt;/expression&gt;&lt;answer&gt;15.53%&lt;/answer&gt;</code></p>
 <img src="../../../data/ChartQA/ChartQA Dataset/val/png/two_col_100864.png" loading="lazy"></section></body></html>

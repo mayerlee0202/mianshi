@@ -21,17 +21,19 @@
 
 ## D2 重新评分
 
+`summary.json` 是人工复核前的全 37 题结果；`summary_reviewed.json/csv` 是应用 27 accept / 4 reject / 3 escalate 后的最终结果（escalate 不计入分母）。
+
 | Run | Official | Answer | Unit-aware | Strict Joint | Format |
 |---|---:|---:|---:|---:|---:|
-| D2_evidence_E0 | 75.7% | 75.7% | 75.7% | 73.0% | 94.6% |
-| D2_expression_E0 | 78.4% | 78.4% | 78.4% | 78.4% | 94.6% |
+| D2_evidence_E0 | 77.8% | 77.8% | 77.8% | 75.0% | 94.4% |
+| D2_expression_E0 | 80.6% | 80.6% | 80.6% | 80.6% | 94.4% |
 | D2_evidence_E4 | 70.3% | 70.3% | 70.3% | 10.8% | 10.8% |
-| D2_expression_E4 | 67.6% | 67.6% | 67.6% | 27.0% | 45.9% |
+| D2_expression_E4 | 69.4% | 69.4% | 69.4% | 27.8% | 44.4% |
 
-结论：E0 原先“严格 78.4% → 32.4%”的下降主要是单位后缀被误判，不是推理能力下降；修正后 E0 Expression 仍为 78.4%。E4 的低 Strict Joint 主要来自不输出 `<answer>` 标签，Answer Accuracy 仍为 70.3%/67.6%。
+结论：E0 原先“严格 78.4% → 32.4%”的下降主要是单位后缀被误判，不是推理能力下降；人工复核后 E0 Expression 为 80.6%（排除 1 条 gold 歧义题）。E4 的低 Strict Joint 主要来自不输出 `<answer>` 标签，Answer Accuracy 仍为 70.3%/69.4%。
 
-- 单位复核队列：34 条，其中 23 条 `%`、2 条 `G`、2 条 `M`、7 条单位冲突；27 条建议接受隐式单位，7 条建议拒绝（数值本身不一致）。
-- 复核页面：`d2_rescore/unit_review.html`；逐条决策表：`d2_rescore/unit_review.csv`。
+- 单位复核队列：34 条，人工决策 27 accept / 4 reject / 3 escalate；3 条 escalate 暂不计入分母（D2 新指标 n_scored=36/37）。
+- 复核页面：`d2_rescore/unit_review.html`；逐条决策表：`d2_rescore/unit_review.csv`；最终汇总：`d2_rescore/summary_reviewed.{json,csv}`。
 - 详细结果：`d2_rescore/summary.{json,csv}`、`d2_rescore/unit_review.csv`、`d2_rescore/changed_samples.jsonl`。
 
 ## Prompt Baseline
