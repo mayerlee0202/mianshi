@@ -1,0 +1,105 @@
+{
+  "before": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1000,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 2000
+    },
+    "unit_patterns": {
+      "difference|('', '')|": 201,
+      "average|('', '')|": 174,
+      "sum|('', '')|": 178,
+      "difference|('billion', 'billion')|billion": 61,
+      "sum|('billion', 'billion')|billion": 51,
+      "difference|('dollars', 'dollars')|dollars": 18,
+      "sum|('dollars', 'dollars')|dollars": 9,
+      "difference|('%', '%')|pp": 173,
+      "average|('%', '%')|%": 141,
+      "sum|('%', '%')|%": 136,
+      "difference|('million', 'million')|million": 134,
+      "average|('million', 'million')|million": 112,
+      "difference|('thousand', 'thousand')|thousand": 13,
+      "sum|('thousand', 'thousand')|thousand": 9,
+      "sum|('million', 'million')|million": 117,
+      "average|('billion', 'billion')|billion": 48,
+      "average|('thousand', 'thousand')|thousand": 11,
+      "average|('dollars', 'dollars')|dollars": 14,
+      "ratio|('%', '%')|": 106,
+      "ratio|('million', 'million')|": 95,
+      "ratio|('billion', 'billion')|": 38,
+      "ratio|('', '')|": 149,
+      "ratio|('dollars', 'dollars')|": 5,
+      "ratio|('thousand', 'thousand')|": 7
+    },
+    "missing_evidence_units": 702,
+    "ratio_answer_has_unit": 0,
+    "pct_diff_not_pp": 0,
+    "duplicate_questions": 57
+  },
+  "after": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1010,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 1990,
+      "synthetic_clean": 10
+    },
+    "unit_patterns": {
+      "difference|('', '')|": 197,
+      "average|('', '')|": 174,
+      "sum|('', '')|": 175,
+      "difference|('billion', 'billion')|billion": 61,
+      "sum|('billion', 'billion')|billion": 52,
+      "difference|('dollars', 'dollars')|dollars": 18,
+      "sum|('dollars', 'dollars')|dollars": 9,
+      "difference|('%', '%')|pp": 174,
+      "average|('%', '%')|%": 141,
+      "sum|('%', '%')|%": 136,
+      "difference|('million', 'million')|million": 136,
+      "average|('million', 'million')|million": 112,
+      "difference|('thousand', 'thousand')|thousand": 13,
+      "sum|('thousand', 'thousand')|thousand": 9,
+      "sum|('million', 'million')|million": 119,
+      "average|('billion', 'billion')|billion": 48,
+      "average|('thousand', 'thousand')|thousand": 11,
+      "average|('dollars', 'dollars')|dollars": 14,
+      "ratio|('%', '%')|": 108,
+      "ratio|('million', 'million')|": 97,
+      "ratio|('billion', 'billion')|": 38,
+      "ratio|('', '')|": 145,
+      "ratio|('dollars', 'dollars')|": 5,
+      "ratio|('thousand', 'thousand')|": 7,
+      "difference|('USD', 'USD')|USD": 1
+    },
+    "missing_evidence_units": 691,
+    "ratio_answer_has_unit": 0,
+    "pct_diff_not_pp": 0,
+    "duplicate_questions": 57
+  },
+  "unit_issues_after": {
+    "missing_evidence_units": 546
+  }
+}

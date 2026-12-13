@@ -1,0 +1,38 @@
+{
+  "E5": {
+    "n": 100,
+    "max_len": 950,
+    "min_len": 154,
+    "max_supervised": 15,
+    "min_supervised": 9,
+    "answer_tag": 100,
+    "evidence_tag": 0,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<answer>129.12 million</answer><|im_end|>\n"
+  },
+  "E6": {
+    "n": 100,
+    "max_len": 992,
+    "min_len": 196,
+    "max_supervised": 95,
+    "min_supervised": 38,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=China|Value in million U.S. dollars|190.78|million; b=Canada|Value in million U.S. dollars|67.45|million</ev"
+  },
+  "E7": {
+    "n": 100,
+    "max_len": 1001,
+    "min_len": 203,
+    "max_supervised": 101,
+    "min_supervised": 44,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 100,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=China|Value in million U.S. dollars|190.78|million; b=Canada|Value in million U.S. dollars|67.45|million</ev"
+  }
+}
