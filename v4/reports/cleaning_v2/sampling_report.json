@@ -1,0 +1,36 @@
+{
+  "n": 100,
+  "unique_parents": 100,
+  "by_operation": {
+    "difference": 30,
+    "average": 25,
+    "sum": 25,
+    "ratio": 20
+  },
+  "by_chart_type": {
+    "bar": 80,
+    "pie": 10,
+    "line": 10
+  },
+  "prior_parents": 128,
+  "changed_parents": 44,
+  "excluded_parents": 146,
+  "pool_parents": 872,
+  "excluded_prior_overlap": 0,
+  "excluded_changed_overlap": 0,
+  "regression_fixed": 55,
+  "files": {
+    "blind": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_items.jsonl",
+    "reference": "/mnt/hdd/lhy/mianshi/v4/audit_v2/reference_answers.jsonl",
+    "audit_csv": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_review.csv",
+    "html": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_review.html",
+    "regression": "/mnt/hdd/lhy/mianshi/v4/audit_v2/regression_fixed.jsonl"
+  },
+  "notes": [
+    "all parents from the previous two blind audits are excluded",
+    "parents of all changed/fixed samples are excluded from blind and listed in regression_fixed",
+    "chart coverage is pie 10 / line 10 / bar 80",
+    "operation quotas are 30/20/25/25",
+    "100 samples are not a full 2000-question review"
+  ]
+}

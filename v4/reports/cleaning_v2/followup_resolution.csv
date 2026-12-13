@@ -1,0 +1,27 @@
+id,action,decision,evidence_unit,answer_unit,answer,reason
+v3_syn_0760,fix_unit,fixed,%,%,43%,同图配对题已修复 v3_syn_0759
+v3_syn_0845,fix_unit,fixed,million,million,1.39 million,同图配对题已修复 v3_syn_0846
+v3_syn_1148,fix_unit,fixed,million,million,1411.78 million,同图配对题已修复 v3_syn_1147
+v3_syn_1577,fix_unit,fixed,USD,USD,528 USD,同图配对题已修复 v3_syn_1578
+v3_syn_1615,fix_unit,fixed,%,,0.43,同图配对题已修复 v3_syn_1616
+v3_syn_1618,fix_unit,fixed,%,pp,17pp,同图配对题已修复 v3_syn_1617
+v3_syn_1680,fix_unit,fixed,%,%,87%,同图配对题已修复 v3_syn_1679
+v3_syn_1751,fix_unit,fixed,%,,2.16,同图配对题已修复 v3_syn_1752
+v3_syn_1772,fix_unit,fixed,million,million,3157 million,同图配对题已修复 v3_syn_1771
+v3_syn_1841,fix_unit,fixed,%,%,71.4%,同图配对题已修复 v3_syn_1842
+v3_syn_1871,fix_unit,fixed,million,,0.82,同图配对题已修复 v3_syn_1872
+v3_syn_0061,check_unit,fixed_after_check,%,pp,16pp,Percent columns; difference in percentage points
+v3_syn_0062,check_unit,fixed_after_check,%,%,8%,Percent columns; mean remains percent
+v3_syn_0071,check_unit,fixed_after_check,%,pp,9.1pp,Foreign-born employment values are percentages; difference in pp
+v3_syn_0769,check_unit,fixed_after_check,%,%,24%,Percentage of costs; mean remains percent
+v3_syn_0770,check_unit,fixed_after_check,%,pp,6pp,Percentage of costs; difference in pp
+v3_syn_0913,check_unit,fixed_after_check,%,%,74%,Percentage of neonates; mean remains percent
+v3_syn_0914,check_unit,fixed_after_check,%,pp,6pp,Percentage of neonates; difference in pp
+v3_syn_1563,check_unit,checked_no_change,,,0.16,Number of veterans is a count; percent is part of category label
+v3_syn_1564,check_unit,checked_no_change,,,1345491,Number of veterans is a count; percent is part of category label
+v3_syn_1643,check_unit,fixed_after_check,%,,1.07,Percent column; ratio is dimensionless
+v3_syn_1644,check_unit,fixed_after_check,%,%,16%,Percent columns; sum remains percent
+v3_syn_1449,check_series,checked_no_change,,,67,single Values column; both entity labels exist in table
+v3_syn_1450,check_series,checked_no_change,,,10,single Values column; both entity labels exist in table
+v3_syn_1741,check_series,checked_no_change,,,18,single Values column; both entity labels exist in table
+v3_syn_1742,check_series,checked_no_change,,,4,single Values column; both entity labels exist in table

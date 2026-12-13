@@ -1,0 +1,122 @@
+{
+  "source_clean_v1": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/synthesis_2000_clean.jsonl",
+    "sha256": "df90506d39c3dbb50e5197947c07f55fe2dd4aea9be21f85cc30561d43b60717",
+    "bytes": 2132496
+  },
+  "clean_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/synthesis_2000_clean_v2.jsonl",
+    "sha256": "e8ffdcfa25c04e072c6e156ef4fb53596d37ecab9f4600b6d679bd4c477423ba",
+    "bytes": 2136568
+  },
+  "changes_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/cleaning_changes_v2.jsonl",
+    "sha256": "77f125d8a3711d951e95608cfd910c0de12dd5786d0ffc607eab729042743ae8",
+    "bytes": 10811
+  },
+  "report_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/cleaning_report_v2.json",
+    "sha256": "219ca4091b39e2a6633c356c88347b41cf51ffebb2caceb668811832ece57028",
+    "bytes": 6570
+  },
+  "stats_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/cleaning_stats_v2.json",
+    "sha256": "ea0404391d2e1c8e3227f73bf991718aafa6378d1d8daf07098e67fb1c487891",
+    "bytes": 3403
+  },
+  "audit_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/cleaning_audit_v2.csv",
+    "sha256": "c8cdcc9f3a75a74209df13b46f6cace3b37411f813362ec0f8f6a1d1d8e55a6f",
+    "bytes": 6379
+  },
+  "resolution_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/followup_resolution.csv",
+    "sha256": "1ee27d3054b45735eda6ed9cd9e6e7019fc792d4e0e31d886b0d56b7498419b4",
+    "bytes": 2420
+  },
+  "E5_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/E5.jsonl",
+    "sha256": "2bdc6794070251c849aaa16ed0d993fdb1bad0b8b67cc0ff0c29a1f91eb78fa1",
+    "bytes": 667222
+  },
+  "E6_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/E6.jsonl",
+    "sha256": "b921c4fa9f775db730fb9d7c06707afc8ca4ce306953b0e6eab75070fdba2848",
+    "bytes": 894565
+  },
+  "E7_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/E7.jsonl",
+    "sha256": "a11b20dc036f29d147172bcc831c9c782ec819c98b349057ce2a684c721bee8b",
+    "bytes": 955565
+  },
+  "E5_smoke_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/E5_smoke.jsonl",
+    "sha256": "e8286ef317b4d59aa1a1bdbbf556b5b668c2a873aacd7afc2bcef204fc42b232",
+    "bytes": 33382
+  },
+  "E6_smoke_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/E6_smoke.jsonl",
+    "sha256": "c53145d062a0ab1158979d35139d02b78330d340cf8ffb082423c33ef09cf639",
+    "bytes": 44710
+  },
+  "E7_smoke_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/E7_smoke.jsonl",
+    "sha256": "2659a98063f23c3b7e5a41624d15abc6b741aa989ad93bf00b0b1aaf8583ac0f",
+    "bytes": 47760
+  },
+  "order_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/order.jsonl",
+    "sha256": "389a28cb83d47cece997f690bfc6ce2bc328459bf61dc2780306461dfce3f8fe",
+    "bytes": 609629
+  },
+  "export_report_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/export_report.json",
+    "sha256": "9723fd13932378debbc1578e1b152f69bf72bc2c4d87fe92c4bbdb259b1b8423",
+    "bytes": 2150
+  },
+  "smoke_check_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/smoke_check.json",
+    "sha256": "9afbc39abdd5b839949918e39f58bec9f93d2a4ca17ab6a1759833f78e827f4a",
+    "bytes": 1017
+  },
+  "blind_items_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_items.jsonl",
+    "sha256": "688d81a24f63fafd3c963d3d3bc24c63a08a55d43584398db377266d1d2eaa01",
+    "bytes": 31804
+  },
+  "blind_review_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_review.csv",
+    "sha256": "78fa77986f8eda42733931c733d8f693d66791ad76688aa0158b59db779bc92c",
+    "bytes": 16822
+  },
+  "blind_reference_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/reference_answers.jsonl",
+    "sha256": "c08ab3b79218f8792260a100738cb64d73005dc54958a65a03ffcc7c9b4a1f61",
+    "bytes": 63477
+  },
+  "blind_html_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_review.html",
+    "sha256": "9ff4639a853cc4bb7603e1ae11b200b563dab2e21ad19c006e2d2f96ece9839d",
+    "bytes": 24987
+  },
+  "blind_offline_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_review_offline.html",
+    "sha256": "69b7b504fd78aadb82a442d9dd6d1873ff4ced7acb504b4eed0965e2f99ad44e",
+    "bytes": 5880363
+  },
+  "blind_gate_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/blind_gate.json",
+    "sha256": "f12f9e24ed7faecbf445eca7745865593849322a58ae2c3e5fe59e7264a1f6b1",
+    "bytes": 4390
+  },
+  "regression_fixed_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/regression_fixed.jsonl",
+    "sha256": "8bd190dc84556d55f0fc80c25baff2a94a10cb1a88b94bb425e790dcdbdb6cb1",
+    "bytes": 24319
+  },
+  "sampling_report_v2": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_v2/sampling_report.json",
+    "sha256": "987c6ab45691e6233e6a224dbc706c32478f015db67be7e3397dcac60e597d54",
+    "bytes": 1099
+  }
+}

@@ -28,7 +28,26 @@
 - 清洗版训练数据：`v4/data/clean/E5.jsonl`、`E6.jsonl`、`E7.jsonl` 及对应 smoke。
 - 清洗版盲审：`v4/audit_clean/`，100 条、100 个唯一父图，含离线 HTML；尚未人工审核。
 - 原始 `v4/data/synthesis_2000_ordered.jsonl`、`v4/data/E5/E6/E7.jsonl` 未覆盖。
-- 正式训练仍暂停；`train_one.sh` 默认读取清洗版并检查 `v4/audit_clean/blind_gate.json`。
+- 正式训练仍暂停；`train_one.sh` 默认读取最新清洗版并检查对应盲审 gate。
+
+## 第二轮清洗 clean_v2
+
+- 按 `v4/audit/followup.csv` 处理 34 条：8 replace、11 fix_unit、11 check_unit、4 check_series。
+- check_unit 中 9 条核实后修复单位，2 条计数题保持无单位；check_series 4 条确认单系列可读，不改数据。
+- 1333/1334 与 `h_allocation_v4` 的 H_R007 同图同表，已同时替换；clean_v2 与 H 的 `parent_chart_id` 重叠 0、`table_sha256` 重叠 0。
+- 按 parent 联动：1333/1334 同父图两道题一起替换；其余 replace 父图在 `cleaning_report_v2.json` 中列出。
+- 2,000 条、运算 600/500/500/400、图型 1,798/164/38 不变；1,011 个父图全部在 S 池，H/N 交集 0。
+- 全量审计：视觉不可读 0、多系列错位 0、百分比差值单位问题 0、ratio 答案带单位 0；525 条空证据单位保留并列出。
+- 文件：
+  - `v4/data/clean_v2/synthesis_2000_clean_v2.jsonl`
+  - `v4/data/clean_v2/E5/E6/E7.jsonl` 及 smoke
+  - `v4/data/clean_v2/cleaning_report_v2.json`
+  - `v4/data/clean_v2/followup_resolution.csv`
+  - `v4/data/clean_v2/artifact_hashes_v2.json`
+  - 轻量副本：`v4/reports/cleaning_v2/`
+- clean_v2 哈希：`e8ffdcfa25c04e072c6e156ef4fb53596d37ecab9f4600b6d679bd4c477423ba`。
+- 盲审 v2：`v4/audit_v2/`，100 条、100 父图、饼图 10/折线 10/柱状 80；排除前两轮 128 个父图和本轮修复父图；已修复样本 55 条单列为 `regression_fixed.{jsonl,csv}`。
+- `train_one.sh` 默认读取 `v4/data/clean_v2` 并检查 `v4/audit_v2/blind_gate.json`；当前 gate 仍为 `FAIL`。
 
 ## 评分口径
 

@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-12-14T03:28:04",
+  "script": "v4/clean_synthesis_v2.py",
+  "seed": 20261215,
+  "source": "/mnt/hdd/lhy/mianshi/v4/data/clean/synthesis_2000_clean.jsonl",
+  "source_sha256": "df90506d39c3dbb50e5197947c07f55fe2dd4aea9be21f85cc30561d43b60717",
+  "followup": "/mnt/hdd/lhy/mianshi/v4/audit/followup.csv",
+  "followup_sha256": "e8ef3df7c976f3b879cbc6b5d75a8ca948513d6dd1662246b75f8cc392bdc448",
+  "h_allocation": "/mnt/hdd/lhy/mianshi/v4/manifests/h_allocation_v4.jsonl",
+  "h_allocation_sha256": "798f36af583ca1abcb51ee2322b8e62deebe5f0915bb7a75848805fd0cd0a675",
+  "clean": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/synthesis_2000_clean_v2.jsonl",
+  "clean_sha256": "e8ffdcfa25c04e072c6e156ef4fb53596d37ecab9f4600b6d679bd4c477423ba",
+  "changes": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/cleaning_changes_v2.jsonl",
+  "changes_sha256": "77f125d8a3711d951e95608cfd910c0de12dd5786d0ffc607eab729042743ae8",
+  "resolution": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/followup_resolution.csv",
+  "resolution_sha256": "1ee27d3054b45735eda6ed9cd9e6e7019fc792d4e0e31d886b0d56b7498419b4",
+  "n": 2000,
+  "actions": {
+    "check_unit": 11,
+    "replace": 8,
+    "fix_unit": 11,
+    "check_series": 4
+  },
+  "n_replace": 8,
+  "n_fix_unit": 11,
+  "before": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1010,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 1990,
+      "synthetic_clean": 10
+    },
+    "unit_patterns": {
+      "difference|('', '')|": 197,
+      "average|('', '')|": 174,
+      "sum|('', '')|": 175,
+      "difference|('billion', 'billion')|billion": 61,
+      "sum|('billion', 'billion')|billion": 52,
+      "difference|('dollars', 'dollars')|dollars": 18,
+      "sum|('dollars', 'dollars')|dollars": 9,
+      "difference|('%', '%')|pp": 174,
+      "average|('%', '%')|%": 141,
+      "sum|('%', '%')|%": 136,
+      "difference|('million', 'million')|million": 136,
+      "average|('million', 'million')|million": 112,
+      "difference|('thousand', 'thousand')|thousand": 13,
+      "sum|('thousand', 'thousand')|thousand": 9,
+      "sum|('million', 'million')|million": 119,
+      "average|('billion', 'billion')|billion": 48,
+      "average|('thousand', 'thousand')|thousand": 11,
+      "average|('dollars', 'dollars')|dollars": 14,
+      "ratio|('%', '%')|": 108,
+      "ratio|('million', 'million')|": 97,
+      "ratio|('billion', 'billion')|": 38,
+      "ratio|('', '')|": 145,
+      "ratio|('dollars', 'dollars')|": 5,
+      "ratio|('thousand', 'thousand')|": 7,
+      "difference|('USD', 'USD')|USD": 1
+    },
+    "missing_evidence_units": 691,
+    "ratio_answer_has_unit": 0,
+    "pct_diff_not_pp": 0,
+    "duplicate_questions": 57
+  },
+  "after": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1011,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 1982,
+      "synthetic_clean": 10,
+      "synthetic_clean_v2": 8
+    },
+    "unit_patterns": {
+      "difference|('', '')|": 190,
+      "average|('', '')|": 167,
+      "sum|('', '')|": 168,
+      "difference|('billion', 'billion')|billion": 62,
+      "sum|('billion', 'billion')|billion": 53,
+      "difference|('dollars', 'dollars')|dollars": 18,
+      "sum|('dollars', 'dollars')|dollars": 9,
+      "difference|('%', '%')|pp": 179,
+      "average|('%', '%')|%": 145,
+      "sum|('%', '%')|%": 140,
+      "difference|('million', 'million')|million": 137,
+      "average|('million', 'million')|million": 114,
+      "difference|('thousand', 'thousand')|thousand": 13,
+      "sum|('thousand', 'thousand')|thousand": 9,
+      "sum|('million', 'million')|million": 121,
+      "average|('billion', 'billion')|billion": 48,
+      "average|('thousand', 'thousand')|thousand": 11,
+      "average|('dollars', 'dollars')|dollars": 14,
+      "ratio|('%', '%')|": 111,
+      "ratio|('million', 'million')|": 98,
+      "ratio|('billion', 'billion')|": 39,
+      "ratio|('', '')|": 140,
+      "ratio|('dollars', 'dollars')|": 5,
+      "ratio|('thousand', 'thousand')|": 7,
+      "average|('USD', 'USD')|USD": 1,
+      "difference|('USD', 'USD')|USD": 1
+    },
+    "missing_evidence_units": 665,
+    "ratio_answer_has_unit": 0,
+    "pct_diff_not_pp": 0,
+    "duplicate_questions": 57
+  },
+  "checks": {
+    "n_2000": true,
+    "unique_ids": true,
+    "ops_same": true,
+    "chart_types_same": true,
+    "replacements_8": true,
+    "fixes_11": true,
+    "only_S_parents": true,
+    "no_H_parents": true,
+    "no_N_parents": true,
+    "no_H_tables": true,
+    "no_parent_or_table_leak": true
+  },
+  "unit_issues_after": {
+    "missing_evidence_units": 525
+  },
+  "table_issues_after": {},
+  "visual_unreadable": [],
+  "parent_pools": {
+    "S": 1300,
+    "H": 150,
+    "N": 1051,
+    "clean_in_S": 1011,
+    "clean_in_H": 0,
+    "clean_in_N": 0,
+    "clean_tables_in_H": 0
+  },
+  "parent_linked": {
+    "1333_1334": [
+      "00400534ff3dfb70507f71ec5bd3c5b19ec12999352ad97d5b6eefa2e6da7262",
+      "00400534ff3dfb70507f71ec5bd3c5b19ec12999352ad97d5b6eefa2e6da7262"
+    ],
+    "same_parent_replacements": {
+      "ef0c9bb32fbb2f66b366f1a5629cd5461db88da473d8f45811eb80f00c448a69": [
+        "v3_syn_0205"
+      ],
+      "d645df23e010e68948883f104b5caa37ec612f3c59beefb1f242465cc33aed98": [
+        "v3_syn_0424"
+      ],
+      "3d52f1df29481ec41877eb82030edd0189b6f81e168f14b5198bab73bafa0c97": [
+        "v3_syn_0722"
+      ],
+      "1a00980e7207ecf41c4cf7de35f8c534304b130d639c7202439d7a76fa16aac0": [
+        "v3_syn_0847"
+      ],
+      "f1bbe7797a0fa61316cdd2860500aa0d650817acbc5f1ec6443169ad1dad8c8b": [
+        "v3_syn_1044"
+      ],
+      "00400534ff3dfb70507f71ec5bd3c5b19ec12999352ad97d5b6eefa2e6da7262": [
+        "v3_syn_1333",
+        "v3_syn_1334"
+      ],
+      "83c776291efcfe3c37a01c29bde869c85c7e1c0f6de3d4c3fbc52bea2dfe1a5b": [
+        "v3_syn_1765"
+      ]
+    }
+  },
+  "notes": [
+    "followup replace samples use unused S-only parents and reject H parent/table overlaps",
+    "check_unit decisions are recorded in followup_resolution.csv",
+    "check_series decisions are recorded as checked_no_change",
+    "visual_unreadable uses the same OCR visibility check as synthesis",
+    "empty evidence units are reported, not auto-filled unless followup specifies"
+  ],
+  "passed": true
+}

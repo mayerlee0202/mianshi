@@ -1,0 +1,38 @@
+{
+  "E5": {
+    "n": 100,
+    "max_len": 1064,
+    "min_len": 108,
+    "max_supervised": 15,
+    "min_supervised": 9,
+    "answer_tag": 100,
+    "evidence_tag": 0,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<answer>16%</answer><|im_end|>\n"
+  },
+  "E6": {
+    "n": 100,
+    "max_len": 1119,
+    "min_len": 133,
+    "max_supervised": 92,
+    "min_supervised": 35,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=Strongly prefer theater|March 2020|18|%; b=Strongly prefer theater|June 2020|14|%</evidence><answer>16%</ans"
+  },
+  "E7": {
+    "n": 100,
+    "max_len": 1125,
+    "min_len": 139,
+    "max_supervised": 98,
+    "min_supervised": 41,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 100,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=Strongly prefer theater|March 2020|18|%; b=Strongly prefer theater|June 2020|14|%</evidence><expression>(a+b"
+  }
+}
