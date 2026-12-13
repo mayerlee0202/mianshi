@@ -30,7 +30,8 @@
 
 结论：E0 原先“严格 78.4% → 32.4%”的下降主要是单位后缀被误判，不是推理能力下降；修正后 E0 Expression 仍为 78.4%。E4 的低 Strict Joint 主要来自不输出 `<answer>` 标签，Answer Accuracy 仍为 70.3%/67.6%。
 
-- 单位复核队列：34 条，其中 23 条 `%`、2 条 `G`、2 条 `M`、7 条单位冲突。
+- 单位复核队列：34 条，其中 23 条 `%`、2 条 `G`、2 条 `M`、7 条单位冲突；27 条建议接受隐式单位，7 条建议拒绝（数值本身不一致）。
+- 复核页面：`d2_rescore/unit_review.html`；逐条决策表：`d2_rescore/unit_review.csv`。
 - 详细结果：`d2_rescore/summary.{json,csv}`、`d2_rescore/unit_review.csv`、`d2_rescore/changed_samples.jsonl`。
 
 ## Prompt Baseline

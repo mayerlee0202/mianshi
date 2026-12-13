@@ -54,6 +54,8 @@ def main():
                 "id": r["id"],
                 "gold": r["gold"],
                 "question": r.get("question", ""),
+                "image": r.get("image", ""),
+                "chart_type": r.get("chart_type", ""),
                 "raw_output": r.get("raw_output"),
                 "old_parsed_answer": r.get("parsed_answer"),
                 "old_relaxed_correct": bool(r.get("relaxed_correct")),
@@ -65,6 +67,13 @@ def main():
                 "unit_aware_correct": bool(unit_ok),
                 "unit_note": unit_note,
                 "unit_review": bool(unit_review),
+                "unit_recommendation": (
+                    "accept_unit_variant_pending_image_check"
+                    if unit_note.startswith("implicit_")
+                    else "reject_prediction"
+                    if unit_note == "unit_mismatch"
+                    else "manual_scale_check"
+                ),
                 "strict_joint_correct": bool(joint_ok),
                 "answer_tag_present": out["answer_tag_present"],
                 "answer_tag_complete": out["answer_tag_complete"],
@@ -115,11 +124,14 @@ def main():
         for row in changed:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     with open(OUT / "unit_review.csv", "w", newline="") as f:
-        fields = ["run", "id", "gold", "answer_text", "unit_note", "unit_aware_correct", "answer_correct", "format_compliant", "strict_joint_correct", "question", "raw_output"]
+        fields = ["run", "id", "chart_type", "image", "question", "gold", "answer_text", "unit_note", "unit_recommendation", "decision", "review_reason", "unit_aware_correct", "answer_correct", "format_compliant", "strict_joint_correct", "raw_output"]
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for row in unit_rows:
-            w.writerow({k: row.get(k, "") for k in fields})
+            x = {k: row.get(k, "") for k in fields}
+            x["decision"] = ""
+            x["review_reason"] = ""
+            w.writerow(x)
     with open(OUT / "summary.json", "w") as f:
         json.dump({"generated_at": datetime.now().isoformat(timespec="seconds"), "runs": summary}, f, ensure_ascii=False, indent=2)
     with open(OUT / "summary.csv", "w", newline="") as f:
