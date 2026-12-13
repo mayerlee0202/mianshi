@@ -69,15 +69,16 @@
 ## 统一格式、评测器与吞吐
 
 - 新提示词版本：`v4/prompts/v3/`，evidence 固定为 `a=category|series|value|unit; b=...`；`v4/prompts/v2/` 保留历史版本。
-- 新评测器：`scripts/chart_eval.py`，包含 evidence 解析/单位规范化、a/b 交换对齐、sum/average 交换律、difference/abs、ratio 方向、受限 AST 执行和七项指标。
-- 单元测试：`scripts/test_chart_eval.py`，10/10 通过；包含“错误证据但正确答案”的正反例。
+- 新评测器：`scripts/chart_eval.py`，包含 evidence 解析/单位规范化、a/b 交换对齐、sum/average 交换律、difference/abs、ratio 方向、受限 AST 执行和九项指标。
+- 单元测试：`scripts/test_chart_eval.py`，19/19 通过；包含 1,948 条训练标签、300 条 H-full 全量回放和“错误证据但正确答案”等正反例。
+- 新版评测清单：`v4/manifests/v3/`；checkpoint 选择器：`scripts/select_checkpoint.py`。
 - 吞吐测试：E7、30 个优化步、有效 batch 16：
   - m1ga16：2.399 samples/s，2242.7 tokens/s，38.3GB 峰值
   - m2ga8：5.007 samples/s，4681.8 tokens/s，42.4GB 峰值
   - m4ga4：4.072 samples/s，3806.9 tokens/s，46.5GB 峰值
-- 推荐并已写入 `train_one.sh`：**micro batch 2 / gradient accumulation 8**。
+- 推荐并已写入 `train_one.sh`：**micro batch 2 / gradient accumulation 8**（2×8 配置保留）。
 - 选模与评测协议：`v4/eval_protocol.json`、`v4/reports/eval_protocol.md`；val_selection 选模，H/Clean/Official/ChartQAPro 不参与选模。
-- 原始盲审 v2 保持 0/100，未标记为 95% 人工盲审通过；正式训练未启动。
+- 原始盲审 v2 保持 0/100，未标记为 95% 人工盲审通过；质量放行报告：`v4/reports/quality_gate.json`；正式训练未启动。
 
 ## 评分口径
 

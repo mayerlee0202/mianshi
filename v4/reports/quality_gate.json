@@ -1,0 +1,7 @@
+{
+  "audit_dir": "v4/audit_v2",
+  "blind_gate": "FAIL",
+  "n_reviewed": 0,
+  "formal_training": "BLOCKED",
+  "note": "Original blind audit v2 preserved; no human 95% pass is claimed."
+}

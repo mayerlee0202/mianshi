@@ -1,0 +1,65 @@
+{
+  "prompt_version": "v3-pipe-evidence",
+  "files": {
+    "dev_300_P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/dev_300_P0.jsonl",
+      "n": 300,
+      "sha256": "cd03ad2089feb6deaf2991c687a0652e3ebf58e182b1f7b8d42757ddbfaacb4e"
+    },
+    "dev_300_P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/dev_300_P1.jsonl",
+      "n": 300,
+      "sha256": "aafa2b1d82a5ea69a9198ffd1ba6c5907a23eca9b40d157b2ebd0c2c32712cf3"
+    },
+    "dev_300_P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/dev_300_P2.jsonl",
+      "n": 300,
+      "sha256": "0e3d7671a13da61fecec7f4fea6f5fea24c74a0039e2e92349153cd46527487d"
+    },
+    "val_selection_P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/val_selection_P0.jsonl",
+      "n": 300,
+      "sha256": "0bbcdea8f0ad35af7dd7d7c78d536e5f97386e7288e909cb6dd9c7b5d0453806"
+    },
+    "val_selection_P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/val_selection_P1.jsonl",
+      "n": 300,
+      "sha256": "265adef324fcac165d97a97b141ce0fe7941fad32e17bd597acd83f70a63269f"
+    },
+    "val_selection_P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/val_selection_P2.jsonl",
+      "n": 300,
+      "sha256": "8c01767bb1a65ef8d0a706a345224e2073899e93d158c6fbf5d9389111569932"
+    },
+    "h_full_P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_full_P0.jsonl",
+      "n": 300,
+      "sha256": "3679cb6421f06e67bcafb4c3e0d077f465080bb2fd0162b99d21476fae02aaf5"
+    },
+    "h_full_P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_full_P1.jsonl",
+      "n": 300,
+      "sha256": "1dd8ed2b2cd8526278c349f980ba853a366f072a8781993e4b832ff2db48976f"
+    },
+    "h_full_P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_full_P2.jsonl",
+      "n": 300,
+      "sha256": "a9dc2928015ed24f9318a4fe1694087285ec8d6e17661c7b10dea75f73cfc168"
+    },
+    "h_clean_P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_clean_P0.jsonl",
+      "n": 286,
+      "sha256": "ea83611d57215ff160781bbe62e5acfd9e61f74d8b317a2645cb6824105b73f5"
+    },
+    "h_clean_P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_clean_P1.jsonl",
+      "n": 286,
+      "sha256": "67e5f0373d5f5a07702bc77a3e4dd3cda0d954632c7de89e8c741d897a379537"
+    },
+    "h_clean_P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_clean_P2.jsonl",
+      "n": 286,
+      "sha256": "167b79422b3c28cf7daed5a5dc401ca0dda99f40b7087f69c9d68e082495f925"
+    }
+  }
+}
