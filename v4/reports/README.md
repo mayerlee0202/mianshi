@@ -50,6 +50,22 @@
 - `train_one.sh` 默认读取 `v4/data/clean_v2` 并检查 `v4/audit_v2/blind_gate.json`；当前 gate 仍为 `FAIL`。
 - 修复 `export_sft.py` 的 `:g` 六位有效数字截断；重导出后逐条反解析验证 6,000 条记录、8,000 个 evidence、8,000 个单位、2,000 个表达式，全部通过。报告：`v4/data/clean_v2/export_verification_v2.json`。
 
+## clean_final（最终清洗版）
+
+- 从 clean_v2 按 `v4/audit_v2/exclude_52.csv` 排除 52 条 / 26 个父图，不新增样本。
+- 最终 1,948 条 / 985 父图；全部在 S 池，H/N 和 H table 重叠均为 0。
+- V4 评测泄漏检查：H-full/H-clean、dev_300、val_selection、test_clean、test_official、ChartQAPro holdout 的图像/父图交集均为 0。
+- 自动检查：证据结构、算式执行、答案值、单位、重复项均通过；仍有 55 条重复问题文本（42 个重复问题串）保留并记录。
+- 重新导出 E5/E6/E7/smoke；反解析验证 5,844 条记录、7,792 个 evidence、1,948 个表达式全部通过。
+- 三组 smoke 训练完成：E5/E6/E7 loss 2.4654/1.8077/1.8580，显存 6.52/6.66/6.68GB；标签和输出格式检查通过。
+- **原始盲审 v2 保留，仍为 0/100，不标记为通过 95% 人工盲审；正式训练未启动。**
+- 文件：
+  - `v4/data/clean_final/`
+  - `v4/reports/clean_final/`
+  - `v4/data/clean_final/QC_PROTOCOL.md`
+  - `v4/data/clean_final/artifact_hashes_final.json`
+- clean_final 哈希：`94b8cb536f4cc06adf31b53223a0bb76fed6ff364e16e08a00c51da7e9e7ce84`。
+
 ## 评分口径
 
 - **Official Relaxed**：保持历史 5% 数值容差和官方可比性，答案提取不依赖 `<answer>` 标签。

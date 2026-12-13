@@ -1,0 +1,38 @@
+{
+  "E5": {
+    "n": 100,
+    "max_len": 931,
+    "min_len": 153,
+    "max_supervised": 17,
+    "min_supervised": 9,
+    "answer_tag": 100,
+    "evidence_tag": 0,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<answer>0.18</answer><|im_end|>\n"
+  },
+  "E6": {
+    "n": 100,
+    "max_len": 984,
+    "min_len": 180,
+    "max_supervised": 76,
+    "min_supervised": 37,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=2001|Subscriptions per 100 inhabitants|0.3|; b=2000|Subscriptions per 100 inhabitants|0.07|</evidence><answe"
+  },
+  "E7": {
+    "n": 100,
+    "max_len": 993,
+    "min_len": 189,
+    "max_supervised": 85,
+    "min_supervised": 45,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 100,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=2001|Subscriptions per 100 inhabitants|0.3|; b=2000|Subscriptions per 100 inhabitants|0.07|</evidence><expre"
+  }
+}

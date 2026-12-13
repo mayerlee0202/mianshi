@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-14T04:11:30",
+  "script": "v4/build_clean_final.py",
+  "source": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/synthesis_2000_clean_v2.jsonl",
+  "source_sha256": "e8ffdcfa25c04e072c6e156ef4fb53596d37ecab9f4600b6d679bd4c477423ba",
+  "exclude": "/mnt/hdd/lhy/mianshi/v4/audit_v2/exclude_52.csv",
+  "exclude_sha256": "16211c3e3fc2af89eb948e537001305bd636cfcfcc3817360ca9451d220d09ef",
+  "final": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/synthesis_2000_clean_final.jsonl",
+  "final_sha256": "94b8cb536f4cc06adf31b53223a0bb76fed6ff364e16e08a00c51da7e9e7ce84",
+  "deletion": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/deletion_record.csv",
+  "deletion_sha256": "5327e00148287052f2211cb486e6bc66cfdac32650ab9b35e69718df5daaac6b",
+  "before": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1011,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 1982,
+      "synthetic_clean": 10,
+      "synthetic_clean_v2": 8
+    },
+    "missing_evidence_units": 665,
+    "duplicate_questions": 57
+  },
+  "after": {
+    "n": 1948,
+    "unique_ids": 1948,
+    "unique_parents": 985,
+    "by_operation": {
+      "difference": 587,
+      "average": 488,
+      "sum": 486,
+      "ratio": 387
+    },
+    "by_chart_type": {
+      "bar": 1764,
+      "line": 154,
+      "pie": 30
+    },
+    "by_source": {
+      "synthetic": 1930,
+      "synthetic_clean": 10,
+      "synthetic_clean_v2": 8
+    },
+    "missing_evidence_units": 625,
+    "duplicate_questions": 55
+  },
+  "removed": {
+    "n": 52,
+    "parents": 26,
+    "reasons": {
+      "verify_unit": 29,
+      "fix_rate_unit": 10,
+      "same_parent_precaution": 2,
+      "check_zero_pair": 2,
+      "replace": 6,
+      "fix_values_and_unit": 3
+    }
+  },
+  "checks": {
+    "n_1948": true,
+    "parents_985": true,
+    "removed_52": true,
+    "only_S_parents": true,
+    "no_H_parents": true,
+    "no_N_parents": true,
+    "no_duplicate_ids": true,
+    "no_H_table_overlap": true,
+    "no_eval_image_overlap": true,
+    "no_expression_or_answer_errors": true,
+    "no_ratio_unit_errors": true,
+    "no_pct_diff_errors": true
+  },
+  "issues": {
+    "duplicate_ids": 0,
+    "duplicate_questions": 42
+  },
+  "leakage": {
+    "H_parent_overlap": [],
+    "H_table_overlap": [],
+    "eval_image_overlap": {
+      "dev_300": [],
+      "val_selection": [],
+      "test_clean": [],
+      "test_official": [],
+      "chartqapro_holdout": []
+    }
+  },
+  "passed": true
+}

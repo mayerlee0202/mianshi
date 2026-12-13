@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "source": "v4/data/clean_final",
+  "arms": {
+    "E5": {
+      "train_loss": 2.46543101,
+      "token_acc": 0.71966527,
+      "memory_gib": 6.52,
+      "runtime_s": 44.36,
+      "max_len": 931,
+      "answer_tag": 100,
+      "evidence_tag": 0,
+      "expression_tag": 0,
+      "over_4096": 0
+    },
+    "E6": {
+      "train_loss": 1.80765036,
+      "token_acc": 0.70710059,
+      "memory_gib": 6.66,
+      "runtime_s": 34.38,
+      "max_len": 984,
+      "answer_tag": 100,
+      "evidence_tag": 100,
+      "expression_tag": 0,
+      "over_4096": 0
+    },
+    "E7": {
+      "train_loss": 1.85801189,
+      "token_acc": 0.70240137,
+      "memory_gib": 6.68,
+      "runtime_s": 26.95,
+      "max_len": 993,
+      "answer_tag": 100,
+      "evidence_tag": 100,
+      "expression_tag": 100,
+      "over_4096": 0
+    }
+  },
+  "adapter_load": {
+    "E5": {
+      "n": 1,
+      "errors": 0
+    },
+    "E6": {
+      "n": 1,
+      "errors": 0
+    },
+    "E7": {
+      "n": 1,
+      "errors": 0
+    }
+  },
+  "notes": [
+    "100 smoke samples per arm",
+    "loss mask verified",
+    "output tags verified",
+    "formal training not started"
+  ]
+}

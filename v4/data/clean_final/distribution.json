@@ -1,0 +1,60 @@
+{
+  "before": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1011,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 1982,
+      "synthetic_clean": 10,
+      "synthetic_clean_v2": 8
+    },
+    "missing_evidence_units": 665,
+    "duplicate_questions": 57
+  },
+  "after": {
+    "n": 1948,
+    "unique_ids": 1948,
+    "unique_parents": 985,
+    "by_operation": {
+      "difference": 587,
+      "average": 488,
+      "sum": 486,
+      "ratio": 387
+    },
+    "by_chart_type": {
+      "bar": 1764,
+      "line": 154,
+      "pie": 30
+    },
+    "by_source": {
+      "synthetic": 1930,
+      "synthetic_clean": 10,
+      "synthetic_clean_v2": 8
+    },
+    "missing_evidence_units": 625,
+    "duplicate_questions": 55
+  },
+  "removed": {
+    "n": 52,
+    "parents": 26,
+    "reasons": {
+      "verify_unit": 29,
+      "fix_rate_unit": 10,
+      "same_parent_precaution": 2,
+      "check_zero_pair": 2,
+      "replace": 6,
+      "fix_values_and_unit": 3
+    }
+  }
+}

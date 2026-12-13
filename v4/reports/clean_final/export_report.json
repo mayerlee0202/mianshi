@@ -1,0 +1,103 @@
+{
+  "source": "v4/data/clean_final/synthesis_2000_clean_final.jsonl",
+  "seed": 42,
+  "rows": 1948,
+  "by_operation": {
+    "difference": 587,
+    "average": 488,
+    "sum": 486,
+    "ratio": 387
+  },
+  "by_chart_type": {
+    "bar": 1764,
+    "line": 154,
+    "pie": 30
+  },
+  "fields": [
+    "answer",
+    "answer_value",
+    "chart_id",
+    "chart_type",
+    "evidence",
+    "expression",
+    "has_evidence",
+    "has_expression",
+    "has_process_label",
+    "id",
+    "image",
+    "operation",
+    "order_fixed",
+    "original_expression",
+    "parent_chart_id",
+    "question",
+    "source",
+    "table_path",
+    "table_sha256",
+    "target_mode",
+    "template_family_id",
+    "template_seen",
+    "unit"
+  ],
+  "checks": {
+    "n_rows": 1948,
+    "n_unique_ids": 1948,
+    "same_ids_across_arms": true,
+    "same_images_across_arms": true,
+    "e5_answer_only": true,
+    "e6_evidence_answer": true,
+    "e7_evidence_expression_answer": true,
+    "e6_e7_evidence_same": true,
+    "smoke_size": 100,
+    "smoke_unique_parents": 100,
+    "smoke_ops": {
+      "average": 25,
+      "difference": 30,
+      "sum": 25,
+      "ratio": 20
+    },
+    "order_value_descending": 1361,
+    "order_value_descending_by_op": {
+      "difference": 406,
+      "average": 344,
+      "sum": 339,
+      "ratio": 272
+    },
+    "expression_verified": 1948,
+    "expression_verify_failed": [],
+    "answer_tag_parse": 5844,
+    "smoke_same_across_arms": true
+  },
+  "files": {
+    "E5": {
+      "path": "v4/data/clean_final/E5.jsonl",
+      "n": 1948
+    },
+    "E6": {
+      "path": "v4/data/clean_final/E6.jsonl",
+      "n": 1948
+    },
+    "E7": {
+      "path": "v4/data/clean_final/E7.jsonl",
+      "n": 1948
+    }
+  },
+  "smoke_files": {
+    "E5": {
+      "path": "v4/data/clean_final/E5_smoke.jsonl",
+      "n": 100
+    },
+    "E6": {
+      "path": "v4/data/clean_final/E6_smoke.jsonl",
+      "n": 100
+    },
+    "E7": {
+      "path": "v4/data/clean_final/E7_smoke.jsonl",
+      "n": 100
+    }
+  },
+  "order_fix": {
+    "mapped": 1948,
+    "unmapped": 0,
+    "note": "evidence IDs are reassigned by table row/column order; fallback samples are listed in order_fix_report.json"
+  }
+}

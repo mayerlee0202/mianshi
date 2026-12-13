@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import ast
 import csv
 import json
@@ -6,10 +7,10 @@ import re
 from pathlib import Path
 
 ROOT = Path("/mnt/hdd/lhy/mianshi")
-SRC = ROOT / "v4/data/clean_v2/synthesis_2000_clean_v2.jsonl"
-DIR = ROOT / "v4/data/clean_v2"
-OUT_JSON = DIR / "export_verification_v2.json"
-OUT_CSV = DIR / "export_verification_v2.csv"
+SRC = ROOT / "v4/data/clean_final/synthesis_2000_clean_final.jsonl"
+DIR = ROOT / "v4/data/clean_final"
+OUT_JSON = DIR / "export_verification_final.json"
+OUT_CSV = DIR / "export_verification_final.csv"
 ARMS = ["E5", "E6", "E7"]
 
 
@@ -61,13 +62,23 @@ def close(a, b):
 
 
 def main():
-    source = [json.loads(line) for line in open(SRC) if line.strip()]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=str(SRC))
+    ap.add_argument("--data-dir", default=str(DIR))
+    ap.add_argument("--out-json", default=str(OUT_JSON))
+    ap.add_argument("--out-csv", default=str(OUT_CSV))
+    args = ap.parse_args()
+    src = Path(args.src)
+    data_dir = Path(args.data_dir)
+    out_json = Path(args.out_json)
+    out_csv = Path(args.out_csv)
+    source = [json.loads(line) for line in open(src) if line.strip()]
     source.sort(key=lambda r: r["id"])
     failures = []
     rows = []
     counts = {"answer": 0, "evidence": 0, "expression": 0, "unit": 0}
     for arm in ARMS:
-        records = [json.loads(line) for line in open(DIR / f"{arm}.jsonl") if line.strip()]
+        records = [json.loads(line) for line in open(data_dir / f"{arm}.jsonl") if line.strip()]
         if len(records) != len(source):
             failures.append({"arm": arm, "reason": f"record count {len(records)} != {len(source)}"})
             continue
@@ -117,10 +128,10 @@ def main():
             })
     smoke = {}
     for arm in ARMS:
-        p = DIR / f"{arm}_smoke.jsonl"
+        p = data_dir / f"{arm}_smoke.jsonl"
         smoke[arm] = sum(1 for line in open(p) if line.strip())
     report = {
-        "source": str(SRC),
+        "source": str(src),
         "arms": ARMS,
         "n_source": len(source),
         "n_records": len(rows),
@@ -129,8 +140,8 @@ def main():
         "failures": failures,
         "passed": not failures and all(v == 100 for v in smoke.values()),
     }
-    OUT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    with open(OUT_CSV, "w", newline="") as f:
+    out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    with open(out_csv, "w", newline="") as f:
         fields = ["arm", "id", "answer_ok", "evidence_ok", "expression_ok", "user_ok", "image_ok", "status"]
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
