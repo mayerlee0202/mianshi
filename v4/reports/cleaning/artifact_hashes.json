@@ -1,0 +1,107 @@
+{
+  "source": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/synthesis_2000_ordered.jsonl",
+    "sha256": "f6c974ab530e090b7cc5dbf5986742dbb9962860549f4bd56e00f85e11b66bc0",
+    "bytes": 2130264
+  },
+  "clean": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/synthesis_2000_clean.jsonl",
+    "sha256": "df90506d39c3dbb50e5197947c07f55fe2dd4aea9be21f85cc30561d43b60717",
+    "bytes": 2132496
+  },
+  "changes": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/cleaning_changes.jsonl",
+    "sha256": "47f98aea7ab56c7bfb9f6da594a236959965bd05ec2e6918955ba7fd93739e23",
+    "bytes": 9333
+  },
+  "report": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/cleaning_report.json",
+    "sha256": "7148c7ec4d5b50e82f773a31f8d37ae8d3be751d0f63316bbbb626ff5505faec",
+    "bytes": 4844
+  },
+  "stats": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/cleaning_stats.json",
+    "sha256": "e6d9bf0ae4f9cbe9cb13ba86f1397039d35e4c6dd592e53ccecbd09ca1831b64",
+    "bytes": 3234
+  },
+  "audit": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/cleaning_audit.csv",
+    "sha256": "53f3941e099991e9d0c55110023e72e744e3183ab51a560650ad3f486f9db977",
+    "bytes": 6607
+  },
+  "smoke_check": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/smoke_check.json",
+    "sha256": "68960b83d3b8ea358f072343070694abc16fc5790117ae0c66d94a149c9fabea",
+    "bytes": 1027
+  },
+  "E5": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/E5.jsonl",
+    "sha256": "80c68d64bc1d1c981181246919c8d068209cbbe613d483ce39e6b6edcb5165af",
+    "bytes": 667059
+  },
+  "E6": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/E6.jsonl",
+    "sha256": "3565ea89f5487784a34c786e0e42b3c252739793dfa42afd1ffd715bc06d9761",
+    "bytes": 894115
+  },
+  "E7": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/E7.jsonl",
+    "sha256": "2bb3bfe64a1c841d400eb2798282f45baabdd939d9204a134619f9e50db50043",
+    "bytes": 955115
+  },
+  "E5_smoke": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/E5_smoke.jsonl",
+    "sha256": "54a72f7e156c5fc9eaee89e213a7c0fd84d1db15ec0faeca69ee08f85d7c33c8",
+    "bytes": 33600
+  },
+  "E6_smoke": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/E6_smoke.jsonl",
+    "sha256": "17c8d72905c69fc71a3383c3e25d5a0afd209266eb2969368310a5b39a6a1b85",
+    "bytes": 44966
+  },
+  "E7_smoke": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/E7_smoke.jsonl",
+    "sha256": "ff0fbee6c1646789093d793ff5137afb17b7c91a021f1599f8fad59507c0ab0e",
+    "bytes": 48016
+  },
+  "order": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/order.jsonl",
+    "sha256": "1edcd4516ad30a536c4658794fe08e549acc5dd03a40069108cabdd009785478",
+    "bytes": 609521
+  },
+  "export_report": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/clean/export_report.json",
+    "sha256": "44cb6f314c3883d11addfaa4ecc3d4d4ab3058781c023e21c117d751fd2de1a2",
+    "bytes": 2126
+  },
+  "blind_items": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_clean/blind_items.jsonl",
+    "sha256": "7d59400b63f687f7e7ad8adae3a6cf287c46b5c8c3602496f675a7201eb3f72a",
+    "bytes": 20476
+  },
+  "blind_review": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_clean/blind_review.csv",
+    "sha256": "b9581af3227a2efaa2c2388a1061c91c39e04eab3b0960608a379233ca8cdf36",
+    "bytes": 16534
+  },
+  "blind_reference": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_clean/reference_answers.jsonl",
+    "sha256": "d9751a538daa949dc8114a1733fab5010f6bd5a9a843abc7a8a182a07382e796",
+    "bytes": 62665
+  },
+  "blind_html": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_clean/blind_review.html",
+    "sha256": "14cb2ca33eda165fa74fa797e2902366ab0f909bc0f2bb3169274bc391e99aad",
+    "bytes": 24825
+  },
+  "blind_offline": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_clean/blind_review_offline.html",
+    "sha256": "f18e3581c065b067cc76f9d9e383c2befd199108cfacbec8f11dcce8a11608fc",
+    "bytes": 6363775
+  },
+  "blind_gate": {
+    "path": "/mnt/hdd/lhy/mianshi/v4/audit_clean/blind_gate.json",
+    "sha256": "982755a20e7642d244b075702985b85c81824807dc2811ab0df1e85e58f1026e",
+    "bytes": 4421
+  }
+}

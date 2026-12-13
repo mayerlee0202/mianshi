@@ -10,14 +10,16 @@ ROOT=/mnt/hdd/lhy/mianshi
 MODEL=$ROOT/qwen/Qwen3-VL-2B-Instruct
 SWIFT=/mnt/hdd/lhy/env/chart_focus/bin/swift
 PYTHON_BIN=${PYTHON_BIN:-/mnt/hdd/lhy/env/chart_focus/bin/python}
+DATA_DIR=${DATA_DIR:-$ROOT/v4/data/clean}
+AUDIT_DIR=${AUDIT_DIR:-$ROOT/v4/audit_clean}
 ARM=${1:?usage: train_one.sh E5|E6|E7 [seed] [smoke|full]}
 SEED=${2:-42}
 PHASE=${3:-full}
 
 case "$ARM" in E5|E6|E7) ;; *) echo "invalid arm: $ARM" >&2; exit 2 ;; esac
 case "$PHASE" in
-  smoke) DATA=$ROOT/v4/data/${ARM}_smoke.jsonl; EPOCHS=1; SAVE=5; LIMIT=2 ;;
-  full)  DATA=$ROOT/v4/data/${ARM}.jsonl; EPOCHS=2; SAVE=25; LIMIT=12 ;;
+  smoke) DATA=$DATA_DIR/${ARM}_smoke.jsonl; EPOCHS=1; SAVE=5; LIMIT=2 ;;
+  full)  DATA=$DATA_DIR/${ARM}.jsonl; EPOCHS=2; SAVE=25; LIMIT=12 ;;
   *) echo "invalid phase: $PHASE" >&2; exit 2 ;;
 esac
 
@@ -27,9 +29,9 @@ if [[ ! -f "$DATA" ]]; then
 fi
 
 if [[ "$PHASE" == "full" && "${SKIP_AUDIT_GATE:-0}" != "1" ]]; then
-  "$PYTHON_BIN" "$ROOT/v4/check_blind_audit.py" >/dev/null
-  if ! "$PYTHON_BIN" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["gate"] == "PASS" else 1)' "$ROOT/v4/audit/blind_gate.json"; then
-    echo "blind audit gate is not PASS; fill v4/audit/blind_review.csv and rerun v4/check_blind_audit.py" >&2
+  "$PYTHON_BIN" "$ROOT/v4/check_blind_audit.py" --csv "$AUDIT_DIR/blind_review.csv" --out "$AUDIT_DIR/blind_gate.json" >/dev/null
+  if ! "$PYTHON_BIN" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["gate"] == "PASS" else 1)' "$AUDIT_DIR/blind_gate.json"; then
+    echo "blind audit gate is not PASS; fill $AUDIT_DIR/blind_review.csv and rerun v4/check_blind_audit.py" >&2
     exit 1
   fi
   echo "audit gate: PASS"

@@ -1,0 +1,37 @@
+{
+  "n": 100,
+  "quotas": {
+    "difference": 30,
+    "ratio": 20,
+    "sum": 25,
+    "average": 25
+  },
+  "by_operation": {
+    "average": 25,
+    "sum": 25,
+    "difference": 30,
+    "ratio": 20
+  },
+  "by_chart_type": {
+    "bar": 84,
+    "pie": 2,
+    "line": 14
+  },
+  "unique_parents": 100,
+  "excluded_g0_manual": 10,
+  "source": "v4/data/clean/synthesis_2000_clean.jsonl",
+  "files": {
+    "blind": "v4/audit_clean/blind_items.jsonl",
+    "reference": "v4/audit_clean/reference_answers.jsonl",
+    "audit_csv": "v4/audit_clean/blind_review.csv",
+    "html": "v4/audit_clean/blind_review.html"
+  },
+  "notes": [
+    "blind items hide answer, table, evidence, expression and operation",
+    "reference answers are in a separate file and must not be opened during blind review",
+    "reviewer first records my_entity, my_values, my_unit, my_operation, my_answer from the image and question only",
+    "after all 100 first-pass answers are recorded, compare with reference_answers.jsonl",
+    "five criteria: readable, entity_ok, unit_ok, operation_ok, answer_ok",
+    "100 samples are not a full 2000-question review"
+  ]
+}

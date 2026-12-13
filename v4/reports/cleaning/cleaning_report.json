@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-12-14T02:33:26",
+  "script": "v4/clean_synthesis_2000.py",
+  "seed": 20261214,
+  "source": "/mnt/hdd/lhy/mianshi/v4/data/synthesis_2000_ordered.jsonl",
+  "source_sha256": "f6c974ab530e090b7cc5dbf5986742dbb9962860549f4bd56e00f85e11b66bc0",
+  "manifest": "/mnt/hdd/lhy/mianshi/v4/audit/replacement_manifest.csv",
+  "manifest_sha256": "6cf8716abe18d4f6ad1f60009388058db5ae275dde618cc54c383db471d47dea",
+  "clean": "/mnt/hdd/lhy/mianshi/v4/data/clean/synthesis_2000_clean.jsonl",
+  "clean_sha256": "df90506d39c3dbb50e5197947c07f55fe2dd4aea9be21f85cc30561d43b60717",
+  "changes": "/mnt/hdd/lhy/mianshi/v4/data/clean/cleaning_changes.jsonl",
+  "changes_sha256": "47f98aea7ab56c7bfb9f6da594a236959965bd05ec2e6918955ba7fd93739e23",
+  "n": 2000,
+  "n_replace": 10,
+  "n_fix_unit": 11,
+  "before": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1000,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 2000
+    },
+    "unit_patterns": {
+      "difference|('', '')|": 201,
+      "average|('', '')|": 174,
+      "sum|('', '')|": 178,
+      "difference|('billion', 'billion')|billion": 61,
+      "sum|('billion', 'billion')|billion": 51,
+      "difference|('dollars', 'dollars')|dollars": 18,
+      "sum|('dollars', 'dollars')|dollars": 9,
+      "difference|('%', '%')|pp": 173,
+      "average|('%', '%')|%": 141,
+      "sum|('%', '%')|%": 136,
+      "difference|('million', 'million')|million": 134,
+      "average|('million', 'million')|million": 112,
+      "difference|('thousand', 'thousand')|thousand": 13,
+      "sum|('thousand', 'thousand')|thousand": 9,
+      "sum|('million', 'million')|million": 117,
+      "average|('billion', 'billion')|billion": 48,
+      "average|('thousand', 'thousand')|thousand": 11,
+      "average|('dollars', 'dollars')|dollars": 14,
+      "ratio|('%', '%')|": 106,
+      "ratio|('million', 'million')|": 95,
+      "ratio|('billion', 'billion')|": 38,
+      "ratio|('', '')|": 149,
+      "ratio|('dollars', 'dollars')|": 5,
+      "ratio|('thousand', 'thousand')|": 7
+    },
+    "missing_evidence_units": 702,
+    "ratio_answer_has_unit": 0,
+    "pct_diff_not_pp": 0,
+    "duplicate_questions": 57
+  },
+  "after": {
+    "n": 2000,
+    "unique_ids": 2000,
+    "unique_parents": 1010,
+    "by_operation": {
+      "difference": 600,
+      "average": 500,
+      "sum": 500,
+      "ratio": 400
+    },
+    "by_chart_type": {
+      "bar": 1798,
+      "line": 164,
+      "pie": 38
+    },
+    "by_source": {
+      "synthetic": 1990,
+      "synthetic_clean": 10
+    },
+    "unit_patterns": {
+      "difference|('', '')|": 197,
+      "average|('', '')|": 174,
+      "sum|('', '')|": 175,
+      "difference|('billion', 'billion')|billion": 61,
+      "sum|('billion', 'billion')|billion": 52,
+      "difference|('dollars', 'dollars')|dollars": 18,
+      "sum|('dollars', 'dollars')|dollars": 9,
+      "difference|('%', '%')|pp": 174,
+      "average|('%', '%')|%": 141,
+      "sum|('%', '%')|%": 136,
+      "difference|('million', 'million')|million": 136,
+      "average|('million', 'million')|million": 112,
+      "difference|('thousand', 'thousand')|thousand": 13,
+      "sum|('thousand', 'thousand')|thousand": 9,
+      "sum|('million', 'million')|million": 119,
+      "average|('billion', 'billion')|billion": 48,
+      "average|('thousand', 'thousand')|thousand": 11,
+      "average|('dollars', 'dollars')|dollars": 14,
+      "ratio|('%', '%')|": 108,
+      "ratio|('million', 'million')|": 97,
+      "ratio|('billion', 'billion')|": 38,
+      "ratio|('', '')|": 145,
+      "ratio|('dollars', 'dollars')|": 5,
+      "ratio|('thousand', 'thousand')|": 7,
+      "difference|('USD', 'USD')|USD": 1
+    },
+    "missing_evidence_units": 691,
+    "ratio_answer_has_unit": 0,
+    "pct_diff_not_pp": 0,
+    "duplicate_questions": 57
+  },
+  "checks": {
+    "n_2000": true,
+    "unique_ids": true,
+    "ops_same": true,
+    "chart_types_same": true,
+    "replacements_10": true,
+    "fixes_11": true,
+    "only_S_parents": true,
+    "no_H_parents": true,
+    "no_N_parents": true,
+    "duplicate_questions_same": true
+  },
+  "unit_issues_after": {
+    "missing_evidence_units": 546
+  },
+  "parent_pools": {
+    "S": 1300,
+    "H": 150,
+    "N": 1051,
+    "clean_in_S": 1010,
+    "clean_in_H": 0,
+    "clean_in_N": 0
+  },
+  "notes": [
+    "original source is not modified",
+    "replacements use unused S-only parents from s_extra_allocation",
+    "unit fixes use replacement_manifest evidence_unit and answer_unit",
+    "ratio answer units are normalized to dimensionless; percentage differences use pp",
+    "empty evidence units are reported, not auto-filled unless specified by manifest"
+  ],
+  "passed": true
+}

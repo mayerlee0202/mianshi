@@ -1,0 +1,22 @@
+id,no,action,issue_type,evidence_unit,answer_unit,question,image,source
+v3_syn_0072,3,replace,semantic_filter,,,What do Finland and Mexico add up to in the Foreign-born employment column?,ChartQA/ChartQA Dataset/train/png/OECD_FOREIGN-BORN_EMPLOYMENT_FIN_MEX_000012.png,AI_cross_review_plan
+v3_syn_0206,11,replace,estimate_only,,,What is the mean of AM/FM radio stations streamed online and CDs in Total?,ChartQA/ChartQA Dataset/train/png/multi_col_100378.png,AI_cross_review_plan
+v3_syn_0423,22,replace,ambiguous_series,,,What is the ratio of UK to median in the Values column?,ChartQA/ChartQA Dataset/train/png/3785.png,AI_cross_review_plan
+v3_syn_0721,39,replace,wrong_series,,,What is the average of No difference and Worse in Lebanon?,ChartQA/ChartQA Dataset/train/png/1206.png,AI_cross_review_plan
+v3_syn_0759,42,fix_unit,missing_unit,%,1,What is the ratio of Don't know to Major changes in the Value column?,ChartQA/ChartQA Dataset/train/png/14734.png,AI_cross_review_plan
+v3_syn_0846,46,fix_unit,missing_unit,million,million,How much more is 20-39 years than 0-19 years in 2021?,ChartQA/ChartQA Dataset/train/png/multi_col_467.png,AI_cross_review_plan
+v3_syn_0848,47,replace,wrong_series,,,What do Boomer and Gen X add up to in All?,ChartQA/ChartQA Dataset/train/png/9425.png,AI_cross_review_plan
+v3_syn_1043,56,replace,wrong_series,,,How many times is Excellent compared with Good in Independ sent?,ChartQA/ChartQA Dataset/train/png/10748.png,AI_cross_review_plan
+v3_syn_1147,60,fix_unit,missing_unit,million,1,How many times is Female compared with Male in 2020*?,ChartQA/ChartQA Dataset/train/png/multi_col_83.png,AI_cross_review_plan
+v3_syn_1324,65,replace,semantic_filter,,,What do 1970 and 1980 add up to in the Change compared to previous year shown column?,ChartQA/ChartQA Dataset/train/png/two_col_101838.png,AI_cross_review_plan
+v3_syn_1350,67,replace,unclear_unit,,,"What is the difference between March 19, 2020 and March 12, 2020 in the Share of population column?",ChartQA/ChartQA Dataset/train/png/two_col_83366.png,AI_cross_review_plan
+v3_syn_1392,68,replace,semantic_filter,,,What do How consumers can pay and How providers can receive payments add up to in Cash?,ChartQA/ChartQA Dataset/train/png/multi_col_40016.png,AI_cross_review_plan
+v3_syn_1578,76,fix_unit,missing_unit,USD,USD,How much more is Super Bowl Rate than Regular Rate in Americas Best Value Inn?,ChartQA/ChartQA Dataset/train/png/multi_col_60397.png,AI_cross_review_plan
+v3_syn_1616,79,fix_unit,missing_unit,%,%,What do No and Yes add up to in Supermarket and retail sales workers?,ChartQA/ChartQA Dataset/train/png/2881.png,AI_cross_review_plan
+v3_syn_1617,80,fix_unit,missing_unit,%,%,What is the mean of Not too and Somewhat in within a day or two of Election Day?,ChartQA/ChartQA Dataset/train/png/382.png,AI_cross_review_plan
+v3_syn_1679,83,fix_unit,missing_unit,%,1,How many times is No compared with a little in use online**?,ChartQA/ChartQA Dataset/train/png/2513.png,AI_cross_review_plan
+v3_syn_1752,84,fix_unit,missing_unit,%,%,What is the sum of Good/ excellent and Only fair/ poor in Liberal?,ChartQA/ChartQA Dataset/train/png/1361.png,AI_cross_review_plan
+v3_syn_1766,86,replace,estimate_only,,,"What is the difference between 1950 and 1980 in the Deaths per 1,000 live births column?",ChartQA/ChartQA Dataset/train/png/two_col_41759.png,AI_cross_review_plan
+v3_syn_1771,87,fix_unit,missing_unit,million,1,How many times is Asia-Pacific compared with Emerging Markets in 1st half 2020?,ChartQA/ChartQA Dataset/train/png/multi_col_228.png,AI_cross_review_plan
+v3_syn_1842,92,fix_unit,missing_unit,%,pp,What is the difference between 2010 and 2011 in the Demand in percentage of total capacity column?,ChartQA/ChartQA Dataset/train/png/two_col_100500.png,AI_cross_review_plan
+v3_syn_1872,94,fix_unit,missing_unit,million,million,What is the sum of FootJoy golf wear and Titleist golf balls in 2020?,ChartQA/ChartQA Dataset/train/png/multi_col_40028.png,AI_cross_review_plan

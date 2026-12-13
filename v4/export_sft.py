@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import ast
 import json
 import random
@@ -87,14 +88,23 @@ def verify_expression(r):
 
 
 def main():
-    rows = [json.loads(line) for line in open(SRC) if line.strip()]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=str(SRC))
+    ap.add_argument("--out-dir", default=str(OUT))
+    ap.add_argument("--suffix", default="")
+    ap.add_argument("--order-name", default="order.jsonl")
+    ap.add_argument("--report-name", default="export_report.json")
+    args = ap.parse_args()
+    src = Path(args.src)
+    out = Path(args.out_dir)
+    rows = [json.loads(line) for line in open(src) if line.strip()]
     rows.sort(key=lambda r: r["id"])
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
 
     arms = {}
     for arm in ["E5", "E6", "E7"]:
         records = [make_record(arm, r) for r in rows]
-        path = OUT / f"{arm}.jsonl"
+        path = out / f"{arm}{args.suffix}.jsonl"
         with open(path, "w") as f:
             for x in records:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
@@ -105,20 +115,26 @@ def main():
     for r in rows:
         by_parent.setdefault(r["parent_chart_id"], []).append(r)
     smoke = []
+    used_smoke_parents = set()
     for op, need in SMOKE_QUOTAS.items():
         pool = [r for r in rows if r["operation"] == op]
         parents = {}
         for r in pool:
-            parents.setdefault(r["parent_chart_id"], r)
+            if r["parent_chart_id"] not in used_smoke_parents:
+                parents.setdefault(r["parent_chart_id"], r)
         items = list(parents.values())
         rng.shuffle(items)
-        smoke.extend(items[:need])
+        if len(items) < need:
+            raise SystemExit(f"smoke {op} insufficient unique parents: {len(items)} < {need}")
+        picked = items[:need]
+        smoke.extend(picked)
+        used_smoke_parents.update(r["parent_chart_id"] for r in picked)
     smoke_ids = {r["id"] for r in smoke}
     if len(smoke) != 100:
         raise SystemExit(f"smoke size {len(smoke)}")
     smoke_rows = [r for r in rows if r["id"] in smoke_ids]
     for arm in ["E5", "E6", "E7"]:
-        path = OUT / f"{arm}_smoke.jsonl"
+        path = out / f"{arm}{args.suffix}_smoke.jsonl"
         with open(path, "w") as f:
             for r in smoke_rows:
                 f.write(json.dumps(make_record(arm, r), ensure_ascii=False) + "\n")
@@ -140,7 +156,7 @@ def main():
                 "template_family_id": r["template_family_id"],
             }
         )
-    with open(OUT / "order.jsonl", "w") as f:
+    with open(out / args.order_name, "w") as f:
         for x in order_rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
 
@@ -200,7 +216,7 @@ def main():
     )
 
     report = {
-        "source": str(SRC),
+        "source": str(src),
         "seed": SEED,
         "rows": len(rows),
         "by_operation": dict(Counter(r["operation"] for r in rows)),
@@ -208,11 +224,11 @@ def main():
         "fields": sorted(rows[0].keys()),
         "checks": checks,
         "files": {
-            arm: {"path": str(OUT / f"{arm}.jsonl"), "n": len(arms[arm])}
+            arm: {"path": str(out / f"{arm}{args.suffix}.jsonl"), "n": len(arms[arm])}
             for arm in ["E5", "E6", "E7"]
         },
         "smoke_files": {
-            arm: {"path": str(OUT / f"{arm}_smoke.jsonl"), "n": len(smoke_rows)}
+            arm: {"path": str(out / f"{arm}{args.suffix}_smoke.jsonl"), "n": len(smoke_rows)}
             for arm in ["E5", "E6", "E7"]
         },
         "order_fix": {
@@ -221,7 +237,7 @@ def main():
             "note": "evidence IDs are reassigned by table row/column order; fallback samples are listed in order_fix_report.json",
         },
     }
-    (OUT / "export_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (out / args.report_name).write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps(report, ensure_ascii=False))
 
 

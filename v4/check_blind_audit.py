@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -21,7 +22,13 @@ def parse_bool(x):
 
 
 def main():
-    rows = list(csv.DictReader(open(CSV_PATH)))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default=str(CSV_PATH))
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args()
+    csv_path = Path(args.csv)
+    out_path = Path(args.out)
+    rows = list(csv.DictReader(open(csv_path)))
     reviewed = []
     incomplete = []
     missing_my_answer = []
@@ -43,7 +50,7 @@ def main():
     for r in reviewed:
         by_type.setdefault(r["chart_type"], []).append(r["pass"])
     out = {
-        "csv": str(CSV_PATH),
+        "csv": str(csv_path),
         "n_rows": len(rows),
         "n_reviewed": n,
         "n_incomplete": len(incomplete),
@@ -58,7 +65,7 @@ def main():
         "requirements": "100 rows complete; every row has my_answer and five booleans; >=95% all-five pass; no systematic error left",
         "notes": "This script only checks the filled review; it does not judge chart correctness.",
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2))
+    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2))
     print(json.dumps(out, ensure_ascii=False))
 
 

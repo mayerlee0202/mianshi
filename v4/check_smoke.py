@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,6 +9,12 @@ from swift.template import get_template
 
 ROOT = Path('/mnt/hdd/lhy/mianshi')
 ARMS = ['E5', 'E6', 'E7']
+ap = argparse.ArgumentParser()
+ap.add_argument('--data-dir', default=str(ROOT / 'v4/data'))
+ap.add_argument('--out', default=str(ROOT / 'v4/runs/smoke_check.json'))
+args = ap.parse_args()
+DATA_DIR = Path(args.data_dir)
+OUT = Path(args.out)
 
 model, processor = get_model_processor(str(ROOT / 'qwen/Qwen3-VL-2B-Instruct'), load_model=False)
 template = get_template(processor, max_length=4096)
@@ -16,7 +23,7 @@ tok = processor.tokenizer
 
 report = {}
 for arm in ARMS:
-    rows = [json.loads(x) for x in open(ROOT / f'v4/data/{arm}_smoke.jsonl') if x.strip()]
+    rows = [json.loads(x) for x in open(DATA_DIR / f'{arm}_smoke.jsonl') if x.strip()]
     stats = []
     for r in rows:
         enc = template.encode(r)
@@ -44,5 +51,5 @@ for arm in ARMS:
         'over_4096': sum(x['len'] > 4096 for x in stats),
         'sample_supervised_head': stats[0]['supervised_head'],
     }
-(ROOT / 'v4/runs/smoke_check.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2))
 print(json.dumps(report, ensure_ascii=False))

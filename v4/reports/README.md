@@ -11,6 +11,25 @@
 - 100 条人工盲审材料已生成，但尚未审核；当前 gate 为 `FAIL`。
 - v3 历史结果未修改；未使用 Clean / Official / ChartQAPro holdout 选模。
 
+## 清洗版 2,000 条数据
+
+- 按 `v4/audit/replacement_manifest.csv` 处理 21 条：10 条 replace、11 条 fix_unit。
+- 10 条替换全部来自未使用的 S 池父图，保持同图型/同运算；11 条单位修复按 manifest 的 evidence_unit/answer_unit 执行。
+- 2,000 条总数、运算分布 600/500/500/400、图型分布 1,798/164/38 均保持不变。
+- 清洗后 1,010 个父图全部在 S 池；H/N 交集为 0。
+- 全量扫描：无 ratio 答案带单位、无百分比差值未用 pp、无答案单位冲突；546 条空证据单位被列出，未自动把无单位计数题改成有单位。
+- 清洗前后统计、修改记录、审计清单和全部文件哈希：
+  - `v4/data/clean/cleaning_report.json`
+  - `v4/data/clean/cleaning_stats.json`
+  - `v4/data/clean/cleaning_changes.jsonl`
+  - `v4/data/clean/cleaning_audit.csv`
+  - `v4/data/clean/artifact_hashes.json`
+  - 轻量副本：`v4/reports/cleaning/`
+- 清洗版训练数据：`v4/data/clean/E5.jsonl`、`E6.jsonl`、`E7.jsonl` 及对应 smoke。
+- 清洗版盲审：`v4/audit_clean/`，100 条、100 个唯一父图，含离线 HTML；尚未人工审核。
+- 原始 `v4/data/synthesis_2000_ordered.jsonl`、`v4/data/E5/E6/E7.jsonl` 未覆盖。
+- 正式训练仍暂停；`train_one.sh` 默认读取清洗版并检查 `v4/audit_clean/blind_gate.json`。
+
 ## 评分口径
 
 - **Official Relaxed**：保持历史 5% 数值容差和官方可比性，答案提取不依赖 `<answer>` 标签。

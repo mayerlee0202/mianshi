@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import csv
 import html
 import json
@@ -16,10 +17,18 @@ QUOTAS = {"difference": 30, "ratio": 20, "sum": 25, "average": 25}
 
 
 def main():
-    rows = [json.loads(line) for line in open(SRC) if line.strip()]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=str(SRC))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--g0", default=str(G0))
+    args = ap.parse_args()
+    src = Path(args.src)
+    out = Path(args.out)
+    g0 = Path(args.g0)
+    rows = [json.loads(line) for line in open(src) if line.strip()]
     seen = set()
-    if G0.exists():
-        seen = {x["id"] for x in json.loads(G0.read_text()).get("items", [])}
+    if g0.exists():
+        seen = {x["id"] for x in json.loads(g0.read_text()).get("items", [])}
     rng = random.Random(SEED)
     selected = []
     used_parents = set()
@@ -40,12 +49,12 @@ def main():
         raise SystemExit(f"selected {len(selected)}")
     selected.sort(key=lambda r: r["id"])
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    blind_path = OUT / "blind_items.jsonl"
-    ref_path = OUT / "reference_answers.jsonl"
-    csv_path = OUT / "blind_review.csv"
-    html_path = OUT / "blind_review.html"
-    report_path = OUT / "sampling_report.json"
+    out.mkdir(parents=True, exist_ok=True)
+    blind_path = out / "blind_items.jsonl"
+    ref_path = out / "reference_answers.jsonl"
+    csv_path = out / "blind_review.csv"
+    html_path = out / "blind_review.html"
+    report_path = out / "sampling_report.json"
     for p in [blind_path, ref_path, csv_path, html_path, report_path]:
         if p.exists():
             os.chmod(p, 0o644)
@@ -115,6 +124,7 @@ def main():
         "by_chart_type": dict(Counter(r["chart_type"] for r in selected)),
         "unique_parents": len({r["parent_chart_id"] for r in selected}),
         "excluded_g0_manual": len(seen),
+        "source": str(src),
         "files": {
             "blind": str(blind_path),
             "reference": str(ref_path),
