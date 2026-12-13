@@ -9,6 +9,7 @@ export TOKENIZERS_PARALLELISM=false
 ROOT=/mnt/hdd/lhy/mianshi
 MODEL=$ROOT/qwen/Qwen3-VL-2B-Instruct
 SWIFT=/mnt/hdd/lhy/env/chart_focus/bin/swift
+PYTHON_BIN=${PYTHON_BIN:-/mnt/hdd/lhy/env/chart_focus/bin/python}
 ARM=${1:?usage: train_one.sh E5|E6|E7 [seed] [smoke|full]}
 SEED=${2:-42}
 PHASE=${3:-full}
@@ -23,6 +24,15 @@ esac
 if [[ ! -f "$DATA" ]]; then
   echo "missing data: $DATA" >&2
   exit 1
+fi
+
+if [[ "$PHASE" == "full" && "${SKIP_AUDIT_GATE:-0}" != "1" ]]; then
+  "$PYTHON_BIN" "$ROOT/v4/check_blind_audit.py" >/dev/null
+  if ! "$PYTHON_BIN" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["gate"] == "PASS" else 1)' "$ROOT/v4/audit/blind_gate.json"; then
+    echo "blind audit gate is not PASS; fill v4/audit/blind_review.csv and rerun v4/check_blind_audit.py" >&2
+    exit 1
+  fi
+  echo "audit gate: PASS"
 fi
 
 OUTPUT_DIR=$ROOT/v4/runs/${PHASE}_${ARM}_s${SEED}

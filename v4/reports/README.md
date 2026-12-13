@@ -4,10 +4,59 @@
 
 ## 状态
 
+- 评分系统已修正：官方 relaxed、Answer Accuracy、Unit-aware Accuracy、Strict Joint Accuracy 分开统计。
+- 单位差异已单独输出到 `d2_rescore/unit_review.csv`，未直接判对或判错。
 - E5/E6/E7 三组 SFT 数据、提示词、smoke 训练和 adapter 加载已完成。
 - **正式 2,000 条训练尚未启动。**
 - 100 条人工盲审材料已生成，但尚未审核；当前 gate 为 `FAIL`。
 - v3 历史结果未修改；未使用 Clean / Official / ChartQAPro holdout 选模。
+
+## 评分口径
+
+- **Official Relaxed**：保持历史 5% 数值容差和官方可比性，答案提取不依赖 `<answer>` 标签。
+- **Answer Accuracy**：提取最终答案后比较数值；允许 `%`、`M/G` 等显示后缀，不因单位写法直接判错。
+- **Unit-aware Accuracy**：在 Answer 基础上检查单位/尺度；`17.05` vs `17.05%`、`6.3` vs `6.3G` 计为正确但标记 `unit_review`；`6.3M` vs `6.3G` 判错。
+- **Strict Joint Accuracy**：Unit-aware 正确，且 `<answer>`/`<evidence>`/`<expression>` 结构完整、未截断；格式不合规不进入严格正确。
+- P0 的格式合规率很低，因此 P0 的 Strict Joint 不能与 P1/P2 直接横比；横向比较应看 Answer/Unit-aware。
+
+## D2 重新评分
+
+| Run | Official | Answer | Unit-aware | Strict Joint | Format |
+|---|---:|---:|---:|---:|---:|
+| D2_evidence_E0 | 75.7% | 75.7% | 75.7% | 73.0% | 94.6% |
+| D2_expression_E0 | 78.4% | 78.4% | 78.4% | 78.4% | 94.6% |
+| D2_evidence_E4 | 70.3% | 70.3% | 70.3% | 10.8% | 10.8% |
+| D2_expression_E4 | 67.6% | 67.6% | 67.6% | 27.0% | 45.9% |
+
+结论：E0 原先“严格 78.4% → 32.4%”的下降主要是单位后缀被误判，不是推理能力下降；修正后 E0 Expression 仍为 78.4%。E4 的低 Strict Joint 主要来自不输出 `<answer>` 标签，Answer Accuracy 仍为 70.3%/67.6%。
+
+- 单位复核队列：34 条，其中 23 条 `%`、2 条 `G`、2 条 `M`、7 条单位冲突。
+- 详细结果：`d2_rescore/summary.{json,csv}`、`d2_rescore/unit_review.csv`、`d2_rescore/changed_samples.jsonl`。
+
+## Prompt Baseline
+
+| Split | Model | Prompt | Official | Answer | Unit-aware | Strict Joint | Format |
+|---|---|---|---:|---:|---:|---:|---:|
+| dev_300 | E0 | native | 76.3% | 78.0% | 78.0% | — | — |
+| dev_300 | E0 | P0 | 71.0% | 76.0% | 76.0% | 14.0% | 22.3% |
+| dev_300 | E0 | P1 | 58.0% | 69.7% | 70.0% | 69.0% | 92.3% |
+| dev_300 | E0 | P2 | 42.0% | 43.3% | 43.3% | 43.3% | 92.0% |
+| dev_300 | E4L600 | native | 79.0% | 80.7% | 80.7% | — | — |
+| dev_300 | E4L600 | P0 | 76.7% | 78.0% | 78.0% | 0.0% | 0.0% |
+| dev_300 | E4L600 | P1 | 53.7% | 63.7% | 63.7% | 63.7% | 94.0% |
+| dev_300 | E4L600 | P2 | 33.3% | 34.0% | 34.0% | 33.7% | 91.0% |
+| val_selection | E0 | native | 74.3% | 76.0% | 76.0% | — | — |
+| val_selection | E0 | P0 | 70.7% | 76.7% | 76.7% | 15.0% | 22.0% |
+| val_selection | E0 | P1 | 50.0% | 66.3% | 66.3% | 65.7% | 93.0% |
+| val_selection | E0 | P2 | 36.7% | 38.3% | 38.3% | 37.0% | 87.7% |
+| val_selection | E4L600 | native | 76.7% | 78.3% | 78.3% | — | — |
+| val_selection | E4L600 | P0 | 76.3% | 78.0% | 78.0% | 0.0% | 0.0% |
+| val_selection | E4L600 | P1 | 48.3% | 59.0% | 59.0% | 58.0% | 94.7% |
+| val_selection | E4L600 | P2 | 28.3% | 28.7% | 28.7% | 28.7% | 91.0% |
+
+结论：统一答案提取后，P0 与历史 native 基线接近但仍有约 2pp 格式/提示成本（E0 P0 76.0% vs native 78.0%；E4L600 P0 78.0% vs native 80.7%）；P1/P2 的 Answer Accuracy 仍低于 P0，P2 最差。不能再用旧的 P0 Raw vs P1/P2 Strict 差值下结论。
+
+详细结果：`prompt_baseline/dev_300_v2.{json,csv}`、`prompt_baseline/val_selection_v2.{json,csv}`。
 
 ## 证据顺序修复
 
@@ -15,34 +64,6 @@
 - difference 600 条统一为 `abs(a-b)`；ratio 267 条按新顺序调整。
 - E5/E6/E7 各 2,000 条；smoke 各 100 条；表达式执行校验 2,000/2,000 通过。
 - 详细报告：`data_quality/order_fix_report.json`、`data_quality/export_report.json`。
-
-## D2 严格解析重评分
-
-旧 relaxed 评分会把 evidence/expression 中的数字误当答案，旧分数不可用于 v4 对照。
-
-| Run | 旧正确 | 严格正确 | 旧准确率 | 严格准确率 |
-|---|---:|---:|---:|---:|
-| D2_evidence_E0 | 28/37 | 17/37 | 75.7% | 45.9% |
-| D2_evidence_E4 | 26/37 | 4/37 | 70.3% | 10.8% |
-| D2_expression_E0 | 29/37 | 12/37 | 78.4% | 32.4% |
-| D2_expression_E4 | 25/37 | 10/37 | 67.6% | 27.0% |
-
-详细结果：`d2_rescore/`。
-
-## P0/P1/P2 提示基线
-
-P0 使用 raw accuracy；E0/E4L600 经常不输出 `<answer>` 标签，P0 的 strict 分数会被格式失败压到接近 0。P1/P2 使用严格标签解析。
-
-| Split | Model | P0 raw | P1 strict | P2 strict |
-|---|---|---:|---:|---:|
-| dev_300 | E0 | 62.0% | 58.0% | 43.3% |
-| dev_300 | E4L600 | 77.0% | 59.3% | 33.3% |
-| val_selection | E0 | 61.3% | 59.0% | 37.0% |
-| val_selection | E4L600 | 77.0% | 57.0% | 28.7% |
-
-结论：P1 优于 P2；P2 的算式要求带来更高 Token/延迟，且准确率下降。
-
-详细结果：`prompt_baseline/`。
 
 ## H-full / H-clean
 
@@ -54,8 +75,6 @@ P0 使用 raw accuracy；E0/E4L600 经常不输出 `<answer>` 标签，P0 的 st
 - 详细报告：`h_eval/h_eval_report.json`、`h_eval/h_replacement_report.json`。
 
 ## Smoke 训练
-
-顺序修复后的最终 smoke：100 条、1 epoch、7 步。
 
 | Arm | Train loss | Token acc | 显存 | 可训练参数 |
 |---|---:|---:|---:|---:|
@@ -74,6 +93,7 @@ P0 使用 raw accuracy；E0/E4L600 经常不输出 `<answer>` 标签，P0 的 st
 - 100 条盲审材料：bar 87 / line 11 / pie 2；100 个唯一父图。
 - 当前 `v4/audit/blind_review.csv` 尚未人工填写，gate 为 `FAIL`。
 - 放行要求：100 条完整、每条有独立 `my_answer`、五项全对率 ≥95%。
+- `v4/train_one.sh` 的 full 模式已加入 gate 检查；gate 不是 PASS 时拒绝启动正式训练。
 
 ## 正式训练命令（待盲审通过后）
 

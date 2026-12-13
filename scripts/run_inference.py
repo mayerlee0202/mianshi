@@ -11,6 +11,9 @@ from datetime import datetime
 from pathlib import Path
 
 import torch
+from scoring import answer_correct as answer_value_correct
+from scoring import strict_joint as strict_joint_correct
+from scoring import unit_aware_correct
 from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
 
 DATA_ROOT = Path("/mnt/hdd/lhy/mianshi/data")
@@ -248,6 +251,10 @@ def summarize(records):
             "exact_match": sum(r["exact_match"] for r in rs) / n,
             "strict_relaxed_accuracy": sum(r.get("strict_relaxed_correct", False) for r in rs) / n,
             "strict_exact_match": sum(r.get("strict_exact_match", False) for r in rs) / n,
+            "answer_accuracy": sum(r.get("answer_correct", False) for r in rs) / n,
+            "unit_aware_accuracy": sum(r.get("unit_aware_correct", False) for r in rs) / n,
+            "strict_joint_accuracy": sum(r.get("strict_joint_correct", False) for r in rs) / n,
+            "unit_review_rate": sum(r.get("unit_review", False) for r in rs) / n,
             "format_compliance_rate": (sum(1 for x in format_vals if x) / len(format_vals)) if format_vals else None,
             "evidence_present_rate": (sum(1 for r in rs if r.get("evidence_present")) / n) if n else None,
             "expression_present_rate": (sum(1 for r in rs if r.get("expression_present")) / n) if n else None,
@@ -448,6 +455,10 @@ def main():
             strict_parsed = strict["strict_parsed_answer"]
             strict_exact = norm_text(strict_parsed) == norm_text(r["answer"]) if strict_parsed else False
             strict_relaxed = relaxed_correct(r["answer"], strict_parsed) if strict_parsed else False
+            answer_text = strict_parsed if strict_parsed else parse_final_numeric(raw)
+            answer_ok = answer_value_correct(r["answer"], answer_text)
+            unit_ok, unit_note, unit_review = unit_aware_correct(r["answer"], answer_text, question)
+            joint_ok = strict_joint_correct(unit_ok, strict["format_compliant"], strict["truncated"])
             base.update(
                 {
                     "raw_output": raw,
@@ -457,6 +468,12 @@ def main():
                     "strict_parsed_answer": strict_parsed,
                     "strict_exact_match": bool(strict_exact),
                     "strict_relaxed_correct": bool(strict_relaxed),
+                    "answer_text": answer_text,
+                    "answer_correct": bool(answer_ok),
+                    "unit_aware_correct": bool(unit_ok),
+                    "unit_note": unit_note,
+                    "unit_review": bool(unit_review),
+                    "strict_joint_correct": bool(joint_ok),
                     "answer_tag_present": strict["answer_tag_present"],
                     "answer_tag_complete": strict["answer_tag_complete"],
                     "evidence_present": strict["evidence_present"],
@@ -486,6 +503,12 @@ def main():
                     "strict_parsed_answer": "",
                     "strict_exact_match": False,
                     "strict_relaxed_correct": False,
+                    "answer_text": "",
+                    "answer_correct": False,
+                    "unit_aware_correct": False,
+                    "unit_note": "error",
+                    "unit_review": False,
+                    "strict_joint_correct": False,
                     "answer_tag_present": False,
                     "answer_tag_complete": False,
                     "evidence_present": False,
