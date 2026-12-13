@@ -1,0 +1,20 @@
+{
+  "version": "v3-pipe-evidence",
+  "prompts": {
+    "P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P0.txt",
+      "sha256": "136db54b9ab50b9019371dcab14f4288ed07597421993a192e1c2327a76fb847",
+      "template": "{question}\nReturn only <answer>the final answer</answer>."
+    },
+    "P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P1.txt",
+      "sha256": "e2b6f28e041082ee0720190be2f3d923eb78483da5e117b284378fc2dc9239ea",
+      "template": "{question}\nFirst identify only the chart values needed to answer the question. Then give the final answer.\nUse exactly this format:\n<evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><answer>final answer</answer>\nReplace every placeholder with actual chart labels and numbers. Do not write the words \"category\", \"series\", \"value\", or \"unit\" literally. Use as many entries as needed; if no values are needed, use <evidence></evidence>."
+    },
+    "P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P2.txt",
+      "sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23",
+      "template": "{question}\nFirst identify only the chart values needed. Then write a short calculation using the evidence variable names, then the final answer.\nUse exactly this format:\n<evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nReplace every placeholder with actual chart labels and numbers. Do not write the words \"category\", \"series\", \"value\", or \"unit\" literally. Use as many entries as needed; if no calculation is needed, leave the expression empty."
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": "chartfocus-eval-v1",
+  "prompt_version": "v3-pipe-evidence",
+  "prompts": {
+    "P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P0.txt",
+      "sha256": "136db54b9ab50b9019371dcab14f4288ed07597421993a192e1c2327a76fb847"
+    },
+    "P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P1.txt",
+      "sha256": "e2b6f28e041082ee0720190be2f3d923eb78483da5e117b284378fc2dc9239ea"
+    },
+    "P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P2.txt",
+      "sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23"
+    }
+  },
+  "data": {
+    "clean_final": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/synthesis_2000_clean_final.jsonl",
+      "sha256": "94b8cb536f4cc06adf31b53223a0bb76fed6ff364e16e08a00c51da7e9e7ce84"
+    },
+    "E5": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/E5.jsonl",
+      "sha256": "5d946aa2af07799b8135ed1318834571b03920fbd406c554ccb82ee882dc41ca"
+    },
+    "E6": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/E6.jsonl",
+      "sha256": "cefa83b8296716bdc796fd27cb4445ba1effb795d235cb4ac7c593807f0afe72"
+    },
+    "E7": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/E7.jsonl",
+      "sha256": "73b75278ba52ce23c43a5d5da5dc61b3ed7bfb28fafeb2a0d8643260f649ea4e"
+    },
+    "E5_smoke": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/E5_smoke.jsonl",
+      "sha256": "447d73ef8206671c69b4f220d78e1a8f94de0b3f2d31a0eb3cfcef6aca7a9575"
+    },
+    "E6_smoke": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/E6_smoke.jsonl",
+      "sha256": "887ef4a5e289e8adfceba210ef48518b76ebcdeba30a2ff0e82db72bdfcc91a7"
+    },
+    "E7_smoke": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/data/clean_final/E7_smoke.jsonl",
+      "sha256": "660b19ace05d7c87275363e325dc850b95a2119672a58ff865c35356dacc7f61"
+    }
+  },
+  "inference": {
+    "model": "Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "attn_implementation": "sdpa",
+    "max_pixels": 16777216,
+    "min_pixels": 65536
+  },
+  "evidence_format": "a=category|series|value|unit; b=category|series|value|unit",
+  "metrics": [
+    "Answer Accuracy",
+    "Evidence F1",
+    "Operation Accuracy",
+    "Expression Exact Match",
+    "Execution Accuracy",
+    "Execution Consistency",
+    "Format Validity"
+  ],
+  "checkpoint_selection": {
+    "split": "val_selection",
+    "primary": "Overall Answer Accuracy",
+    "tie_breakers": [
+      "Human Accuracy",
+      "earlier checkpoint"
+    ],
+    "final_checkpoint_retained_for": "learning curve"
+  },
+  "forbidden_for_selection": [
+    "H-full",
+    "Clean Test",
+    "Official Test",
+    "ChartQAPro Holdout"
+  ],
+  "quality_control": {
+    "blind_audit_v2": "0/100 preserved; not a 95% human-audit pass",
+    "ai_assisted_review": "not marked as human blind audit",
+    "formal_training": "not started",
+    "full_training_gate": "audit_v2 gate remains FAIL"
+  },
+  "throughput": {
+    "chosen": "m2ga8",
+    "micro_batch": 2,
+    "grad_accum": 8,
+    "effective_batch": 16
+  }
+}

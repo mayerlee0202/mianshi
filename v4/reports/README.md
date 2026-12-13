@@ -57,7 +57,7 @@
 - V4 评测泄漏检查：H-full/H-clean、dev_300、val_selection、test_clean、test_official、ChartQAPro holdout 的图像/父图交集均为 0。
 - 自动检查：证据结构、算式执行、答案值、单位、重复项均通过；仍有 55 条重复问题文本（42 个重复问题串）保留并记录。
 - 重新导出 E5/E6/E7/smoke；反解析验证 5,844 条记录、7,792 个 evidence、1,948 个表达式全部通过。
-- 三组 smoke 训练完成：E5/E6/E7 loss 2.4654/1.8077/1.8580，显存 6.52/6.66/6.68GB；标签和输出格式检查通过。
+- 三组 smoke 训练完成（m2ga8）：E5/E6/E7 loss 2.4676/1.8098/1.8601，显存 8.42/8.64/8.68GB；标签和输出格式检查通过。
 - **原始盲审 v2 保留，仍为 0/100，不标记为通过 95% 人工盲审；正式训练未启动。**
 - 文件：
   - `v4/data/clean_final/`
@@ -65,6 +65,19 @@
   - `v4/data/clean_final/QC_PROTOCOL.md`
   - `v4/data/clean_final/artifact_hashes_final.json`
 - clean_final 哈希：`94b8cb536f4cc06adf31b53223a0bb76fed6ff364e16e08a00c51da7e9e7ce84`。
+
+## 统一格式、评测器与吞吐
+
+- 新提示词版本：`v4/prompts/v3/`，evidence 固定为 `a=category|series|value|unit; b=...`；`v4/prompts/v2/` 保留历史版本。
+- 新评测器：`scripts/chart_eval.py`，包含 evidence 解析/单位规范化、a/b 交换对齐、sum/average 交换律、difference/abs、ratio 方向、受限 AST 执行和七项指标。
+- 单元测试：`scripts/test_chart_eval.py`，10/10 通过；包含“错误证据但正确答案”的正反例。
+- 吞吐测试：E7、30 个优化步、有效 batch 16：
+  - m1ga16：2.399 samples/s，2242.7 tokens/s，38.3GB 峰值
+  - m2ga8：5.007 samples/s，4681.8 tokens/s，42.4GB 峰值
+  - m4ga4：4.072 samples/s，3806.9 tokens/s，46.5GB 峰值
+- 推荐并已写入 `train_one.sh`：**micro batch 2 / gradient accumulation 8**。
+- 选模与评测协议：`v4/eval_protocol.json`、`v4/reports/eval_protocol.md`；val_selection 选模，H/Clean/Official/ChartQAPro 不参与选模。
+- 原始盲审 v2 保持 0/100，未标记为 95% 人工盲审通过；正式训练未启动。
 
 ## 评分口径
 

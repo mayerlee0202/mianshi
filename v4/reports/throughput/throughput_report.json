@@ -1,0 +1,53 @@
+{
+  "configs": {
+    "m1ga16": {
+      "micro_batch": 1,
+      "grad_accum": 16,
+      "effective_batch": 16,
+      "steps": 30,
+      "runtime_s": 200.1187,
+      "samples_per_second": 2.399,
+      "steps_per_second": 0.15,
+      "tokens_per_second": 2242.669,
+      "train_loss": 0.51019101,
+      "loss_after_step5": 0.2606481460000001,
+      "grad_norm_after_step5": 1.1388889384,
+      "trainer_memory_gib": 8.45,
+      "nvidia_smi_peak_mib": 38273
+    },
+    "m2ga8": {
+      "micro_batch": 2,
+      "grad_accum": 8,
+      "effective_batch": 16,
+      "steps": 30,
+      "runtime_s": 95.8604,
+      "samples_per_second": 5.007,
+      "steps_per_second": 0.313,
+      "tokens_per_second": 4681.806,
+      "train_loss": 0.51087233,
+      "loss_after_step5": 0.2615942944,
+      "grad_norm_after_step5": 1.1414388384,
+      "trainer_memory_gib": 12.44,
+      "nvidia_smi_peak_mib": 42365
+    },
+    "m4ga4": {
+      "micro_batch": 4,
+      "grad_accum": 4,
+      "effective_batch": 16,
+      "steps": 30,
+      "runtime_s": 117.892,
+      "samples_per_second": 4.072,
+      "steps_per_second": 0.254,
+      "tokens_per_second": 3806.875,
+      "train_loss": 0.51091629,
+      "loss_after_step5": 0.2617794252000001,
+      "grad_norm_after_step5": 1.1445180796,
+      "trainer_memory_gib": 20.44,
+      "nvidia_smi_peak_mib": 46511
+    }
+  },
+  "chosen": "m2ga8",
+  "choice_reason": "highest samples/s and tokens/s; 42.4GB peak on 49GB GPU",
+  "warmup": "warmup_ratio=0; first 5 steps discarded from loss/grad_norm statistics",
+  "note": "nvidia_smi_peak_mib includes other processes on the GPU"
+}

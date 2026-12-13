@@ -1,0 +1,4 @@
+config,micro_batch,grad_accum,effective_batch,steps,runtime_s,samples_per_second,steps_per_second,tokens_per_second,train_loss,loss_after_step5,grad_norm_after_step5,trainer_memory_gib,nvidia_smi_peak_mib
+m1ga16,1,16,16,30,200.1187,2.399,0.15,2242.669,0.51019101,0.2606481460000001,1.1388889384,8.45,38273
+m2ga8,2,8,16,30,95.8604,5.007,0.313,4681.806,0.51087233,0.2615942944,1.1414388384,12.44,42365
+m4ga4,4,4,16,30,117.892,4.072,0.254,3806.875,0.51091629,0.2617794252000001,1.1445180796,20.44,46511

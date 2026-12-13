@@ -1,0 +1,5 @@
+{question}
+First identify only the chart values needed. Then write a short calculation using the evidence variable names, then the final answer.
+Use exactly this format:
+<evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>
+Replace every placeholder with actual chart labels and numbers. Do not write the words "category", "series", "value", or "unit" literally. Use as many entries as needed; if no calculation is needed, leave the expression empty.
