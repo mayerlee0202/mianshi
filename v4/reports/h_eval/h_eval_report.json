@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-14T00:22:24",
+  "script": "v4/build_h_eval.py",
+  "allocation_sha256": "798f36af583ca1abcb51ee2322b8e62deebe5f0915bb7a75848805fd0cd0a675",
+  "h_clean_allocation_sha256": "a7057ba3b1538e3f6e3a969ef706caf0dce92310366fc313f8b13374a425bf1a",
+  "templates_sha256": "b1a9031204b227de2aa16353dbb92fb594e8c5e3a207758b4eb7fdd8aa52f075",
+  "seed": 42,
+  "h_parents": 150,
+  "h_clean_parents": 143,
+  "accepted_pairs": 150,
+  "failed_pairs": 0,
+  "failure_reasons": {
+    "accepted": 150
+  },
+  "failures": [],
+  "full": {
+    "n": 300,
+    "parents": 150,
+    "by_chart_type": {
+      "bar": 260,
+      "pie": 20,
+      "line": 20
+    },
+    "by_operation": {
+      "sum": 76,
+      "average": 74,
+      "ratio": 74,
+      "difference": 76
+    },
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/h_full_300.jsonl",
+    "sha256": "879670f3e6dc14a14beb14b06d395a7c2e4564f241bd2395270cd02503ed5e8d"
+  },
+  "clean": {
+    "n": 286,
+    "parents": 143,
+    "by_chart_type": {
+      "bar": 260,
+      "line": 20,
+      "pie": 6
+    },
+    "by_operation": {
+      "sum": 70,
+      "average": 72,
+      "ratio": 70,
+      "difference": 74
+    },
+    "path": "/mnt/hdd/lhy/mianshi/v4/data/h_clean_286.jsonl",
+    "sha256": "1b588a77c4417a84f5496a5d36011e419caf7bac6217f8eeec1c03db71669bd8"
+  },
+  "checks": {
+    "all_pairs_complete": true,
+    "pair_fields_ok": true,
+    "full_n_300": true,
+    "clean_n_286": true,
+    "full_parents_150": true,
+    "clean_parents_143": true,
+    "clean_is_subset": true,
+    "no_duplicate_ids": true
+  },
+  "notes": [
+    "H-clean is the eligible subset of H-full, not an independent test set",
+    "each pair shares image, operands, operation and answer; only template/question differs",
+    "E4L600 must use H-clean only; other models use H-full",
+    "unseen templates are not used in S training"
+  ],
+  "passed": true
+}

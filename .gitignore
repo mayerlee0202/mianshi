@@ -1,6 +1,8 @@
 data/
 output/
 qwen/
+v4/runs/
+v4/predictions/
 *.log
 nohup.out
 **/__pycache__/

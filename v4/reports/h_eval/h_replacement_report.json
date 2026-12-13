@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-14T00:19:51",
+  "script": "v4/build_h_replacements.py",
+  "original_h": 150,
+  "failed": 20,
+  "replacements": 20,
+  "combined_h": 150,
+  "combined_clean": 143,
+  "failed_by_type_clean": {
+    "bar|clean": 14,
+    "line|clean": 5,
+    "pie|overlap_e4": 1
+  },
+  "combined_by_type": {
+    "bar": 130,
+    "pie": 10,
+    "line": 10
+  },
+  "combined_by_operation": {
+    "sum": 38,
+    "average": 37,
+    "ratio": 37,
+    "difference": 38
+  },
+  "clean_by_type": {
+    "bar": 130,
+    "line": 10,
+    "pie": 3
+  },
+  "clean_by_operation": {
+    "sum": 35,
+    "average": 36,
+    "ratio": 35,
+    "difference": 37
+  },
+  "checks": {
+    "combined_150": true,
+    "clean_143": true,
+    "unique_parents": true,
+    "unique_pair_ids": true,
+    "same_type_counts": true,
+    "same_clean_type_counts": true
+  },
+  "files": {
+    "h_allocation": "/mnt/hdd/lhy/mianshi/v4/manifests/h_allocation_v4.jsonl",
+    "h_clean": "/mnt/hdd/lhy/mianshi/v4/manifests/h_clean_v4.jsonl",
+    "h_allocation_sha256": "798f36af583ca1abcb51ee2322b8e62deebe5f0915bb7a75848805fd0cd0a675",
+    "h_clean_sha256": "a7057ba3b1538e3f6e3a969ef706caf0dce92310366fc313f8b13374a425bf1a"
+  },
+  "replacements_detail": [
+    {
+      "replaces": "0133ccd45c59abe847956a468df652a2da4e65ab12a54fc58e06cbf047a5e566",
+      "new_parent": "00034aa661fde0c21d57ce9dcab98bdec2a2cdc19a7d29d2b27f7a46b86f1d28",
+      "chart_type": "bar",
+      "operation": "difference",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "0a4ab70c25d50091b453df77bd72c1fe7e11b0a2ea24ccf555ed109989f0781a",
+      "new_parent": "001938b724fce90ea2a7af3cb1d37ec8aee611bc1f9aa3923cc4bcb35bb67ec7",
+      "chart_type": "bar",
+      "operation": "difference",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "0b45d235f7f91aef43b7f1541bda007d9ab1f3ffdb9b0b0c456fb43d52d04474",
+      "new_parent": "005081dec5528e7dc524e0410264bb5156d67bd2b1e840879f2268a6bda014ed",
+      "chart_type": "line",
+      "operation": "sum",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "11716c9b5004dd5f54e18723458043a8fa49ad72137763566d4d84fdd3e44809",
+      "new_parent": "00284403780f28f3cc401e504617180c12836530c67a8f6816f7d85216a2ec85",
+      "chart_type": "bar",
+      "operation": "average",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "129cbf467b226eb12df611f81b173a4217a0514ac24ca858a0c5ae123cf35ddc",
+      "new_parent": "003195cdccc551ef9503f524b83234352e347c912d818ae03fc217296f837e94",
+      "chart_type": "bar",
+      "operation": "difference",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "14396a54987e5068b6bae6ed066726dcbeb8aed9a1a7b51f12d952e7c110d40b",
+      "new_parent": "003dda916c180e2476adca453e46db8b91049eac8b78a41d5ce025bccc652d3c",
+      "chart_type": "bar",
+      "operation": "sum",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "4042b1d66e994d608b78c8316915fecf30d3e672ed4623f48a57bf4e78693ea8",
+      "new_parent": "00400534ff3dfb70507f71ec5bd3c5b19ec12999352ad97d5b6eefa2e6da7262",
+      "chart_type": "bar",
+      "operation": "difference",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "46efa030fc2a620a25e95fe057f441b34e4f738feaf5cf2274eb31d831044515",
+      "new_parent": "0047de9844e5e607f936ce849e4bca040376d149b399c307401c0b8df276a50f",
+      "chart_type": "bar",
+      "operation": "sum",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "48119a3a1e24accbc2f035696ab1f963e8335fdf61c34c762115299eaf0d4ffc",
+      "new_parent": "004d931cd6ca777631c3f393e490f36eab71af07c310fd5839870096313edb9c",
+      "chart_type": "bar",
+      "operation": "ratio",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "5fe1b0fb3e47261363d57aefb87694eb5d512cbb9ee39b25b2ab7e4e64607a4b",
+      "new_parent": "004700efbe3bf7c53b0884c733b5db9ad85f453c3ebe88f01ec976ffd1d41e08",
+      "chart_type": "pie",
+      "operation": "average",
+      "e4l600_training_image": true
+    },
+    {
+      "replaces": "6028d9288a378c59e5623bdd9517d65dd21da1972e7fd4c7234542f4829b2064",
+      "new_parent": "009a4cd80de9de9416152a2ae277ece11f7eb6f9b8d38079d0dbc13e985e27c1",
+      "chart_type": "line",
+      "operation": "ratio",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "711883ce410804f0155227e08de6cd7f9262ff86d42c6ad7af0c7209e2fac480",
+      "new_parent": "00673e1cdf4737ac21b717438bf8c7b6fb243e0e29444e7d50711cd24d4c287d",
+      "chart_type": "bar",
+      "operation": "difference",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "726ad40e198453e9e57f4f97f3ff531070a486bac5028aa1b02ccd797933bf5a",
+      "new_parent": "008d636fd7f8190a6f91fc9ebdfa98d343221665c463d0d0428648823c4d68a1",
+      "chart_type": "bar",
+      "operation": "average",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "790c0a0ce29b1ab2670899827bd9616094f448db0cc709be68d7069f11ea4366",
+      "new_parent": "0094e6395dfb63c278bba3b81c80c677488ebe50329ba0eafe8466ac359ea4dd",
+      "chart_type": "bar",
+      "operation": "ratio",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "7d67dac75137f2d69c1a7c8955070ef8be721230c782a2af43dd7f2d246bd553",
+      "new_parent": "00a05b51394fc02bb015be7e73586b6fa27a0dd823c00ca7eddb85037a7edfe1",
+      "chart_type": "bar",
+      "operation": "ratio",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "7e18103f5258687659c71b6566093d287e5da85778706ff66d7048e592aae07a",
+      "new_parent": "00a14f6b98f237b62be1e4e529d35f6b74ce3a0512beb09cc991dcf685f20312",
+      "chart_type": "bar",
+      "operation": "sum",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "8a69a8d9ccbc6cba67e0d579885ba75a1a526ac21cf30357bbb85f0f1640b405",
+      "new_parent": "017c73ce7323809ab7c1f94966bfdd3b7d2c79e4c77db68773d4de2c2a88dda2",
+      "chart_type": "line",
+      "operation": "sum",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "9e60a7b638d4aecf5ee3570f994b931bd593ff36904bbdf8ba7d51535da2e08e",
+      "new_parent": "0199ea3c411ab8eb7f4f22b208e4885c960f451c7551522afcdd847ffae59864",
+      "chart_type": "line",
+      "operation": "average",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "b651338f705ae6f8eaf5dc33dde05f6ca9b5975da46e51a210e3afc727cdb89f",
+      "new_parent": "01ad1c25c810290b196af4cdeb64d1c6983f9c804ce90200deb6122916dcce50",
+      "chart_type": "line",
+      "operation": "average",
+      "e4l600_training_image": false
+    },
+    {
+      "replaces": "dadeb0cb8f67ab453fb28fbcd5c48e525cf0bfc0e69e6a8f2cf94125770dca04",
+      "new_parent": "00aa612e632ebf054374d4a12f04f2a97b0650dc7fd1924ddfb285331b611e61",
+      "chart_type": "bar",
+      "operation": "sum",
+      "e4l600_training_image": false
+    }
+  ],
+  "passed": true
+}

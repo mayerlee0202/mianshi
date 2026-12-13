@@ -1,0 +1,20 @@
+{
+  "version": "mixed: P0=v1, P1/P2=v2",
+  "prompts": {
+    "P0": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/P0.txt",
+      "sha256": "136db54b9ab50b9019371dcab14f4288ed07597421993a192e1c2327a76fb847",
+      "template": "{question}\nReturn only <answer>the final answer</answer>."
+    },
+    "P1": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/P1.txt",
+      "sha256": "1f84ae64ae1281d129153a767eb94b91cc0580adee11aee6e5c970d109f43af4",
+      "template": "{question}\nFirst identify only the chart values needed to answer the question. Then give the final answer.\nUse exactly this format:\n<evidence>a=<series>,<category>,<value>,<unit>; b=<series>,<category>,<value>,<unit></evidence><answer>final answer</answer>\nReplace every placeholder with actual chart labels and numbers. Do not write the words \"series\", \"category\", \"value\", or \"unit\" literally. Use as many entries as needed; if no values are needed, use <evidence></evidence>."
+    },
+    "P2": {
+      "path": "/mnt/hdd/lhy/mianshi/v4/prompts/P2.txt",
+      "sha256": "2d05311198c7fdd9419e531678d48065ac2cd0787159b4fddff835d4dcff176c",
+      "template": "{question}\nFirst identify only the chart values needed. Then write a short calculation using the evidence variable names, then the final answer.\nUse exactly this format:\n<evidence>a=<series>,<category>,<value>,<unit>; b=<series>,<category>,<value>,<unit></evidence><expression>calculation</expression><answer>final answer</answer>\nReplace every placeholder with actual chart labels and numbers. Do not write the words \"series\", \"category\", \"value\", or \"unit\" literally. Use as many entries as needed; if no calculation is needed, leave the expression empty."
+    }
+  }
+}

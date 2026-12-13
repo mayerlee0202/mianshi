@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PYTHONNOUSERSITE=1
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-2}"
+export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
+export TOKENIZERS_PARALLELISM=false
+
+ROOT=/mnt/hdd/lhy/mianshi
+MODEL=$ROOT/qwen/Qwen3-VL-2B-Instruct
+SWIFT=/mnt/hdd/lhy/env/chart_focus/bin/swift
+ARM=${1:?usage: train_one.sh E5|E6|E7 [seed] [smoke|full]}
+SEED=${2:-42}
+PHASE=${3:-full}
+
+case "$ARM" in E5|E6|E7) ;; *) echo "invalid arm: $ARM" >&2; exit 2 ;; esac
+case "$PHASE" in
+  smoke) DATA=$ROOT/v4/data/${ARM}_smoke.jsonl; EPOCHS=1; SAVE=5; LIMIT=2 ;;
+  full)  DATA=$ROOT/v4/data/${ARM}.jsonl; EPOCHS=2; SAVE=25; LIMIT=12 ;;
+  *) echo "invalid phase: $PHASE" >&2; exit 2 ;;
+esac
+
+if [[ ! -f "$DATA" ]]; then
+  echo "missing data: $DATA" >&2
+  exit 1
+fi
+
+OUTPUT_DIR=$ROOT/v4/runs/${PHASE}_${ARM}_s${SEED}
+if [[ -e "$OUTPUT_DIR" ]]; then
+  echo "output already exists: $OUTPUT_DIR" >&2
+  exit 1
+fi
+mkdir -p "$OUTPUT_DIR"
+LOG_FILE=$OUTPUT_DIR/train.log
+exec > >(tee -a "$LOG_FILE") 2>&1
+
+echo "arm: $ARM"
+echo "seed: $SEED"
+echo "phase: $PHASE"
+echo "model: $MODEL"
+echo "data: $DATA"
+echo "output: $OUTPUT_DIR"
+wc -l "$DATA"
+nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv || true
+
+"$SWIFT" sft \
+  --model "$MODEL" \
+  --dataset "$DATA" \
+  --split_dataset_ratio 0 \
+  --tuner_type lora \
+  --torch_dtype bfloat16 \
+  --num_train_epochs "$EPOCHS" \
+  --per_device_train_batch_size 1 \
+  --gradient_accumulation_steps 16 \
+  --learning_rate 1e-4 \
+  --lr_scheduler_type cosine \
+  --warmup_ratio 0.05 \
+  --weight_decay 0.01 \
+  --lora_rank 16 \
+  --lora_alpha 32 \
+  --lora_dropout 0.05 \
+  --target_modules all-linear \
+  --freeze_vit true \
+  --freeze_aligner true \
+  --gradient_checkpointing true \
+  --vit_gradient_checkpointing false \
+  --max_length 4096 \
+  --packing false \
+  --attn_impl sdpa \
+  --seed "$SEED" \
+  --data_seed "$SEED" \
+  --logging_steps 5 \
+  --save_strategy steps \
+  --save_steps "$SAVE" \
+  --save_total_limit "$LIMIT" \
+  --dataset_num_proc 8 \
+  --dataloader_num_workers 4 \
+  --report_to tensorboard \
+  --logging_dir "$OUTPUT_DIR/tensorboard" \
+  --output_dir "$OUTPUT_DIR" \
+  --add_version false

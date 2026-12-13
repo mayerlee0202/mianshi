@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-13T22:39:34",
+  "runs": {
+    "D2_evidence_E0": {
+      "n": 37,
+      "old_relaxed_accuracy": 0.7567567567567568,
+      "strict_relaxed_accuracy": 0.4594594594594595,
+      "old_correct": 28,
+      "strict_correct": 17,
+      "answer_tag_present_rate": 0.9459459459459459,
+      "format_compliance_rate": 0.9459459459459459,
+      "evidence_complete_rate": 0.9459459459459459,
+      "expression_complete_rate": 0.0,
+      "truncation_rate": 0.05405405405405406,
+      "parse_failure_rate": 0.05405405405405406,
+      "failure_reasons": {
+        "missing_answer_tag": 2
+      }
+    },
+    "D2_evidence_E4": {
+      "n": 37,
+      "old_relaxed_accuracy": 0.7027027027027027,
+      "strict_relaxed_accuracy": 0.10810810810810811,
+      "old_correct": 26,
+      "strict_correct": 4,
+      "answer_tag_present_rate": 0.10810810810810811,
+      "format_compliance_rate": 0.10810810810810811,
+      "evidence_complete_rate": 0.10810810810810811,
+      "expression_complete_rate": 0.0,
+      "truncation_rate": 0.0,
+      "parse_failure_rate": 0.8918918918918919,
+      "failure_reasons": {
+        "missing_answer_tag": 33
+      }
+    },
+    "D2_expression_E0": {
+      "n": 37,
+      "old_relaxed_accuracy": 0.7837837837837838,
+      "strict_relaxed_accuracy": 0.32432432432432434,
+      "old_correct": 29,
+      "strict_correct": 12,
+      "answer_tag_present_rate": 0.9459459459459459,
+      "format_compliance_rate": 0.9459459459459459,
+      "evidence_complete_rate": 0.9459459459459459,
+      "expression_complete_rate": 0.9459459459459459,
+      "truncation_rate": 0.05405405405405406,
+      "parse_failure_rate": 0.05405405405405406,
+      "failure_reasons": {
+        "missing_answer_tag": 2
+      }
+    },
+    "D2_expression_E4": {
+      "n": 37,
+      "old_relaxed_accuracy": 0.6756756756756757,
+      "strict_relaxed_accuracy": 0.2702702702702703,
+      "old_correct": 25,
+      "strict_correct": 10,
+      "answer_tag_present_rate": 0.4594594594594595,
+      "format_compliance_rate": 0.4594594594594595,
+      "evidence_complete_rate": 0.4594594594594595,
+      "expression_complete_rate": 0.4594594594594595,
+      "truncation_rate": 0.05405405405405406,
+      "parse_failure_rate": 0.5405405405405406,
+      "failure_reasons": {
+        "missing_answer_tag": 20
+      }
+    }
+  }
+}

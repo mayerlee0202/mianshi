@@ -1,0 +1,38 @@
+{
+  "E5": {
+    "n": 100,
+    "max_len": 876,
+    "min_len": 109,
+    "max_supervised": 16,
+    "min_supervised": 9,
+    "answer_tag": 100,
+    "evidence_tag": 0,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<answer>21.63 million</answer><|im_end|>\n"
+  },
+  "E6": {
+    "n": 100,
+    "max_len": 906,
+    "min_len": 136,
+    "max_supervised": 93,
+    "min_supervised": 36,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 0,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=2007|Number of participants in millions|22.97|million; b=2006|Number of participants in millions|20.29|milli"
+  },
+  "E7": {
+    "n": 100,
+    "max_len": 912,
+    "min_len": 142,
+    "max_supervised": 99,
+    "min_supervised": 42,
+    "answer_tag": 100,
+    "evidence_tag": 100,
+    "expression_tag": 100,
+    "over_4096": 0,
+    "sample_supervised_head": "<evidence>a=2007|Number of participants in millions|22.97|million; b=2006|Number of participants in millions|20.29|milli"
+  }
+}

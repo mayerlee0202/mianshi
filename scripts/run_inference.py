@@ -129,6 +129,81 @@ def parse_final_numeric(text):
     return nums[-1].replace(",", "") if nums else s
 
 
+
+
+def _extract_tag(text, tag):
+    if not isinstance(text, str):
+        return None, False, False
+    opens = [m.start() for m in re.finditer(f"<{tag}>", text, flags=re.IGNORECASE)]
+    closes = list(re.finditer(f"</{tag}>", text, flags=re.IGNORECASE))
+    if not opens:
+        return None, False, False
+    if not closes:
+        return None, True, False
+    pairs = []
+    for o in opens:
+        c = next((x for x in closes if x.start() > o), None)
+        if c is not None:
+            pairs.append((o, c))
+    if not pairs:
+        return None, True, False
+    o, c = pairs[-1]
+    if opens[-1] > closes[-1].end():
+        return None, True, False
+    return text[o + len(tag) + 2 : c.start()].strip(), True, True
+
+
+def parse_strict_output(text, require_answer_tag=False, require_evidence=False, require_expression=False,
+                        output_tokens=None, max_new_tokens=None, ended_with_eos=None):
+    answer, answer_present, answer_complete = _extract_tag(text, "answer")
+    evidence, evidence_present, evidence_complete = _extract_tag(text, "evidence")
+    expression, expression_present, expression_complete = _extract_tag(text, "expression")
+    truncated = False
+    if output_tokens is not None and max_new_tokens:
+        truncated = output_tokens >= max_new_tokens and not ended_with_eos
+    out = {
+        "strict_parsed_answer": "",
+        "strict_exact_match": False,
+        "strict_relaxed_correct": False,
+        "answer_tag_present": bool(answer_present),
+        "answer_tag_complete": bool(answer_complete),
+        "evidence_present": bool(evidence_present),
+        "evidence_complete": bool(evidence_complete),
+        "expression_present": bool(expression_present),
+        "expression_complete": bool(expression_complete),
+        "format_compliant": None,
+        "truncated": bool(truncated),
+        "parse_failure_reason": None,
+        "evidence_text": evidence or "",
+        "expression_text": expression or "",
+    }
+    if require_answer_tag:
+        out["format_compliant"] = bool(
+            answer_complete
+            and (not require_evidence or evidence_complete)
+            and (not require_expression or expression_complete)
+        )
+        if not answer_present:
+            out["parse_failure_reason"] = "missing_answer_tag"
+        elif not answer_complete:
+            out["parse_failure_reason"] = "incomplete_answer_tag"
+        else:
+            out["strict_parsed_answer"] = answer or ""
+            if require_evidence and not evidence_complete:
+                out["parse_failure_reason"] = "missing_or_incomplete_evidence_tag"
+            elif require_expression and not expression_complete:
+                out["parse_failure_reason"] = "missing_or_incomplete_expression_tag"
+        if truncated and not out["strict_parsed_answer"]:
+            out["parse_failure_reason"] = out["parse_failure_reason"] or "truncated_without_complete_answer_tag"
+    else:
+        if truncated:
+            out["parse_failure_reason"] = "truncated_without_answer_tag"
+        else:
+            parsed = parse_answer(text)
+            out["strict_parsed_answer"] = parsed
+    return out
+
+
 def percentile(vals, p):
     if not vals:
         return None
@@ -166,10 +241,18 @@ def summarize(records):
         if not rs:
             return {"n": 0}
         n = len(rs)
+        format_vals = [r["format_compliant"] for r in rs if r.get("format_compliant") is not None]
         return {
             "n": n,
             "relaxed_accuracy": sum(r["relaxed_correct"] for r in rs) / n,
             "exact_match": sum(r["exact_match"] for r in rs) / n,
+            "strict_relaxed_accuracy": sum(r.get("strict_relaxed_correct", False) for r in rs) / n,
+            "strict_exact_match": sum(r.get("strict_exact_match", False) for r in rs) / n,
+            "format_compliance_rate": (sum(1 for x in format_vals if x) / len(format_vals)) if format_vals else None,
+            "evidence_present_rate": (sum(1 for r in rs if r.get("evidence_present")) / n) if n else None,
+            "expression_present_rate": (sum(1 for r in rs if r.get("expression_present")) / n) if n else None,
+            "truncation_rate": sum(1 for r in rs if r.get("truncated")) / n,
+            "strict_parse_failure_rate": sum(1 for r in rs if r.get("parse_failure_reason")) / n,
         }
 
     out = {"overall": one(ok)}
@@ -347,12 +430,44 @@ def main():
             parsed = parse_final_numeric(raw) if (args.record_prompt and args.parse_final) else parse_answer(raw)
             exact = norm_text(parsed) == norm_text(r["answer"])
             relaxed = relaxed_correct(r["answer"], parsed)
+            ended_with_eos = False
+            try:
+                eos_ids = {model.config.eos_token_id, getattr(model.generation_config, "eos_token_id", None)}
+                ended_with_eos = int(new_tokens[0, -1].item()) in {x for x in eos_ids if x is not None}
+            except Exception:
+                ended_with_eos = None
+            strict = parse_strict_output(
+                raw,
+                require_answer_tag=("<answer>" in prompt),
+                require_evidence=("<evidence>" in prompt),
+                require_expression=("<expression>" in prompt),
+                output_tokens=int(new_tokens.shape[-1]),
+                max_new_tokens=args.max_new_tokens,
+                ended_with_eos=ended_with_eos,
+            )
+            strict_parsed = strict["strict_parsed_answer"]
+            strict_exact = norm_text(strict_parsed) == norm_text(r["answer"]) if strict_parsed else False
+            strict_relaxed = relaxed_correct(r["answer"], strict_parsed) if strict_parsed else False
             base.update(
                 {
                     "raw_output": raw,
                     "parsed_answer": parsed,
                     "exact_match": bool(exact),
                     "relaxed_correct": bool(relaxed),
+                    "strict_parsed_answer": strict_parsed,
+                    "strict_exact_match": bool(strict_exact),
+                    "strict_relaxed_correct": bool(strict_relaxed),
+                    "answer_tag_present": strict["answer_tag_present"],
+                    "answer_tag_complete": strict["answer_tag_complete"],
+                    "evidence_present": strict["evidence_present"],
+                    "evidence_complete": strict["evidence_complete"],
+                    "expression_present": strict["expression_present"],
+                    "expression_complete": strict["expression_complete"],
+                    "evidence_text": strict["evidence_text"],
+                    "expression_text": strict["expression_text"],
+                    "format_compliant": strict["format_compliant"],
+                    "truncated": strict["truncated"],
+                    "parse_failure_reason": strict["parse_failure_reason"],
                     "image_tokens": int((inputs.input_ids == image_token_id).sum()),
                     "input_tokens": int(inputs.input_ids.shape[-1]),
                     "output_tokens": int(new_tokens.shape[-1]),
@@ -368,6 +483,20 @@ def main():
                     "parsed_answer": "",
                     "exact_match": False,
                     "relaxed_correct": False,
+                    "strict_parsed_answer": "",
+                    "strict_exact_match": False,
+                    "strict_relaxed_correct": False,
+                    "answer_tag_present": False,
+                    "answer_tag_complete": False,
+                    "evidence_present": False,
+                    "evidence_complete": False,
+                    "expression_present": False,
+                    "expression_complete": False,
+                    "evidence_text": "",
+                    "expression_text": "",
+                    "format_compliant": None,
+                    "truncated": None,
+                    "parse_failure_reason": "inference_error",
                     "image_tokens": None,
                     "input_tokens": None,
                     "output_tokens": None,

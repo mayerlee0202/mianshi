@@ -1,0 +1,5 @@
+{question}
+First identify only the chart values needed to answer the question. Then give the final answer.
+Use exactly this format:
+<evidence>a=<series>,<category>,<value>,<unit>; b=<series>,<category>,<value>,<unit></evidence><answer>final answer</answer>
+Replace every placeholder with actual chart labels and numbers. Do not write the words "series", "category", "value", or "unit" literally. Use as many entries as needed; if no values are needed, use <evidence></evidence>.
