@@ -49,6 +49,18 @@ class SelectCheckpointTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 eval_one(p, self.source, "P0")
 
+    def test_prediction_source_cannot_inflate_human_count(self):
+        rows = []
+        for r in self.rows:
+            x = dict(r)
+            x["source"] = "human"
+            rows.append(x)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self.write(Path(tmp) / "pred.jsonl", rows)
+            out = eval_one(p, self.source, "P0")
+        self.assertEqual(out["n_human"], 150)
+        self.assertEqual(out["n_augmented"], 150)
+
     def test_selection_order(self):
         results = [
             {"eligible": True, "step": 50, "answer_accuracy": 0.8, "human_answer_accuracy": 0.7},

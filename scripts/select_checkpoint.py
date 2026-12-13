@@ -67,7 +67,7 @@ def eval_one(path, source, prompt):
         total += 1
         answer += int(m["answer_accuracy"])
         fmt += int(m["format_validity"])
-        if gold.get("source") == "human" or r.get("source") == "human":
+        if gold.get("source") == "human":
             human_total += 1
             human_answer += int(m["answer_accuracy"])
     return {

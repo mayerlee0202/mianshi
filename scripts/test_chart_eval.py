@@ -88,14 +88,23 @@ class ChartEvalTests(unittest.TestCase):
         self.assertFalse(m["direction_aware_operation_accuracy"])
         self.assertFalse(m["execution_consistency"])
 
-    def test_operand_usage_counts(self):
+    def test_operand_usage_counts_and_constants(self):
         row = ROWS["v3_syn_0004"]
-        for expr in ("a+a", "a+a+0*b"):
+        for expr in ("a+a", "a+a+0*b", "a+b+1"):
             m = evaluate(target(row, expression=expr), row)
             self.assertFalse(m["direction_aware_operation_accuracy"], expr)
         avg = ROWS["v3_syn_0002"]
-        m = evaluate(target(avg, expression="(a+a)/2"), avg)
-        self.assertFalse(m["direction_aware_operation_accuracy"])
+        for expr in ("(a+a)/2", "(a+b+1)/2"):
+            m = evaluate(target(avg, expression=expr), avg)
+            self.assertFalse(m["direction_aware_operation_accuracy"], expr)
+
+    def test_h_full_abs_difference_equivalence(self):
+        diff = [r for r in H_ROWS if r["operation"] == "difference"]
+        self.assertEqual(len(diff), 76)
+        for row in diff:
+            m = evaluate(target(row, expression="abs(a-b)"), row, prompt="P2")
+            self.assertTrue(m["direction_aware_operation_accuracy"], row["id"])
+            self.assertTrue(m["execution_accuracy"], row["id"])
 
     def test_ratio_direction_swap(self):
         row = ROWS["v3_syn_0402"]

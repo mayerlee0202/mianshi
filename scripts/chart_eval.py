@@ -177,6 +177,40 @@ def expr_var_counts(expr):
     return counts
 
 
+def _canonical_node(node):
+    if isinstance(node, ast.Expression):
+        return _canonical_node(node.body)
+    if isinstance(node, ast.Constant):
+        return repr(node.value)
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.UnaryOp):
+        sign = "-" if isinstance(node.op, ast.USub) else "+"
+        return f"({sign}{_canonical_node(node.operand)})"
+    if isinstance(node, ast.BinOp):
+        left = _canonical_node(node.left)
+        right = _canonical_node(node.right)
+        if isinstance(node.op, ast.Add):
+            terms = []
+            for side in (node.left, node.right):
+                if isinstance(side, ast.BinOp) and isinstance(side.op, ast.Add):
+                    terms.extend([_canonical_node(side.left), _canonical_node(side.right)])
+                else:
+                    terms.append(_canonical_node(side))
+            return "(" + "+".join(sorted(terms)) + ")"
+        op = {ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}.get(type(node.op))
+        return f"({left}{op}{right})"
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "abs":
+        return f"abs({_canonical_node(node.args[0])})"
+    raise ValueError(f"unsupported canonical node: {type(node).__name__}")
+
+
+def canonical_expr(expr):
+    if expr is None or not str(expr).strip():
+        return ""
+    return _canonical_node(parse_expression(expr))
+
+
 def remap_expression(expr, mapping):
     tree = parse_expression(expr)
     if tree is None:
@@ -259,10 +293,12 @@ def direction_aware_operation(pred_expr, gold_expr, mapping, gold_operation, gol
         return False
     if expr_var_counts(remapped) != expr_var_counts(gold_expr):
         return False
+    pred_canon = canonical_expr(remapped)
+    gold_canon = canonical_expr(gold_expr)
     if gold_op in ("sum", "average"):
-        return True
+        return pred_canon == gold_canon
     if gold_op == "ratio":
-        return norm_expr(remapped) == norm_expr(gold_expr)
+        return pred_canon == gold_canon
     if gold_op == "difference":
         gold_abs = is_abs_expr(gold_expr)
         pred_abs = is_abs_expr(remapped)
@@ -272,14 +308,19 @@ def direction_aware_operation(pred_expr, gold_expr, mapping, gold_operation, gol
             if gold_evidence:
                 env = {g["id"]: g["value"] for g in gold_evidence}
                 try:
-                    value = _node_value(parse_expression(remapped), env)
-                    return value >= -1e-9
+                    return _node_value(parse_expression(remapped), env) >= -1e-9
                 except Exception:
                     return False
             return False
         if pred_abs:
+            if gold_evidence:
+                env = {g["id"]: g["value"] for g in gold_evidence}
+                try:
+                    return _node_value(parse_expression(gold_expr), env) >= -1e-9
+                except Exception:
+                    return False
             return False
-        return norm_expr(remapped) == norm_expr(gold_expr)
+        return pred_canon == gold_canon
     return False
 
 

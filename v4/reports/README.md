@@ -70,7 +70,7 @@
 
 - 新提示词版本：`v4/prompts/v3/`，evidence 固定为 `a=category|series|value|unit; b=...`；`v4/prompts/v2/` 保留历史版本。
 - 新评测器：`scripts/chart_eval.py`，包含 evidence 解析/单位规范化、a/b 交换对齐、sum/average 交换律、difference/abs、ratio 方向、受限 AST 执行和九项指标。
-- 单元测试：`scripts/test_chart_eval.py` 21/21、`scripts/test_select_checkpoint.py` 5/5、scoring 7/7 通过；包含 1,948 条训练标签、300 条 H-full 全量回放、方向/操作数/选模正反例。
+- 单元测试：`scripts/test_chart_eval.py` 22/22、`scripts/test_select_checkpoint.py` 6/6、scoring 7/7 通过；包含 1,948 条训练标签、300 条 H-full 全量回放、方向/操作数/选模正反例。
 - 新版评测清单：`v4/manifests/v3/`；checkpoint 选择器：`scripts/select_checkpoint.py`；选模测试 `scripts/test_select_checkpoint.py` 5/5；`scripts/test_followup.py` 通过。
 - 吞吐测试：E7、30 个优化步、有效 batch 16：
   - m1ga16：2.399 samples/s，2242.7 tokens/s，38.3GB 峰值
