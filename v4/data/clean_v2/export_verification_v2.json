@@ -1,0 +1,23 @@
+{
+  "source": "/mnt/hdd/lhy/mianshi/v4/data/clean_v2/synthesis_2000_clean_v2.jsonl",
+  "arms": [
+    "E5",
+    "E6",
+    "E7"
+  ],
+  "n_source": 2000,
+  "n_records": 6000,
+  "checks": {
+    "answer": 6000,
+    "evidence": 8000,
+    "expression": 2000,
+    "unit": 8000
+  },
+  "smoke_counts": {
+    "E5": 100,
+    "E6": 100,
+    "E7": 100
+  },
+  "failures": [],
+  "passed": true
+}

@@ -18,7 +18,7 @@ USER_SUFFIX = "Answer the question using the chart."
 def format_value(v):
     if abs(v - round(v)) < 1e-9:
         return str(int(round(v)))
-    return f"{v:g}"
+    return repr(float(v))
 
 
 def serialize_evidence(evidence):

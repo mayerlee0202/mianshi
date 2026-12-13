@@ -48,6 +48,7 @@
 - clean_v2 哈希：`e8ffdcfa25c04e072c6e156ef4fb53596d37ecab9f4600b6d679bd4c477423ba`。
 - 盲审 v2：`v4/audit_v2/`，100 条、100 父图、饼图 10/折线 10/柱状 80；排除前两轮 128 个父图和本轮修复父图；已修复样本 55 条单列为 `regression_fixed.{jsonl,csv}`。
 - `train_one.sh` 默认读取 `v4/data/clean_v2` 并检查 `v4/audit_v2/blind_gate.json`；当前 gate 仍为 `FAIL`。
+- 修复 `export_sft.py` 的 `:g` 六位有效数字截断；重导出后逐条反解析验证 6,000 条记录、8,000 个 evidence、8,000 个单位、2,000 个表达式，全部通过。报告：`v4/data/clean_v2/export_verification_v2.json`。
 
 ## 评分口径
 
