@@ -1,0 +1,103 @@
+{
+  "source": "data/processed/val_selection/selection_300.jsonl",
+  "prompt": "P0",
+  "candidates": [
+    {
+      "step": 50,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_50/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.53,
+      "human_answer_accuracy": 0.48,
+      "format_validity": 0.02666666666666667,
+      "missing_ids": []
+    },
+    {
+      "step": 100,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_100/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.5566666666666666,
+      "human_answer_accuracy": 0.46,
+      "format_validity": 0.006666666666666667,
+      "missing_ids": []
+    },
+    {
+      "step": 150,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_150/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.5733333333333334,
+      "human_answer_accuracy": 0.46,
+      "format_validity": 0.02,
+      "missing_ids": []
+    },
+    {
+      "step": 200,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_200/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.55,
+      "human_answer_accuracy": 0.43333333333333335,
+      "format_validity": 0.03,
+      "missing_ids": []
+    },
+    {
+      "step": 250,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_250/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.49,
+      "human_answer_accuracy": 0.4533333333333333,
+      "format_validity": 0.013333333333333334,
+      "missing_ids": []
+    },
+    {
+      "step": 300,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_300/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.5033333333333333,
+      "human_answer_accuracy": 0.4666666666666667,
+      "format_validity": 0.016666666666666666,
+      "missing_ids": []
+    },
+    {
+      "step": 366,
+      "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_366/predictions.jsonl",
+      "eligible": true,
+      "n": 300,
+      "n_human": 150,
+      "n_augmented": 150,
+      "answer_accuracy": 0.5133333333333333,
+      "human_answer_accuracy": 0.48,
+      "format_validity": 0.02,
+      "missing_ids": []
+    }
+  ],
+  "selected": {
+    "step": 150,
+    "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_150/predictions.jsonl",
+    "eligible": true,
+    "n": 300,
+    "n_human": 150,
+    "n_augmented": 150,
+    "answer_accuracy": 0.5733333333333334,
+    "human_answer_accuracy": 0.46,
+    "format_validity": 0.02,
+    "missing_ids": []
+  },
+  "selection_rule": "Overall Answer Accuracy desc; Human Accuracy desc; earlier step"
+}

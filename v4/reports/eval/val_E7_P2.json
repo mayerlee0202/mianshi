@@ -1,0 +1,38 @@
+{
+  "predictions": "v4/predictions/val_final_E7_150_P2/predictions.jsonl",
+  "source": "data/processed/val_selection/selection_300.jsonl",
+  "prompt": "P2",
+  "n_predictions": 300,
+  "missing_ids": [],
+  "metrics": {
+    "n": 300,
+    "answer_accuracy": 0.35333333333333333,
+    "n_answer_accuracy": 300,
+    "unit_aware_accuracy": 0.35333333333333333,
+    "n_unit_aware_accuracy": 300,
+    "evidence_f1": null,
+    "n_evidence_f1": 0,
+    "operation_type_accuracy": null,
+    "n_operation_type_accuracy": 0,
+    "direction_aware_operation_accuracy": null,
+    "n_direction_aware_operation_accuracy": 0,
+    "expression_exact_match": null,
+    "n_expression_exact_match": 0,
+    "execution_accuracy": null,
+    "n_execution_accuracy": 0,
+    "execution_consistency": null,
+    "n_execution_consistency": 0,
+    "format_validity": 0.53,
+    "n_format_validity": 300,
+    "by_source": {
+      "augmented": {
+        "n": 150,
+        "answer_accuracy": 0.41333333333333333
+      },
+      "human": {
+        "n": 150,
+        "answer_accuracy": 0.29333333333333333
+      }
+    }
+  }
+}

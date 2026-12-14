@@ -1,0 +1,73 @@
+{
+  "selection_split": "val_selection",
+  "prompt": "P0",
+  "rule": "Overall Answer Accuracy -> Human Accuracy -> earlier step",
+  "arms": {
+    "E5": {
+      "selection_file": "v4/reports/selection_E5.json",
+      "selection_scope": "full_15",
+      "selected": {
+        "step": 25,
+        "path": "v4/predictions/val_sweep_E5_25/predictions.jsonl",
+        "eligible": true,
+        "n": 300,
+        "n_human": 150,
+        "n_augmented": 150,
+        "answer_accuracy": 0.7733333333333333,
+        "human_answer_accuracy": 0.6866666666666666,
+        "format_validity": 1.0,
+        "missing_ids": []
+      },
+      "final_366": {
+        "answer_accuracy": 0.75,
+        "human_answer_accuracy": 0.6533333333333333,
+        "format_validity": 1.0,
+        "n": 300
+      }
+    },
+    "E6": {
+      "selection_file": "v4/reports/selection_subset_E6.json",
+      "selection_scope": "subset_7",
+      "selected": {
+        "step": 250,
+        "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E6_250/predictions.jsonl",
+        "eligible": true,
+        "n": 300,
+        "n_human": 150,
+        "n_augmented": 150,
+        "answer_accuracy": 0.7166666666666667,
+        "human_answer_accuracy": 0.5866666666666667,
+        "format_validity": 0.056666666666666664,
+        "missing_ids": []
+      },
+      "final_366": {
+        "answer_accuracy": 0.7033333333333334,
+        "human_answer_accuracy": 0.58,
+        "format_validity": 0.07,
+        "n": 300
+      }
+    },
+    "E7": {
+      "selection_file": "v4/reports/selection_subset_E7.json",
+      "selection_scope": "subset_7",
+      "selected": {
+        "step": 150,
+        "path": "/mnt/hdd/lhy/mianshi/v4/predictions/val_subset_E7_150/predictions.jsonl",
+        "eligible": true,
+        "n": 300,
+        "n_human": 150,
+        "n_augmented": 150,
+        "answer_accuracy": 0.5733333333333334,
+        "human_answer_accuracy": 0.46,
+        "format_validity": 0.02,
+        "missing_ids": []
+      },
+      "final_366": {
+        "answer_accuracy": 0.5133333333333333,
+        "human_answer_accuracy": 0.48,
+        "format_validity": 0.02,
+        "n": 300
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "predictions": "v4/predictions/h_clean_E4L600_P1/predictions.jsonl",
+  "source": "v4/data/h_clean_286.jsonl",
+  "prompt": "P1",
+  "n_predictions": 286,
+  "missing_ids": [],
+  "metrics": {
+    "n": 286,
+    "answer_accuracy": 0.6433566433566433,
+    "n_answer_accuracy": 286,
+    "unit_aware_accuracy": 0.6433566433566433,
+    "n_unit_aware_accuracy": 286,
+    "evidence_f1": 0.0,
+    "n_evidence_f1": 286,
+    "operation_type_accuracy": null,
+    "n_operation_type_accuracy": 0,
+    "direction_aware_operation_accuracy": null,
+    "n_direction_aware_operation_accuracy": 0,
+    "expression_exact_match": null,
+    "n_expression_exact_match": 0,
+    "execution_accuracy": null,
+    "n_execution_accuracy": 0,
+    "execution_consistency": null,
+    "n_execution_consistency": 0,
+    "format_validity": 0.0,
+    "n_format_validity": 286,
+    "by_source": {
+      "synthetic_h": {
+        "n": 286,
+        "answer_accuracy": 0.6433566433566433
+      }
+    }
+  }
+}
