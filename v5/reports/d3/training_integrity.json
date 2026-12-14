@@ -1,0 +1,141 @@
+{
+  "schema": "v5_d3_training_integrity_v1",
+  "checks": {
+    "both_training_complete": true,
+    "optimizer_steps_432_each": true,
+    "steps_per_epoch_216_each": true,
+    "loss_stats_calls_3448_each": true,
+    "samples_total_6896_each": true,
+    "tail_normalization_ok": true,
+    "no_nonfinite_values": true,
+    "no_runtime_errors_in_logs": true,
+    "data_order_mix_e8_identical": true,
+    "all_checkpoints_complete": true,
+    "checkpoint_validation_all_verified": true,
+    "formal_config_matches": true,
+    "only_mix_dataset_used": true,
+    "overall_pass": true
+  },
+  "source_logs": {
+    "mix": [
+      "v5/runs/full_mix_s42/logging.jsonl",
+      "v5/runs/full_mix_s42/loss_stats.jsonl",
+      "v5/runs/full_mix_s42/train.log"
+    ],
+    "e8": [
+      "v5/runs/full_e8_s42/logging.jsonl",
+      "v5/runs/full_e8_s42/loss_stats.jsonl",
+      "v5/runs/full_e8_s42/train.log"
+    ]
+  },
+  "per_arm": {
+    "mix": {
+      "optimizer_steps": 432,
+      "microbatches": 3448,
+      "samples_total": 6896,
+      "denominator_counts": {
+        "8": 3440,
+        "4": 8
+      },
+      "tail": {
+        "steps": [
+          216,
+          432
+        ],
+        "details": [
+          {
+            "step": 216,
+            "microbatches": 4,
+            "samples": 8,
+            "denominator": [
+              4
+            ],
+            "ok": true
+          },
+          {
+            "step": 432,
+            "microbatches": 4,
+            "samples": 8,
+            "denominator": [
+              4
+            ],
+            "ok": true
+          }
+        ],
+        "normal_calls_denominator_8": 3440,
+        "tail_calls_denominator_4": 8,
+        "ok": true
+      },
+      "data_order_hash": "e6c5ab209e104d8bdb0e259914814afaaa489c4f24fde2b8c0512df952ba6dec",
+      "runtime_errors": [],
+      "finite_ok": true
+    },
+    "e8": {
+      "optimizer_steps": 432,
+      "microbatches": 3448,
+      "samples_total": 6896,
+      "denominator_counts": {
+        "8": 3440,
+        "4": 8
+      },
+      "tail": {
+        "steps": [
+          216,
+          432
+        ],
+        "details": [
+          {
+            "step": 216,
+            "microbatches": 4,
+            "samples": 8,
+            "denominator": [
+              4
+            ],
+            "ok": true
+          },
+          {
+            "step": 432,
+            "microbatches": 4,
+            "samples": 8,
+            "denominator": [
+              4
+            ],
+            "ok": true
+          }
+        ],
+        "normal_calls_denominator_8": 3440,
+        "tail_calls_denominator_4": 8,
+        "ok": true
+      },
+      "data_order_hash": "e6c5ab209e104d8bdb0e259914814afaaa489c4f24fde2b8c0512df952ba6dec",
+      "runtime_errors": [],
+      "finite_ok": true
+    }
+  },
+  "checkpoint_validation": {
+    "mix_216": {
+      "verified": true,
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4
+    },
+    "mix_432": {
+      "verified": true,
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4
+    },
+    "e8_216": {
+      "verified": true,
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4
+    },
+    "e8_432": {
+      "verified": true,
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4
+    }
+  }
+}

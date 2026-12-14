@@ -1,0 +1,124 @@
+{
+  "schema": "v5_d3_checkpoint_validation_v1",
+  "source": "actual adapter inference on training samples only",
+  "manifest": "v5/reports/d3/checkpoint_validation_manifest.jsonl",
+  "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+  "sample_ids": [
+    "chartqa_train_augmented_01587",
+    "chartqa_train_human_00019",
+    "v3_syn_1671",
+    "v3_syn_0552"
+  ],
+  "training_only": true,
+  "checkpoints": {
+    "mix_216": {
+      "arm": "mix",
+      "step": 216,
+      "checkpoint": "v5/runs/full_mix_s42/checkpoint-216",
+      "adapter_sha256": "5d8113d2b5e95aacf7b761804e9d34388d368bdea329806d7bf38f727a3cfe76",
+      "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+      "validation_metrics_file": "d3_ckpt_val/mix_216/metrics.json",
+      "metrics_sha256": "af12b32cffdf92fcd520efbf3f7101d1fa9230bbc31071496d0a3bc28888be49",
+      "predictions_sha256": "7e4fe4b3a5fab89484fa8177cbb9d037805ae63b1eb06fa259b6548919e40fc2",
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4,
+      "runtime_errors": 0,
+      "sample_ids": [
+        "chartqa_train_augmented_01587",
+        "chartqa_train_human_00019",
+        "v3_syn_1671",
+        "v3_syn_0552"
+      ],
+      "raw_outputs": [
+        "<answer>2020</answer>",
+        "<answer>2013</answer>",
+        "<evidence>a=2016|Number of internet users in millions|63.3|million; b=2015|Number",
+        "<evidence>a=Q2 '16|Brand story completion rate|87|%; b=Q1 '17|Brand story completion rate"
+      ],
+      "verified": true
+    },
+    "mix_432": {
+      "arm": "mix",
+      "step": 432,
+      "checkpoint": "v5/runs/full_mix_s42/checkpoint-432",
+      "adapter_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+      "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+      "validation_metrics_file": "d3_ckpt_val/mix_432/metrics.json",
+      "metrics_sha256": "2e5875d4455a3e07ee9091c9ce72e032915e84f9955adb635768ef40867cba02",
+      "predictions_sha256": "95f745a87b9d89cbaaa51b1312d7e1e1a9b6a6f2b9a0bc34155915e22154d3ee",
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4,
+      "runtime_errors": 0,
+      "sample_ids": [
+        "chartqa_train_augmented_01587",
+        "chartqa_train_human_00019",
+        "v3_syn_1671",
+        "v3_syn_0552"
+      ],
+      "raw_outputs": [
+        "<answer>2020</answer>",
+        "<answer>2013</answer>",
+        "<evidence>a=2016|Number of internet users in millions|63.3|million; b=2015|Number",
+        "<evidence>a=Q2 '16|Brand story completion rate|87|%; b=Q1 '17|Brand story completion rate"
+      ],
+      "verified": true
+    },
+    "e8_216": {
+      "arm": "e8",
+      "step": 216,
+      "checkpoint": "v5/runs/full_e8_s42/checkpoint-216",
+      "adapter_sha256": "54cbc3d07527f4ee8a320ba03c49f4ed3664b962091103c9163e83890da65898",
+      "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+      "validation_metrics_file": "d3_ckpt_val/e8_216/metrics.json",
+      "metrics_sha256": "58cf9585c4a51c098262015d42d778213774dc9aeea8fc511bdd11b84bd0d0c0",
+      "predictions_sha256": "340f63b32aba8f95492c30177cf9ff1004ec539ae56c0a986c2ca2af03c07237",
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4,
+      "runtime_errors": 0,
+      "sample_ids": [
+        "chartqa_train_augmented_01587",
+        "chartqa_train_human_00019",
+        "v3_syn_1671",
+        "v3_syn_0552"
+      ],
+      "raw_outputs": [
+        "<answer>2020</answer>",
+        "<answer>2013</answer>",
+        "<answer>0.88</answer>",
+        "<answer>178</answer>"
+      ],
+      "verified": true
+    },
+    "e8_432": {
+      "arm": "e8",
+      "step": 432,
+      "checkpoint": "v5/runs/full_e8_s42/checkpoint-432",
+      "adapter_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+      "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+      "validation_metrics_file": "d3_ckpt_val/e8_432/metrics.json",
+      "metrics_sha256": "d7a54fd731d4792f731b8e91c31621d3eb84b9d063e00e3b5ab201b8997002f8",
+      "predictions_sha256": "41583b686c8f826eb6e5da5566c91b4d023ba66f95e0fec020b8f25d83f89bf7",
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4,
+      "runtime_errors": 0,
+      "sample_ids": [
+        "chartqa_train_augmented_01587",
+        "chartqa_train_human_00019",
+        "v3_syn_1671",
+        "v3_syn_0552"
+      ],
+      "raw_outputs": [
+        "<answer>2011</answer>",
+        "<answer>2013</answer>",
+        "<evidence>a=2016|Number of internet users in millions|63.3|million; b=2015|Number",
+        "<evidence>a=Q2 '16|Brand story completion rate|87|%; b=Q1 '17|Brand story completion rate"
+      ],
+      "verified": true
+    }
+  },
+  "all_verified": true
+}
