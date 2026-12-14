@@ -10,7 +10,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from chart_eval import evaluate  # noqa: E402
 
 METRICS = [
-    "answer_accuracy", "unit_aware_accuracy", "evidence_f1",
+    "answer_accuracy", "strict_answer_accuracy", "content_answer_accuracy",
+    "answer_tag_valid", "answer_fallback", "unit_aware_accuracy", "evidence_f1",
     "operation_type_accuracy", "direction_aware_operation_accuracy",
     "expression_exact_match", "execution_accuracy", "execution_consistency",
     "format_validity",
@@ -26,7 +27,7 @@ def aggregate(rows):
     out = {"n": n}
     for k in METRICS:
         vals = [r[k] for r in rows if r[k] is not None]
-        out[k] = sum(1 for v in vals if v) / len(vals) if vals else None
+        out[k] = sum(float(v) for v in vals) / len(vals) if vals else None
         out[f"n_{k}"] = len(vals)
     out["by_source"] = {}
     for source in sorted({r.get("source", "") for r in rows}):
@@ -34,6 +35,7 @@ def aggregate(rows):
         out["by_source"][source] = {
             "n": len(rs),
             "answer_accuracy": sum(1 for r in rs if r["answer_accuracy"]) / len(rs),
+            "content_answer_accuracy": sum(1 for r in rs if r["content_answer_accuracy"]) / len(rs),
         }
     return out
 

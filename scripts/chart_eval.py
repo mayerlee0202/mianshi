@@ -343,6 +343,20 @@ def _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_er
     return False
 
 
+def parse_bare_answer(text):
+    s = str(text or "").strip()
+    if not s or "<" in s or ">" in s or "\n" in s:
+        return None
+    s = s.strip("\"'`").rstrip(".").strip()
+    if not s or len(s) > 60 or len(s.split()) > 6:
+        return None
+    if re.search(r"(?i)\b(the|answer|because|therefore|chart|value|is|are|was|were)\b", s):
+        return None
+    if len(NUM_RE.findall(s)) > 1:
+        return None
+    return s
+
+
 def evaluate(pred_text, gold_row, prompt="P2"):
     pred_answer = get_tag(pred_text, "answer")
     pred_evidence_text = get_tag(pred_text, "evidence")
@@ -365,11 +379,21 @@ def evaluate(pred_text, gold_row, prompt="P2"):
     is_synthetic = source.startswith("synthetic") or bool(gold_evidence)
     format_ok = _format_check(pred_text, prompt, pred_evidence, pred_expression, evidence_error, expression_error, is_synthetic)
     has_process = bool(gold_evidence) and bool(gold_expression)
-    answer_ok = bool(pred_answer is not None and answer_correct(gold_row.get("answer", ""), pred_answer))
-    unit_ok, unit_note, unit_review = unit_aware_correct(gold_row.get("answer", ""), pred_answer or "", gold_row.get("question", ""))
+    answer_tag_valid = bool(pred_answer is not None and str(pred_answer).strip())
+    strict_answer_ok = bool(answer_tag_valid and answer_correct(gold_row.get("answer", ""), pred_answer))
+    bare = None if answer_tag_valid else parse_bare_answer(pred_text)
+    answer_for_content = pred_answer if answer_tag_valid else bare
+    content_answer_ok = bool(answer_for_content and answer_correct(gold_row.get("answer", ""), answer_for_content))
+    answer_fallback = bool(not answer_tag_valid and bare is not None)
+    answer_ok = strict_answer_ok
+    unit_ok, unit_note, unit_review = unit_aware_correct(gold_row.get("answer", ""), answer_for_content or "", gold_row.get("question", ""))
     if not has_process or prompt == "P0":
         return {
             "answer_accuracy": answer_ok,
+            "strict_answer_accuracy": strict_answer_ok,
+            "content_answer_accuracy": content_answer_ok,
+            "answer_tag_valid": answer_tag_valid,
+            "answer_fallback": answer_fallback,
             "unit_aware_accuracy": bool(unit_ok),
             "unit_note": unit_note,
             "evidence_f1": None,
@@ -385,6 +409,10 @@ def evaluate(pred_text, gold_row, prompt="P2"):
     if prompt == "P1":
         return {
             "answer_accuracy": answer_ok,
+            "strict_answer_accuracy": strict_answer_ok,
+            "content_answer_accuracy": content_answer_ok,
+            "answer_tag_valid": answer_tag_valid,
+            "answer_fallback": answer_fallback,
             "unit_aware_accuracy": bool(unit_ok),
             "unit_note": unit_note,
             "evidence_f1": f1["f1"],
@@ -421,6 +449,10 @@ def evaluate(pred_text, gold_row, prompt="P2"):
             pass
     return {
         "answer_accuracy": answer_ok,
+        "strict_answer_accuracy": strict_answer_ok,
+        "content_answer_accuracy": content_answer_ok,
+        "answer_tag_valid": answer_tag_valid,
+        "answer_fallback": answer_fallback,
         "unit_aware_accuracy": bool(unit_ok),
         "unit_note": unit_note,
         "evidence_f1": f1["f1"],

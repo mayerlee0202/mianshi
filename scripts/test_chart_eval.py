@@ -196,6 +196,25 @@ class ChartEvalTests(unittest.TestCase):
         self.assertIsNone(m["operation_type_accuracy"])
         self.assertIsNone(m["execution_accuracy"])
 
+    def test_content_answer_fallback_only_for_standalone_bare_answer(self):
+        row = {"answer": "0.23", "source": "human"}
+        bare = evaluate("0.23", row, prompt="P0")
+        self.assertTrue(bare["content_answer_accuracy"])
+        self.assertFalse(bare["strict_answer_accuracy"])
+        self.assertTrue(bare["answer_fallback"])
+        self.assertFalse(bare["format_validity"])
+        sentence = evaluate("The answer is 0.23", row, prompt="P0")
+        self.assertFalse(sentence["content_answer_accuracy"])
+        self.assertFalse(sentence["answer_fallback"])
+
+    def test_tagged_answer_is_strict(self):
+        row = ROWS["v3_syn_0004"]
+        m = evaluate(target(row), row)
+        self.assertTrue(m["strict_answer_accuracy"])
+        self.assertTrue(m["content_answer_accuracy"])
+        self.assertTrue(m["answer_tag_valid"])
+        self.assertFalse(m["answer_fallback"])
+
     def test_unit_aware_separate(self):
         row = {"answer": "6 million", "operation": "sum"}
         m = evaluate("<answer>6 billion</answer>", row, prompt="P0")
