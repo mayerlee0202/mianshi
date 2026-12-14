@@ -1,0 +1,45 @@
+{
+  "predictions": "v5/predictions/p2_37_E7/predictions.jsonl",
+  "source": "v5/manifests/verified37_source.jsonl",
+  "prompt": "P2",
+  "n_predictions": 37,
+  "missing_ids": [],
+  "metrics": {
+    "n": 37,
+    "answer_accuracy": 0.6216216216216216,
+    "n_answer_accuracy": 37,
+    "strict_answer_accuracy": 0.6216216216216216,
+    "n_strict_answer_accuracy": 37,
+    "content_answer_accuracy": 0.6216216216216216,
+    "n_content_answer_accuracy": 37,
+    "answer_tag_valid": 1.0,
+    "n_answer_tag_valid": 37,
+    "answer_fallback": 0.0,
+    "n_answer_fallback": 37,
+    "unit_aware_accuracy": 0.6216216216216216,
+    "n_unit_aware_accuracy": 37,
+    "evidence_f1": null,
+    "n_evidence_f1": 0,
+    "operation_type_accuracy": null,
+    "n_operation_type_accuracy": 0,
+    "direction_aware_operation_accuracy": null,
+    "n_direction_aware_operation_accuracy": 0,
+    "expression_exact_match": null,
+    "n_expression_exact_match": 0,
+    "execution_accuracy": null,
+    "n_execution_accuracy": 0,
+    "execution_consistency": null,
+    "n_execution_consistency": 0,
+    "format_validity": 0.8918918918918919,
+    "n_format_validity": 37,
+    "answer_tag_rate": 1.0,
+    "fallback_rate": 0.0,
+    "by_source": {
+      "human": {
+        "n": 37,
+        "answer_accuracy": 0.6216216216216216,
+        "content_answer_accuracy": 0.6216216216216216
+      }
+    }
+  }
+}

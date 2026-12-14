@@ -29,6 +29,8 @@ def aggregate(rows):
         vals = [r[k] for r in rows if r[k] is not None]
         out[k] = sum(float(v) for v in vals) / len(vals) if vals else None
         out[f"n_{k}"] = len(vals)
+    out["answer_tag_rate"] = out.get("answer_tag_valid")
+    out["fallback_rate"] = out.get("answer_fallback")
     out["by_source"] = {}
     for source in sorted({r.get("source", "") for r in rows}):
         rs = [r for r in rows if r.get("source", "") == source]

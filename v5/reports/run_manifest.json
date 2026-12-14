@@ -1,0 +1,26 @@
+{
+  "commit": "1c97aa0bf4b8cb24ad1e56300756e3d1367c35cb",
+  "python": "/mnt/hdd/lhy/env/chart_focus/bin/python",
+  "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+  "checkpoints": {
+    "E0": null,
+    "E5": "v4/runs/full_E5_s42/checkpoint-25",
+    "E6": "v4/runs/full_E6_s42/checkpoint-250",
+    "E7": "v4/runs/full_E7_s42/checkpoint-150"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "batch_size": 1
+  },
+  "hashes": {
+    "v4/data/clean_final/E7.jsonl": "73b75278ba52ce23c43a5d5da5dc61b3ed7bfb28fafeb2a0d8643260f649ea4e",
+    "v4/data/clean_final/order.jsonl": "fdd454eb749192fa042a95e0b010e2db2c3d5c1470cc157387293e8300644b16",
+    "v3/manifests/n_balanced_questions.jsonl": "f7e77f226ee4706a1636ef7eb1ac6d543906ab5f45e8dff955c17dac11161b28",
+    "v4/manifests/v3/val_selection_P0.jsonl": "0bbcdea8f0ad35af7dd7d7c78d536e5f97386e7288e909cb6dd9c7b5d0453806",
+    "v4/manifests/v3/h_full_P2.jsonl": "a9dc2928015ed24f9318a4fe1694087285ec8d6e17661c7b10dea75f73cfc168",
+    "v5/manifests/native_val.jsonl": "7482453cf0a71106da183197b6ee6d1abce859727a20eff8c34e744e1ddac4aa",
+    "v5/manifests/native_37.jsonl": "407ef797bd91e2917e5a5c285c9889317b64d7b76dcb8f643733f4f159fc42e8",
+    "v5/manifests/p2_37.jsonl": "2d1a71306e6b5c5ee31eb5e830c0f62887996b73c7362c6c5a7701acd5305c09"
+  }
+}
