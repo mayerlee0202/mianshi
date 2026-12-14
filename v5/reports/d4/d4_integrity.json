@@ -1,0 +1,17 @@
+{
+  "schema": "v5_d4_integrity_v1",
+  "n_new_inference": 2696,
+  "n_reused_predictions": 2022,
+  "expected_new_inference": 2696,
+  "all_model_sets_exact": true,
+  "all_adapter_hashes_match": true,
+  "all_manifest_hashes_match": true,
+  "d0_reuse_predictions": [
+    "E5",
+    "E6",
+    "E7"
+  ],
+  "d0_metrics_match": true,
+  "prediction_errors": 0,
+  "all_pass": true
+}
