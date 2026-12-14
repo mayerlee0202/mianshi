@@ -17,9 +17,17 @@
     "v3_syn_1711",
     "v3_syn_1337"
   ],
+  "unit_tests": {
+    "source": "v5/reports/loss_tests.txt",
+    "tests_run": 11,
+    "ok_count": 11,
+    "status": "OK",
+    "passed": true
+  },
   "modes": {
     "mix": {
       "calls": 64,
+      "sample_count": 128,
       "segment_token_counts": {
         "evidence": 2862,
         "expression": 465,
@@ -30,30 +38,82 @@
         "expression": 0.09595542715641767,
         "answer": 0.31345439537763103
       },
-      "raw_segment_ce": {
-        "evidence": 1.4571893384496621,
-        "expression": 2.266862852727213,
-        "answer": 1.3206529049711686
+      "segment_supervised_samples": {
+        "evidence": 64,
+        "expression": 64,
+        "answer": 128
       },
-      "mean_weighted_contribution": {
-        "evidence": 0.6846511960029602,
-        "expression": 0.17364803177770227,
-        "answer": 0.981181955896318
+      "segment_ce_sum": {
+        "evidence": 5483.037986755371,
+        "expression": 1393.8152408599854,
+        "answer": 1999.7487287521362
       },
-      "mean_loss_stats": 1.839481177739799,
-      "train_loss": 14.71584904,
+      "segment_mean_ce": {
+        "evidence": 1.915806424442827,
+        "expression": 2.997452130881689,
+        "answer": 1.3164902756761925
+      },
+      "segment_weighted_contribution_sum": {
+        "evidence": 87.63705623149872,
+        "expression": 22.220226645469666,
+        "answer": 125.68679170310497
+      },
+      "segment_weighted_contribution_mean": {
+        "evidence": 0.6846645018085837,
+        "expression": 0.17359552066773176,
+        "answer": 0.9819280601805076
+      },
+      "segment_stats": {
+        "evidence": {
+          "ce_sum": 5483.037986755371,
+          "token_count": 2862,
+          "supervised_samples": 64,
+          "mean_ce": 1.915806424442827,
+          "weighted_contribution_sum": 87.63705623149872,
+          "weighted_contribution_mean": 0.6846645018085837
+        },
+        "expression": {
+          "ce_sum": 1393.8152408599854,
+          "token_count": 465,
+          "supervised_samples": 64,
+          "mean_ce": 2.997452130881689,
+          "weighted_contribution_sum": 22.220226645469666,
+          "weighted_contribution_mean": 0.17359552066773176
+        },
+        "answer": {
+          "ce_sum": 1999.7487287521362,
+          "token_count": 1519,
+          "supervised_samples": 128,
+          "mean_ce": 1.3164902756761925,
+          "weighted_contribution_sum": 125.68679170310497,
+          "weighted_contribution_mean": 0.9819280601805076
+        }
+      },
+      "mean_loss_stats": 1.8401880841702223,
+      "mean_loss_stats_scaled": 0.23002351052127779,
+      "gradient_accumulation_denominators": [
+        8
+      ],
+      "trainer_class": "Seq2SeqTrainer",
+      "train_loss": 1.84018809,
       "peak_memory_gib": 13.69,
-      "final_grad_norm": 26.38190842,
-      "max_grad_norm": 82.83675385,
-      "runtime_s": 49.894,
+      "final_grad_norm": 3.29279351,
+      "max_grad_norm": 10.35912418,
+      "runtime_s": 25.4296,
+      "train_loss_to_custom_loss_ratio": 1.0000000031680336,
       "adapter_checkpoint": "v5/runs/smoke_mix_s42/checkpoint-8",
       "adapter_reload": {
-        "n": 1,
-        "errors": 0
+        "checkpoint": "v5/runs/smoke_mix_s42/checkpoint-8",
+        "adapter_sha256": "bf0b1199da988f1e4471d477dff9cb8b6ec4015ae5d6d643fc70da2bffd12b2c",
+        "n_predictions": 1,
+        "inference_errors": 0,
+        "exit_code": 0,
+        "verified": true
       }
     },
     "e8": {
       "calls": 64,
+      "sample_count": 128,
       "segment_token_counts": {
         "evidence": 2862,
         "expression": 465,
@@ -64,27 +124,86 @@
         "expression": 0.09595542715641767,
         "answer": 0.31345439537763103
       },
-      "raw_segment_ce": {
-        "evidence": 1.517223028100345,
-        "expression": 2.102120582390857,
-        "answer": 1.284652824284922
+      "segment_supervised_samples": {
+        "evidence": 64,
+        "expression": 64,
+        "answer": 128
       },
-      "mean_weighted_contribution": {
-        "evidence": 0.31363962939940393,
-        "expression": 0.28396112145856023,
-        "answer": 1.0917721015866846
+      "segment_ce_sum": {
+        "evidence": 5714.787261962891,
+        "expression": 1289.7495498657227,
+        "answer": 1941.9136228561401
       },
-      "mean_loss_stats": 1.689372849650681,
-      "train_loss": 13.51498318,
+      "segment_mean_ce": {
+        "evidence": 1.9967810139632742,
+        "expression": 2.773654945947791,
+        "answer": 1.2784158149151679
+      },
+      "segment_weighted_contribution_sum": {
+        "evidence": 40.13846859335899,
+        "expression": 36.33730545639992,
+        "answer": 139.5457743704319
+      },
+      "segment_weighted_contribution_mean": {
+        "evidence": 0.31358178588561714,
+        "expression": 0.28388519887812436,
+        "answer": 1.0902013622689992
+      },
+      "segment_stats": {
+        "evidence": {
+          "ce_sum": 5714.787261962891,
+          "token_count": 2862,
+          "supervised_samples": 64,
+          "mean_ce": 1.9967810139632742,
+          "weighted_contribution_sum": 40.13846859335899,
+          "weighted_contribution_mean": 0.31358178588561714
+        },
+        "expression": {
+          "ce_sum": 1289.7495498657227,
+          "token_count": 465,
+          "supervised_samples": 64,
+          "mean_ce": 2.773654945947791,
+          "weighted_contribution_sum": 36.33730545639992,
+          "weighted_contribution_mean": 0.28388519887812436
+        },
+        "answer": {
+          "ce_sum": 1941.9136228561401,
+          "token_count": 1519,
+          "supervised_samples": 128,
+          "mean_ce": 1.2784158149151679,
+          "weighted_contribution_sum": 139.5457743704319,
+          "weighted_contribution_mean": 1.0902013622689992
+        }
+      },
+      "mean_loss_stats": 1.687668344937265,
+      "mean_loss_stats_scaled": 0.21095854311715811,
+      "gradient_accumulation_denominators": [
+        8
+      ],
+      "trainer_class": "Seq2SeqTrainer",
+      "train_loss": 1.68766835,
       "peak_memory_gib": 13.69,
-      "final_grad_norm": 24.6647625,
-      "max_grad_norm": 76.56581116,
-      "runtime_s": 49.953,
+      "final_grad_norm": 3.0721786,
+      "max_grad_norm": 9.57234478,
+      "runtime_s": 26.2037,
+      "train_loss_to_custom_loss_ratio": 1.0000000029998402,
       "adapter_checkpoint": "v5/runs/smoke_e8_s42/checkpoint-8",
       "adapter_reload": {
-        "n": 1,
-        "errors": 0
+        "checkpoint": "v5/runs/smoke_e8_s42/checkpoint-8",
+        "adapter_sha256": "35559ed7edccc50e72ff402f473cec08d33fb142e23d05f47036520a78e11b30",
+        "n_predictions": 1,
+        "inference_errors": 0,
+        "exit_code": 0,
+        "verified": true
       }
     }
+  },
+  "segment_alignment": {
+    "n": 10,
+    "groups": {
+      "S": 5,
+      "N": 5
+    },
+    "natural_answer_only": true
   }
 }

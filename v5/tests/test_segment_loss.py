@@ -8,7 +8,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "v5"))
-from segment_loss import loss_and_stats, segment_from_labels  # noqa: E402
+from segment_loss import SegmentLoss, loss_and_stats, segment_from_labels  # noqa: E402
 
 
 class CharTokenizer:
@@ -97,6 +97,37 @@ class SegmentLossTests(unittest.TestCase):
         batch_seg = torch.cat([segment, segment2], 0)
         lb, _ = loss_and_stats(batch_logits, batch_labels, batch_seg, "e8")
         self.assertAlmostEqual(float(lb.mean()), float((l1.mean() + l2.mean()) / 2), places=6)
+
+    def test_segment_stats_ignore_absent(self):
+        labels = torch.tensor([[-100, 0, 0, 0]])
+        segment = torch.tensor([[-1, 2, 2, 2]])
+        logits = torch.zeros(1, 4, 2)
+        _, stats = loss_and_stats(logits, labels, segment, "e8")
+        self.assertEqual(stats["token_count"], [0, 0, 3])
+        self.assertEqual(stats["supervised_samples"], [0, 0, 1])
+        self.assertEqual(stats["segment_mean_ce"][0], None)
+        self.assertEqual(stats["segment_mean_ce"][1], None)
+        self.assertAlmostEqual(stats["segment_mean_ce"][2], math.log(2.0), places=6)
+        self.assertEqual(stats["weighted_contribution_mean"][0:2], [0.0, 0.0])
+        self.assertAlmostEqual(stats["weighted_contribution_mean"][2], math.log(2.0), places=6)
+        self.assertAlmostEqual(stats["loss_mean"], math.log(2.0), places=6)
+
+    def test_gradient_accumulation_scaling(self):
+        tok = CharTokenizer()
+        text = "<answer>42</answer>"
+        labels = torch.tensor([[ord(c) for c in text] + [-100]])
+        logits = torch.zeros(1, labels.size(1), 128)
+        class DummyTrainer:
+            current_gradient_accumulation_steps = 8
+            class template:
+                tokenizer = tok
+        loss_fn = SegmentLoss(None, DummyTrainer())
+        scaled = loss_fn(type("O", (), {"logits": logits})(), labels)
+        _, raw_stats = loss_and_stats(logits, labels, segment_from_labels(labels, tok), "mix")
+        self.assertAlmostEqual(float(scaled), raw_stats["loss_mean"] / 8.0, places=6)
+        DummyTrainer.current_gradient_accumulation_steps = 3
+        scaled_tail = loss_fn(type("O", (), {"logits": logits})(), labels)
+        self.assertAlmostEqual(float(scaled_tail), raw_stats["loss_mean"] / 3.0, places=6)
 
     def test_invalid_mask_detected(self):
         logits, labels, segment = self._hand_logits()

@@ -10,13 +10,14 @@
 
 ## D2 loss and smoke
 
-- unit tests: 9/9 passed
-- Mix and E8 use the same Swift Seq2SeqTrainer 4.6.2; only loss_type differs (v5_mix vs v5_e8).
-- segment alignment and label masks verified; natural samples answer-only.
+- unit tests: 11/11 status=OK (auto-read from v5/reports/loss_tests.txt)
+- trainer_class: Seq2SeqTrainer; Mix/E8 share the same Swift Trainer and data order; only loss_type differs (v5_mix vs v5_e8).
+- segment alignment examples: 10 (S=5, N=5); natural samples answer-only=True.
 
-| mode | loss | grad_norm | peak memory | evidence tokens | expression tokens | answer tokens |
-|---|---:|---:|---:|---:|---:|---:|
-| mix | 1.8395 | 26.3819 | 13.69GB | 2862 | 465 | 1519 |
-| e8 | 1.6894 | 24.6648 | 13.69GB | 2862 | 465 | 1519 |
+| mode | custom loss (unscaled) | scaled loss | trainer train_loss | grad_norm | peak memory | evidence tokens | expression tokens | answer tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| mix | 1.8402 | 0.2300 | 1.8402 | 3.2928 | 13.69GB | 2862 | 465 | 1519 |
+| e8 | 1.6877 | 0.2110 | 1.6877 | 3.0722 | 13.69GB | 2862 | 465 | 1519 |
 
+Segment CE means exclude absent segments from the denominator; N samples contribute only answer tokens.
 No formal training was started; Clean Test and ChartQAPro Holdout were not used.

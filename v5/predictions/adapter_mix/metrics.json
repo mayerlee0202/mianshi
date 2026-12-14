@@ -76,11 +76,11 @@
   "runtime": {
     "n": 1,
     "errors": 0,
-    "latency_ms_mean": 934.74,
-    "latency_ms_p50": 934.74,
-    "latency_ms_p95": 934.74,
-    "latency_ms_max": 934.74,
-    "preprocess_ms_mean": 243.92,
+    "latency_ms_mean": 955.45,
+    "latency_ms_p50": 955.45,
+    "latency_ms_p95": 955.45,
+    "latency_ms_max": 955.45,
+    "preprocess_ms_mean": 274.99,
     "image_tokens_mean": 156.0,
     "input_tokens_mean": 183.0,
     "output_tokens_mean": 3.0,
@@ -88,8 +88,8 @@
   },
   "experiment": "v5_adapter_mix",
   "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
-  "started_at": "2026-12-15T02:43:59",
-  "finished_at": "2026-12-15T02:44:00",
+  "started_at": "2026-12-15T03:08:02",
+  "finished_at": "2026-12-15T03:08:04",
   "peak_memory_allocated_gb": 4.38,
   "peak_memory_reserved_gb": 4.438
 }

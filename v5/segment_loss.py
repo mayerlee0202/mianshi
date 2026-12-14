@@ -91,14 +91,22 @@ def loss_and_stats(logits, labels, segment, mode):
     else:
         raise ValueError(f"unknown mode: {mode}")
     seg_ce = sums / counts.clamp_min(1)
-    contrib = (seg_ce * weights).sum(1).mean()
+    seg_contrib = seg_ce * weights
+    counts_total = counts.sum(0)
     stats = {
         "mode": mode,
-        "counts": counts.sum(0).tolist(),
-        "segment_ce": seg_ce.mean(0).tolist(),
-        "weighted_contribution": (seg_ce * weights).mean(0).tolist(),
+        "sample_count": int(labels.size(0)),
+        "ce_sum": sums.sum(0).tolist(),
+        "token_count": counts_total.tolist(),
+        "supervised_samples": counts.gt(0).sum(0).tolist(),
+        "segment_mean_ce": [
+            float(sums[:, i].sum().item() / counts_total[i].item()) if counts_total[i].item() > 0 else None
+            for i in range(3)
+        ],
+        "weighted_contribution_sum": seg_contrib.sum(0).tolist(),
+        "weighted_contribution_mean": seg_contrib.mean(0).tolist(),
+        "loss_sum": float(loss.sum().item()),
         "loss_mean": float(loss.mean().item()),
-        "batch_loss_contribution": float(contrib.item()),
     }
     return loss, stats
 
@@ -115,16 +123,19 @@ class SegmentLoss(BaseLoss):
         tokenizer = getattr(self.trainer.template, "tokenizer", None) or self.trainer.tokenizer
         segment = segment_from_labels(labels, tokenizer).to(labels.device)
         loss, stats = loss_and_stats(logits, labels, segment, self.mode)
-        loss = loss.mean()
         if loss_scale is not None:
             raise ValueError("loss_scale is not supported by segment loss")
+        denominator = int(getattr(self.trainer, "current_gradient_accumulation_steps", 1) or 1)
+        scaled_loss = loss.mean() / denominator
+        stats["gradient_accumulation_denominator"] = denominator
+        stats["loss_mean_scaled"] = float(scaled_loss.item())
         self.calls += 1
         stats["call"] = self.calls
         path = os.environ.get("V5_LOSS_LOG")
         if path:
             with open(path, "a", encoding="utf-8") as fp:
                 fp.write(json.dumps(stats, ensure_ascii=False) + "\n")
-        return loss
+        return scaled_loss
 
 
 class MixLoss(SegmentLoss):

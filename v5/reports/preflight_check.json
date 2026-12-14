@@ -1,0 +1,162 @@
+{
+  "unit_tests": {
+    "pass": true,
+    "tests_run": 11,
+    "status": "OK",
+    "passed": true,
+    "source": "v5/reports/loss_tests.txt"
+  },
+  "formal_dataset": {
+    "pass": true,
+    "dataset_lines": 3448,
+    "index_lines": 3448,
+    "mix_sha256": "4b744335e68d4f4f7eedebaaaf08958735e595607fb67dc25729abfcd9909ca1",
+    "index_sha256": "0c1c923e1ef322d9b786310da2532797c6b152b12feda26a2ba7dabc65b7f90f",
+    "declared_mix_sha256": "4b744335e68d4f4f7eedebaaaf08958735e595607fb67dc25729abfcd9909ca1",
+    "S": 1948,
+    "N": 1500
+  },
+  "formal_training_steps": {
+    "pass": true,
+    "dataset": "v5/manifests/mix.jsonl",
+    "samples": 3448,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "epochs": 2,
+    "batches_per_epoch": 1724,
+    "full_updates_per_epoch": 215,
+    "tail_microbatches_per_epoch": 4,
+    "tail_samples_per_epoch": 8,
+    "updates_per_epoch": 216,
+    "total_updates": 432,
+    "tail_normalization_denominator": 4,
+    "tail_note": "final update has 4 micro-batches x 2 samples = 8 samples; SegmentLoss divides by current_gradient_accumulation_steps=4"
+  },
+  "gradient_equivalence": {
+    "pass": true,
+    "bf16_mix_pass": true,
+    "bf16_e8_pass": true,
+    "fp32_control_pass": true,
+    "initial_adapter_hash_match_bf16": true,
+    "initial_adapter_hash_match_fp32": true,
+    "same_data_order": true,
+    "no_4x_or_8x_bias": true,
+    "overall_pass": true
+  },
+  "initial_weights_and_data_order": {
+    "pass": true,
+    "initial_adapter_sha256": {
+      "bfloat16": {
+        "mix": "f478fe51e0e3fe58a74e6c912dd28c52413e9287b4997b4d44f733c4766cd224",
+        "e8": "f478fe51e0e3fe58a74e6c912dd28c52413e9287b4997b4d44f733c4766cd224"
+      },
+      "float32": {
+        "mix": "4c509fc65affe8f60422f4fd6f7cfa326001c0cd8a1300205548838de808923f",
+        "e8": "4c509fc65affe8f60422f4fd6f7cfa326001c0cd8a1300205548838de808923f"
+      }
+    },
+    "main_ids": [
+      "chartqa_train_human_00800",
+      "chartqa_train_human_00916",
+      "chartqa_train_human_00330",
+      "chartqa_train_human_00801",
+      "v3_syn_1488",
+      "v3_syn_1408",
+      "v3_syn_1487",
+      "v3_syn_1407"
+    ],
+    "main_groups": [
+      "N",
+      "N",
+      "N",
+      "N",
+      "S",
+      "S",
+      "S",
+      "S"
+    ],
+    "tail_ids": [
+      "chartqa_train_human_00800",
+      "chartqa_train_human_00916",
+      "chartqa_train_human_00330",
+      "v3_syn_1488",
+      "v3_syn_1408",
+      "v3_syn_1487"
+    ],
+    "dataset_sha256": "07f50eacc96049b461c3c7636bf22997f8f0c37c0ea5241905f5ac2befafec03",
+    "dataset_order": "same fixed 8-sample file for A/B/C and both modes; mix training uses train_dataloader_shuffle=false"
+  },
+  "adapter_reload": {
+    "pass": true,
+    "modes": {
+      "mix": {
+        "pass": true,
+        "checkpoint": "v5/runs/smoke_mix_s42/checkpoint-8",
+        "n_predictions": 1,
+        "inference_errors": 0,
+        "exit_code": 0,
+        "adapter_sha256": "bf0b1199da988f1e4471d477dff9cb8b6ec4015ae5d6d643fc70da2bffd12b2c",
+        "matches_reload_record": true
+      },
+      "e8": {
+        "pass": true,
+        "checkpoint": "v5/runs/smoke_e8_s42/checkpoint-8",
+        "n_predictions": 1,
+        "inference_errors": 0,
+        "exit_code": 0,
+        "adapter_sha256": "35559ed7edccc50e72ff402f473cec08d33fb142e23d05f47036520a78e11b30",
+        "matches_reload_record": true
+      }
+    }
+  },
+  "smoke_after_fix": {
+    "pass": true,
+    "modes": {
+      "mix": {
+        "pass": true,
+        "custom_loss": 1.8401880841702223,
+        "trainer_loss": 1.84018809,
+        "ratio": 1.0000000031680336,
+        "denominators": [
+          8
+        ],
+        "supervised_samples": {
+          "evidence": 64,
+          "expression": 64,
+          "answer": 128
+        },
+        "weighted_contribution_sum": 1.84018808,
+        "reload_verified": true
+      },
+      "e8": {
+        "pass": true,
+        "custom_loss": 1.687668344937265,
+        "trainer_loss": 1.68766835,
+        "ratio": 1.0000000029998402,
+        "denominators": [
+          8
+        ],
+        "supervised_samples": {
+          "evidence": 64,
+          "expression": 64,
+          "answer": 128
+        },
+        "weighted_contribution_sum": 1.68766835,
+        "reload_verified": true
+      }
+    }
+  },
+  "no_formal_training_started": {
+    "pass": true,
+    "full_run_dirs": [
+      "/mnt/hdd/lhy/mianshi/v5/runs/full_mix_s42",
+      "/mnt/hdd/lhy/mianshi/v5/runs/full_e8_s42"
+    ]
+  },
+  "config_matches_preflight": {
+    "pass": true
+  },
+  "overall_pass": {
+    "pass": true
+  }
+}

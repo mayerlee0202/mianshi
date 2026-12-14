@@ -1,0 +1,8 @@
+{
+  "checkpoint": "v5/runs/smoke_e8_s42/checkpoint-8",
+  "adapter_sha256": "35559ed7edccc50e72ff402f473cec08d33fb142e23d05f47036520a78e11b30",
+  "n_predictions": 1,
+  "inference_errors": 0,
+  "exit_code": 0,
+  "verified": true
+}

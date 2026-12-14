@@ -1,0 +1,613 @@
+{
+  "schema": "v5_d21_gradient_equivalence_v1",
+  "versions": {
+    "swift": "4.6.2",
+    "transformers": "4.57.6",
+    "accelerate": "1.16.0"
+  },
+  "data": {
+    "main_ids": [
+      "chartqa_train_human_00800",
+      "chartqa_train_human_00916",
+      "chartqa_train_human_00330",
+      "chartqa_train_human_00801",
+      "v3_syn_1488",
+      "v3_syn_1408",
+      "v3_syn_1487",
+      "v3_syn_1407"
+    ],
+    "main_groups": [
+      "N",
+      "N",
+      "N",
+      "N",
+      "S",
+      "S",
+      "S",
+      "S"
+    ],
+    "main_input_tokens": [
+      100,
+      103,
+      103,
+      103,
+      139,
+      140,
+      141,
+      141
+    ],
+    "tail_ids": [
+      "chartqa_train_human_00800",
+      "chartqa_train_human_00916",
+      "chartqa_train_human_00330",
+      "v3_syn_1488",
+      "v3_syn_1408",
+      "v3_syn_1487"
+    ],
+    "tail_groups": [
+      "N",
+      "N",
+      "N",
+      "S",
+      "S",
+      "S"
+    ],
+    "tail_input_tokens": [
+      100,
+      103,
+      103,
+      139,
+      140,
+      141
+    ],
+    "dataset_path": "/tmp/opencode/grad8.jsonl",
+    "dataset_sha256": "07f50eacc96049b461c3c7636bf22997f8f0c37c0ea5241905f5ac2befafec03"
+  },
+  "tolerance": {
+    "bfloat16": {
+      "norm_ratio_abs": 0.05,
+      "cosine_min": 0.995,
+      "relative_l2_max": 0.1
+    },
+    "float32": {
+      "norm_ratio_abs": 0.001,
+      "cosine_min": 0.9999,
+      "relative_l2_max": 0.001
+    }
+  },
+  "production_bf16": {
+    "mix": {
+      "mode": "mix",
+      "loss_type": "v5_mix",
+      "trainer_class": "Seq2SeqTrainer",
+      "transformers_version": "4.57.6",
+      "accelerate_version": "1.16.0",
+      "swift_version": "4.6.2",
+      "dtype": "bfloat16",
+      "initial_adapter_sha256": "f478fe51e0e3fe58a74e6c912dd28c52413e9287b4997b4d44f733c4766cd224",
+      "initial_trainable_parameter_count": 392,
+      "dataset_path": "/tmp/opencode/grad8.jsonl",
+      "tolerance": {
+        "norm_ratio_abs": 0.05,
+        "cosine_min": 0.995,
+        "relative_l2_max": 0.1
+      },
+      "main": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 8.11668134592159,
+          "returned_loss_mean": 2.76625394821167,
+          "returned_loss_sum": 2.76625394821167,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 4,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 4,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 8.108310470126977,
+          "returned_loss_mean": 0.691961795091629,
+          "returned_loss_sum": 2.767847180366516,
+          "gradient_norm_ratio": 0.9989686824654243,
+          "cosine_similarity": 0.9990902953081346,
+          "relative_l2_error": 0.04264500686297352
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 8,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 8,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 8.068739131670345,
+          "returned_loss_mean": 0.34567947685718536,
+          "returned_loss_sum": 2.765435814857483,
+          "gradient_norm_ratio": 0.9940933723762194,
+          "cosine_similarity": 0.9986970304580648,
+          "relative_l2_error": 0.051238999029175954
+        },
+        "pass": true
+      },
+      "tail": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 8.344393347631147,
+          "returned_loss_mean": 2.822547674179077,
+          "returned_loss_sum": 2.822547674179077,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 3,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 3,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 8.461016639537418,
+          "returned_loss_mean": 0.94599316517512,
+          "returned_loss_sum": 2.83797949552536,
+          "gradient_norm_ratio": 1.013976245731438,
+          "cosine_similarity": 0.9985174765394076,
+          "relative_l2_error": 0.05658464977255104
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 6,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 6,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 8.333017555652756,
+          "returned_loss_mean": 0.47269266843795776,
+          "returned_loss_sum": 2.8361560106277466,
+          "gradient_norm_ratio": 0.9986367143176896,
+          "cosine_similarity": 0.9991413956561496,
+          "relative_l2_error": 0.04143339461308799
+        },
+        "pass": true
+      }
+    },
+    "e8": {
+      "mode": "e8",
+      "loss_type": "v5_e8",
+      "trainer_class": "Seq2SeqTrainer",
+      "transformers_version": "4.57.6",
+      "accelerate_version": "1.16.0",
+      "swift_version": "4.6.2",
+      "dtype": "bfloat16",
+      "initial_adapter_sha256": "f478fe51e0e3fe58a74e6c912dd28c52413e9287b4997b4d44f733c4766cd224",
+      "initial_trainable_parameter_count": 392,
+      "dataset_path": "/tmp/opencode/grad8.jsonl",
+      "tolerance": {
+        "norm_ratio_abs": 0.05,
+        "cosine_min": 0.995,
+        "relative_l2_max": 0.1
+      },
+      "main": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 7.382439340330783,
+          "returned_loss_mean": 2.485492706298828,
+          "returned_loss_sum": 2.485492706298828,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 4,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 4,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 7.383767924169988,
+          "returned_loss_mean": 0.6220995187759399,
+          "returned_loss_sum": 2.4883980751037598,
+          "gradient_norm_ratio": 1.0001799654257837,
+          "cosine_similarity": 0.9989911795322938,
+          "relative_l2_error": 0.04492256034778349
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 8,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 8,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 7.361962739243637,
+          "returned_loss_mean": 0.3107031565159559,
+          "returned_loss_sum": 2.4856252521276474,
+          "gradient_norm_ratio": 0.9972263096053793,
+          "cosine_similarity": 0.9985852532583258,
+          "relative_l2_error": 0.05319152848411072
+        },
+        "pass": true
+      },
+      "tail": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 7.684275315742976,
+          "returned_loss_mean": 2.5546875,
+          "returned_loss_sum": 2.5546875,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 3,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 3,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 7.776663260382572,
+          "returned_loss_mean": 0.8559449116388956,
+          "returned_loss_sum": 2.567834734916687,
+          "gradient_norm_ratio": 1.0120229873141475,
+          "cosine_similarity": 0.9983940168988694,
+          "relative_l2_error": 0.05826779431879785
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 6,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 6,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 7.701105513730256,
+          "returned_loss_mean": 0.42767441769440967,
+          "returned_loss_sum": 2.566046506166458,
+          "gradient_norm_ratio": 1.0021902127781392,
+          "cosine_similarity": 0.9991318779428138,
+          "relative_l2_error": 0.04177132856501414
+        },
+        "pass": true
+      }
+    }
+  },
+  "fp32_control": {
+    "mix": {
+      "mode": "mix",
+      "loss_type": "v5_mix",
+      "trainer_class": "Seq2SeqTrainer",
+      "transformers_version": "4.57.6",
+      "accelerate_version": "1.16.0",
+      "swift_version": "4.6.2",
+      "dtype": "float32",
+      "initial_adapter_sha256": "4c509fc65affe8f60422f4fd6f7cfa326001c0cd8a1300205548838de808923f",
+      "initial_trainable_parameter_count": 392,
+      "dataset_path": "/tmp/opencode/grad8.jsonl",
+      "main": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 530996.3767712372,
+          "returned_loss_mean": 2.7602179050445557,
+          "returned_loss_sum": 2.7602179050445557,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 4,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 4,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 530994.4886754478,
+          "returned_loss_mean": 0.6900547295808792,
+          "returned_loss_sum": 2.760218918323517,
+          "gradient_norm_ratio": 0.9999964442397875,
+          "cosine_similarity": 0.9999999999560686,
+          "relative_l2_error": 1.0004868258930964e-05
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 8,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 8,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 530994.9677990642,
+          "returned_loss_mean": 0.3450275547802448,
+          "returned_loss_sum": 2.7602204382419586,
+          "gradient_norm_ratio": 0.9999973465503069,
+          "cosine_similarity": 0.9999999999558208,
+          "relative_l2_error": 9.744753152397978e-06
+        },
+        "pass": true
+      },
+      "tail": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 549356.1396715281,
+          "returned_loss_mean": 2.826038360595703,
+          "returned_loss_sum": 2.826038360595703,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 3,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 3,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 549354.8358284967,
+          "returned_loss_mean": 0.9420128464698792,
+          "returned_loss_sum": 2.8260385394096375,
+          "gradient_norm_ratio": 0.9999976265978712,
+          "cosine_similarity": 0.9999999996448353,
+          "relative_l2_error": 2.6747820781448924e-05
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 6,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 6,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 549355.4597574387,
+          "returned_loss_mean": 0.4710065871477127,
+          "returned_loss_sum": 2.8260395228862762,
+          "gradient_norm_ratio": 0.999998762343696,
+          "cosine_similarity": 0.9999999996399469,
+          "relative_l2_error": 2.685463271623922e-05
+        },
+        "pass": true
+      },
+      "tolerance": {
+        "norm_ratio_abs": 0.001,
+        "cosine_min": 0.9999,
+        "relative_l2_max": 0.001
+      }
+    },
+    "e8": {
+      "mode": "e8",
+      "loss_type": "v5_e8",
+      "trainer_class": "Seq2SeqTrainer",
+      "transformers_version": "4.57.6",
+      "accelerate_version": "1.16.0",
+      "swift_version": "4.6.2",
+      "dtype": "float32",
+      "initial_adapter_sha256": "4c509fc65affe8f60422f4fd6f7cfa326001c0cd8a1300205548838de808923f",
+      "initial_trainable_parameter_count": 392,
+      "dataset_path": "/tmp/opencode/grad8.jsonl",
+      "main": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 483794.0707510483,
+          "returned_loss_mean": 2.4837934970855713,
+          "returned_loss_sum": 2.4837934970855713,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 4,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 4,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 483792.48044045194,
+          "returned_loss_mean": 0.6209485232830048,
+          "returned_loss_sum": 2.483794093132019,
+          "gradient_norm_ratio": 0.9999967128357032,
+          "cosine_similarity": 0.9999999999545904,
+          "relative_l2_error": 1.0064897931285211e-05
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 8,
+          "actual_samples": 8,
+          "current_gradient_accumulation_steps": 8,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 483792.8815095267,
+          "returned_loss_mean": 0.3104744888842106,
+          "returned_loss_sum": 2.4837959110736847,
+          "gradient_norm_ratio": 0.9999975418435374,
+          "cosine_similarity": 0.9999999999511489,
+          "relative_l2_error": 1.016947926724857e-05
+        },
+        "pass": true
+      },
+      "tail": {
+        "A": {
+          "batch_size": 8,
+          "gradient_accumulation_steps": 1,
+          "effective_batch": 8,
+          "actual_microbatches": 1,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 1,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 506574.8579681201,
+          "returned_loss_mean": 2.5595736503601074,
+          "returned_loss_sum": 2.5595736503601074,
+          "gradient_norm_ratio": 1.0,
+          "cosine_similarity": 1.0,
+          "relative_l2_error": 0.0
+        },
+        "B": {
+          "batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "effective_batch": 8,
+          "actual_microbatches": 3,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 3,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 506574.05081357027,
+          "returned_loss_mean": 0.8531911969184875,
+          "returned_loss_sum": 2.5595735907554626,
+          "gradient_norm_ratio": 0.9999984066430911,
+          "cosine_similarity": 0.9999999995792204,
+          "relative_l2_error": 2.904596846214534e-05
+        },
+        "C": {
+          "batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "effective_batch": 8,
+          "actual_microbatches": 6,
+          "actual_samples": 6,
+          "current_gradient_accumulation_steps": 6,
+          "accelerator_gradient_accumulation_steps": 1,
+          "gradient_l2_norm": 506574.4200488615,
+          "returned_loss_mean": 0.4265957474708557,
+          "returned_loss_sum": 2.5595744848251343,
+          "gradient_norm_ratio": 0.9999991355290305,
+          "cosine_similarity": 0.9999999995661059,
+          "relative_l2_error": 2.9463809556949335e-05
+        },
+        "pass": true
+      },
+      "tolerance": {
+        "norm_ratio_abs": 0.001,
+        "cosine_min": 0.9999,
+        "relative_l2_max": 0.001
+      }
+    }
+  },
+  "pre_fix_diagnostic": {
+    "mode": "mix",
+    "dtype": "bfloat16",
+    "note": "before normalizing custom loss by current gradient accumulation batch count; A=1 micro-batch, B=4, C=8; tail A=1, B=3, C=6",
+    "main": {
+      "A": {
+        "batch_size": 8,
+        "gradient_accumulation_steps": 1,
+        "actual_microbatches": 1,
+        "actual_samples": 8,
+        "gradient_l2_norm": 8.11668134592159,
+        "gradient_norm_ratio": 1.0,
+        "cosine_similarity": 1.0,
+        "relative_l2_error": 0.0
+      },
+      "B": {
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "actual_microbatches": 4,
+        "actual_samples": 8,
+        "gradient_l2_norm": 32.43324188050791,
+        "gradient_norm_ratio": 3.995874729861697,
+        "cosine_similarity": 0.9990902953081346,
+        "relative_l2_error": 2.9970878413887965
+      },
+      "C": {
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "actual_microbatches": 8,
+        "actual_samples": 8,
+        "gradient_l2_norm": 64.54594341599055,
+        "gradient_norm_ratio": 7.952257907528071,
+        "cosine_similarity": 0.9987022412012492,
+        "relative_l2_error": 6.953742175124893
+      }
+    },
+    "tail": {
+      "A": {
+        "batch_size": 8,
+        "gradient_accumulation_steps": 1,
+        "actual_microbatches": 1,
+        "actual_samples": 6,
+        "gradient_l2_norm": 8.344393347631147,
+        "gradient_norm_ratio": 1.0,
+        "cosine_similarity": 1.0,
+        "relative_l2_error": 0.0
+      },
+      "B": {
+        "batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "actual_microbatches": 3,
+        "actual_samples": 6,
+        "gradient_l2_norm": 25.37605861098883,
+        "gradient_norm_ratio": 3.0410908922687265,
+        "cosine_similarity": 0.9985332129465792,
+        "relative_l2_error": 2.0432751395734057
+      },
+      "C": {
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "actual_microbatches": 6,
+        "actual_samples": 6,
+        "gradient_l2_norm": 50.022335683309166,
+        "gradient_norm_ratio": 5.9947240739208185,
+        "cosine_similarity": 0.9991258757326245,
+        "relative_l2_error": 4.995773097547604
+      }
+    }
+  },
+  "checks": {
+    "bf16_mix_pass": true,
+    "bf16_e8_pass": true,
+    "fp32_control_pass": true,
+    "initial_adapter_hash_match_bf16": true,
+    "initial_adapter_hash_match_fp32": true,
+    "same_data_order": true,
+    "no_4x_or_8x_bias": true,
+    "overall_pass": true
+  }
+}
