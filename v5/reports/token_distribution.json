@@ -1,0 +1,114 @@
+{
+  "S": {
+    "input_tokens": {
+      "n": 1948,
+      "mean": 558.6391170431211,
+      "p95": 859.0,
+      "max": 1130
+    },
+    "supervised_tokens": {
+      "n": 1948,
+      "mean": 62.93839835728953,
+      "p95": 79.0,
+      "max": 101
+    },
+    "evidence_tokens": {
+      "n": 1948,
+      "mean": 43.465092402464066,
+      "p95": 58.649999999999864,
+      "max": 82
+    },
+    "expression_tokens": {
+      "n": 1948,
+      "mean": 7.354209445585216,
+      "p95": 9.0,
+      "max": 9
+    },
+    "answer_tokens": {
+      "n": 1948,
+      "mean": 12.119096509240247,
+      "p95": 15.0,
+      "max": 18
+    },
+    "max_input": 1130,
+    "over_4096": 0
+  },
+  "N": {
+    "input_tokens": {
+      "n": 1500,
+      "mean": 467.192,
+      "p95": 684.2999999999997,
+      "max": 1342
+    },
+    "supervised_tokens": {
+      "n": 1500,
+      "mean": 11.506666666666666,
+      "p95": 15.0,
+      "max": 30
+    },
+    "evidence_tokens": {
+      "n": 1500,
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "expression_tokens": {
+      "n": 1500,
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "answer_tokens": {
+      "n": 1500,
+      "mean": 11.506666666666666,
+      "p95": 15.0,
+      "max": 30
+    },
+    "max_input": 1342,
+    "over_4096": 0
+  },
+  "all": {
+    "input_tokens": {
+      "n": 3448,
+      "mean": 518.8564385150812,
+      "p95": 785.0,
+      "max": 1342
+    },
+    "supervised_tokens": {
+      "n": 3448,
+      "mean": 40.56380510440835,
+      "p95": 76.0,
+      "max": 101
+    },
+    "evidence_tokens": {
+      "n": 3448,
+      "mean": 24.556264501160094,
+      "p95": 55.0,
+      "max": 82
+    },
+    "expression_tokens": {
+      "n": 3448,
+      "mean": 4.1548723897911835,
+      "p95": 9.0,
+      "max": 9
+    },
+    "answer_tokens": {
+      "n": 3448,
+      "mean": 11.852668213457077,
+      "p95": 15.0,
+      "max": 30
+    },
+    "max_input": 1342,
+    "over_4096": 0
+  },
+  "S_segment_totals": {
+    "evidence_tokens": 84670,
+    "expression_tokens": 14326,
+    "answer_tokens": 23608
+  },
+  "S_segment_shares": {
+    "evidence_tokens": 0.6905973703957456,
+    "expression_tokens": 0.11684773743107892,
+    "answer_tokens": 0.19255489217317542
+  }
+}

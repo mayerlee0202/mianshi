@@ -1,0 +1,76 @@
+{
+  "n": 3448,
+  "expected": 3448,
+  "by_source_group": {
+    "S": 1948,
+    "N": 1500
+  },
+  "replaced_n_for_h_isolation": [
+    {
+      "replaced_id": "chartqa_train_augmented_03724",
+      "replacement_id": "chartqa_train_augmented_00171",
+      "replaced_parent": "01ad1c25c810290b196af4cdeb64d1c6983f9c804ce90200deb6122916dcce50",
+      "replacement_parent": "80d743933a1436038413f9044a0278d23b591c7c7e4b63a8eb948188047ddfd4"
+    },
+    {
+      "replaced_id": "chartqa_train_human_05210",
+      "replacement_id": "chartqa_train_human_00018",
+      "replaced_parent": "005081dec5528e7dc524e0410264bb5156d67bd2b1e840879f2268a6bda014ed",
+      "replacement_parent": "76af813d7a4b5fb3f075b00b3ea3f4f64d087b30b0e9a7caf3031ce4740481da"
+    },
+    {
+      "replaced_id": "chartqa_train_human_05211",
+      "replacement_id": "chartqa_train_human_00019",
+      "replaced_parent": "005081dec5528e7dc524e0410264bb5156d67bd2b1e840879f2268a6bda014ed",
+      "replacement_parent": "76af813d7a4b5fb3f075b00b3ea3f4f64d087b30b0e9a7caf3031ce4740481da"
+    }
+  ],
+  "by_source": {
+    "synthetic": 1948,
+    "augmented": 750,
+    "human": 750
+  },
+  "by_chart_type": {
+    "bar": 2916,
+    "line": 391,
+    "pie": 141
+  },
+  "by_operation": {
+    "ratio": 387,
+    "sum": 486,
+    "difference": 587,
+    "average": 488
+  },
+  "has_process_label": {
+    "True": 1948,
+    "False": 1500
+  },
+  "overlaps": {
+    "N_S_parents": 0,
+    "N_S_tables": 0,
+    "N_S_images": 0,
+    "S_H_parents": 0,
+    "S_H_tables": 0,
+    "N_H_parents": 0,
+    "N_H_tables": 0
+  },
+  "eval_image_overlaps": {
+    "data/processed/dev_300/dev_300.jsonl": 0,
+    "data/processed/val_selection/selection_300.jsonl": 0,
+    "data/processed/test_eval/test_clean.jsonl": 0,
+    "data/processed/test_eval/test_official.jsonl": 0,
+    "data/processed/chartqapro_holdout/holdout_300.jsonl": 0
+  },
+  "max_input_tokens": 1342,
+  "truncated": 0,
+  "smoke_n": 128,
+  "smoke_by_source_group": {
+    "S": 64,
+    "N": 64
+  },
+  "hashes": {
+    "mix_sha256": "4b744335e68d4f4f7eedebaaaf08958735e595607fb67dc25729abfcd9909ca1",
+    "index_sha256": "0c1c923e1ef322d9b786310da2532797c6b152b12feda26a2ba7dabc65b7f90f",
+    "smoke_sha256": "30e9183e914ba38b99a4b837fc1a948b5d717908a04560f27a9c09436f3e2fb7"
+  }
+}

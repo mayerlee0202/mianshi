@@ -26,7 +26,7 @@ def run_rows(pred, source, prompt):
         if g is None:
             continue
         m = evaluate(p.get("raw_output") or "", g, prompt=prompt)
-        rows.append({"id": p["id"], "raw": p.get("raw_output") or "", "tokens": p.get("output_tokens") or 0, **m})
+        rows.append({"id": p["id"], "raw": p.get("raw_output") or "", "tokens": p.get("output_tokens") or 0, "truncated": bool(p.get("truncated")), **m})
     return rows
 
 
@@ -46,14 +46,14 @@ def main():
         hfull = run_rows(ROOT / f"v5/predictions/hfull_p2_{model}/predictions.jsonl", sources["hfull"], "P2")
         results[model] = {"native": native, "n37": n37, "p237": p237, "hfull": hfull}
         parse_fail = sum(1 for r in native if not r["answer_tag_valid"] and not r["answer_fallback"])
-        trunc = sum(1 for r in native if r["tokens"] >= 512)
+        trunc = sum(1 for r in native if r["truncated"])
         row = {
             "model": model,
             "native_overall": rate(native, "content_answer_accuracy"),
             "native_human": rate([r for r in native if sources["native_val"][r["id"]].get("source") == "human"], "content_answer_accuracy"),
             "native_augmented": rate([r for r in native if sources["native_val"][r["id"]].get("source") == "augmented"], "content_answer_accuracy"),
             "native_parse_fail": parse_fail,
-            "native_truncated_512": trunc,
+            "native_truncated": trunc,
             "native_tag_rate": rate(native, "answer_tag_valid"),
             "native_fallback_rate": rate(native, "answer_fallback"),
             "native_avg_tokens": sum(r["tokens"] for r in native) / len(native),
@@ -61,6 +61,9 @@ def main():
             "native37_parse_fail": sum(1 for r in n37 if not r["answer_tag_valid"] and not r["answer_fallback"]),
             "p2_37_correct": sum(1 for r in p237 if r["answer_accuracy"]),
             "p2_37_format": rate(p237, "format_validity"),
+            "p2_37_evidence_f1": rate(p237, "evidence_f1"),
+            "p2_37_exec": rate(p237, "execution_accuracy"),
+            "p2_37_consistency": rate(p237, "execution_consistency"),
             "hfull_p2_answer": rate(hfull, "answer_accuracy"),
             "hfull_p2_evidence_f1": rate(hfull, "evidence_f1"),
             "hfull_p2_exec": rate(hfull, "execution_accuracy"),
@@ -95,18 +98,20 @@ def main():
     e5h = next(x for x in summary if x["model"] == "E5")
     e7h = next(x for x in summary if x["model"] == "E7")
     gap = (e7h["native_human"] - e5h["native_human"]) * 100
+    human_gap = (e5h["native_human"] - e7h["native_human"]) * 100
     corrections = sum(1 for a, b in zip(e5.values(), e7.values()) if False)
     with open(OUT / "d0_paired_errors.csv") as f:
         pr = list(csv.DictReader(f))
     corr = sum(1 for r in pr if r["change"] == "correction")
     deg = sum(1 for r in pr if r["change"] == "degradation")
-    decision = "ENTER_D1_D2_PREPARATION" if abs(gap) >= 3 or e7h["native_parse_fail"] > 0 else "STOP_WEIGHTING_ROUTE"
+    decision = "ENTER_D1_D2_PREPARATION" if human_gap >= 2.0 else "STOP_WEIGHTING_ROUTE"
     lines = [
         "# D0 decision", "",
-        f"- E5 Native Human: {e5h['native_human']:.3f}; E7 Native Human: {e7h['native_human']:.3f}; gap: {gap:+.2f} pp",
+        f"- E5 Native Human: {e5h['native_human']:.3f}; E7 Native Human: {e7h['native_human']:.3f}; directed E7-E5 gap: {gap:+.2f} pp (E5-E7: {human_gap:+.2f} pp; threshold 2.00 pp = 3/150)",
         f"- E7 Native Overall: {e7h['native_overall']:.3f}; Human={e7h['native_human']:.3f}; Augmented={e7h['native_augmented']:.3f}",
-        f"- E7 Native parse failures: {e7h['native_parse_fail']}/300; truncations@512: {e7h['native_truncated_512']}; tag rate={e7h['native_tag_rate']:.3f}; fallback={e7h['native_fallback_rate']:.3f}",
+        f"- E7 Native parse failures: {e7h['native_parse_fail']}/300; actual truncated: {e7h['native_truncated']}/300; tag rate={e7h['native_tag_rate']:.3f}; fallback={e7h['native_fallback_rate']:.3f}",
         f"- 37 verified natural Native: E5={e5h['native37_correct']}/37, E7={e7h['native37_correct']}/37",
+        f"- 37 verified P2: E7 Evidence F1={e7h['p2_37_evidence_f1']:.3f}, Exec={e7h['p2_37_exec']:.3f}, Consistency={e7h['p2_37_consistency']:.3f}; E5 Evidence F1={e5h['p2_37_evidence_f1']:.3f}",
         f"- H-full P2: E7 Answer={e7h['hfull_p2_answer']:.3f}, Evidence F1={e7h['hfull_p2_evidence_f1']:.3f}, Exec={e7h['hfull_p2_exec']:.3f}",
         f"- Paired E5→E7 Native: corrections={corr}, degradations={deg}",
         f"- Decision: **{decision}**",

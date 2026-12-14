@@ -1,0 +1,90 @@
+{
+  "first_batch_ids": [
+    "v3_syn_0563",
+    "chartqa_train_human_04805",
+    "chartqa_train_human_05260",
+    "chartqa_train_augmented_19992",
+    "v3_syn_1362",
+    "v3_syn_1557",
+    "v3_syn_0829",
+    "chartqa_train_augmented_04286",
+    "chartqa_train_augmented_19846",
+    "chartqa_train_human_00811",
+    "v3_syn_1521",
+    "v3_syn_1604",
+    "v3_syn_0669",
+    "chartqa_train_augmented_19424",
+    "v3_syn_1711",
+    "v3_syn_1337"
+  ],
+  "modes": {
+    "mix": {
+      "calls": 64,
+      "segment_token_counts": {
+        "evidence": 2862,
+        "expression": 465,
+        "answer": 1519
+      },
+      "segment_token_shares": {
+        "evidence": 0.5905901774659513,
+        "expression": 0.09595542715641767,
+        "answer": 0.31345439537763103
+      },
+      "raw_segment_ce": {
+        "evidence": 1.4571893384496621,
+        "expression": 2.266862852727213,
+        "answer": 1.3206529049711686
+      },
+      "mean_weighted_contribution": {
+        "evidence": 0.6846511960029602,
+        "expression": 0.17364803177770227,
+        "answer": 0.981181955896318
+      },
+      "mean_loss_stats": 1.839481177739799,
+      "train_loss": 14.71584904,
+      "peak_memory_gib": 13.69,
+      "final_grad_norm": 26.38190842,
+      "max_grad_norm": 82.83675385,
+      "runtime_s": 49.894,
+      "adapter_checkpoint": "v5/runs/smoke_mix_s42/checkpoint-8",
+      "adapter_reload": {
+        "n": 1,
+        "errors": 0
+      }
+    },
+    "e8": {
+      "calls": 64,
+      "segment_token_counts": {
+        "evidence": 2862,
+        "expression": 465,
+        "answer": 1519
+      },
+      "segment_token_shares": {
+        "evidence": 0.5905901774659513,
+        "expression": 0.09595542715641767,
+        "answer": 0.31345439537763103
+      },
+      "raw_segment_ce": {
+        "evidence": 1.517223028100345,
+        "expression": 2.102120582390857,
+        "answer": 1.284652824284922
+      },
+      "mean_weighted_contribution": {
+        "evidence": 0.31363962939940393,
+        "expression": 0.28396112145856023,
+        "answer": 1.0917721015866846
+      },
+      "mean_loss_stats": 1.689372849650681,
+      "train_loss": 13.51498318,
+      "peak_memory_gib": 13.69,
+      "final_grad_norm": 24.6647625,
+      "max_grad_norm": 76.56581116,
+      "runtime_s": 49.953,
+      "adapter_checkpoint": "v5/runs/smoke_e8_s42/checkpoint-8",
+      "adapter_reload": {
+        "n": 1,
+        "errors": 0
+      }
+    }
+  }
+}

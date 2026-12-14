@@ -1,0 +1,38 @@
+model: /mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct
+dataset_full: v5/manifests/mix.jsonl
+dataset_smoke: v5/manifests/mix_smoke.jsonl
+arms: [mix, e8]
+seed: 42
+data_seed: 42
+num_train_epochs: 2
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 0.0001
+optim: adamw_torch
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_grad_norm: 1.0
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: all-linear
+freeze_vit: true
+freeze_aligner: true
+torch_dtype: bfloat16
+attn_impl: sdpa
+gradient_checkpointing: true
+vit_gradient_checkpointing: false
+max_length: 4096
+packing: false
+split_dataset_ratio: 0
+save_steps: 54
+save_total_limit: 10
+loss_type:
+  mix: v5_mix
+  e8: v5_e8
+smoke:
+  S: 64
+  N: 64
+  epochs: 1
+  steps: 8
