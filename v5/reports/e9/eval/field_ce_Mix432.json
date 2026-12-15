@@ -1,0 +1,76 @@
+{
+  "model": "Mix432",
+  "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+  "dataset": "v4/data/h_full_300.jsonl",
+  "manifest": "v4/manifests/v3/h_full_P2.jsonl",
+  "n_samples": 300,
+  "runtime_s": 68.83676743507385,
+  "fields": {
+    "answer_content": {
+      "token_count": 1208,
+      "ce_sum": 102.5290072424446,
+      "mean_ce": 0.08487500599540117
+    },
+    "answer_end": {
+      "token_count": 600,
+      "ce_sum": 0.0001578330014027074,
+      "mean_ce": 2.6305500233784566e-07
+    },
+    "answer_tag": {
+      "token_count": 1800,
+      "ce_sum": 81.61253871907698,
+      "mean_ce": 0.0453402992883761
+    },
+    "category": {
+      "token_count": 2322,
+      "ce_sum": 361.24854575881534,
+      "mean_ce": 0.15557646242843037
+    },
+    "evidence_tag": {
+      "token_count": 1722,
+      "ce_sum": 0.04592207727552733,
+      "mean_ce": 2.666787298230391e-05
+    },
+    "expression_content": {
+      "token_count": 522,
+      "ce_sum": 13.422573940088952,
+      "mean_ce": 0.025713743180247037
+    },
+    "expression_tag": {
+      "token_count": 1500,
+      "ce_sum": 68.30746858584908,
+      "mean_ce": 0.045538312390566056
+    },
+    "separator": {
+      "token_count": 1948,
+      "ce_sum": 99.88998009535507,
+      "mean_ce": 0.05127822386825209
+    },
+    "series": {
+      "token_count": 3068,
+      "ce_sum": 93.55708927541022,
+      "mean_ce": 0.030494488029794726
+    },
+    "unit": {
+      "token_count": 496,
+      "ce_sum": 13.33531773606446,
+      "mean_ce": 0.026885721242065445
+    },
+    "value": {
+      "token_count": 2724,
+      "ce_sum": 2549.0400445735804,
+      "mean_ce": 0.9357709414734142
+    },
+    "value_separator": {
+      "token_count": 600,
+      "ce_sum": 254.602635521085,
+      "mean_ce": 0.424337725868475
+    },
+    "variable": {
+      "token_count": 600,
+      "ce_sum": 0.020404085275856687,
+      "mean_ce": 3.400680879309448e-05
+    }
+  },
+  "target_token_count": 19110
+}

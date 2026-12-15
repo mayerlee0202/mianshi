@@ -1,0 +1,112 @@
+{
+  "schema": "v5_e9_success_criteria_v1",
+  "model": "E9-432",
+  "fixed_targets": {
+    "val_selection_human": {
+      "min_count": 95,
+      "n": 150,
+      "min_rate": 0.6333333333333333
+    },
+    "hfull_strict_format_validity": {
+      "min_rate": 0.85
+    },
+    "hfull_strict_execution_accuracy": {
+      "min_rate": 0.7
+    },
+    "hfull_strict_evidence_f1": {
+      "min_rate": 0.65
+    },
+    "hfull_answer_accuracy": {
+      "min_rate": 0.87
+    }
+  },
+  "criteria": {
+    "val_selection_human": {
+      "value": 0.6466666666666666,
+      "value_count": 97,
+      "target": {
+        "min_count": 95,
+        "n": 150,
+        "min_rate": 0.6333333333333333
+      },
+      "passed": true
+    },
+    "hfull_strict_format_validity": {
+      "value": 0.96,
+      "value_count": null,
+      "target": {
+        "min_rate": 0.85
+      },
+      "passed": true
+    },
+    "hfull_strict_execution_accuracy": {
+      "value": 0.85,
+      "value_count": null,
+      "target": {
+        "min_rate": 0.7
+      },
+      "passed": true
+    },
+    "hfull_strict_evidence_f1": {
+      "value": 0.7833333333333333,
+      "value_count": null,
+      "target": {
+        "min_rate": 0.65
+      },
+      "passed": true
+    },
+    "hfull_answer_accuracy": {
+      "value": 0.92,
+      "value_count": null,
+      "target": {
+        "min_rate": 0.87
+      },
+      "passed": true
+    }
+  },
+  "all_five_passed": true,
+  "mechanism": {
+    "unit_ce": {
+      "E8_432": 0.05651128173075321,
+      "E9_216": 0.01227746818123005,
+      "E9_432": 0.014317909580615336,
+      "E9_432_minus_E8_432": -0.042193372150137874
+    },
+    "value_separator_ce": {
+      "E8_432": 1.025874105628602,
+      "E9_216": 0.13413583100190862,
+      "E9_432": 0.08240119156867044,
+      "E9_432_minus_E8_432": -0.9434729140599316
+    },
+    "other_separator_ce": {
+      "E8_432": 0.061807196939632894,
+      "E9_216": 0.0978742335995199,
+      "E9_432": 0.08586712912487024
+    },
+    "unit_missing_rate": {
+      "E8_432": 0.65,
+      "E9_432": 0.02
+    },
+    "unit_error_gold_nonempty_rate": {
+      "E8_432": 0.7961165048543689,
+      "E9_432": 0.10436893203883495
+    },
+    "category_series_value_ce": {
+      "category": {
+        "E8_432": 0.0740970356277624,
+        "E9_432": 0.06099271167110609,
+        "delta": -0.01310432395665631
+      },
+      "series": {
+        "E8_432": 0.022334199008465425,
+        "E9_432": 0.030064277859032835,
+        "delta": 0.0077300788505674095
+      },
+      "value": {
+        "E8_432": 0.764818002501907,
+        "E9_432": 0.9932661888989753,
+        "delta": 0.22844818639706832
+      }
+    }
+  }
+}

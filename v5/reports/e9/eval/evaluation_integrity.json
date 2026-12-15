@@ -1,0 +1,152 @@
+{
+  "schema": "v5_e9_eval_integrity_v1",
+  "models": {
+    "E5": {
+      "label": "E5-25",
+      "checkpoint": "v4/runs/full_E5_s42/checkpoint-25",
+      "adapter_sha256": "9ed4b5132023f0e84f6afc90cfcb9718a072967657ab909648f35af8112ebeff",
+      "kind": "d0"
+    },
+    "E6": {
+      "label": "E6-250",
+      "checkpoint": "v4/runs/full_E6_s42/checkpoint-250",
+      "adapter_sha256": "923f991e7f0bccb53817705a8fdb5ed4cf75061e281b19c9ac7897122c40ef84",
+      "kind": "d0"
+    },
+    "E7": {
+      "label": "E7-150",
+      "checkpoint": "v4/runs/full_E7_s42/checkpoint-150",
+      "adapter_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718",
+      "kind": "d0"
+    },
+    "Mix216": {
+      "label": "Mix-216",
+      "checkpoint": "v5/runs/full_mix_s42/checkpoint-216",
+      "adapter_sha256": "5d8113d2b5e95aacf7b761804e9d34388d368bdea329806d7bf38f727a3cfe76",
+      "kind": "d4"
+    },
+    "Mix432": {
+      "label": "Mix-432",
+      "checkpoint": "v5/runs/full_mix_s42/checkpoint-432",
+      "adapter_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+      "kind": "d4"
+    },
+    "E8216": {
+      "label": "E8-216",
+      "checkpoint": "v5/runs/full_e8_s42/checkpoint-216",
+      "adapter_sha256": "54cbc3d07527f4ee8a320ba03c49f4ed3664b962091103c9163e83890da65898",
+      "kind": "d4"
+    },
+    "E8432": {
+      "label": "E8-432",
+      "checkpoint": "v5/runs/full_e8_s42/checkpoint-432",
+      "adapter_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+      "kind": "d4"
+    },
+    "E9216": {
+      "label": "E9-216",
+      "checkpoint": "v5/runs/full_e9_s42/checkpoint-216",
+      "adapter_sha256": "742bdce9b380edc32df97b9590973579ee580f7de1855e32492d925e26e8d588",
+      "kind": "e9"
+    },
+    "E9432": {
+      "label": "E9-432",
+      "checkpoint": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+      "kind": "e9"
+    }
+  },
+  "sets": {
+    "val_native": {
+      "manifest": "v5/manifests/native_val.jsonl",
+      "manifest_sha256": "7482453cf0a71106da183197b6ee6d1abce859727a20eff8c34e744e1ddac4aa",
+      "source": "data/processed/val_selection/selection_300.jsonl",
+      "source_sha256": "6e9dce360c302174a25124ddc501a3209cf24caa1b05691f764b4920a5c74550",
+      "prompt": "P0",
+      "n": 300
+    },
+    "nat37_native": {
+      "manifest": "v5/manifests/native_37.jsonl",
+      "manifest_sha256": "407ef797bd91e2917e5a5c285c9889317b64d7b76dcb8f643733f4f159fc42e8",
+      "source": "v5/manifests/verified37_source.jsonl",
+      "source_sha256": "8b3b81400800ff5c8be7b1869cb1717882c5050c6548004fe56ee9683593a6e0",
+      "prompt": "P0",
+      "n": 37
+    },
+    "nat37_p2": {
+      "manifest": "v5/manifests/p2_37.jsonl",
+      "manifest_sha256": "2d1a71306e6b5c5ee31eb5e830c0f62887996b73c7362c6c5a7701acd5305c09",
+      "source": "v5/manifests/verified37_source.jsonl",
+      "source_sha256": "8b3b81400800ff5c8be7b1869cb1717882c5050c6548004fe56ee9683593a6e0",
+      "prompt": "P2",
+      "n": 37
+    },
+    "hfull_p2": {
+      "manifest": "v4/manifests/v3/h_full_P2.jsonl",
+      "manifest_sha256": "a9dc2928015ed24f9318a4fe1694087285ec8d6e17661c7b10dea75f73cfc168",
+      "source": "v4/data/h_full_300.jsonl",
+      "source_sha256": "879670f3e6dc14a14beb14b06d395a7c2e4564f241bd2395270cd02503ed5e8d",
+      "prompt": "P2",
+      "n": 300
+    }
+  },
+  "n_new_inference": 1348,
+  "expected_new_inference": 1348,
+  "n_historical_reused": 4718,
+  "all_model_set_counts_exact": true,
+  "no_duplicate_ids": true,
+  "no_missing_extra_ids": true,
+  "no_prediction_errors": true,
+  "no_empty_outputs": true,
+  "all_adapter_hashes_match": true,
+  "all_manifest_hashes_match": true,
+  "generation_config_matches": true,
+  "eos_field_available": false,
+  "eos_note": "frozen D4 inference output stores truncated/max_new_tokens but not ended_with_eos; EOS is audited through truncated/output_tokens",
+  "truncated_by_model_set": {
+    "E5:val_native": 0,
+    "E5:nat37_native": 0,
+    "E5:nat37_p2": 5,
+    "E5:hfull_p2": 6,
+    "E6:val_native": 4,
+    "E6:nat37_native": 0,
+    "E6:nat37_p2": 0,
+    "E6:hfull_p2": 0,
+    "E7:val_native": 7,
+    "E7:nat37_native": 0,
+    "E7:nat37_p2": 0,
+    "E7:hfull_p2": 0,
+    "Mix216:val_native": 0,
+    "Mix216:nat37_native": 0,
+    "Mix216:nat37_p2": 0,
+    "Mix216:hfull_p2": 0,
+    "Mix432:val_native": 0,
+    "Mix432:nat37_native": 0,
+    "Mix432:nat37_p2": 0,
+    "Mix432:hfull_p2": 0,
+    "E8216:val_native": 0,
+    "E8216:nat37_native": 0,
+    "E8216:nat37_p2": 0,
+    "E8216:hfull_p2": 0,
+    "E8432:val_native": 0,
+    "E8432:nat37_native": 0,
+    "E8432:nat37_p2": 0,
+    "E8432:hfull_p2": 0,
+    "E9216:val_native": 0,
+    "E9216:nat37_native": 0,
+    "E9216:nat37_p2": 0,
+    "E9216:hfull_p2": 0,
+    "E9432:val_native": 0,
+    "E9432:nat37_native": 0,
+    "E9432:nat37_p2": 0,
+    "E9432:hfull_p2": 0
+  },
+  "common_parseable_n": 249,
+  "field_error_models": [
+    "E7",
+    "Mix432",
+    "E8432",
+    "E9432"
+  ],
+  "all_pass": true
+}

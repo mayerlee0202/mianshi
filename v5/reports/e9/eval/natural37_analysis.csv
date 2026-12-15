@@ -1,0 +1,334 @@
+model,label,id,question,gold,operation,chart_type,source,native_answer_accuracy,native_strict_answer_accuracy,native_expression_present,p2_answer_accuracy,p2_evidence_f1,p2_execution_accuracy,p2_execution_consistency,p2_format_validity
+E5,E5-25,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,False,False,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,True,True,False,True,0.0,True,True,True
+E5,E5-25,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,True,0.0,True,True,True
+E5,E5-25,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,False,0.0,False,True,True
+E5,E5-25,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,False,False,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,False,False,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,False,False,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,False,True,0.0,True,True,True
+E5,E5-25,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,False,False,0.0,False,True,True
+E5,E5-25,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,True,0.0,False,True,True
+E5,E5-25,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,True,0.0,False,True,True
+E5,E5-25,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,0.0,False,False,False
+E5,E5-25,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,False,0.0,False,False,False
+E5,E5-25,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,True,True,False,True,0.0,True,False,True
+E6,E6-250,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,False,False,0.0,False,True,True
+E6,E6-250,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,True,True,False,True,0.0,False,False,False
+E6,E6-250,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,False,False,False,False,0.0,False,True,True
+E6,E6-250,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,False,False,0.0,False,True,True
+E6,E6-250,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.5,True,True,True
+E6,E6-250,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,True,True,False,True,0.0,False,False,False
+E6,E6-250,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.4,False,True,True
+E6,E6-250,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,1.0,True,True,True
+E6,E6-250,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,1.0,False,False,False
+E6,E6-250,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,True,True,False,True,1.0,False,False,False
+E6,E6-250,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,False,False,False,False,0.28571428571428575,False,False,False
+E6,E6-250,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,True,True,False,False,0.0,False,False,True
+E6,E6-250,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+E6,E6-250,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,False,True,0.5,True,True,True
+E6,E6-250,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,False,False,0.0,False,True,True
+E6,E6-250,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,False,True,1.0,False,False,False
+E6,E6-250,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,True,1.0,False,False,False
+E6,E6-250,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,True,True,False,True,0.0,False,True,True
+E6,E6-250,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,True,True,False,False,0.0,False,True,True
+E6,E6-250,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,False,False
+E6,E6-250,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+E6,E6-250,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.5,False,False,True
+E6,E6-250,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,0.5,False,False,False
+E6,E6-250,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,False,False,False
+E6,E6-250,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.5,False,False,False
+E7,E7-150,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,True,True,True,False,0.0,False,False,False
+E7,E7-150,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,True,True,True,True,0.0,False,True,True
+E7,E7-150,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,True,False,0.0,False,False,False
+E7,E7-150,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,True,True,0.5,True,True,True
+E7,E7-150,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,True,False,0.0,False,False,False
+E7,E7-150,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,True,False,0.0,False,True,True
+E7,E7-150,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,False,False,True,False,0.0,False,True,True
+E7,E7-150,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,True,False,0.0,False,True,True
+E7,E7-150,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,True,True,True,False,0.8,False,True,True
+E7,E7-150,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,True,False,0.0,False,True,True
+E7,E7-150,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,True,True,1.0,True,True,True
+E7,E7-150,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,True,True,1.0,True,True,True
+E7,E7-150,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,True,True,True,True,1.0,True,True,True
+E7,E7-150,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,False,False,True,True,0.5714285714285715,False,True,True
+E7,E7-150,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,True,True,True,True,0.0,True,False,True
+E7,E7-150,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,True,False,0.0,False,True,True
+E7,E7-150,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,True,False,0.0,False,False,True
+E7,E7-150,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,True,False,0.5,False,True,True
+E7,E7-150,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,True,True,0.5,True,True,True
+E7,E7-150,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,True,True,True,True,0.0,False,True,True
+E7,E7-150,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,True,True,True,False,0.0,False,True,True
+E7,E7-150,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,True,True,0.0,False,True,True
+E7,E7-150,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,False,False,True,False,0.0,False,False,False
+E7,E7-150,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,True,True,0.0,True,True,True
+E7,E7-150,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,True,False,0.0,False,True,True
+Mix216,Mix-216,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,False,0.0,False,False,True
+Mix216,Mix-216,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,False,False,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,True,True,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,False,0.0,False,False,False
+Mix216,Mix-216,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,False,True
+Mix216,Mix-216,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,True,True
+Mix216,Mix-216,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,False,0.0,False,False,False
+Mix216,Mix-216,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,False,False
+Mix216,Mix-216,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,True,0.0,False,True,True
+Mix216,Mix-216,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,1.0,True,True,True
+Mix216,Mix-216,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,False,False,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,True,True,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,False,False,False,False,0.0,False,False,False
+Mix216,Mix-216,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,True,True
+Mix216,Mix-216,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+Mix216,Mix-216,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,True,True,0.5,True,True,True
+Mix216,Mix-216,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,True,True,True,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,True,True,0.5,True,True,True
+Mix216,Mix-216,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,False,False,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,False,0.0,False,False,False
+Mix216,Mix-216,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,False,0.0,False,False,True
+Mix216,Mix-216,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,False,0.0,False,True,True
+Mix216,Mix-216,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,False,False
+Mix216,Mix-216,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.5,False,True,True
+Mix216,Mix-216,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,True,True,True
+Mix216,Mix-216,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.0,False,True,True
+Mix432,Mix-432,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,True,0.0,True,False,True
+Mix432,Mix-432,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,False,False,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,False,False,False,True,0.0,False,False,False
+Mix432,Mix-432,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,False,0.0,False,True,True
+Mix432,Mix-432,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,False,True
+Mix432,Mix-432,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,True,0.0,False,False,False
+Mix432,Mix-432,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,True,True
+Mix432,Mix-432,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,False,0.0,False,False,True
+Mix432,Mix-432,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,False,False
+Mix432,Mix-432,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,True,0.0,False,True,True
+Mix432,Mix-432,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+Mix432,Mix-432,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,1.0,True,True,True
+Mix432,Mix-432,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,False,False,False,True,1.0,True,True,True
+Mix432,Mix-432,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,True,True,False,True,0.5714285714285715,False,True,True
+Mix432,Mix-432,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,False,False,False,False,0.0,False,False,True
+Mix432,Mix-432,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,True,True
+Mix432,Mix-432,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+Mix432,Mix-432,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,True,True,0.5,True,True,True
+Mix432,Mix-432,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,True,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,True,True,0.5,True,True,True
+Mix432,Mix-432,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,False,False,False,True,0.0,False,False,False
+Mix432,Mix-432,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,True,0.0,False,True,True
+Mix432,Mix-432,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,False,0.0,False,True,True
+Mix432,Mix-432,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,True,True
+Mix432,Mix-432,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,False,False,False,False,0.5,False,True,True
+Mix432,Mix-432,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,True,True,True
+Mix432,Mix-432,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.0,False,True,True
+E8216,E8-216,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,False,True
+E8216,E8-216,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,False,0.0,False,True,True
+E8216,E8-216,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,False,0.0,False,True,True
+E8216,E8-216,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,True,True,0.0,False,False,False
+E8216,E8-216,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,True,True,0.0,False,False,False
+E8216,E8-216,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,False,False,False,True,0.5,True,True,True
+E8216,E8-216,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,True,0.6666666666666666,True,True,True
+E8216,E8-216,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,False,0.0,False,False,True
+E8216,E8-216,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+E8216,E8-216,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.0,False,False,False
+E8216,E8-216,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,1.0,True,True,True
+E8216,E8-216,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,False,False,False
+E8216,E8-216,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,False,True
+E8432,E8-432,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,True,True,0.0,True,True,True
+E8432,E8-432,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,True,True,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,False,False,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,False,0.0,False,True,True
+E8432,E8-432,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,True,True
+E8432,E8-432,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,True,0.0,False,True,True
+E8432,E8-432,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,True,True,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,True,True,True,False,0.0,False,False,False
+E8432,E8-432,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,True,False,0.0,False,False,False
+E8432,E8-432,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,True,0.6666666666666666,True,True,True
+E8432,E8-432,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,False,0.0,False,True,True
+E8432,E8-432,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,False,0.0,False,False,False
+E8432,E8-432,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.5,False,False,True
+E8432,E8-432,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,0.0,True,True,True
+E8432,E8-432,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,False,False,False
+E8432,E8-432,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.0,False,True,True
+E9216,E9-216,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,False,0.0,False,False,True
+E9216,E9-216,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,False,False,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,True,True,False,True,0.0,False,False,False
+E9216,E9-216,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,False,0.0,False,True,True
+E9216,E9-216,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,1.0,True,True,True
+E9216,E9-216,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,False,False
+E9216,E9-216,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,True,0.0,False,False,False
+E9216,E9-216,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,True,True
+E9216,E9-216,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,False,False
+E9216,E9-216,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,True,0.0,False,True,True
+E9216,E9-216,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+E9216,E9-216,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,0.0,False,False,False
+E9216,E9-216,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,False,False,False,True,1.0,True,True,True
+E9216,E9-216,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,True,True,False,False,0.0,False,True,True
+E9216,E9-216,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,False,False,False,False,0.0,False,False,True
+E9216,E9-216,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,True,True
+E9216,E9-216,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,False,False
+E9216,E9-216,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,True,True,0.5,True,True,True
+E9216,E9-216,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,True,False,0.0,False,True,True
+E9216,E9-216,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,True,True,True,True,0.5,True,True,True
+E9216,E9-216,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,True,1.0,True,True,True
+E9216,E9-216,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,True,0.0,False,True,True
+E9216,E9-216,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,False,0.0,False,True,True
+E9216,E9-216,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,True,True
+E9216,E9-216,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+E9216,E9-216,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.5,False,False,True
+E9216,E9-216,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,1.0,True,True,True
+E9216,E9-216,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,False,False,False
+E9216,E9-216,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.5,False,True,True
+E9432,E9-432,dev_h_0012,How many times political competition data bigger than political participation?,7.02,ratio,bar,human,True,True,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0016,How many times stomach cancer bigger than Kidney cancer data?,10.13,ratio,bar,human,False,False,False,False,0.0,False,False,True
+E9432,E9-432,dev_h_0019,What is the total of Bad and Good in the Remain?,100,sum,bar,human,True,True,True,True,0.0,True,True,True
+E9432,E9-432,dev_h_0027,What is the difference in % between Poland and Australia for people who are worried about losing their job?,17.05,difference,bar,human,False,False,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0034,What is the average of all the numbers ?,1.55,average,bar,human,False,False,False,True,0.0,False,False,False
+E9432,E9-432,dev_h_0042,What is the sum in the the projected number of children per women in all scenarios?,6.33,sum,bar,human,True,True,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0044,What's the average of the two smallest bar??,38.5,average,bar,human,False,False,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0046,What's the average of two smallest bar?,40.9,average,bar,human,True,True,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0047,What is the average value of both the bars?,6.3,average,bar,human,True,True,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0049,What's the add up value of Australia and France?,40.6,sum,bar,human,True,True,False,True,0.5,True,True,True
+E9432,E9-432,dev_h_0055,"In Total, Assume 39% equals to 1000 respondents, 57% equals to what?  round off to whole number",1462,ratio,bar,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0056,The maximum of 0-14 age group minus the mode of 65 years and older equals to what,40.92,difference,bar,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0057,what is the difference between the highest and smallest pharmacy service,10.1,difference,bar,human,True,True,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0060,"What's the highest total Health care Construction costs of buildings in Ontario, Canada in 2020",9550,sum,bar,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0061,What's the average of Distribution of employment by economic sector from 2010,33.3,average,bar,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0062,what is the addition of the blue bar in the year 2010 and 2012,10,sum,bar,human,True,True,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0067,Find  the sum of the value between 50 to 60 in the chart.,112,sum,bar,human,False,False,False,True,0.0,False,True,True
+E9432,E9-432,dev_h_0068,What is the total of japan bar?,29,sum,bar,human,True,True,False,True,0.0,False,False,False
+E9432,E9-432,dev_h_0071,What is the sum of the people of Boomers and Generation X who have used this service?,22,sum,bar,human,True,True,False,True,1.0,True,True,True
+E9432,E9-432,dev_h_0074,What is the average prevelance of dietary supplements in people of age group 19-30 between 2003 and 2006 in the US?,39.5,average,bar,human,True,True,False,True,1.0,True,True,True
+E9432,E9-432,dev_h_0075,What is the average all grey bar (2 to 5 hours data)?,12.4,average,bar,human,True,True,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0076,What is the ratio between sales and average bill in 'Across Russia'?,0.4333,ratio,bar,human,False,False,False,False,0.0,False,False,True
+E9432,E9-432,dev_h_0077,WHat is the total value of 30-49 age group?,41,sum,bar,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0078,What is the difference between the minimum already accepted payment method and maximum accept within 2 years method?,19,difference,bar,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0081,By how much is 2 persons higher than that of 1 person?,34960,difference,bar,human,True,True,True,True,0.5,True,True,True
+E9432,E9-432,dev_h_0083,By how much percentage is 2017 higher than 2018?,7166,difference,bar,human,False,False,True,False,0.0,False,True,True
+E9432,E9-432,dev_h_0087,What is the average of 'once a week' and ' once a month' ?,9,average,bar,human,False,False,False,True,0.5,True,True,True
+E9432,E9-432,dev_h_0089,What is the sum total of the value (in billion euros) of the top two deals in Europe in 2020 in terms of deal value?,48.3,sum,bar,human,True,True,False,True,0.0,False,False,False
+E9432,E9-432,dev_h_0090,What is the difference in percentage between the most and the second most adopted eating habits?,18,difference,bar,human,True,True,False,True,1.0,True,True,True
+E9432,E9-432,dev_h_0116,What is the approximate difference of values in the year 1990?,900,difference,line,human,False,False,False,False,0.0,False,False,True
+E9432,E9-432,dev_h_0130,What is the peak robbery number minus the least theft number,11.01,difference,line,human,False,False,False,False,0.0,False,True,True
+E9432,E9-432,dev_h_0134,What is the average for the last 5 years?,77.8,average,line,human,True,True,False,True,0.0,False,False,True
+E9432,E9-432,dev_h_0137,What value we get if we add blue and red color?,42,sum,pie,human,True,True,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0138,How many people didn't respond with yes?,38.6,sum,pie,human,True,True,False,False,0.5,False,False,True
+E9432,E9-432,dev_h_0139,What percentage did both wholesale and direct to consumer distribution channels account for?,94,sum,pie,human,True,True,False,True,0.0,True,True,True
+E9432,E9-432,dev_h_0145,What is the sum total percentage of Canada and U.S country in 2018?,10,sum,pie,human,True,True,False,True,0.0,False,False,False
+E9432,E9-432,dev_h_0150,What's the sum of conditions that have more weights than expected?,55.8,sum,pie,human,False,False,False,False,0.5,False,True,True
