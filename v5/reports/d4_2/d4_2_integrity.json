@@ -1,0 +1,49 @@
+{
+  "schema": "v5_d4_2_integrity_v1",
+  "n_hfull_rows": 900,
+  "unit_diagnostic_strict_f1_pct": {
+    "E7": 88.33,
+    "Mix432": 51.17,
+    "E8432": 16.33
+  },
+  "unit_diagnostic_lenient_f1_pct": {
+    "E7": 88.33,
+    "Mix432": 60.17,
+    "E8432": 37.17
+  },
+  "unit_diagnostic_ignore_unit_f1_pct": {
+    "E7": 93.5,
+    "Mix432": 85.0,
+    "E8432": 77.67
+  },
+  "changed_predictions_gold_unit_context": {
+    "E7": {
+      "changed": 0,
+      "gold_no_unit": 0,
+      "gold_has_unit": 0
+    },
+    "Mix432": {
+      "changed": 89,
+      "gold_no_unit": 27,
+      "gold_has_unit": 62
+    },
+    "E8432": {
+      "changed": 195,
+      "gold_no_unit": 67,
+      "gold_has_unit": 128
+    }
+  },
+  "train_S_supervised_tokens": 122604,
+  "train_S_token_count_sum": 122604,
+  "hfull_field_ce_models": [
+    "E7",
+    "Mix432",
+    "E8432"
+  ],
+  "field_ce_n_samples": {
+    "E7": 300,
+    "Mix432": 300,
+    "E8432": 300
+  },
+  "all_pass": true
+}

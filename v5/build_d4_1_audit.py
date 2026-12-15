@@ -227,6 +227,8 @@ def main():
         n_expr_nonempty = 0
         n_changed_preds = 0
         n_changed_items = 0
+        n_changed_gold_no_unit = 0
+        n_changed_gold_has_unit = 0
         sum_f1_s = sum_f1_l = 0.0
         for p in preds:
             g = hfull[p["id"]]
@@ -236,6 +238,10 @@ def main():
             changed_items = sum(bool(x) for x in missing_flags)
             if changed:
                 n_changed_preds += 1
+                if all(not str(e.get("unit", "")).strip() for e in (g.get("evidence") or [])):
+                    n_changed_gold_no_unit += 1
+                else:
+                    n_changed_gold_has_unit += 1
             n_changed_items += changed_items
             s = evaluate(raw, g, "P2")
             l = evaluate(normalized, g, "P2")
@@ -251,6 +257,8 @@ def main():
             sum_f1_l += float(l["evidence_f1"] or 0.0)
             pred_items, parse_err = parse_pred_items(raw, normalized, missing_flags)
             flags, items, unit_non_missing = item_errors(raw, normalized, missing_flags, g, pred_items)
+            if any(missing_flags):
+                flags.add("missing_unit_field")
             if parse_err:
                 flags.add(parse_err)
             # primary category: explicit precedence for audit summary
@@ -300,11 +308,11 @@ def main():
                 exec_rows.append({"model": model, "parser_mode": mode, "id": p["id"], "reason": reason})
                 if reason != "success":
                     exec_examples.setdefault((model, mode, reason), {"id": p["id"], "raw_output": raw[:600], "normalized_output": normalized[:600]})
-        sm.update({"format_valid": n_strict_fmt, "execution_accuracy": n_strict_exec, "evidence_f1_mean": sum_f1_s / len(preds), "invalid_format_but_answer_correct": n_invalid_answer_ok, "expression_nonempty": n_expr_nonempty, "changed_predictions": n_changed_preds, "changed_items": n_changed_items})
+        sm.update({"format_valid": n_strict_fmt, "execution_accuracy": n_strict_exec, "evidence_f1_mean": sum_f1_s / len(preds), "invalid_format_but_answer_correct": n_invalid_answer_ok, "expression_nonempty": n_expr_nonempty, "changed_predictions": n_changed_preds, "changed_items": n_changed_items, "changed_gold_no_unit": n_changed_gold_no_unit, "changed_gold_has_unit": n_changed_gold_has_unit})
         lm.update({"format_valid": n_lenient_fmt, "execution_accuracy": n_lenient_exec, "evidence_f1_mean": sum_f1_l / len(preds)})
         strict_metrics[model] = sm
         lenient_metrics[model] = lm
-        metric_rows.append({"model": model, "n": len(preds), "strict_format_valid": n_strict_fmt, "lenient_format_valid": n_lenient_fmt, "format_valid_change": n_lenient_fmt - n_strict_fmt, "strict_execution_accuracy": n_strict_exec, "lenient_execution_accuracy": n_lenient_exec, "execution_accuracy_change_pp": (n_lenient_exec - n_strict_exec) / len(preds) * 100.0, "strict_evidence_f1": sum_f1_s / len(preds), "lenient_evidence_f1": sum_f1_l / len(preds), "evidence_f1_change_pp": (sum_f1_l - sum_f1_s) / len(preds) * 100.0, "strict_invalid_format_but_answer_correct": n_invalid_answer_ok, "strict_expression_nonempty": n_expr_nonempty, "normalization_changed_predictions": n_changed_preds, "normalization_changed_items": n_changed_items})
+        metric_rows.append({"model": model, "n": len(preds), "strict_format_valid": n_strict_fmt, "lenient_format_valid": n_lenient_fmt, "format_valid_change": n_lenient_fmt - n_strict_fmt, "strict_execution_accuracy": n_strict_exec, "lenient_execution_accuracy": n_lenient_exec, "execution_accuracy_change_pp": (n_lenient_exec - n_strict_exec) / len(preds) * 100.0, "strict_evidence_f1": sum_f1_s / len(preds), "lenient_evidence_f1": sum_f1_l / len(preds), "evidence_f1_change_pp": (sum_f1_l - sum_f1_s) / len(preds) * 100.0, "strict_invalid_format_but_answer_correct": n_invalid_answer_ok, "strict_expression_nonempty": n_expr_nonempty, "normalization_changed_predictions": n_changed_preds, "normalization_changed_items": n_changed_items, "changed_gold_no_unit": n_changed_gold_no_unit, "changed_gold_has_unit": n_changed_gold_has_unit})
     # write audit CSV
     audit_cols = list(audit_rows[0].keys())
     with open(OUT / "D4_unit_field_audit.csv", "w", newline="") as f:
@@ -427,7 +435,10 @@ def main():
     lines = ["# D4.1 process-output error attribution and scoring audit", "", "No retraining or re-inference was performed. Strict scores are unchanged; lenient parsing is a diagnostic only. Normalization only appends a trailing empty unit field to three-field numeric evidence; values, expressions, answers, and gold are not modified.", "", "## Strict vs lenient (H-full 300)", "", "| model | strict format | lenient format | strict exec | lenient exec | strict EvF1 | lenient EvF1 | strict invalid-format & answer-correct |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in metric_rows:
         lines.append(f"| {r['model']} | {r['strict_format_valid']}/300 ({r['strict_format_valid']/3:.2f}%) | {r['lenient_format_valid']}/300 ({r['lenient_format_valid']/3:.2f}%) | {r['strict_execution_accuracy']/3:.2f}% | {r['lenient_execution_accuracy']/3:.2f}% | {r['strict_evidence_f1']*100:.2f}% | {r['lenient_evidence_f1']*100:.2f}% | {r['strict_invalid_format_but_answer_correct']} |")
-    lines += ["", "## Evidence error categories (H-full 300, lenient-normalized parse)", "", "Counts are prediction-level multi-label; a prediction can have multiple issues. `unit_error` includes missing-field cases; `unit_error_non_missing` excludes them.", "", "| category | E7 | Mix-432 | E8-432 |", "|---|---:|---:|---:|"]
+    lines += ["", "Changed predictions and gold unit context:", ""]
+    for r in metric_rows:
+        lines.append(f"- {r['model']}: changed={r['normalization_changed_predictions']}, changed_items={r['normalization_changed_items']}, gold_has_no_unit={r['changed_gold_no_unit']}, gold_has_unit={r['changed_gold_has_unit']}.")
+    lines += ["", "## Evidence error categories (H-full 300, lenient-normalized parse)", "", "Counts are prediction-level multi-label; a prediction can have multiple issues. `missing_unit_field` counts every prediction where normalization inserted at least one trailing `|`, including predictions that still fail another parse rule. `unit_error` includes missing-field cases; `unit_error_non_missing` excludes them.", "", "| category | E7 | Mix-432 | E8-432 |", "|---|---:|---:|---:|"]
     for cat in category_names:
         vals = []
         for model, _ in MODELS:

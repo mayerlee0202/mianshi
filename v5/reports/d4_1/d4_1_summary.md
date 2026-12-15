@@ -10,15 +10,21 @@ No retraining or re-inference was performed. Strict scores are unchanged; lenien
 | Mix432 | 195/300 (65.00%) | 277/300 (92.33%) | 49.67% | 73.00% | 51.17% | 60.17% | 88 |
 | E8432 | 77/300 (25.67%) | 257/300 (85.67%) | 20.67% | 74.67% | 16.33% | 37.17% | 203 |
 
+Changed predictions and gold unit context:
+
+- E7: changed=0, changed_items=0, gold_has_no_unit=0, gold_has_unit=0.
+- Mix432: changed=89, changed_items=172, gold_has_no_unit=27, gold_has_unit=62.
+- E8432: changed=195, changed_items=375, gold_has_no_unit=67, gold_has_unit=128.
+
 ## Evidence error categories (H-full 300, lenient-normalized parse)
 
-Counts are prediction-level multi-label; a prediction can have multiple issues. `unit_error` includes missing-field cases; `unit_error_non_missing` excludes them.
+Counts are prediction-level multi-label; a prediction can have multiple issues. `missing_unit_field` counts every prediction where normalization inserted at least one trailing `|`, including predictions that still fail another parse rule. `unit_error` includes missing-field cases; `unit_error_non_missing` excludes them.
 
 | category | E7 | Mix-432 | E8-432 |
 |---|---:|---:|---:|
 | missing_evidence | 0 | 0 | 0 |
 | malformed_evidence | 0 | 20 | 43 |
-| missing_unit_field | 0 | 83 | 180 |
+| missing_unit_field | 0 | 89 | 195 |
 | unit_error | 19 | 79 | 124 |
 | unit_error_non_missing | 19 | 23 | 11 |
 | category_error | 2 | 7 | 4 |
@@ -71,3 +77,4 @@ Primary error categories:
 | dev_h_0138 | 38.6 | <answer>0.386</answer> | <answer>38.6</answer> | False | answer_only_change |
 
 Interpretation: lenient normalization recovers most of E8's apparent execution collapse, showing that the dominant strict failure is the missing trailing unit delimiter, not arithmetic execution itself. This does not change the strict D4 result; the output defect is real. Only 1 of the 5 natural-37 corrections has a valid explicit evidence/expression execution; the other 4 are answer-only changes, so the 5/37 gain is exploratory and cannot be attributed entirely to improved calculation.
+

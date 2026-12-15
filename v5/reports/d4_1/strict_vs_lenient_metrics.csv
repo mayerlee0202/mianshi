@@ -1,4 +1,4 @@
-model,n,strict_format_valid,lenient_format_valid,format_valid_change,strict_execution_accuracy,lenient_execution_accuracy,execution_accuracy_change_pp,strict_evidence_f1,lenient_evidence_f1,evidence_f1_change_pp,strict_invalid_format_but_answer_correct,strict_expression_nonempty,normalization_changed_predictions,normalization_changed_items
-E7,300,300,300,0,263,263,0.0,0.8833333333333333,0.8833333333333333,0.0,0,300,0,0
-Mix432,300,195,277,82,149,219,23.333333333333332,0.5116666666666667,0.6016666666666667,9.0,88,300,89,172
-E8432,300,77,257,180,62,224,54.0,0.16333333333333333,0.37166666666666665,20.833333333333336,203,300,195,375
+model,n,strict_format_valid,lenient_format_valid,format_valid_change,strict_execution_accuracy,lenient_execution_accuracy,execution_accuracy_change_pp,strict_evidence_f1,lenient_evidence_f1,evidence_f1_change_pp,strict_invalid_format_but_answer_correct,strict_expression_nonempty,normalization_changed_predictions,normalization_changed_items,changed_gold_no_unit,changed_gold_has_unit
+E7,300,300,300,0,263,263,0.0,0.8833333333333333,0.8833333333333333,0.0,0,300,0,0,0,0
+Mix432,300,195,277,82,149,219,23.333333333333332,0.5116666666666667,0.6016666666666667,9.0,88,300,89,172,27,62
+E8432,300,77,257,180,62,224,54.0,0.16333333333333333,0.37166666666666665,20.833333333333336,203,300,195,375,67,128

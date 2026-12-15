@@ -20,7 +20,7 @@ E7,primary:unit_error,13,300,4.333333333333334
 E7,primary:value_error,20,300,6.666666666666667
 Mix432,missing_evidence,0,300,0.0
 Mix432,malformed_evidence,20,300,6.666666666666667
-Mix432,missing_unit_field,83,300,27.666666666666668
+Mix432,missing_unit_field,89,300,29.666666666666668
 Mix432,unit_error,79,300,26.333333333333332
 Mix432,unit_error_non_missing,23,300,7.666666666666666
 Mix432,category_error,7,300,2.3333333333333335
@@ -44,7 +44,7 @@ Mix432,primary:value_error,14,300,4.666666666666667
 Mix432,primary:variable_mapping_error,1,300,0.33333333333333337
 E8432,missing_evidence,0,300,0.0
 E8432,malformed_evidence,43,300,14.333333333333334
-E8432,missing_unit_field,180,300,60.0
+E8432,missing_unit_field,195,300,65.0
 E8432,unit_error,124,300,41.333333333333336
 E8432,unit_error_non_missing,11,300,3.6666666666666665
 E8432,category_error,4,300,1.3333333333333335

@@ -9,7 +9,9 @@
       "invalid_format_but_answer_correct": 0,
       "expression_nonempty": 300,
       "changed_predictions": 0,
-      "changed_items": 0
+      "changed_items": 0,
+      "changed_gold_no_unit": 0,
+      "changed_gold_has_unit": 0
     },
     "Mix432": {
       "model": "Mix432",
@@ -20,7 +22,9 @@
       "invalid_format_but_answer_correct": 88,
       "expression_nonempty": 300,
       "changed_predictions": 89,
-      "changed_items": 172
+      "changed_items": 172,
+      "changed_gold_no_unit": 27,
+      "changed_gold_has_unit": 62
     },
     "E8432": {
       "model": "E8432",
@@ -31,7 +35,9 @@
       "invalid_format_but_answer_correct": 203,
       "expression_nonempty": 300,
       "changed_predictions": 195,
-      "changed_items": 375
+      "changed_items": 375,
+      "changed_gold_no_unit": 67,
+      "changed_gold_has_unit": 128
     }
   },
   "lenient": {
@@ -73,7 +79,9 @@
       "strict_invalid_format_but_answer_correct": 0,
       "strict_expression_nonempty": 300,
       "normalization_changed_predictions": 0,
-      "normalization_changed_items": 0
+      "normalization_changed_items": 0,
+      "changed_gold_no_unit": 0,
+      "changed_gold_has_unit": 0
     },
     {
       "model": "Mix432",
@@ -90,7 +98,9 @@
       "strict_invalid_format_but_answer_correct": 88,
       "strict_expression_nonempty": 300,
       "normalization_changed_predictions": 89,
-      "normalization_changed_items": 172
+      "normalization_changed_items": 172,
+      "changed_gold_no_unit": 27,
+      "changed_gold_has_unit": 62
     },
     {
       "model": "E8432",
@@ -107,7 +117,9 @@
       "strict_invalid_format_but_answer_correct": 203,
       "strict_expression_nonempty": 300,
       "normalization_changed_predictions": 195,
-      "normalization_changed_items": 375
+      "normalization_changed_items": 375,
+      "changed_gold_no_unit": 67,
+      "changed_gold_has_unit": 128
     }
   ]
 }
