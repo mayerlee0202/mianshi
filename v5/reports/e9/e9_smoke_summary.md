@@ -19,7 +19,7 @@ Evidence field loss is weighted-mean CE over Evidence tokens: `sum(w_t * CE_t) /
 
 ## Unit tests
 
-- `20` tests, status `OK` (includes E9 field mapping/weighting and existing Mix/E8 tests).
+- `22` tests, status `OK` (includes E9 field mapping/weighting and existing Mix/E8 tests).
 
 ## Smoke result
 

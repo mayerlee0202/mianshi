@@ -1,0 +1,57 @@
+{
+  "schema": "v5_e9_full_checkpoint_validation_v1",
+  "manifest": "v5/reports/d3/checkpoint_validation_manifest.jsonl",
+  "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+  "training_only": true,
+  "checkpoints": {
+    "e9_216": {
+      "arm": "e9",
+      "step": 216,
+      "checkpoint": "v5/runs/full_e9_s42/checkpoint-216",
+      "adapter_sha256": "742bdce9b380edc32df97b9590973579ee580f7de1855e32492d925e26e8d588",
+      "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4,
+      "runtime_errors": 0,
+      "sample_ids": [
+        "chartqa_train_augmented_01587",
+        "chartqa_train_human_00019",
+        "v3_syn_1671",
+        "v3_syn_0552"
+      ],
+      "raw_outputs": [
+        "<answer>2020</answer>",
+        "<answer>2013</answer>",
+        "<evidence>a=2016|Number of internet users in millions|63.3|million; b=2015|Number",
+        "<evidence>a=Q2 '16|Brand story completion rate|87|%; b=Q1 '17|Brand story completion rate"
+      ],
+      "verified": true
+    },
+    "e9_432": {
+      "arm": "e9",
+      "step": 432,
+      "checkpoint": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+      "manifest_sha256": "c4c44e2693703a2efd935520367cffd54006491288ed4bcb5d78e860d25662ad",
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4,
+      "runtime_errors": 0,
+      "sample_ids": [
+        "chartqa_train_augmented_01587",
+        "chartqa_train_human_00019",
+        "v3_syn_1671",
+        "v3_syn_0552"
+      ],
+      "raw_outputs": [
+        "<answer>2011</answer>",
+        "<answer>2013</answer>",
+        "<evidence>a=2016|Number of internet users in millions|63.3|million; b=2015|Number",
+        "<evidence>a=Q2 '16|Brand story completion rate|87|%; b=Q1 '17|Brand story completion rate"
+      ],
+      "verified": true
+    }
+  },
+  "all_verified": true
+}

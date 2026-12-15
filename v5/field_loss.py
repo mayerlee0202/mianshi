@@ -117,8 +117,6 @@ def e9_loss_and_stats(logits, labels, segment, field_ids, field_weights=None):
         raise ValueError("label mask and segment mask disagree")
     if not keep.any(1).all() or not (seg[keep] < 3).all():
         raise ValueError("invalid segment ids or empty sample")
-    if not (seg[keep].eq(2).sum() >= labels.size(0)):
-        raise ValueError("some sample has no supervised answer token")
     B = labels.size(0)
     losses = []
     raw_sums = [[0.0, 0.0, 0.0] for _ in range(B)]
@@ -131,6 +129,8 @@ def e9_loss_and_stats(logits, labels, segment, field_ids, field_weights=None):
         ce_b = F.cross_entropy(logits[b, :-1][valid].float(), yb, reduction="none")
         seg_b = seg[b][valid]
         fld_b = fld[b][valid]
+        if not (seg_b == 2).any():
+            raise ValueError(f"sample {b}: no supervised answer token")
         seg_losses = [None, None, None]
         for s in range(3):
             mask = seg_b == s
@@ -140,7 +140,11 @@ def e9_loss_and_stats(logits, labels, segment, field_ids, field_weights=None):
                 raw_counts[b][s] = int(mask.sum().item())
         ev_mask = seg_b == 0
         if ev_mask.any():
-            safef = fld_b[ev_mask].clamp(min=0).long()
+            ev_fields = fld_b[ev_mask]
+            if (ev_fields < 0).any() or (ev_fields >= len(FIELD_NAMES)).any():
+                bad = sorted(set(int(x) for x in ev_fields.tolist() if x < 0 or x >= len(FIELD_NAMES)))
+                raise ValueError(f"sample {b}: unmapped or invalid evidence field id(s) {bad}")
+            safef = ev_fields.long()
             w_ev = weights[safef]
             ce_ev = ce_b[ev_mask]
             ev_loss = (ce_ev * w_ev).sum() / w_ev.sum()

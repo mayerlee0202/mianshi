@@ -1,0 +1,87 @@
+{
+  "schema": "v5_e9_full_training_integrity_v1",
+  "checks": {
+    "training_complete": true,
+    "optimizer_steps_432": true,
+    "steps_per_epoch_216": true,
+    "loss_stats_calls_3448": true,
+    "samples_total_6896": true,
+    "tail_normalization_ok": true,
+    "no_nonfinite_values": true,
+    "no_runtime_errors_in_logs": true,
+    "formal_config_matches": true,
+    "field_weights_priority_match": true,
+    "all_field_mapping_valid": true,
+    "all_answer_tokens_present": true,
+    "all_checkpoints_complete": true,
+    "checkpoint_validation_all_verified": true,
+    "no_unmapped_evidence_log": true,
+    "no_duplicate_field_assignment_log": true,
+    "overall_pass": true
+  },
+  "source_logs": [
+    "v5/runs/full_e9_s42/logging.jsonl",
+    "v5/runs/full_e9_s42/loss_stats.jsonl",
+    "v5/runs/full_e9_s42/train.log"
+  ],
+  "field_mapping_validation": {
+    "source": "v5/reports/e9/field_mapping_validation.json",
+    "n_records": 3448,
+    "n_S": 1948,
+    "n_N": 1500,
+    "evidence_segment_tokens": 84670,
+    "raw_tokens_with_field_span": 86618,
+    "cross_segment_boundary_tokens": 1948,
+    "cross_boundary_attribution": "token '><' spanning </evidence><expression; segment_from_labels assigns it to Expression by last char; E9 weights only segment==0 so it is ignored (field remains evidence_tag in offset scan)",
+    "unmapped_evidence_tokens": 0,
+    "all_pass": true
+  },
+  "log_field_checks": {
+    "unmapped": 0,
+    "duplicate": 0,
+    "answer_missing": 0
+  },
+  "tail": {
+    "steps": [
+      216,
+      432
+    ],
+    "details": [
+      {
+        "step": 216,
+        "microbatches": 4,
+        "samples": 8,
+        "denominator": [
+          4
+        ],
+        "ok": true
+      },
+      {
+        "step": 432,
+        "microbatches": 4,
+        "samples": 8,
+        "denominator": [
+          4
+        ],
+        "ok": true
+      }
+    ],
+    "normal_calls_denominator_8": 3440,
+    "tail_calls_denominator_4": 8
+  },
+  "checkpoint_validation": {
+    "e9_216": {
+      "verified": true,
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4
+    },
+    "e9_432": {
+      "verified": true,
+      "n_predictions": 4,
+      "inference_errors": 0,
+      "nonempty_outputs": 4
+    }
+  },
+  "runtime_errors": []
+}

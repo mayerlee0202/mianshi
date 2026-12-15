@@ -131,6 +131,31 @@ class FieldLossTests(unittest.TestCase):
         loss_sep_flat, _ = e9_loss_and_stats(logits2, labels, seg, fld, field_weights=[1.0] * 8)
         self.assertGreater(float(loss_sep_e9.mean()), float(loss_sep_flat.mean()))
 
+    def test_missing_answer_in_one_sample_rejected(self):
+        s_text = "<evidence>a=2019|Revenue|2.5|billion</evidence><expression>a</expression><answer>2.5</answer>"
+        bad_text = "<evidence>a=2019|Revenue|2.5|billion</evidence><expression>a</expression>"
+        a = [-100] + [ord(c) for c in s_text]
+        b = [-100] + [ord(c) for c in bad_text]
+        L = max(len(a), len(b))
+        labels = torch.tensor([a + [-100] * (L - len(a)), b + [-100] * (L - len(b))])
+        seg = segment_from_labels(labels, self.tok)
+        fld = field_from_labels(labels, self.tok)
+        logits = torch.zeros(2, L, 128)
+        with self.assertRaises(ValueError):
+            e9_loss_and_stats(logits, labels, seg, fld)
+
+    def test_unmapped_evidence_field_rejected(self):
+        text = "<evidence>a=2019|Revenue|2.5|billion</evidence><expression>a</expression><answer>2.5</answer>"
+        labels, fld = fields_for_text(text, self.tok)
+        seg = segment_from_labels(labels, self.tok)
+        logits = torch.zeros(1, labels.size(1), 128)
+        ev_positions = torch.where((seg[0] == 0))[0]
+        for bad_value in [-1, len(FIELD_WEIGHTS)]:
+            bad_fld = fld.clone()
+            bad_fld[0, int(ev_positions[0])] = bad_value
+            with self.assertRaises(ValueError):
+                e9_loss_and_stats(logits, labels, seg, bad_fld)
+
     def test_e9_loss_keeps_autograd_graph(self):
         text = "<evidence>a=2019|Revenue|2.5|billion</evidence><expression>a</expression><answer>2.5</answer>"
         labels, fld = fields_for_text(text, self.tok)

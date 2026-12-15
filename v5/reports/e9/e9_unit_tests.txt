@@ -9,6 +9,8 @@ test_e9_unit_and_trailing_separator_weighting (v5.tests.test_field_loss.FieldLos
 test_e9_weights_and_outer_segment_normalization (v5.tests.test_field_loss.FieldLossTests.test_e9_weights_and_outer_segment_normalization) ... ok
 test_evidence_field_map_empty_and_nonempty_unit (v5.tests.test_field_loss.FieldLossTests.test_evidence_field_map_empty_and_nonempty_unit) ... ok
 test_last_operand_empty_and_nonempty_unit (v5.tests.test_field_loss.FieldLossTests.test_last_operand_empty_and_nonempty_unit) ... ok
+test_missing_answer_in_one_sample_rejected (v5.tests.test_field_loss.FieldLossTests.test_missing_answer_in_one_sample_rejected) ... ok
+test_unmapped_evidence_field_rejected (v5.tests.test_field_loss.FieldLossTests.test_unmapped_evidence_field_rejected) ... ok
 test_batch_equals_individual_average (v5.tests.test_segment_loss.SegmentLossTests.test_batch_equals_individual_average) ... ok
 test_gradient_accumulation_scaling (v5.tests.test_segment_loss.SegmentLossTests.test_gradient_accumulation_scaling) ... ok
 test_hand_mix_and_e8 (v5.tests.test_segment_loss.SegmentLossTests.test_hand_mix_and_e8) ... ok
@@ -22,6 +24,6 @@ test_segment_stats_ignore_absent (v5.tests.test_segment_loss.SegmentLossTests.te
 test_truncated_or_bad_tags_detected (v5.tests.test_segment_loss.SegmentLossTests.test_truncated_or_bad_tags_detected) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.214s
+Ran 22 tests in 0.103s
 
 OK

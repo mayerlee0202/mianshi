@@ -1,0 +1,28 @@
+{
+  "schema": "v5_e9_field_mapping_validation_v1",
+  "n_records": 3448,
+  "n_S": 1948,
+  "n_N": 1500,
+  "n_S_with_all_segments": 1948,
+  "answer_present_all": true,
+  "unmapped_evidence_tokens": 0,
+  "invalid_field_ids": 0,
+  "evidence_segment_tokens": 84670,
+  "field_counts": {
+    "evidence_tag": 11115,
+    "variable": 3896,
+    "separator": 12856,
+    "category": 15802,
+    "series": 19912,
+    "value": 13991,
+    "value_separator": 3896,
+    "unit": 3202
+  },
+  "field_count_sum": 84670,
+  "raw_tokens_with_field_span": 86618,
+  "cross_segment_boundary_tokens": 1948,
+  "raw_scan_minus_evidence_segment": 1948,
+  "cross_boundary_attribution": "token '><' spanning </evidence><expression; segment_from_labels assigns it to Expression by last char; E9 weights only segment==0 so it is ignored (field remains evidence_tag in offset scan)",
+  "issues": [],
+  "all_pass": true
+}

@@ -139,7 +139,7 @@
     "normalization": "over present segments; natural answer-only weight 1"
   },
   "unit_tests": {
-    "tests_run": 20,
+    "tests_run": 22,
     "status": "OK",
     "passed": true
   },
