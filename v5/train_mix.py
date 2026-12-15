@@ -6,16 +6,18 @@ from pathlib import Path
 ROOT = Path("/mnt/hdd/lhy/mianshi")
 sys.path.insert(0, str(ROOT / "v5"))
 from segment_loss import E8Loss, MixLoss  # noqa: E402
+from field_loss import E9Loss  # noqa: E402
 from swift.loss import loss_map  # noqa: E402
 
 loss_map["v5_mix"] = MixLoss
 loss_map["v5_e8"] = E8Loss
+loss_map["v5_e9"] = E9Loss
 
 from swift.pipelines import sft_main  # noqa: E402
 
 
 def build_args(args):
-    loss = "v5_mix" if args.mode == "mix" else "v5_e8"
+    loss = {"mix": "v5_mix", "e8": "v5_e8", "e9": "v5_e9"}[args.mode]
     down = "mix_smoke" if args.phase == "smoke" else "mix"
     dataset = args.dataset or str(ROOT / f"v5/manifests/{down}.jsonl")
     epochs = args.epochs or (1 if args.phase == "smoke" else 2)
@@ -69,7 +71,7 @@ def build_args(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", required=True, choices=["mix", "e8"])
+    ap.add_argument("--mode", required=True, choices=["mix", "e8", "e9"])
     ap.add_argument("--phase", default="smoke", choices=["smoke", "full"])
     ap.add_argument("--dataset")
     ap.add_argument("--output-dir", required=True)

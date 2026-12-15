@@ -1,0 +1,179 @@
+{
+  "schema": "v5_e9_smoke_report_v1",
+  "loss_type": "v5_e9",
+  "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+  "dataset": "v5/manifests/mix_smoke.jsonl",
+  "smoke": {
+    "calls": 64,
+    "sample_count": 128,
+    "steps": 8,
+    "denominators": [
+      8
+    ]
+  },
+  "trainer_loss": 1.70965965,
+  "custom_loss_unscaled_mean": 1.7096596183255315,
+  "custom_loss_scaled_mean": 0.21370745229069144,
+  "trainer_to_custom_ratio": 1.0000000185267688,
+  "train_runtime_s": 27.9999,
+  "peak_memory_gib": 14.27,
+  "final_grad_norm": 3.04603553,
+  "max_grad_norm_logged": 9.47680187,
+  "finite": true,
+  "field_weights": {
+    "category": 1.0,
+    "series": 1.0,
+    "value": 1.0,
+    "unit": 4.0,
+    "value_separator": 3.0,
+    "separator": 1.0,
+    "variable": 1.0,
+    "evidence_tag": 1.0
+  },
+  "field_priority": [
+    "unit",
+    "value_separator",
+    "category",
+    "series",
+    "value",
+    "variable",
+    "separator",
+    "evidence_tag"
+  ],
+  "segment_stats": {
+    "evidence": {
+      "ce_sum": 5761.81844329834,
+      "token_count": 2862,
+      "supervised_samples": 64,
+      "mean_ce": 2.0132139913690916,
+      "weighted_contribution_sum": 42.82147443294525,
+      "weighted_contribution_mean": 0.3345427690073848
+    },
+    "expression": {
+      "ce_sum": 1290.5465955734253,
+      "token_count": 465,
+      "supervised_samples": 64,
+      "mean_ce": 2.775369022738549,
+      "weighted_contribution_sum": 36.347884964942935,
+      "weighted_contribution_mean": 0.2839678512886167
+    },
+    "answer": {
+      "ce_sum": 1943.5050573349,
+      "token_count": 1519,
+      "supervised_samples": 128,
+      "mean_ce": 1.2794635005496378,
+      "weighted_contribution_sum": 139.66706974059343,
+      "weighted_contribution_mean": 1.0911489823483862
+    }
+  },
+  "field_stats": {
+    "category": {
+      "token_count": 529,
+      "ce_sum": 482.89946603775024,
+      "weight_sum": 529.0,
+      "weighted_ce_sum": 482.89946603775024,
+      "mean_ce": 0.9128534329636111,
+      "weighted_mean_ce": 0.9128534329636111
+    },
+    "series": {
+      "token_count": 718,
+      "ce_sum": 415.91857850551605,
+      "weight_sum": 718.0,
+      "weighted_ce_sum": 415.91857850551605,
+      "mean_ce": 0.5792737862193816,
+      "weighted_mean_ce": 0.5792737862193816
+    },
+    "value": {
+      "token_count": 466,
+      "ce_sum": 81.0363301858306,
+      "weight_sum": 466.0,
+      "weighted_ce_sum": 81.0363301858306,
+      "mean_ce": 0.17389770426143905,
+      "weighted_mean_ce": 0.17389770426143905
+    },
+    "unit": {
+      "token_count": 100,
+      "ce_sum": 485.40539169311523,
+      "weight_sum": 400.0,
+      "weighted_ce_sum": 1941.621566772461,
+      "mean_ce": 4.854053916931153,
+      "weighted_mean_ce": 4.854053916931153
+    },
+    "value_separator": {
+      "token_count": 128,
+      "ce_sum": 76.39075165987015,
+      "weight_sum": 384.0,
+      "weighted_ce_sum": 229.1722538471222,
+      "mean_ce": 0.5968027473427355,
+      "weighted_mean_ce": 0.5968027443935474
+    },
+    "separator": {
+      "token_count": 428,
+      "ce_sum": 1065.0593819618225,
+      "weight_sum": 428.0,
+      "weighted_ce_sum": 1065.0593819618225,
+      "mean_ce": 2.4884564999108,
+      "weighted_mean_ce": 2.4884564999108
+    },
+    "variable": {
+      "token_count": 128,
+      "ce_sum": 704.8833084106445,
+      "weight_sum": 128.0,
+      "weighted_ce_sum": 704.8833084106445,
+      "mean_ce": 5.50690084695816,
+      "weighted_mean_ce": 5.50690084695816
+    },
+    "evidence_tag": {
+      "token_count": 365,
+      "ce_sum": 2450.2252082824707,
+      "weight_sum": 365.0,
+      "weighted_ce_sum": 2450.2252082824707,
+      "mean_ce": 6.712945776116358,
+      "weighted_mean_ce": 6.712945776116358
+    }
+  },
+  "outer_weights": {
+    "evidence": 0.3,
+    "expression": 0.2,
+    "answer": 0.5,
+    "normalization": "over present segments; natural answer-only weight 1"
+  },
+  "unit_tests": {
+    "tests_run": 20,
+    "status": "OK",
+    "passed": true
+  },
+  "tokenizer_alignment": {
+    "source": "v5/reports/e9/e9_field_alignment.json",
+    "multi_field_token_count": 19166,
+    "value_separator_token_combinations": {
+      "value_separator": 3896
+    },
+    "value_separator_priority": [
+      "unit",
+      "value_separator",
+      "category",
+      "series",
+      "value",
+      "variable",
+      "separator",
+      "evidence_tag"
+    ],
+    "field_from_labels_token_id_check": "enforced on all 64 smoke calls"
+  },
+  "adapter_checkpoint": "v5/runs/smoke_e9_s42/checkpoint-8",
+  "adapter_exists": true,
+  "adapter_reload": {
+    "checkpoint": "v5/runs/smoke_e9_s42/checkpoint-8",
+    "adapter_sha256": "0b693ae97d4d2ee22944e8a4eb3d7921ebf96af19cae5a218d3db86613ac165c",
+    "n_predictions": 1,
+    "inference_errors": 0,
+    "nonempty_outputs": 1,
+    "verified": true,
+    "raw_outputs": [
+      "92"
+    ]
+  },
+  "adapter_reload_verified": true,
+  "all_checks_passed": true
+}

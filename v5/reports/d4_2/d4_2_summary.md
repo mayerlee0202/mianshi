@@ -75,8 +75,9 @@ Grouped Evidence shares: content=59.03%, structure_without_tags=27.17%, tags=13.
 
 ## Audit conclusion
 
-- Ignore-unit F1 is E7 93.50%, Mix-432 85.00%, E8-432 77.67%. Even after removing unit scoring, E8 is still 7.33 pp below Mix and 15.83 pp below E7: there is a real evidence-extraction deficit, not only a delimiter/unit artifact.
+- Full-set ignore-unit F1 is E7 93.50%, Mix-432 85.00%, E8-432 77.67%; this includes lenient parse failures scoring zero. On the common parseable 251 subset (D4.3), ignore-unit F1 is E7 93.82%, Mix-432 90.84%, E8-432 91.04%, and execution accuracy is 88.05%, 77.29%, 87.65%. That subset is post-outcome selected and does not replace full-set metrics; the prior conclusion that full-set ignore-unit decline alone proves a visual evidence-extraction loss is too strong.
+- Unit-kept Evidence F1 and field errors still differ materially: E7 87.85% vs Mix 61.16% vs E8 43.43% on the common parseable subset, and E8 unit errors are 76.21% on non-empty-unit gold items. The unit/structure defect is real.
 - E8's CE profile is elevated on structure/unit tokens relative to Mix/E7: separator CE 0.281 vs 0.136/0.051, unit CE 0.081 vs 0.038/0.024, while value CE is lower. This is consistent with structure-aware supervision being a plausible next intervention, but it is diagnostic evidence, not proof that changing weights will improve execution.
 - Unit content is a small token fraction (2.43% of Evidence tokens); separators, variable markers and tags are much larger structural parts. E9 should therefore specify which structure tokens receive weight and be evaluated against both strict and ignore-unit F1; do not jump directly to untested weight grids.
-- E9 has not been started; data, models, and existing scoring remain unchanged.
+- D4.2 did not start E9; data, models, and existing scoring remained unchanged during this audit. See `v5/reports/e9/` for the subsequent field-aware implementation and smoke validation.
 

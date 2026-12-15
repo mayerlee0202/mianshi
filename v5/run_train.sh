@@ -2,9 +2,9 @@
 set -euo pipefail
 ROOT=/mnt/hdd/lhy/mianshi
 PY=/mnt/hdd/lhy/env/chart_focus/bin/python
-MODE=${1:?usage: run_train.sh mix|e8 [smoke|full]}
+MODE=${1:?usage: run_train.sh mix|e8|e9 [smoke|full]}
 PHASE=${2:-smoke}
-case "$MODE" in mix|e8) ;; *) echo "invalid mode" >&2; exit 2;; esac
+case "$MODE" in mix|e8|e9) ;; *) echo "invalid mode" >&2; exit 2;; esac
 if [[ "$PHASE" == "smoke" ]]; then
   OUT=$ROOT/v5/runs/smoke_${MODE}_s42
   DATA=$ROOT/v5/manifests/mix_smoke.jsonl

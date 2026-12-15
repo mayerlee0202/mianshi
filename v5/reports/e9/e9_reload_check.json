@@ -1,0 +1,11 @@
+{
+  "checkpoint": "v5/runs/smoke_e9_s42/checkpoint-8",
+  "adapter_sha256": "0b693ae97d4d2ee22944e8a4eb3d7921ebf96af19cae5a218d3db86613ac165c",
+  "n_predictions": 1,
+  "inference_errors": 0,
+  "nonempty_outputs": 1,
+  "verified": true,
+  "raw_outputs": [
+    "92"
+  ]
+}

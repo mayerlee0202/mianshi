@@ -1,0 +1,301 @@
+id,question,gold,common_parseable,E7_parseable,E7_lenient_evidence_f1,E7_ignore_unit_evidence_f1,E7_execution_accuracy,E7_answer_accuracy,Mix_parseable,Mix_lenient_evidence_f1,Mix_ignore_unit_evidence_f1,Mix_execution_accuracy,Mix_answer_accuracy,E8_parseable,E8_lenient_evidence_f1,E8_ignore_unit_evidence_f1,E8_execution_accuracy,E8_answer_accuracy
+v4_h_0001_seen,What is the difference between 2011 and 2010 in the Expenditure on innovation in billion euros column?,5 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0001_unseen,What is the gap between 2011 and 2010 for the Expenditure on innovation in billion euros column?,5 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0002_seen,What is the difference between Czech and Gangbang in the Views compared to world* column?,59pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0002_unseen,What is the gap between Czech and Gangbang for the Views compared to world* column?,59pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0003_seen,What is the average of 2009 and 2010 in the Export value in TIV in millions column?,97.5 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0003_unseen,What value lies halfway between 2009 and 2010 in the Export value in TIV in millions column?,97.5 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0004_seen,What is the difference between Domestic tourism and Inbound tourism in the Losses in million U.S. dollars column?,170 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0004_unseen,What is the gap between Domestic tourism and Inbound tourism for the Losses in million U.S. dollars column?,170 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0005_seen,What do 2016 and 2017 add up to in the National debt in relation to GDP column?,91.11%,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0005_unseen,"If you add 2016 and 2017 in the National debt in relation to GDP column, what is the total?",91.11%,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0006_seen,What is the difference between Canada and Austria in the Number of Nobel Prizes awarded for economics column?,2,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0006_unseen,What is the gap between Canada and Austria for the Number of Nobel Prizes awarded for economics column?,2,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0007_seen,What is the average of Center (5) and Left-wing (3 to 4) in the Share of respondents column?,24%,True,True,1.0,1.0,True,True,True,0.0,0.0,False,False,True,0.0,0.0,True,True
+v4_h_0007_unseen,What value lies halfway between Center (5) and Left-wing (3 to 4) in the Share of respondents column?,24%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0008_seen,What do Apple Pay and Google Pay add up to in 2020*?,327,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0008_unseen,"If you add Apple Pay and Google Pay in 2020*, what is the total?",327,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0009_seen,How many times is 2014 compared with 2015 in the Revenue in million U.S. dollars column?,1.05,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0009_unseen,What is the quotient of 2014 and 2015 in the Revenue in million U.S. dollars column?,1.05,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0010_seen,What do 2007 and 2008 add up to in the Index score* column?,-1.61,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0010_unseen,"If you add 2007 and 2008 in the Index score* column, what is the total?",-1.61,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0011_seen,What is the difference between IE and Edge Legacy in 2014?,17pp,False,True,0.0,0.0,False,False,True,0.0,0.0,False,False,False,0.0,0.0,False,True
+v4_h_0011_unseen,What is the gap between IE and Edge Legacy for 2014?,17pp,False,True,0.0,0.0,False,False,True,0.0,0.0,False,False,False,0.0,0.0,False,False
+v4_h_0012_seen,What is the average of 2002 and 2003 in the Revenue in million U.S. dollars column?,15004 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0012_unseen,What value lies halfway between 2002 and 2003 in the Revenue in million U.S. dollars column?,15004 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0013_seen,How many times is 2015 compared with 2016 in the Number of families column?,0.12,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0013_unseen,What is the quotient of 2015 and 2016 in the Number of families column?,0.12,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0014_seen,How many times is Female compared with Male in 2018?,0.99,True,True,0.0,0.5,False,True,True,0.0,0.5,False,True,True,0.0,0.0,True,True
+v4_h_0014_unseen,What is the quotient of Female and Male in 2018?,0.99,True,True,0.0,0.5,False,True,True,0.0,0.5,False,True,True,0.0,0.5,False,True
+v4_h_0015_seen,How many times is Aosta compared with Bozen in the Rating score (1000=ideal) column?,0.99,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,1.0,1.0,False,True
+v4_h_0015_unseen,What is the quotient of Aosta and Bozen in the Rating score (1000=ideal) column?,0.99,True,True,1.0,1.0,False,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0016_seen,What do 2008 and 2009 add up to in the Sales in billion Canadian dollars column?,93.9 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0016_unseen,"If you add 2008 and 2009 in the Sales in billion Canadian dollars column, what is the total?",93.9 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0017_seen,What do 2019 and 2020 add up to in Corporate and other?,336.2,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0017_unseen,"If you add 2019 and 2020 in Corporate and other, what is the total?",336.2,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0018_seen,What do 2019 and 2021 add up to in the Market revenue in billion U.S. dollars column?,12 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0018_unseen,"If you add 2019 and 2021 in the Market revenue in billion U.S. dollars column, what is the total?",12 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0019_seen,What do June and May add up to in the Urban column?,282,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0019_unseen,"If you add June and May in the Urban column, what is the total?",282,True,True,1.0,1.0,True,True,True,0.0,0.0,True,True,True,1.0,1.0,True,True
+v4_h_0020_seen,What is the average of Apr '21 and Aug '20 in the Number in millions column?,5.46 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0020_unseen,What value lies halfway between Apr '21 and Aug '20 in the Number in millions column?,5.46 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0021_seen,What is the average of '00 and '02 in the Unemployment rate column?,4.4%,True,True,0.0,0.0,False,True,True,0.0,0.0,False,True,True,0.0,0.0,False,True
+v4_h_0021_unseen,What value lies halfway between '00 and '02 in the Unemployment rate column?,4.4%,True,True,0.0,0.0,False,True,True,0.0,0.0,False,True,True,0.0,0.0,False,False
+v4_h_0022_seen,What is the average of 2016 and 2017 in the Inflation rate compared to previous year column?,2.96%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0022_unseen,What value lies halfway between 2016 and 2017 in the Inflation rate compared to previous year column?,2.96%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0023_seen,How many times is EU External Action @EU-eeas compared with Foreign Ministry Belgium @BelgiumMFA in the Number of mutual peer connections column?,1.29,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0023_unseen,What is the quotient of EU External Action @EU-eeas and Foreign Ministry Belgium @BelgiumMFA in the Number of mutual peer connections column?,1.29,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True
+v4_h_0024_seen,What is the difference between 2012 and 2011 in the Turnover in million euros column?,38.9 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0024_unseen,What is the gap between 2012 and 2011 for the Turnover in million euros column?,38.9 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0025_seen,What do Art Graham and Ben Coates add up to in the Receiving yards column?,8578,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0025_unseen,"If you add Art Graham and Ben Coates in the Receiving yards column, what is the total?",8578,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0026_seen,What is the average of 2004 and 2005 in the Claims in million euros* column?,11039.5 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0026_unseen,What value lies halfway between 2004 and 2005 in the Claims in million euros* column?,11039.5 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0027_seen,How many times is 2010 compared with 2011 in the Population growth compared to previous year column?,1.03,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0027_unseen,What is the quotient of 2010 and 2011 in the Population growth compared to previous year column?,1.03,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0028_seen,What is the average of 2001 and 2002 in the Player expenses in million U.S. dollars column?,83 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0028_unseen,What value lies halfway between 2001 and 2002 in the Player expenses in million U.S. dollars column?,83 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0029_seen,How many times is Clothing compared with Footwear in the Share of net sales column?,1.37,True,True,1.0,1.0,False,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True
+v4_h_0029_unseen,What is the quotient of Clothing and Footwear in the Share of net sales column?,1.37,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0030_seen,What is the difference between Feb '16 and Jan '12 in the Number of active users in millions column?,650 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0030_unseen,What is the gap between Feb '16 and Jan '12 for the Number of active users in millions column?,650 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0031_seen,What do Bologna and Bordeaux add up to in the Thousands of people column?,100 thousand,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0031_unseen,"If you add Bologna and Bordeaux in the Thousands of people column, what is the total?",100 thousand,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0032_seen,How many times is 1987 compared with 1996 in the Public sources percentage column?,1.01,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,True,1.0,1.0,True,True
+v4_h_0032_unseen,What is the quotient of 1987 and 1996 in the Public sources percentage column?,1.01,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,True,1.0,1.0,True,True
+v4_h_0033_seen,What is the average of 2009 and 2010 in the Gate receipts in million U.S. dollars column?,54.5 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0033_unseen,What value lies halfway between 2009 and 2010 in the Gate receipts in million U.S. dollars column?,54.5 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0034_seen,How many times is 2011 compared with 2012 in the Production in million metric tons column?,0.9,True,True,1.0,1.0,True,True,True,0.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0034_unseen,What is the quotient of 2011 and 2012 in the Production in million metric tons column?,0.9,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0035_seen,What is the difference between Apr-15 and Apr-14 in the Number of same-sex marriages column?,34,True,True,0.5,0.5,False,False,True,0.5,0.5,False,False,True,0.5,0.5,False,False
+v4_h_0035_unseen,What is the gap between Apr-15 and Apr-14 for the Number of same-sex marriages column?,34,True,True,0.5,0.5,False,False,True,0.5,0.5,False,False,True,0.5,0.5,False,False
+v4_h_0036_seen,What do Andrew McCutchen and Barry Bonds add up to in the Number of home runs column?,379,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0036_unseen,"If you add Andrew McCutchen and Barry Bonds in the Number of home runs column, what is the total?",379,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0037_seen,What is the average of 2016 and 2020-2040* ** in the Annual growth column?,3.5%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0037_unseen,What value lies halfway between 2016 and 2020-2040* ** in the Annual growth column?,3.5%,True,True,1.0,1.0,True,True,True,0.5,0.5,True,True,True,1.0,1.0,True,True
+v4_h_0038_seen,How many times is Christopher Wool compared with Cui Ruzhuo in the Value of works sold in million U.S. dollars column?,1.14,True,True,1.0,1.0,False,True,True,0.0,1.0,False,True,True,0.0,1.0,False,True
+v4_h_0038_unseen,What is the quotient of Christopher Wool and Cui Ruzhuo in the Value of works sold in million U.S. dollars column?,1.14,True,True,1.0,1.0,False,True,True,0.0,1.0,True,True,True,0.0,1.0,False,False
+v4_h_0039_seen,What is the difference between Breguet and Audemars Piguet in the Brand value in million CHF column?,43 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0039_unseen,What is the gap between Breguet and Audemars Piguet for the Brand value in million CHF column?,43 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0040_seen,What do Canada and China add up to in the Distribution of exports column?,28%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0040_unseen,"If you add Canada and China in the Distribution of exports column, what is the total?",28%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0041_seen,What is the average of Commonwealth Edison Co and Consolidated Edison Co-NY Inc in the Number of consumers in thousands column?,2751867 thousand,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0041_unseen,What value lies halfway between Commonwealth Edison Co and Consolidated Edison Co-NY Inc in the Number of consumers in thousands column?,2751867 thousand,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0042_seen,How many times is Koalicja Obywatelska compared with Konfederacja KORWiN in the Share of respondents column?,4.57,False,True,1.0,1.0,False,True,True,1.0,1.0,False,True,False,0.0,0.0,False,True
+v4_h_0042_unseen,What is the quotient of Koalicja Obywatelska and Konfederacja KORWiN in the Share of respondents column?,4.57,False,True,1.0,1.0,False,True,True,1.0,1.0,False,False,False,0.0,0.0,False,False
+v4_h_0043_seen,What is the difference between 2009 and 2008 in the Net sales in million U.S. dollars column?,2037.22 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0043_unseen,What is the gap between 2009 and 2008 for the Net sales in million U.S. dollars column?,2037.22 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0044_seen,What do Accurelief and Aleve Direct Therapy add up to in the Sales in million U.S. dollars column?,11.2 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0044_unseen,"If you add Accurelief and Aleve Direct Therapy in the Sales in million U.S. dollars column, what is the total?",11.2 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0045_seen,What is the average of 2008 and 2009 in the Revenue in million euros column?,17123 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0045_unseen,What value lies halfway between 2008 and 2009 in the Revenue in million euros column?,17123 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0046_seen,How many times is 2012 compared with 2013 in the Revenue in million euros column?,0.72,True,True,1.0,1.0,True,True,True,0.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0046_unseen,What is the quotient of 2012 and 2013 in the Revenue in million euros column?,0.72,True,True,1.0,1.0,False,False,True,0.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0047_seen,What do 2006 and 2007 add up to in the People in millions column?,9 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0047_unseen,"If you add 2006 and 2007 in the People in millions column, what is the total?",9 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0048_seen,What is the average of Audio and video recordings (includes purchased downloads) and Books (includes audio books and e-books) in the Share of e-commerce sales column?,91.9%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0048_unseen,What value lies halfway between Audio and video recordings (includes purchased downloads) and Books (includes audio books and e-books) in the Share of e-commerce sales column?,91.9%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0049_seen,How many times is Amazon Music compared with Amazon Prime Video in the Monthly users in millions column?,0.84,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0049_unseen,What is the quotient of Amazon Music and Amazon Prime Video in the Monthly users in millions column?,0.84,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0050_seen,What is the difference between 2016* and 2013 in the Online sales in billion U.S. dollars column?,17 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0050_unseen,What is the gap between 2016* and 2013 for the Online sales in billion U.S. dollars column?,17 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0051_seen,What is the average of 2013/2014 and 2014/2015 in the Revenue in million Malaysian ringgit column?,1341 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0051_unseen,What value lies halfway between 2013/2014 and 2014/2015 in the Revenue in million Malaysian ringgit column?,1341 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0052_seen,What is the difference between 2018 and 2017 in the Market revenue in billion U.S. dollars column?,0.37 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0052_unseen,What is the gap between 2018 and 2017 for the Market revenue in billion U.S. dollars column?,0.37 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0053_seen,What do Albania and Belarus add up to in the Ping speed in milliseconds column?,61,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0053_unseen,"If you add Albania and Belarus in the Ping speed in milliseconds column, what is the total?",61,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0054_seen,"What is the average of 0 to 14 years and 15 to 34 years in the Number of cases per 1,000 patients attended column?",1.66,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0054_unseen,"What value lies halfway between 0 to 14 years and 15 to 34 years in the Number of cases per 1,000 patients attended column?",1.66,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0055_seen,How many times is 2000 compared with 2001 in the Number of hospitals column?,1,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0055_unseen,What is the quotient of 2000 and 2001 in the Number of hospitals column?,1,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0056_seen,What is the difference between 2007 and 2008 in the Number of shipments in thousands column?,27.1 thousand,True,True,1.0,1.0,True,True,True,0.0,1.0,True,False,True,0.0,1.0,True,True
+v4_h_0056_unseen,What is the gap between 2007 and 2008 for the Number of shipments in thousands column?,27.1 thousand,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0057_seen,What do Digital food delivery services and Offline food delivey services add up to in the Share of food delivery services column?,100%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0057_unseen,"If you add Digital food delivery services and Offline food delivey services in the Share of food delivery services column, what is the total?",100%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0058_seen,What is the average of Aberdeen Airport and Belfast Airport in the in millions column?,3.5 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0058_unseen,What value lies halfway between Aberdeen Airport and Belfast Airport in the in millions column?,3.5 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0059_seen,How many times is 2005 compared with 2006 in the Net income in million U.S. dollars column?,0.32,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0059_unseen,What is the quotient of 2005 and 2006 in the Net income in million U.S. dollars column?,0.32,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0060_seen,What is the difference between Industry and Agriculture in 2018?,12.34pp,False,True,1.0,1.0,True,True,False,0.0,0.0,False,False,True,0.0,0.0,False,False
+v4_h_0060_unseen,What is the gap between Industry and Agriculture for 2018?,12.34pp,False,True,1.0,1.0,True,True,False,0.0,0.0,False,False,True,0.5,0.5,False,False
+v4_h_0061_seen,What do 2000 and 2002 add up to in the Real GDP in billion U.S. dollars column?,183.21 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0061_unseen,"If you add 2000 and 2002 in the Real GDP in billion U.S. dollars column, what is the total?",183.21 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0062_seen,What is the difference between Clash of Clans and Candy Crush Saga in the Number of daily active users column?,85226,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True
+v4_h_0062_unseen,What is the gap between Clash of Clans and Candy Crush Saga for the Number of daily active users column?,85226,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0063_seen,What do 1999 and 2000 add up to in the Passenger cars produced (in millions) column?,7.57 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0063_unseen,"If you add 1999 and 2000 in the Passenger cars produced (in millions) column, what is the total?",7.57 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0064_seen,What is the average of France and Latvia in the Export value in million GBP column?,282.11 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0064_unseen,What value lies halfway between France and Latvia in the Export value in million GBP column?,282.11 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0065_seen,How many times is Bird flu (2014-2017) compared with Coronavirus (2020)* in the GDP loss in billion yuan column?,0.14,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0065_unseen,What is the quotient of Bird flu (2014-2017) and Coronavirus (2020)* in the GDP loss in billion yuan column?,0.14,True,True,1.0,1.0,False,False,True,1.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0066_seen,What is the difference between 2001 and 2000 in the Homes in millions column?,1.4 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0066_unseen,What is the gap between 2001 and 2000 for the Homes in millions column?,1.4 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0067_seen,What do 1979 and 1984 add up to in the Percentage of turnout column?,117.43%,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0067_unseen,"If you add 1979 and 1984 in the Percentage of turnout column, what is the total?",117.43%,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0068_seen,What is the average of Alsace and Aquitaine in the Share of jobseekers column?,9.75%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0068_unseen,What value lies halfway between Alsace and Aquitaine in the Share of jobseekers column?,9.75%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0069_seen,How many times is 2001 compared with 2002 in the Number of subscriptions in millions column?,1,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0069_unseen,What is the quotient of 2001 and 2002 in the Number of subscriptions in millions column?,1,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0070_seen,What do 2012 and 2013 add up to in the Year-on-year visitor growth column?,-1.8%,False,True,0.0,0.0,False,False,False,0.0,0.0,False,False,False,0.0,0.0,False,True
+v4_h_0070_unseen,"If you add 2012 and 2013 in the Year-on-year visitor growth column, what is the total?",-1.8%,False,True,0.5,0.5,False,False,False,0.0,0.0,False,False,False,0.0,0.0,False,False
+v4_h_0071_seen,How many times is GQ compared with Men's Health in the Tablet column?,6.67,True,True,0.5,0.5,False,False,True,0.0,0.5,False,False,True,0.5,0.5,False,False
+v4_h_0071_unseen,What is the quotient of GQ and Men's Health in the Tablet column?,6.67,True,True,0.0,0.5,False,False,True,0.0,0.5,False,False,True,0.5,0.5,False,False
+v4_h_0072_seen,What is the difference between 2011 and 2010 in the Monetary policy rate column?,1.04pp,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0072_unseen,What is the gap between 2011 and 2010 for the Monetary policy rate column?,1.04pp,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0073_seen,What do Adam and Aleksander add up to in the Number of registered names column?,5768,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0073_unseen,"If you add Adam and Aleksander in the Number of registered names column, what is the total?",5768,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0074_seen,"What is the average of Austin - Round Rock, TX and Baton Rouge, LA in the GDP growth column?",0.65%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0074_unseen,"What value lies halfway between Austin - Round Rock, TX and Baton Rouge, LA in the GDP growth column?",0.65%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0075_seen,"How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?",1.02,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0075_unseen,"What is the quotient of 2009 and 2010 in the Deaths per 1,000 live births column?",1.02,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0076_seen,What is the difference between 2011 and 2010 in the Consumption in billion U.S. dollars* column?,0.03 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0076_unseen,What is the gap between 2011 and 2010 for the Consumption in billion U.S. dollars* column?,0.03 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0077_seen,What do 2016 and 2017 add up to in the Advertising costs in million U.S. dollars column?,149.4 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0077_unseen,"If you add 2016 and 2017 in the Advertising costs in million U.S. dollars column, what is the total?",149.4 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0078_seen,What is the average of Allstate Corp. and Berkshire Hathaway Inc. in the Value in billion U.S. dollars column?,42.78 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0078_unseen,What value lies halfway between Allstate Corp. and Berkshire Hathaway Inc. in the Value in billion U.S. dollars column?,42.78 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0079_seen,What is the difference between Estrace Cream (Allergan) and Caltrate (Pfizer) in the Revenue in million U.S. dollars column?,292 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0079_unseen,What is the gap between Estrace Cream (Allergan) and Caltrate (Pfizer) for the Revenue in million U.S. dollars column?,292 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0080_seen,What do 2008 and 2022* add up to in the Characteristic.1 column?,31.5,True,True,0.0,0.5,True,True,True,0.0,0.5,True,True,True,0.5,0.5,True,True
+v4_h_0080_unseen,"If you add 2008 and 2022* in the Characteristic.1 column, what is the total?",31.5,False,True,0.0,0.5,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0081_seen,"What is the average of 2009 and 2010 in the Deaths per 1,000 live births column?",77.8,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0081_unseen,"What value lies halfway between 2009 and 2010 in the Deaths per 1,000 live births column?",77.8,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0082_seen,What is the difference between 2007 and 2008 in the Number of nights in millions column?,2.07 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0082_unseen,What is the gap between 2007 and 2008 for the Number of nights in millions column?,2.07 million,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0083_seen,What is the average of 2015 and 2016 in the Number of tipping instances in millions column?,61.9 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0083_unseen,What value lies halfway between 2015 and 2016 in the Number of tipping instances in millions column?,61.9 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0084_seen,How many times is Andrew Zimmerman compared with Anthony Bourdain in the Share of respondents column?,0.27,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0084_unseen,What is the quotient of Andrew Zimmerman and Anthony Bourdain in the Share of respondents column?,0.27,False,True,1.0,1.0,False,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0085_seen,What is the difference between Target and Walmart in the Average retail price in U.S. dollars column?,3.97 dollars,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0085_unseen,What is the gap between Target and Walmart for the Average retail price in U.S. dollars column?,3.97 dollars,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0086_seen,What is the average of Bad thing and Good thing in 2014?,36.5%,False,True,1.0,1.0,True,True,False,0.0,0.0,False,False,False,0.0,0.0,False,True
+v4_h_0086_unseen,What value lies halfway between Bad thing and Good thing in 2014?,36.5%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0087_seen,How many times is 2010/11 compared with 2011/12 in United States?,1.12,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0087_unseen,What is the quotient of 2010/11 and 2011/12 in United States?,1.12,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0088_seen,What is the difference between Nuclear wea pons and Inequality in the Value column?,37,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True
+v4_h_0088_unseen,What is the gap between Nuclear wea pons and Inequality for the Value column?,37,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True
+v4_h_0089_seen,What do 2005/06 and 2006/07 add up to in the Revenue in million U.S. dollars column?,141 million,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,True,0.0,1.0,True,True
+v4_h_0089_unseen,"If you add 2005/06 and 2006/07 in the Revenue in million U.S. dollars column, what is the total?",141 million,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,True,0.0,1.0,True,True
+v4_h_0090_seen,What is the average of Weekdays and Weekends and holidays* in 2017?,96%,True,True,1.0,1.0,True,True,True,0.0,0.0,True,True,True,0.5,0.5,False,True
+v4_h_0090_unseen,What value lies halfway between Weekdays and Weekends and holidays* in 2017?,96%,True,True,1.0,1.0,True,True,True,0.0,0.0,True,True,True,0.5,0.5,False,True
+v4_h_0091_seen,How many times is 1999 compared with 2000 in the Youth unemployment rate column?,1.03,False,True,1.0,1.0,True,True,False,0.0,0.0,False,True,False,0.0,0.0,False,True
+v4_h_0091_unseen,What is the quotient of 1999 and 2000 in the Youth unemployment rate column?,1.03,False,True,1.0,1.0,True,True,False,0.0,0.0,False,False,False,0.0,0.0,False,True
+v4_h_0092_seen,What is the difference between Chartered and Orderbook in the Number of ships column?,11,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0092_unseen,What is the gap between Chartered and Orderbook for the Number of ships column?,11,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0093_seen,What do 2004 and 2005 add up to in the Value in million U.S. dollars column?,2640452 million,True,True,0.5,0.5,False,True,True,0.0,0.5,False,True,True,0.0,0.5,False,True
+v4_h_0093_unseen,"If you add 2004 and 2005 in the Value in million U.S. dollars column, what is the total?",2640452 million,True,True,0.5,0.5,False,True,True,0.5,0.5,False,True,True,0.0,0.5,False,True
+v4_h_0094_seen,What is the average of American sports and Animal sports in the Number of doping cases column?,254.5,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0094_unseen,What value lies halfway between American sports and Animal sports in the Number of doping cases column?,254.5,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0095_seen,How many times is 24 and younger compared with 25-34 in the Share of coaches column?,0.08,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0095_unseen,What is the quotient of 24 and younger and 25-34 in the Share of coaches column?,0.08,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0096_seen,What is the difference between Desktop and Mobile in the Increase in average basket size column?,3.7pp,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0096_unseen,What is the gap between Desktop and Mobile for the Increase in average basket size column?,3.7pp,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0097_seen,What do Alternative accommodations** and Car rental add up to in the Growth of website visitors column?,29%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0097_unseen,"If you add Alternative accommodations** and Car rental in the Growth of website visitors column, what is the total?",29%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0098_seen,How many times is Africa compared with Asia in the Production in million metric tons column?,0.25,True,True,1.0,1.0,False,True,True,1.0,1.0,False,True,True,0.0,1.0,False,False
+v4_h_0098_unseen,What is the quotient of Africa and Asia in the Production in million metric tons column?,0.25,True,True,1.0,1.0,False,False,True,1.0,1.0,False,False,True,0.0,1.0,False,False
+v4_h_0099_seen,What is the difference between 1999 and 2000 in the Unemployment rate column?,0.02pp,False,True,1.0,1.0,True,True,False,0.0,0.0,False,False,False,0.0,0.0,False,False
+v4_h_0099_unseen,What is the gap between 1999 and 2000 for the Unemployment rate column?,0.02pp,False,True,1.0,1.0,True,True,False,0.0,0.0,False,False,False,0.0,0.0,False,False
+v4_h_0100_seen,What do Chase Utley and Chuck Klein add up to in the Number of home runs column?,1899,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0100_unseen,"If you add Chase Utley and Chuck Klein in the Number of home runs column, what is the total?",1899,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0101_seen,What is the average of Austria and Czechia in the Average number of students per class column?,19.7,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,False,False
+v4_h_0101_unseen,What value lies halfway between Austria and Czechia in the Average number of students per class column?,19.7,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0102_seen,How many times is 2002 (Korea & Japan)* compared with 2006 (Germany)* in the Prize money in million U.S. dollars column?,0.41,True,True,1.0,1.0,True,True,True,0.0,0.5,False,True,True,0.0,1.0,True,True
+v4_h_0102_unseen,What is the quotient of 2002 (Korea & Japan)* and 2006 (Germany)* in the Prize money in million U.S. dollars column?,0.41,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0103_seen,What is the difference between Do not know and Did not answer in the Share of respondents column?,1.6pp,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0103_unseen,What is the gap between Do not know and Did not answer for the Share of respondents column?,1.6pp,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0104_seen,What do Calabrian Mafia and Campanian Mafia add up to in H1 2017?,41,True,True,0.0,0.0,False,False,True,0.0,0.0,False,False,True,0.0,0.0,False,False
+v4_h_0104_unseen,"If you add Calabrian Mafia and Campanian Mafia in H1 2017, what is the total?",41,True,True,0.0,0.0,False,False,True,0.0,0.0,False,False,True,0.0,0.0,False,False
+v4_h_0105_seen,What is the average of England and Northern Ireland in the Pro column?,155.5,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0105_unseen,What value lies halfway between England and Northern Ireland in the Pro column?,155.5,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,1.0,1.0,True,True
+v4_h_0106_seen,"How many times is Barcelona, Spain compared with Berlin, Germany in the Percentage growth column?",0.83,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0106_unseen,"What is the quotient of Barcelona, Spain and Berlin, Germany in the Percentage growth column?",0.83,False,True,1.0,1.0,True,False,True,1.0,1.0,True,False,False,0.0,0.0,False,False
+v4_h_0107_seen,What is the difference between Yes and No in the Share of respondents column?,28pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0107_unseen,What is the gap between Yes and No for the Share of respondents column?,28pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0108_seen,What do Iowa and Maine add up to in the Production value in thousand U.S. dollars column?,18917 thousand,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0108_unseen,"If you add Iowa and Maine in the Production value in thousand U.S. dollars column, what is the total?",18917 thousand,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0109_seen,What is the average of Adult Refresh and Childrens in the Value in million GBP column?,61.25 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,0.0,True,True
+v4_h_0109_unseen,What value lies halfway between Adult Refresh and Childrens in the Value in million GBP column?,61.25 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0110_seen,How many times is 1990 compared with 1991 in the Number of reported cases column?,0.98,True,True,0.5,0.5,False,False,True,0.5,0.5,False,True,True,0.5,0.5,True,True
+v4_h_0110_unseen,What is the quotient of 1990 and 1991 in the Number of reported cases column?,0.98,True,True,0.5,0.5,False,True,True,0.5,0.5,False,True,True,0.5,0.5,True,True
+v4_h_0111_seen,What is the difference between August 2012 and August 2011 in the Number of followers column?,401890,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0111_unseen,What is the gap between August 2012 and August 2011 for the Number of followers column?,401890,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0112_seen,What do Brazil and China add up to in the Share of mobile game sessions column?,12%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0112_unseen,"If you add Brazil and China in the Share of mobile game sessions column, what is the total?",12%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0113_seen,How many times is Facebook compared with Instagram in the Messages per month in millions column?,0.21,True,True,1.0,1.0,False,False,True,0.0,0.0,False,True,True,0.0,0.0,False,False
+v4_h_0113_unseen,What is the quotient of Facebook and Instagram in the Messages per month in millions column?,0.21,True,True,1.0,1.0,False,False,True,0.5,0.5,False,True,True,0.0,0.0,False,False
+v4_h_0114_seen,What is the difference between 2008 and 2007 in the Generation in terawatt hours column?,21,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0114_unseen,What is the gap between 2008 and 2007 for the Generation in terawatt hours column?,21,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0115_seen,What do 2009 and 2010 add up to in the Percentage of total population column?,38%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0115_unseen,"If you add 2009 and 2010 in the Percentage of total population column, what is the total?",38%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0116_seen,What is the average of Appropriate and I do not know in the Share of respondents column?,36%,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0116_unseen,What value lies halfway between Appropriate and I do not know in the Share of respondents column?,36%,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0117_seen,How many times is Bernie 2016 compared with Carson America in the Total amount spent in U.S. dollars column?,1.52,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0117_unseen,What is the quotient of Bernie 2016 and Carson America in the Total amount spent in U.S. dollars column?,1.52,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0118_seen,What is the difference between Exports and Imports in 2019?,14.7,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0118_unseen,What is the gap between Exports and Imports for 2019?,14.7,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0119_seen,What do 2008 and 2009 add up to in the Number of enterprises column?,15,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0119_unseen,"If you add 2008 and 2009 in the Number of enterprises column, what is the total?",15,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0120_seen,What is the average of China and Currently used in Oil products?,1.3,True,True,0.0,1.0,True,True,True,0.0,1.0,False,False,True,0.0,1.0,False,False
+v4_h_0120_unseen,What value lies halfway between China and Currently used in Oil products?,1.3,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0121_seen,How many times is Mexico compared with United States in the Production in million metric tons column?,0.23,True,True,1.0,1.0,False,False,True,1.0,1.0,False,False,True,0.0,1.0,False,False
+v4_h_0121_unseen,What is the quotient of Mexico and United States in the Production in million metric tons column?,0.23,True,True,1.0,1.0,False,False,True,0.0,1.0,True,True,True,0.0,1.0,False,False
+v4_h_0122_seen,What is the difference between BBVA and Average* in the Satisfaction rate column?,0.1pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0122_unseen,What is the gap between BBVA and Average* for the Satisfaction rate column?,0.1pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0123_seen,What do Lean Democrat and Likely Democrat add up to in the Forecasted number of electors column?,279,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,0.0,True,True
+v4_h_0123_unseen,"If you add Lean Democrat and Likely Democrat in the Forecasted number of electors column, what is the total?",279,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0124_seen,What is the average of Boys and Girls in Horror?,43.9%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,False
+v4_h_0124_unseen,What value lies halfway between Boys and Girls in Horror?,43.9%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0125_seen,How many times is 2009 compared with 2010 in the Birth rate per thousand population column?,1.01,True,True,0.0,1.0,True,True,True,0.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0125_unseen,What is the quotient of 2009 and 2010 in the Birth rate per thousand population column?,1.01,True,True,0.0,1.0,True,True,True,0.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0126_seen,What is the difference between 2013/2014 and 2012/2013 in the Million metric tons column?,0.23 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0126_unseen,What is the gap between 2013/2014 and 2012/2013 for the Million metric tons column?,0.23 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0127_seen,What do Australia and Bulgaria add up to in the Import volume in million kilograms column?,1.57 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0127_unseen,"If you add Australia and Bulgaria in the Import volume in million kilograms column, what is the total?",1.57 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0128_seen,What is the average of Billie Jean King (USA) and Chris Evert (USA) in the Number of Grand Slam victories column?,13,True,True,1.0,1.0,True,True,True,0.0,0.0,True,True,True,1.0,1.0,True,True
+v4_h_0128_unseen,What value lies halfway between Billie Jean King (USA) and Chris Evert (USA) in the Number of Grand Slam victories column?,13,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0129_seen,How many times is 2009 compared with 2010 in the Revenue in billion U.S. dollars column?,0.92,True,True,1.0,1.0,True,True,True,1.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0129_unseen,What is the quotient of 2009 and 2010 in the Revenue in billion U.S. dollars column?,0.92,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0130_seen,What is the difference between Africa and Asia-Pacific in the Year-on-year growth column?,6.7pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0130_unseen,What is the gap between Africa and Asia-Pacific for the Year-on-year growth column?,6.7pp,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0131_seen,What is the average of 2000 and 2005 in the Imports in billion U.S. dollars column?,12.4 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0131_unseen,What value lies halfway between 2000 and 2005 in the Imports in billion U.S. dollars column?,12.4 billion,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0132_seen,How many times is 2010 compared with 2011 in the Turnover in million GBP column?,0.79,True,True,1.0,1.0,True,True,True,0.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0132_unseen,What is the quotient of 2010 and 2011 in the Turnover in million GBP column?,0.79,True,True,1.0,1.0,True,False,True,0.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0133_seen,What is the difference between 2011 and 2012 in the Units sold column?,47827,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0133_unseen,What is the gap between 2011 and 2012 for the Units sold column?,47827,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0134_seen,What do Canada and China add up to in the Number of millionaire households column?,2762,True,True,0.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0134_unseen,"If you add Canada and China in the Number of millionaire households column, what is the total?",2762,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0135_seen,"What is the average of American Samoa (U.S.) and Anguilla (UK) in the Number of prisoners per 100,000 population column?",356,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0135_unseen,"What value lies halfway between American Samoa (U.S.) and Anguilla (UK) in the Number of prisoners per 100,000 population column?",356,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0136_seen,How many times is 2006 compared with 2007 in the Revenue in billion U.S. dollars column?,0.7,True,True,1.0,1.0,True,True,True,0.0,1.0,False,True,True,0.0,1.0,True,True
+v4_h_0136_unseen,What is the quotient of 2006 and 2007 in the Revenue in billion U.S. dollars column?,0.7,True,True,1.0,1.0,True,True,True,0.0,1.0,False,False,True,0.0,1.0,True,True
+v4_h_0137_seen,"What is the difference between 2009 and 2010 in the Deaths per 1,000 live births column?",0.2,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0137_unseen,"What is the gap between 2009 and 2010 for the Deaths per 1,000 live births column?",0.2,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0138_seen,"What do 2009 and 2010 add up to in the Deaths per 1,000 live births column?",20.7,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0138_unseen,"If you add 2009 and 2010 in the Deaths per 1,000 live births column, what is the total?",20.7,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0139_seen,"What is the average of Accommodation and food services and Administrative and support, waste management and remediation services in the Share of employment column?",8.45%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0139_unseen,"What value lies halfway between Accommodation and food services and Administrative and support, waste management and remediation services in the Share of employment column?",8.45%,False,True,1.0,1.0,True,True,True,1.0,1.0,True,True,False,0.0,0.0,False,True
+v4_h_0140_seen,How many times is Bic compared with Gillette in the Sales in million GBP column?,0.06,True,True,1.0,1.0,False,False,True,1.0,1.0,False,False,True,0.0,1.0,False,False
+v4_h_0140_unseen,What is the quotient of Bic and Gillette in the Sales in million GBP column?,0.06,True,True,1.0,1.0,False,False,True,1.0,1.0,False,False,True,0.0,1.0,False,False
+v4_h_0141_seen,What is the difference between Canada and Belarus in the Butter production in thousand metric tons column?,10 thousand,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0141_unseen,What is the gap between Canada and Belarus for the Butter production in thousand metric tons column?,10 thousand,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0142_seen,What do Bad and DK add up to in the Value column?,30,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True
+v4_h_0142_unseen,"If you add Bad and DK in the Value column, what is the total?",30,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True,True,0.0,0.0,True,True
+v4_h_0143_seen,What is the average of District of Columbia and Indiana in the Index value between -100 and +100 column?,23.5,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0143_unseen,What value lies halfway between District of Columbia and Indiana in the Index value between -100 and +100 column?,23.5,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0144_seen,How many times is Alberta compared with British Columbia in the Number of deaths column?,0.64,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0144_unseen,What is the quotient of Alberta and British Columbia in the Number of deaths column?,0.64,True,True,1.0,1.0,True,False,True,1.0,1.0,True,True,True,1.0,1.0,True,False
+v4_h_0145_seen,What is the difference between Q1 2014 and Q1 2015 in the Price index (2010 = 100) column?,10,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0145_unseen,What is the gap between Q1 2014 and Q1 2015 for the Price index (2010 = 100) column?,10,True,True,1.0,1.0,True,True,True,1.0,1.0,False,False,True,1.0,1.0,True,True
+v4_h_0146_seen,What do 2016 and 2017 add up to in the Inhabitants in millions column?,102.58 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0146_unseen,"If you add 2016 and 2017 in the Inhabitants in millions column, what is the total?",102.58 million,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0147_seen,What is the average of 2005 and 2006 in the Expenditure in million GBP column?,8096.5 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0147_unseen,What value lies halfway between 2005 and 2006 in the Expenditure in million GBP column?,8096.5 million,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0148_seen,How many times is Direct compared with Indirect in the Contribution in trillion South Korean won column?,0.73,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,0.5,0.5,False,False
+v4_h_0148_unseen,What is the quotient of Direct and Indirect in the Contribution in trillion South Korean won column?,0.73,True,True,0.0,1.0,True,True,True,0.0,1.0,True,True,True,1.0,1.0,True,True
+v4_h_0149_seen,What is the difference between 2015 and 2013 in Exclusions (product specific)?,19615,True,True,0.0,0.0,False,False,True,0.0,0.5,False,False,True,0.0,0.5,False,False
+v4_h_0149_unseen,What is the gap between 2015 and 2013 for Exclusions (product specific)?,19615,True,True,0.0,0.0,False,False,True,0.0,0.5,False,False,True,0.0,0.5,False,False
+v4_h_0150_seen,What do 2012 and 2013 add up to in the Value in billion Qatari Riyal column?,9.9 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True
+v4_h_0150_unseen,"If you add 2012 and 2013 in the Value in billion Qatari Riyal column, what is the total?",9.9 billion,True,True,1.0,1.0,True,True,True,1.0,1.0,True,True,True,0.0,1.0,True,True

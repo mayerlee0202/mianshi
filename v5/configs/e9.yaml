@@ -1,0 +1,26 @@
+base: v5/configs/d2.yaml
+arms: [e8, e9]
+e9_field_weights:
+  category: 1
+  series: 1
+  value: 1
+  unit: 4
+  value_separator: 3
+  separator: 1
+  variable: 1
+  evidence_tag: 1
+e8_field_weights:
+  all: 1
+outer_weights:
+  evidence: 0.3
+  expression: 0.2
+  answer: 0.5
+loss_type:
+  e8: v5_e8
+  e9: v5_e9
+smoke:
+  dataset: v5/manifests/mix_smoke.jsonl
+  S: 64
+  N: 64
+  epochs: 1
+  steps: 8

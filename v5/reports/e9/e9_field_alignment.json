@@ -1,0 +1,128 @@
+{
+  "tokenizer": "Qwen3-VL-2B-Instruct",
+  "n_S_samples": 1948,
+  "total_target_tokens": 118708,
+  "tokens_with_evidence_fields": 86618,
+  "multi_field_token_count": 19166,
+  "multi_field_types": {
+    "separator|series": 11400,
+    "category|separator": 2707,
+    "evidence_tag|variable": 1948,
+    "separator|variable": 1948,
+    "separator|unit": 573,
+    "evidence_tag|unit": 573,
+    "separator|value": 17
+  },
+  "value_separator_token_combinations": {
+    "value_separator": 3896
+  },
+  "examples": [
+    {
+      "token": ">a",
+      "fields": [
+        "evidence_tag",
+        "variable"
+      ],
+      "selected": "variable"
+    },
+    {
+      "token": " of",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " internet",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " users",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " in",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " millions",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " b",
+      "fields": [
+        "separator",
+        "variable"
+      ],
+      "selected": "variable"
+    },
+    {
+      "token": " of",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " internet",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " users",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " in",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    },
+    {
+      "token": " millions",
+      "fields": [
+        "separator",
+        "series"
+      ],
+      "selected": "series"
+    }
+  ],
+  "priority": [
+    "unit",
+    "value_separator",
+    "category",
+    "series",
+    "value",
+    "variable",
+    "separator",
+    "evidence_tag"
+  ],
+  "note": "field_from_labels validates token IDs equal full-text re-encoding and is exercised by all 64 E9 smoke calls"
+}
