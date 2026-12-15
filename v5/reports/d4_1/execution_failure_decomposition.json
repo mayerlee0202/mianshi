@@ -1,0 +1,432 @@
+{
+  "rows": [
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "success",
+      "count": 263,
+      "n": 300,
+      "rate_pct": 87.66666666666667
+    },
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "unparseable_evidence",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "unparseable_expression",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "operand_error",
+      "count": 20,
+      "n": 300,
+      "rate_pct": 6.666666666666667
+    },
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "expression_error",
+      "count": 17,
+      "n": 300,
+      "rate_pct": 5.666666666666666
+    },
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "computation_error",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "strict",
+      "reason": "unparseable_total",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "success",
+      "count": 263,
+      "n": 300,
+      "rate_pct": 87.66666666666667
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "unparseable_evidence",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "unparseable_expression",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "operand_error",
+      "count": 20,
+      "n": 300,
+      "rate_pct": 6.666666666666667
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "expression_error",
+      "count": 17,
+      "n": 300,
+      "rate_pct": 5.666666666666666
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "computation_error",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E7",
+      "parser_mode": "lenient",
+      "reason": "unparseable_total",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "success",
+      "count": 149,
+      "n": 300,
+      "rate_pct": 49.666666666666664
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "unparseable_evidence",
+      "count": 103,
+      "n": 300,
+      "rate_pct": 34.333333333333336
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "unparseable_expression",
+      "count": 2,
+      "n": 300,
+      "rate_pct": 0.6666666666666667
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "operand_error",
+      "count": 23,
+      "n": 300,
+      "rate_pct": 7.666666666666666
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "expression_error",
+      "count": 23,
+      "n": 300,
+      "rate_pct": 7.666666666666666
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "computation_error",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "strict",
+      "reason": "unparseable_total",
+      "count": 105,
+      "n": 300,
+      "rate_pct": 35.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "success",
+      "count": 219,
+      "n": 300,
+      "rate_pct": 73.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "unparseable_evidence",
+      "count": 20,
+      "n": 300,
+      "rate_pct": 6.666666666666667
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "unparseable_expression",
+      "count": 3,
+      "n": 300,
+      "rate_pct": 1.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "operand_error",
+      "count": 33,
+      "n": 300,
+      "rate_pct": 11.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "expression_error",
+      "count": 25,
+      "n": 300,
+      "rate_pct": 8.333333333333332
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "computation_error",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "Mix432",
+      "parser_mode": "lenient",
+      "reason": "unparseable_total",
+      "count": 23,
+      "n": 300,
+      "rate_pct": 7.666666666666666
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "success",
+      "count": 62,
+      "n": 300,
+      "rate_pct": 20.666666666666668
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "unparseable_evidence",
+      "count": 223,
+      "n": 300,
+      "rate_pct": 74.33333333333333
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "unparseable_expression",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "operand_error",
+      "count": 14,
+      "n": 300,
+      "rate_pct": 4.666666666666667
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "expression_error",
+      "count": 1,
+      "n": 300,
+      "rate_pct": 0.33333333333333337
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "computation_error",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "strict",
+      "reason": "unparseable_total",
+      "count": 223,
+      "n": 300,
+      "rate_pct": 74.33333333333333
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "success",
+      "count": 224,
+      "n": 300,
+      "rate_pct": 74.66666666666667
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "unparseable_evidence",
+      "count": 43,
+      "n": 300,
+      "rate_pct": 14.333333333333334
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "unparseable_expression",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "operand_error",
+      "count": 29,
+      "n": 300,
+      "rate_pct": 9.666666666666666
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "expression_error",
+      "count": 4,
+      "n": 300,
+      "rate_pct": 1.3333333333333335
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "computation_error",
+      "count": 0,
+      "n": 300,
+      "rate_pct": 0.0
+    },
+    {
+      "model": "E8432",
+      "parser_mode": "lenient",
+      "reason": "unparseable_total",
+      "count": 43,
+      "n": 300,
+      "rate_pct": 14.333333333333334
+    }
+  ],
+  "examples": {
+    "E7|strict|expression_error": {
+      "id": "v4_h_0029_seen",
+      "raw_output": "<evidence>a=Footwear|Share of net sales|18.5|%; b=Clothing|Share of net sales|25.3|%</evidence><expression>a/b</expression><answer>1.36</answer>",
+      "normalized_output": "<evidence>a=Footwear|Share of net sales|18.5|%; b=Clothing|Share of net sales|25.3|%</evidence><expression>a/b</expression><answer>1.36</answer>"
+    },
+    "E7|lenient|expression_error": {
+      "id": "v4_h_0029_seen",
+      "raw_output": "<evidence>a=Footwear|Share of net sales|18.5|%; b=Clothing|Share of net sales|25.3|%</evidence><expression>a/b</expression><answer>1.36</answer>",
+      "normalized_output": "<evidence>a=Footwear|Share of net sales|18.5|%; b=Clothing|Share of net sales|25.3|%</evidence><expression>a/b</expression><answer>1.36</answer>"
+    },
+    "E7|strict|operand_error": {
+      "id": "v4_h_0035_seen",
+      "raw_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|295|</evidence><expression>abs(a-b)</expression><answer>65</answer>",
+      "normalized_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|295|</evidence><expression>abs(a-b)</expression><answer>65</answer>"
+    },
+    "E7|lenient|operand_error": {
+      "id": "v4_h_0035_seen",
+      "raw_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|295|</evidence><expression>abs(a-b)</expression><answer>65</answer>",
+      "normalized_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|295|</evidence><expression>abs(a-b)</expression><answer>65</answer>"
+    },
+    "Mix432|strict|unparseable_evidence": {
+      "id": "v4_h_0018_seen",
+      "raw_output": "<evidence>a=2021|Market revenue in billion U.S. dollars|9.5; b=2019|Market revenue in billion U.S. dollars|2.5</evidence><expression>a+b</expression><answer>12</answer>",
+      "normalized_output": "<evidence>a=2021|Market revenue in billion U.S. dollars|9.5|; b=2019|Market revenue in billion U.S. dollars|2.5|</evidence><expression>a+b</expression><answer>12</answer>"
+    },
+    "Mix432|strict|expression_error": {
+      "id": "v4_h_0027_unseen",
+      "raw_output": "<evidence>a=2011|Population growth compared to previous year|2.42|%; b=2010|Population growth compared to previous year|2.49|%</evidence><expression>a/b</expression><answer>1.02</answer>",
+      "normalized_output": "<evidence>a=2011|Population growth compared to previous year|2.42|%; b=2010|Population growth compared to previous year|2.49|%</evidence><expression>a/b</expression><answer>1.02</answer>"
+    },
+    "Mix432|lenient|expression_error": {
+      "id": "v4_h_0027_unseen",
+      "raw_output": "<evidence>a=2011|Population growth compared to previous year|2.42|%; b=2010|Population growth compared to previous year|2.49|%</evidence><expression>a/b</expression><answer>1.02</answer>",
+      "normalized_output": "<evidence>a=2011|Population growth compared to previous year|2.42|%; b=2010|Population growth compared to previous year|2.49|%</evidence><expression>a/b</expression><answer>1.02</answer>"
+    },
+    "Mix432|lenient|unparseable_evidence": {
+      "id": "v4_h_0032_seen",
+      "raw_output": "<evidence>a=1996|Public sources percentage|33.6%; b=1987|Public sources percentage|34.1</evidence><expression>b/a</expression><answer>1.02</answer>",
+      "normalized_output": "<evidence>a=1996|Public sources percentage|33.6%; b=1987|Public sources percentage|34.1|</evidence><expression>b/a</expression><answer>1.02</answer>"
+    },
+    "Mix432|lenient|operand_error": {
+      "id": "v4_h_0034_seen",
+      "raw_output": "<evidence>a=2012|Production in million metric tons|62; b=2011|Production in million metric tons|56</evidence><expression>a/b</expression><answer>0.9</answer>",
+      "normalized_output": "<evidence>a=2012|Production in million metric tons|62|; b=2011|Production in million metric tons|56|</evidence><expression>a/b</expression><answer>0.9</answer>"
+    },
+    "Mix432|strict|operand_error": {
+      "id": "v4_h_0035_seen",
+      "raw_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|295|</evidence><expression>abs(a-b)</expression><answer>65</answer>",
+      "normalized_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|295|</evidence><expression>abs(a-b)</expression><answer>65</answer>"
+    },
+    "Mix432|strict|unparseable_expression": {
+      "id": "v4_h_0042_unseen",
+      "raw_output": "<evidence>a=Konfederacja KORWiN|Share of respondents|4.6|%; b=Koalicja Obywatelska|Share of respondents|21|%</evidence><expression>calc(a,b)</expression><answer>25.6%</answer>",
+      "normalized_output": "<evidence>a=Konfederacja KORWiN|Share of respondents|4.6|%; b=Koalicja Obywatelska|Share of respondents|21|%</evidence><expression>calc(a,b)</expression><answer>25.6%</answer>"
+    },
+    "Mix432|lenient|unparseable_expression": {
+      "id": "v4_h_0042_unseen",
+      "raw_output": "<evidence>a=Konfederacja KORWiN|Share of respondents|4.6|%; b=Koalicja Obywatelska|Share of respondents|21|%</evidence><expression>calc(a,b)</expression><answer>25.6%</answer>",
+      "normalized_output": "<evidence>a=Konfederacja KORWiN|Share of respondents|4.6|%; b=Koalicja Obywatelska|Share of respondents|21|%</evidence><expression>calc(a,b)</expression><answer>25.6%</answer>"
+    },
+    "E8432|strict|unparseable_evidence": {
+      "id": "v4_h_0018_seen",
+      "raw_output": "<evidence>a=2019|Market revenue in billion U.S. dollars|2.5; b=2021|Market revenue in billion U.S. dollars|9.5</evidence><expression>a+b</expression><answer>12</answer>",
+      "normalized_output": "<evidence>a=2019|Market revenue in billion U.S. dollars|2.5|; b=2021|Market revenue in billion U.S. dollars|9.5|</evidence><expression>a+b</expression><answer>12</answer>"
+    },
+    "E8432|lenient|expression_error": {
+      "id": "v4_h_0023_unseen",
+      "raw_output": "<evidence>a=Foreign Ministry Belgium @BelgiumMFA|Number of mutual peer connections|112; b=EU External Action @EU-eeas|Number of mutual peer connections|145</evidence><expression>a/b</expression><answer>1.27</answer>",
+      "normalized_output": "<evidence>a=Foreign Ministry Belgium @BelgiumMFA|Number of mutual peer connections|112|; b=EU External Action @EU-eeas|Number of mutual peer connections|145|</evidence><expression>a/b</expression><answer>1.27</answer>"
+    },
+    "E8432|lenient|operand_error": {
+      "id": "v4_h_0035_seen",
+      "raw_output": "<evidence>a=Apr-14|Number of same-sex marriages|360; b=Apr-15|Number of same-sex marriages|354</evidence><expression>a-b</expression><answer>6</answer>",
+      "normalized_output": "<evidence>a=Apr-14|Number of same-sex marriages|360|; b=Apr-15|Number of same-sex marriages|354|</evidence><expression>a-b</expression><answer>6</answer>"
+    },
+    "E8432|lenient|unparseable_evidence": {
+      "id": "v4_h_0042_seen",
+      "raw_output": "<evidence>a=Konfederacja KORWiN|Share of respondents|4.6%; b=Koalicja Obywatelska|Share of respondents|21</evidence><expression>a/b</expression><answer>4.57</answer>",
+      "normalized_output": "<evidence>a=Konfederacja KORWiN|Share of respondents|4.6%; b=Koalicja Obywatelska|Share of respondents|21|</evidence><expression>a/b</expression><answer>4.57</answer>"
+    },
+    "E8432|strict|operand_error": {
+      "id": "v4_h_0060_seen",
+      "raw_output": "<evidence>a=Agriculture|2018|10.4|%; b=Industry|2018|9.69|%</evidence><expression>abs(a-b)</expression><answer>0.71pp</answer>",
+      "normalized_output": "<evidence>a=Agriculture|2018|10.4|%; b=Industry|2018|9.69|%</evidence><expression>abs(a-b)</expression><answer>0.71pp</answer>"
+    },
+    "E8432|strict|expression_error": {
+      "id": "v4_h_0101_seen",
+      "raw_output": "<evidence>a=Czechia|Average number of students per class|21|; b=Austria|Average number of students per class|18.4|</evidence><expression>a+b</expression><answer>39.4</answer>",
+      "normalized_output": "<evidence>a=Czechia|Average number of students per class|21|; b=Austria|Average number of students per class|18.4|</evidence><expression>a+b</expression><answer>39.4</answer>"
+    }
+  }
+}

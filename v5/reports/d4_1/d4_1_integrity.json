@@ -1,0 +1,24 @@
+{
+  "schema": "v5_d4_1_integrity_v1",
+  "n_hfull_rows": 900,
+  "n_models": 3,
+  "hfull_normalized_predictions": 284,
+  "hfull_normalized_items": 547,
+  "normalization_only_pipe_inserted": true,
+  "natural37_corrections": 5,
+  "natural37_correction_ids": [
+    "dev_h_0027",
+    "dev_h_0074",
+    "dev_h_0076",
+    "dev_h_0089",
+    "dev_h_0138"
+  ],
+  "natural37_correction_classes": {
+    "answer_only_change": 4,
+    "explicit_calculation_valid": 1
+  },
+  "natural37_new_errors": 0,
+  "natural37_new_error_ids": [],
+  "execution_decomposition_sums_300": true,
+  "all_pass": true
+}
