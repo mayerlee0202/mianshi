@@ -1,0 +1,10 @@
+test_chartqa_direct_native_prompt (v5.tests.test_d64_prompts.D64PromptTests.test_chartqa_direct_native_prompt) ... ok
+test_chartqa_p2_prompt_exact_template (v5.tests.test_d64_prompts.D64PromptTests.test_chartqa_p2_prompt_exact_template) ... ok
+test_qpro_factoid_direct_uses_official_prompt (v5.tests.test_d64_prompts.D64PromptTests.test_qpro_factoid_direct_uses_official_prompt) ... ok
+test_qpro_p2_prompt_uses_p2_format (v5.tests.test_d64_prompts.D64PromptTests.test_qpro_p2_prompt_uses_p2_format) ... ok
+test_qpro_structured_context_contains_paragraph_and_history (v5.tests.test_d64_prompts.D64PromptTests.test_qpro_structured_context_contains_paragraph_and_history) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

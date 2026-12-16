@@ -1,0 +1,292 @@
+{
+  "schema": "v5_d6_4_final_protocol_v1",
+  "frozen_at": "2026-12-16T21:41:40",
+  "status": "frozen_before_final_inference",
+  "final_inference_started": false,
+  "frozen_from_commit": "4dbfc39",
+  "models": [
+    {
+      "key": "E0",
+      "label": "E0",
+      "role": "original Qwen3-VL-2B-Instruct base model",
+      "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter": null,
+      "adapter_sha256": null,
+      "checkpoint": null,
+      "checkpoint_step": null,
+      "base_files": [
+        {
+          "path": "qwen/Qwen3-VL-2B-Instruct/config.json",
+          "size": 1505,
+          "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+        },
+        {
+          "path": "qwen/Qwen3-VL-2B-Instruct/generation_config.json",
+          "size": 269,
+          "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4"
+        },
+        {
+          "path": "qwen/Qwen3-VL-2B-Instruct/model.safetensors",
+          "size": 4255140312,
+          "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+        }
+      ]
+    },
+    {
+      "key": "E7",
+      "label": "E7-150",
+      "role": "ordinary LoRA baseline (structured SFT, standard token CE)",
+      "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter": "v4/runs/full_E7_s42/checkpoint-150",
+      "adapter_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718",
+      "checkpoint": "v4/runs/full_E7_s42/checkpoint-150",
+      "checkpoint_step": 150,
+      "selection_reference": "v4/reports/selection_subset_E7.json",
+      "adapter_config_sha256": "fd2ea40590ed27eca7be49aef483760b888aa6ee1362cca625b0ae37396e4637",
+      "adapter_model_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718"
+    },
+    {
+      "key": "Mix",
+      "label": "Mix-432",
+      "role": "mixed S+N training baseline, standard token CE",
+      "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+      "adapter_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+      "checkpoint": "v5/runs/full_mix_s42/checkpoint-432",
+      "checkpoint_step": 432,
+      "selection_reference": "v5/reports/d4/eval_manifest.json",
+      "adapter_config_sha256": "494c551dc847647f8ff5a2d359a4aae510dabd3db86e98ce4473abf9ffb7e812",
+      "adapter_model_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f"
+    },
+    {
+      "key": "E8",
+      "label": "E8-432",
+      "role": "mixed S+N training baseline, segment-weighted E8",
+      "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter": "v5/runs/full_e8_s42/checkpoint-432",
+      "adapter_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+      "checkpoint": "v5/runs/full_e8_s42/checkpoint-432",
+      "checkpoint_step": 432,
+      "selection_reference": "v5/reports/d4/eval_manifest.json",
+      "adapter_config_sha256": "e64fb4855a1a141cd8199e9e02ffbd6c731666cc6d69ebc4b54b7f76431f5043",
+      "adapter_model_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d"
+    },
+    {
+      "key": "E9",
+      "label": "E9-432",
+      "role": "mixed S+N training, field-aware E9 main method",
+      "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+      "checkpoint": "v5/runs/full_e9_s42/checkpoint-432",
+      "checkpoint_step": 432,
+      "selection_reference": "v5/reports/e9/eval/evaluation_integrity.json",
+      "adapter_config_sha256": "f3e73c343c49148f33a2bdf5e93afb15b4612532672a3016b3975a030de40b60",
+      "adapter_model_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449"
+    }
+  ],
+  "datasets": [
+    {
+      "key": "official",
+      "label": "ChartQA Official Test",
+      "path": "data/processed/test_eval/test_official.jsonl",
+      "n": 2500,
+      "sha256": "188a1ff162a43c60d5bd96b6d2bf38cadec7ba42dfb0a7da70869d101c9d8766"
+    },
+    {
+      "key": "clean",
+      "label": "ChartQA Clean Test",
+      "path": "data/processed/test_eval/test_clean.jsonl",
+      "n": 2471,
+      "sha256": "5cb9731930a2dd57579fa6f3e0317e7cd82873758bcf3b119c2fa5a5bdc57ef5"
+    },
+    {
+      "key": "chartqapro_holdout",
+      "label": "ChartQAPro Holdout",
+      "path": "data/processed/chartqapro_holdout/holdout_300.jsonl",
+      "n": 300,
+      "sha256": "be794b9d4bc780d01a914b141a15569a944a20f957ba6950f04f6a819de3b28a"
+    }
+  ],
+  "reuse": {
+    "official_is_inference_superset": true,
+    "clean_is_exact_subset_of_official": true,
+    "clean_records_equal_official_subset": true,
+    "clean_inference_reuse": "filter official predictions by test_clean IDs; no duplicate inference",
+    "holdout_overlap_with_chartqa": 0,
+    "holdout_official_question_type_counts": {
+      "Conversational": 41,
+      "Fact Checking": 38,
+      "Factoid": 174,
+      "Hypothetical": 14,
+      "Multi Choice": 33
+    }
+  },
+  "protocols": {
+    "direct": {
+      "description": "ordinary direct answer; no structured execution",
+      "chartqa_prompt": "build_chartqa_direct_prompt (native suffix)",
+      "chartqapro_prompt": "build_qpro_direct_prompt (official ChartQAPro prompt_for; paragraph extra block)",
+      "answer_extraction": "ChartQA: frozen chart_eval.evaluate(..., prompt='P0') content answer extraction; ChartQAPro: official qpro answer extraction",
+      "primary_metric": "ChartQA content_answer_accuracy; ChartQAPro official Overall"
+    },
+    "structured_answer": {
+      "description": "P2 structured output, score <answer> directly, no execution",
+      "chartqa_prompt": "build_chartqa_p2_prompt (P2 template)",
+      "chartqapro_prompt": "build_qpro_p2_prompt (P2 template over frozen context builder)",
+      "answer_extraction": "P2 <answer> tag with frozen fallback; no expression evaluation",
+      "primary_metric": "same frozen answer scorer; ChartQAPro official Overall"
+    },
+    "structured_execution": {
+      "description": "same P2 output; frozen D6.3 v2 safe deterministic execution with fallback",
+      "policy_version": "v5_d63_execution_policy_v2",
+      "policy_sha256": "be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3",
+      "final_answer": "policy final answer; direct_fallback on execution failure; no_answer if absent; full denominator retained",
+      "primary_metric": "same frozen answer scorer applied to policy final answer; ChartQAPro official Overall"
+    }
+  },
+  "prompts": {
+    "direct_chartqa": {
+      "name": "native_direct",
+      "builder": "v5/d6/d64_prompts.py::build_chartqa_direct_prompt",
+      "suffix": "Answer the question using the chart.",
+      "template": "{question}\nAnswer the question using the chart."
+    },
+    "structured_chartqa": {
+      "name": "P2_structured",
+      "builder": "v5/d6/d64_prompts.py::build_chartqa_p2_prompt",
+      "path": "v4/prompts/v3/P2.txt",
+      "sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23",
+      "template": "{question}\nFirst identify only the chart values needed. Then write a short calculation using the evidence variable names, then the final answer.\nUse exactly this format:\n<evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nReplace every placeholder with actual chart labels and numbers. Do not write the words \"category\", \"series\", \"value\", or \"unit\" literally. Use as many entries as needed; if no calculation is needed, leave the expression empty.\n"
+    },
+    "direct_chartqapro": {
+      "name": "official_chartqapro_prompt",
+      "builder": "v5/d6/d64_prompts.py::build_qpro_direct_prompt",
+      "source": "scripts/run_chartqapro_eval.py::prompt_for",
+      "include_paragraph_extra": true
+    },
+    "structured_chartqapro": {
+      "name": "P2_structured_with_frozen_context_builder",
+      "builder": "v5/d6/d64_prompts.py::build_qpro_p2_prompt",
+      "context": "paragraph + Conversational previous Q/A history + final question; then P2 template",
+      "p2_sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23"
+    }
+  },
+  "scoring": {
+    "chartqa": {
+      "primary": "content_answer_accuracy from scripts/chart_eval.py::evaluate",
+      "direct_prompt_flag": "P0",
+      "structured_prompt_flag": "P2",
+      "secondary": [
+        "strict_answer_accuracy",
+        "unit_aware_accuracy",
+        "answer_tag_valid",
+        "format_validity",
+        "evidence_f1/execution diagnostics where gold structure exists"
+      ],
+      "execution_diagnostics": [
+        "execution_coverage",
+        "direct_fallback_rate",
+        "no_answer_rate",
+        "execution_error_counts"
+      ],
+      "full_denominator_rule": "all IDs, errors, unexecutable and fallback outputs retained in dataset denominators"
+    },
+    "chartqapro": {
+      "official_scorer": "scripts/run_chartqapro_eval.py::evaluate_predictions_chartqapro",
+      "primary": "official Overall and by Question Type; prediction is final answer for final question",
+      "question_type_rules": "official question-type and Year rules; Conversational uses final turn; no custom replacement metric",
+      "full_denominator_rule": "all 300 records, errors/unexecutable/empty predictions retained"
+    },
+    "paired_comparison": {
+      "bootstrap_resamples": 1000,
+      "seed": 20261209,
+      "ci": "95% percentile paired bootstrap by evaluation ID",
+      "claim_rule": "report negative/non-significant results; no holdout/tuning selection"
+    }
+  },
+  "inference": {
+    "model_dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "attn_implementation": "sdpa",
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "batch_size": 1,
+    "device": "cuda:0",
+    "record_prompt": true,
+    "model_inputs": [
+      "image",
+      "prompt"
+    ],
+    "forbidden_inputs": [
+      "gold answer",
+      "table",
+      "evidence/operands beyond frozen prompt"
+    ],
+    "unique_records_per_prompt": 2800,
+    "prompt_runs_per_model": 2,
+    "models": 5,
+    "expected_total_inference_calls": 28000,
+    "clean_reused_from_official": true,
+    "holdout_runs": "single frozen run after protocol freeze; no tuning"
+  },
+  "report_template": {
+    "path": "v5/reports/d6/d64/report_template.md",
+    "sha256": "2d545b02fec57ec8112f90dedb8f99615cbc00261d8c00559be55b181051d820"
+  },
+  "artifact_paths": {
+    "protocol": "v5/d6/d64_protocol.json",
+    "protocol_markdown": "v5/d6/d64_protocol.md",
+    "freeze_manifest": "v5/reports/d6/d64/freeze_manifest.json",
+    "report_template": "v5/reports/d6/d64/report_template.md",
+    "final_report": "v5/reports/d6/d64/final_report.md",
+    "predictions_root": "v5/predictions/d64_{dataset}_{prompt}_{model}"
+  },
+  "verification": {
+    "clean_subset_official": true,
+    "clean_records_equal_official_subset": true,
+    "holdout_overlap_with_chartqa": 0,
+    "p2_sha256_matches_frozen": true,
+    "policy_v2_hash_matches_manifest": true,
+    "all_adapter_hashes_match_frozen": true
+  },
+  "script_hashes": {
+    "v5/d6/d64_prompts.py": {
+      "sha256": "10cbfd288ae15bed1c8fd694799013f36b067fc1eb857c166e1ee6127fa5a5e2",
+      "size": 1750
+    },
+    "v5/d6/execution_policy.py": {
+      "sha256": "be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3",
+      "size": 9692
+    },
+    "v5/d6/run_final_eval.py": {
+      "sha256": "02938a969cfbe1ba36c5c9e15ffb2885f67ffd70fd2994b8c72c10eeed9f3740",
+      "size": 5705
+    },
+    "v5/d6/evaluate_counterfactual.py": {
+      "sha256": "2bd1a0e859d6f9d6c5e6b11fa46966f85f106cd43c6efada6406e797a93c80ce",
+      "size": 8047
+    },
+    "scripts/chart_eval.py": {
+      "sha256": "1049f005794b11f3a291f9093686b44109c8afd068f9be295059591b9470d0b3",
+      "size": 18522
+    },
+    "scripts/scoring.py": {
+      "sha256": "52b3b7df82f1f81945132b8bebac5ba433c110da163389b05fc4da33467b9d83",
+      "size": 3352
+    },
+    "scripts/run_chartqapro_eval.py": {
+      "sha256": "cee17fdafd0d6c122631372f41ef9205d521563e7c39c55123aa2c22b9d48ce0",
+      "size": 15761
+    },
+    "scripts/run_inference.py": {
+      "sha256": "e36ab71eba8d4e0b900621b694f29c214ba0a23fbdff1b036e2429b4bcdebe7e",
+      "size": 25343
+    }
+  },
+  "previous_d63_policy_manifest": {
+    "path": "v5/reports/d6/d63/policy_v2_manifest.json",
+    "sha256": "c85c01397c2741219a9c6f8f9b9d3c391cc0724a1c132a9b1b2a48a582ab96a5"
+  }
+}

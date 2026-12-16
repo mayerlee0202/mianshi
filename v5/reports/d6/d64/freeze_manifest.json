@@ -1,0 +1,115 @@
+{
+  "schema": "v5_d6_4_freeze_manifest_v1",
+  "frozen_at": "2026-12-16T21:41:40",
+  "freeze_status": "frozen",
+  "final_inference_started": false,
+  "protocol_path": "v5/d6/d64_protocol.json",
+  "protocol_sha256": "2df26896bf9562e3e1cd340285f40cb00fe248d173a8e68aae3684301c7bed58",
+  "protocol_markdown_sha256": "abdc32833ec6510dbd8fe7a7a2cdcbe9bcb3362fa70c967679aa7d4588e3c8b6",
+  "report_template_sha256": "2d545b02fec57ec8112f90dedb8f99615cbc00261d8c00559be55b181051d820",
+  "prompt_builder_sha256": "10cbfd288ae15bed1c8fd694799013f36b067fc1eb857c166e1ee6127fa5a5e2",
+  "policy_sha256": "be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3",
+  "model_hashes": {
+    "E0": {
+      "adapter": null,
+      "adapter_sha256": null,
+      "base_files": [
+        {
+          "path": "qwen/Qwen3-VL-2B-Instruct/config.json",
+          "size": 1505,
+          "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+        },
+        {
+          "path": "qwen/Qwen3-VL-2B-Instruct/generation_config.json",
+          "size": 269,
+          "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4"
+        },
+        {
+          "path": "qwen/Qwen3-VL-2B-Instruct/model.safetensors",
+          "size": 4255140312,
+          "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+        }
+      ]
+    },
+    "E7": {
+      "adapter": "v4/runs/full_E7_s42/checkpoint-150",
+      "adapter_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718",
+      "base_files": null
+    },
+    "Mix": {
+      "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+      "adapter_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+      "base_files": null
+    },
+    "E8": {
+      "adapter": "v5/runs/full_e8_s42/checkpoint-432",
+      "adapter_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+      "base_files": null
+    },
+    "E9": {
+      "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+      "base_files": null
+    }
+  },
+  "dataset_hashes": {
+    "official": {
+      "path": "data/processed/test_eval/test_official.jsonl",
+      "n": 2500,
+      "sha256": "188a1ff162a43c60d5bd96b6d2bf38cadec7ba42dfb0a7da70869d101c9d8766"
+    },
+    "clean": {
+      "path": "data/processed/test_eval/test_clean.jsonl",
+      "n": 2471,
+      "sha256": "5cb9731930a2dd57579fa6f3e0317e7cd82873758bcf3b119c2fa5a5bdc57ef5"
+    },
+    "chartqapro_holdout": {
+      "path": "data/processed/chartqapro_holdout/holdout_300.jsonl",
+      "n": 300,
+      "sha256": "be794b9d4bc780d01a914b141a15569a944a20f957ba6950f04f6a819de3b28a"
+    }
+  },
+  "script_hashes": {
+    "v5/d6/d64_prompts.py": {
+      "sha256": "10cbfd288ae15bed1c8fd694799013f36b067fc1eb857c166e1ee6127fa5a5e2",
+      "size": 1750
+    },
+    "v5/d6/execution_policy.py": {
+      "sha256": "be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3",
+      "size": 9692
+    },
+    "v5/d6/run_final_eval.py": {
+      "sha256": "02938a969cfbe1ba36c5c9e15ffb2885f67ffd70fd2994b8c72c10eeed9f3740",
+      "size": 5705
+    },
+    "v5/d6/evaluate_counterfactual.py": {
+      "sha256": "2bd1a0e859d6f9d6c5e6b11fa46966f85f106cd43c6efada6406e797a93c80ce",
+      "size": 8047
+    },
+    "scripts/chart_eval.py": {
+      "sha256": "1049f005794b11f3a291f9093686b44109c8afd068f9be295059591b9470d0b3",
+      "size": 18522
+    },
+    "scripts/scoring.py": {
+      "sha256": "52b3b7df82f1f81945132b8bebac5ba433c110da163389b05fc4da33467b9d83",
+      "size": 3352
+    },
+    "scripts/run_chartqapro_eval.py": {
+      "sha256": "cee17fdafd0d6c122631372f41ef9205d521563e7c39c55123aa2c22b9d48ce0",
+      "size": 15761
+    },
+    "scripts/run_inference.py": {
+      "sha256": "e36ab71eba8d4e0b900621b694f29c214ba0a23fbdff1b036e2429b4bcdebe7e",
+      "size": 25343
+    }
+  },
+  "previous_d63_policy_manifest_sha256": "c85c01397c2741219a9c6f8f9b9d3c391cc0724a1c132a9b1b2a48a582ab96a5",
+  "verification": {
+    "clean_subset_official": true,
+    "clean_records_equal_official_subset": true,
+    "holdout_overlap_with_chartqa": 0,
+    "p2_sha256_matches_frozen": true,
+    "policy_v2_hash_matches_manifest": true,
+    "all_adapter_hashes_match_frozen": true
+  }
+}
