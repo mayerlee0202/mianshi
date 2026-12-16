@@ -100,8 +100,10 @@ def main():
         cf = {}
         for r in manifest:
             a = r["series"]
-            orig[r["pair_id"]] = {"raw_output": f"<evidence>a={r['target_category']}|{a}|{r['original_value']}|; b={r['non_target_category']}|{a}|{r['non_target_value']}|</evidence><answer>{r['original_answer']}</answer>"}
-            cf[r["pair_id"]] = {"raw_output": f"<evidence>a={r['target_category']}|{a}|{r['counterfactual_value']}|; b={r['non_target_category']}|{a}|{r['non_target_value']}|</evidence><answer>{r['counterfactual_answer']}</answer>"}
+            orig_v = r["original_display_values"]
+            cf_v = r["counterfactual_display_values"]
+            orig[r["pair_id"]] = {"raw_output": f"<evidence>a={r['target_category']}|{a}|{orig_v[r['target_category']]}|; b={r['non_target_category']}|{a}|{orig_v[r['non_target_category']]}|</evidence><answer>{r['original_answer']}</answer>"}
+            cf[r["pair_id"]] = {"raw_output": f"<evidence>a={r['target_category']}|{a}|{cf_v[r['target_category']]}|; b={r['non_target_category']}|{a}|{cf_v[r['non_target_category']]}|</evidence><answer>{r['counterfactual_answer']}</answer>"}
     else:
         if not args.original_predictions or not args.counterfactual_predictions:
             raise SystemExit("provide --original-predictions and --counterfactual-predictions, or --self-test")
@@ -113,7 +115,9 @@ def main():
         if r["pair_id"] not in orig or r["pair_id"] not in cf:
             raise ValueError(f"missing expected pair: {r['pair_id']}")
         rows.append(evaluate_pair(r, orig[r["pair_id"]], cf[r["pair_id"]]))
-    result = {"schema": "v5_d6_counterfactual_eval_v1", "manifest": args.manifest, "metric_definitions": {
+    result = {"schema": "v5_d6_counterfactual_eval_v1", "manifest": args.manifest,
+              "oracle_input_source": "rendered_display_values" if args.self_test else "prediction_files",
+              "metric_definitions": {
         "paired_answer_accuracy": "both original and counterfactual final answers correct",
         "evidence_update_accuracy": "among pairs where original target evidence matches original gold, fraction where counterfactual target evidence matches changed gold",
         "answer_update_accuracy": "among pairs where original answer is correct, fraction where counterfactual answer is correct",

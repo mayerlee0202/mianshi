@@ -1,6 +1,8 @@
 {
   "schema": "v5_d6_counterfactual_audit_v1",
   "checks": {
+    "all_display_labels_parse_to_manifest": true,
+    "all_value_labels_inside_and_nonoverlapping": true,
     "n_pairs_40": true,
     "unique_parent_charts_40": true,
     "unique_source_parents_40": true,
@@ -23,7 +25,12 @@
     "final_eval_duplicate_rejected": true,
     "final_eval_missing_rejected": true,
     "final_eval_extra_rejected": true,
-    "qpro_xml_answer_extracted": true
+    "qpro_xml_answer_extracted": true,
+    "oracle_constructed_from_rendered_display_values": true,
+    "oracle_paired_answer_accuracy_100": true,
+    "oracle_evidence_update_accuracy_100": true,
+    "oracle_non_target_evidence_consistency_100": true,
+    "oracle_answer_update_accuracy_100": true
   },
   "all_pass": true,
   "counts": {
@@ -44,7 +51,49 @@
     "title_series_only": 40,
     "readability": 40,
     "unique_questions": 40,
-    "min_nonblank_fraction": 0.09492105263157895,
-    "review_html_images": 80
+    "min_nonblank_fraction": 0.09481140350877193,
+    "review_html_images": 80,
+    "display_strings_checked": 528,
+    "display_label_errors": 0,
+    "value_label_layout_ok": 80,
+    "max_label_chars": 10,
+    "oracle_paired_answer_accuracy": 1.0,
+    "oracle_evidence_update_accuracy": 1.0,
+    "oracle_non_target_evidence_consistency": 1.0,
+    "focus_samples_layout_ok": true,
+    "focus_samples": {
+      "cf_sum_07": {
+        "target_original_display": "37787",
+        "target_counterfactual_display": "47233.75",
+        "non_target_display": "37508",
+        "original_answer": "75295.00",
+        "counterfactual_answer": "84741.75",
+        "layout_ok": true
+      },
+      "cf_difference_02": {
+        "target_original_display": "11000148",
+        "target_counterfactual_display": "12650170.2",
+        "non_target_display": "144000",
+        "original_answer": "10856148.00",
+        "counterfactual_answer": "12506170.20",
+        "layout_ok": true
+      },
+      "cf_difference_10": {
+        "target_original_display": "50825",
+        "target_counterfactual_display": "58448.75",
+        "non_target_display": "40768",
+        "original_answer": "10057.00",
+        "counterfactual_answer": "17680.75",
+        "layout_ok": true
+      },
+      "cf_average_09": {
+        "target_original_display": "42741",
+        "target_counterfactual_display": "49152.15",
+        "non_target_display": "4548",
+        "original_answer": "23644.50",
+        "counterfactual_answer": "26850.08",
+        "layout_ok": true
+      }
+    }
   }
 }

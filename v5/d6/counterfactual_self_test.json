@@ -1,6 +1,7 @@
 {
   "schema": "v5_d6_counterfactual_eval_v1",
   "manifest": "/mnt/hdd/lhy/mianshi/v5/d6/counterfactual_manifest.jsonl",
+  "oracle_input_source": "rendered_display_values",
   "metric_definitions": {
     "paired_answer_accuracy": "both original and counterfactual final answers correct",
     "evidence_update_accuracy": "among pairs where original target evidence matches original gold, fraction where counterfactual target evidence matches changed gold",

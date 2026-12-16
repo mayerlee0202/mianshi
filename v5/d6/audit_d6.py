@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(D6))
 from chart_eval import get_tag  # noqa: E402
 from build_counterfactual import disjoint_5pct, excluded_sources  # noqa: E402
-from evaluate_counterfactual import load_predictions_checked  # noqa: E402
+from evaluate_counterfactual import load_predictions_checked, evidence_value_matches  # noqa: E402
 import run_final_eval as rfe  # noqa: E402
 
 
@@ -51,6 +51,37 @@ def main():
         nonblank_fracs.append(frac)
         dims_ok = dims_ok and size[0] >= 700 and size[1] >= 400
     checks = {}
+    # Independent display-string audit (no reliance on raw manifest numbers):
+    # reparse every rendered bar-top string through the same evidence parser and
+    # tolerance used by evidence_value_matches, for original and counterfactual
+    # images and for every bar (including non-target bars).
+    display_errors = []
+    display_strings_checked = 0
+    for r in manifest:
+        for kind in ["original", "counterfactual"]:
+            vals = r[f"{kind}_values"]
+            disp = r[f"{kind}_display_values"]
+            if set(vals) != set(disp):
+                display_errors.append((r["pair_id"], kind, "category mismatch"))
+                continue
+            for cat, v in vals.items():
+                text = disp[cat]
+                display_strings_checked += 1
+                if "e" in str(text).lower() or not str(text):
+                    display_errors.append((r["pair_id"], kind, cat, "scientific/empty", text))
+                    continue
+                raw_ev = f"<evidence>a={cat}|{r['series']}|{text}|</evidence>"
+                found, matched = evidence_value_matches(raw_ev, cat, r["series"], v)
+                if not (found and matched):
+                    display_errors.append((r["pair_id"], kind, cat, "parse/value mismatch", text))
+    checks["all_display_labels_parse_to_manifest"] = len(display_errors) == 0
+    check_layout = all(
+        r.get("layout", {}).get(kind, {}).get("label_layout_ok") is True
+        and r.get("layout", {}).get(kind, {}).get("labels_inside_axes") is True
+        and r.get("layout", {}).get(kind, {}).get("labels_non_overlapping") is True
+        for r in manifest for kind in ["original", "counterfactual"]
+    )
+    checks["all_value_labels_inside_and_nonoverlapping"] = bool(check_layout)
     checks["n_pairs_40"] = len(manifest) == 40
     checks["unique_parent_charts_40"] = len(set(parents)) == 40
     checks["unique_source_parents_40"] = len(set(sources)) == 40
@@ -62,7 +93,7 @@ def main():
     checks["constant_answer_cannot_pass_both"] = all(disjoint_5pct(r["original_answer"], r["counterfactual_answer"]) for r in manifest)
     checks["no_operation_hint_in_rendered_title"] = all(r.get("title_is_series_only") is True and r.get("rendered_title") == r.get("series") for r in manifest)
     checks["labels_series_full_in_question"] = all(r["target_category"] in r["question"] and r["non_target_category"] in r["question"] and r["series"] in r["question"] for r in manifest)
-    checks["readability_all"] = all(r.get("readability_checked") is True for r in manifest) and dims_ok and all(nonblank) and len(nonblank) == 80
+    checks["readability_all"] = all(r.get("readability_checked") is True for r in manifest) and dims_ok and all(nonblank) and len(nonblank) == 80 and check_layout
     checks["unique_questions_40"] = len({r["question"] for r in manifest}) == 40
     checks["excluded_parents_none"] = all(r["source_image"] not in ex_images and r["parent_chart_id"] not in ex_shas for r in manifest)
     html = (D6 / "counterfactual_review.html").read_text(errors="ignore") if (D6 / "counterfactual_review.html").exists() else ""
@@ -99,6 +130,28 @@ def main():
     qres = rfe.qpro_eval("synthetic", str(qpred), str(qsrc))
     id_tests["qpro_xml_answer_extracted"] = bool(qres["overall"]["overall_score"] == 1.0)
     checks.update(id_tests)
+    cf_self_pre = json.loads((D6 / "counterfactual_self_test.json").read_text())
+    oracle_metrics = cf_self_pre.get("metrics", {})
+    focus_ids = ["cf_sum_07", "cf_difference_02", "cf_difference_10", "cf_average_09"]
+    by_id = {r["pair_id"]: r for r in manifest}
+    focus_data = {}
+    for fid in focus_ids:
+        r = by_id[fid]; tc = r["target_category"]; nt = r["non_target_category"]
+        focus_data[fid] = {
+            "target_original_display": r["original_display_values"][tc],
+            "target_counterfactual_display": r["counterfactual_display_values"][tc],
+            "non_target_display": r["original_display_values"][nt],
+            "original_answer": r["original_answer"], "counterfactual_answer": r["counterfactual_answer"],
+            "layout_ok": bool(r["layout"]["original"]["label_layout_ok"] and r["layout"]["counterfactual"]["label_layout_ok"]),
+        }
+    oracle_checks = {
+        "oracle_constructed_from_rendered_display_values": cf_self_pre.get("oracle_input_source") == "rendered_display_values",
+        "oracle_paired_answer_accuracy_100": oracle_metrics.get("paired_answer_accuracy") == 1.0,
+        "oracle_evidence_update_accuracy_100": oracle_metrics.get("evidence_update_accuracy") == 1.0,
+        "oracle_non_target_evidence_consistency_100": oracle_metrics.get("non_target_evidence_consistency") == 1.0,
+        "oracle_answer_update_accuracy_100": oracle_metrics.get("answer_update_accuracy") == 1.0,
+    }
+    checks.update(oracle_checks)
     user_checks = {
         "n_pairs": len(manifest), "unique_parents": len(set(parents)), "unique_source_images": len(set(sources)),
         "rendered_images": len([p for p in img_paths if p.exists()]), "unique_image_hashes": len(set(img_hashes)),
@@ -110,6 +163,15 @@ def main():
         "unique_questions": len({r["question"] for r in manifest}),
         "min_nonblank_fraction": min(nonblank_fracs) if nonblank_fracs else None,
         "review_html_images": html.count("<img "),
+        "display_strings_checked": display_strings_checked,
+        "display_label_errors": len(display_errors),
+        "value_label_layout_ok": sum(1 for r in manifest for kind in ["original", "counterfactual"] if r.get("layout", {}).get(kind, {}).get("label_layout_ok")),
+        "max_label_chars": max((r.get("layout", {}).get(kind, {}).get("max_label_chars", 0) for r in manifest for kind in ["original", "counterfactual"]), default=0),
+        "oracle_paired_answer_accuracy": oracle_metrics.get("paired_answer_accuracy"),
+        "oracle_evidence_update_accuracy": oracle_metrics.get("evidence_update_accuracy"),
+        "oracle_non_target_evidence_consistency": oracle_metrics.get("non_target_evidence_consistency"),
+        "focus_samples_layout_ok": all(v["layout_ok"] for v in focus_data.values()),
+        "focus_samples": focus_data,
     }
     audit = {"schema": "v5_d6_counterfactual_audit_v1", "checks": checks, "all_pass": all(checks.values()), "counts": user_checks}
     (D6 / "counterfactual_audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
@@ -140,6 +202,13 @@ def main():
         f"| unique questions | {user_checks['unique_questions']}/40 |",
         f"| minimum non-white pixel fraction | {user_checks['min_nonblank_fraction']:.4f} |",
         f"| review HTML images | {user_checks['review_html_images']} |",
+        f"| rendered label strings checked (all bars, both images) | {user_checks['display_strings_checked']} |",
+        f"| display-label parse/value errors | {user_checks['display_label_errors']} |",
+        f"| value-label layouts inside/non-overlapping | {user_checks['value_label_layout_ok']}/80 |",
+        f"| longest rendered numeric label | {user_checks['max_label_chars']} chars |",
+        f"| oracle paired_answer_accuracy | {user_checks['oracle_paired_answer_accuracy']} |",
+        f"| oracle evidence_update_accuracy | {user_checks['oracle_evidence_update_accuracy']} |",
+        f"| oracle non_target_evidence_consistency | {user_checks['oracle_non_target_evidence_consistency']} |",
         f"| counterfactual audit all_pass | {audit['all_pass']} |",
         "",
         "## Evaluation-script ID and answer-extraction tests",
@@ -169,6 +238,13 @@ def main():
         "v5/d6/counterfactual_audit.json",
         "v5/d6/preparation_report.md",
         "```",
+        "",
+        "## Focus sample rendered numeric labels (computed from manifest)",
+        "",
+        "| pair_id | original target | counterfactual target | non-target | answers | layout |",
+        "|---|---:|---:|---:|---|---:|",
+
+        *[f"| {fid} | {v['target_original_display']} | {v['target_counterfactual_display']} | {v['non_target_display']} | {v['original_answer']} -> {v['counterfactual_answer']} | {v['layout_ok']} |" for fid, v in focus_data.items()],
         "",
         "## Definitions",
         "",

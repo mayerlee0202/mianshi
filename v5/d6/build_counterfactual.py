@@ -7,6 +7,7 @@ import math
 import random
 import re
 import textwrap
+from decimal import Decimal
 from pathlib import Path
 
 import sys
@@ -101,6 +102,17 @@ def fmt_answer(x):
     return f"{x:.2f}"
 
 
+def fmt_label(v):
+    """Fixed-point decimal display without scientific notation or noise zeros."""
+    d = Decimal(str(v))
+    s = format(d, "f")
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    if s in ("", "-0"):
+        s = "0"
+    return s
+
+
 def render(values, labels, series, path, ylim, title):
     fig, ax = plt.subplots(figsize=(9.5, 5.0), dpi=120)
     x = list(range(len(values)))
@@ -115,11 +127,37 @@ def render(values, labels, series, path, ylim, title):
     ax.set_ylim(*ylim)
     ax.grid(axis="y", alpha=0.25)
     ax.legend(["Series"], loc="upper right", frameon=False)
-    for b, v in zip(bars, values):
-        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + (ylim[1] - ylim[0]) * 0.015, f"{v:g}", ha="center", va="bottom", fontsize=8)
-    plt.tight_layout()
+    display = [fmt_label(v) for v in values]
+    chosen = None
+    texts = []
+    for fs in [8.0, 7.0, 6.0, 5.0, 4.0, 3.2, 2.5]:
+        for t in texts:
+            t.remove()
+        texts = [ax.text(b.get_x() + b.get_width() / 2, b.get_height() + (ylim[1] - ylim[0]) * 0.015, display[k], ha="center", va="bottom", fontsize=fs) for k, b in enumerate(bars)]
+        fig.tight_layout()
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        ax_box = ax.get_window_extent(renderer)
+        boxes = [t.get_window_extent(renderer) for t in texts]
+        inside = all(b.x0 >= ax_box.x0 - 0.5 and b.x1 <= ax_box.x1 + 0.5 and b.y0 >= ax_box.y0 - 0.5 and b.y1 <= ax_box.y1 + 0.5 for b in boxes)
+        overlapping = any(boxes[i].overlaps(boxes[j]) for i in range(len(boxes)) for j in range(i + 1, len(boxes)))
+        if inside and not overlapping:
+            chosen = (fs, inside, not overlapping)
+            break
+    if chosen is None:
+        # Retain the smallest render and report failure to the audit.
+        chosen = (2.5, bool(inside), not bool(overlapping))
     fig.savefig(path)
     plt.close(fig)
+    layout = {
+        "display_values": display,
+        "font_size": chosen[0],
+        "labels_inside_axes": bool(chosen[1]),
+        "labels_non_overlapping": bool(chosen[2]),
+        "label_layout_ok": bool(chosen[1] and chosen[2]),
+        "max_label_chars": max((len(x) for x in display), default=0),
+    }
+    return display, layout
 
 
 def main():
@@ -223,8 +261,8 @@ def main():
             pid = f"cf_{op}_{op_counts[op]+1:02d}"
             orig_path = IMG_DIR / "original" / f"{pid}.png"
             cf_path = IMG_DIR / "counterfactual" / f"{pid}.png"
-            render(vals_orig, labels, series, orig_path, (ylo, yhi), title)
-            render(vals_cf, labels, series, cf_path, (ylo, yhi), title)
+            disp_orig, layout_orig = render(vals_orig, labels, series, orig_path, (ylo, yhi), title)
+            disp_cf, layout_cf = render(vals_cf, labels, series, cf_path, (ylo, yhi), title)
             if op == "sum":
                 question = f"What is the sum of {labels[i]} and {labels[j]} in the {series} series?"
             elif op == "difference":
@@ -245,6 +283,9 @@ def main():
                 "target_operand_index": i, "original_value": v1, "counterfactual_value": cf1, "non_target_value": v2,
                 "original_values": {labels[k]: vals_orig[k] for k in range(len(labels))},
                 "counterfactual_values": {labels[k]: vals_cf[k] for k in range(len(labels))},
+                "original_display_values": {labels[k]: disp_orig[k] for k in range(len(labels))},
+                "counterfactual_display_values": {labels[k]: disp_cf[k] for k in range(len(labels))},
+                "layout": {"original": layout_orig, "counterfactual": layout_cf},
                 "original_answer": fmt_answer(a0), "counterfactual_answer": fmt_answer(a1),
                 "original_answer_value": a0, "counterfactual_answer_value": a1,
                 "tolerance_original": tol0, "tolerance_counterfactual": tol1,
@@ -255,8 +296,8 @@ def main():
                 "title_is_series_only": bool(title == series),
                 "single_operand_changed": bool(sum(vals_orig[k] != vals_cf[k] for k in range(len(labels))) == 1),
                 "same_renderer": "matplotlib_bar_v1_v2",
-                "readability_checked": bool(size_ok and nonblank and all(l in question for l in [labels[i], labels[j]]) and (series in question)),
-                "readability_checks": {"image_size_equal": bool(im1.size == im2.size), "min_size": bool(im1.size[0] >= 700 and im1.size[1] >= 400), "nonblank": bool(nonblank), "labels_untruncated_in_question": bool(all(l in question for l in [labels[i], labels[j]]) and (series in question)), "value_labels_above_bars": True},
+                "readability_checked": bool(size_ok and nonblank and all(l in question for l in [labels[i], labels[j]]) and (series in question) and layout_orig["label_layout_ok"] and layout_cf["label_layout_ok"]),
+                "readability_checks": {"image_size_equal": bool(im1.size == im2.size), "min_size": bool(im1.size[0] >= 700 and im1.size[1] >= 400), "nonblank": bool(nonblank), "labels_untruncated_in_question": bool(all(l in question for l in [labels[i], labels[j]]) and (series in question)), "value_labels_inside_axes": bool(layout_orig["labels_inside_axes"] and layout_cf["labels_inside_axes"]), "value_labels_non_overlapping": bool(layout_orig["labels_non_overlapping"] and layout_cf["labels_non_overlapping"])},
                 "question_unique": True, "split": "counterfactual_prep",
             })
             used_parents.add(img_rel); used_parents.add(parent_sha)
@@ -283,7 +324,7 @@ def main():
             f"<figure><img src='counterfactual_images/original/{r['pair_id']}.png'><figcaption>Original: {html.escape(r['original_answer'])}</figcaption></figure>"
             f"<figure><img src='counterfactual_images/counterfactual/{r['pair_id']}.png'><figcaption>Counterfactual: {html.escape(r['counterfactual_answer'])}</figcaption></figure>"
             "</div>"
-            f"<p class='meta'>changed {html.escape(r['target_category'])}: {r['original_value']} -> {r['counterfactual_value']}; non-target {html.escape(r['non_target_category'])}={r['non_target_value']}; series={html.escape(r['series'])}</p>"
+            f"<p class='meta'>changed {html.escape(r['target_category'])}: display {html.escape(r['original_display_values'][r['target_category']])} -> {html.escape(r['counterfactual_display_values'][r['target_category']])}; non-target {html.escape(r['non_target_category'])}={html.escape(r['original_display_values'][r['non_target_category']])}; series={html.escape(r['series'])}</p>"
             "</section>"
         )
     page = ("<!doctype html><html><head><meta charset='utf-8'><title>D6 counterfactual review</title>"
