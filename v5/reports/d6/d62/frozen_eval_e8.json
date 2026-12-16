@@ -1,0 +1,497 @@
+{
+  "schema": "v5_d6_counterfactual_eval_v1",
+  "manifest": "/mnt/hdd/lhy/mianshi/v5/d6/counterfactual_manifest.jsonl",
+  "oracle_input_source": "prediction_files",
+  "metric_definitions": {
+    "paired_answer_accuracy": "both original and counterfactual final answers correct",
+    "evidence_update_accuracy": "among pairs where original target evidence matches original gold, fraction where counterfactual target evidence matches changed gold",
+    "answer_update_accuracy": "among pairs where original answer is correct, fraction where counterfactual answer is correct",
+    "non_target_evidence_consistency": "fraction of pairs where the non-target evidence matches original gold in both original and counterfactual outputs (both_present variant restricted to pairs where both outputs contain it)"
+  },
+  "n_pairs": 40,
+  "metrics": {
+    "n": 40,
+    "paired_answer_accuracy": 0.975,
+    "original_answer_accuracy": 0.975,
+    "counterfactual_answer_accuracy": 0.975,
+    "evidence_update_accuracy": 0.96,
+    "answer_update_accuracy": 1.0,
+    "non_target_evidence_consistency": 0.6,
+    "evidence_update_denominator": 25,
+    "answer_update_denominator": 39,
+    "non_target_evidence_consistency_both_present": 1.0,
+    "non_target_both_present_denominator": 24,
+    "by_operation": {
+      "average": {
+        "n": 10,
+        "paired_answer_accuracy": 1.0,
+        "evidence_update_rate": 0.9,
+        "answer_update_rate": 1.0,
+        "non_target_consistency": 0.8
+      },
+      "difference": {
+        "n": 10,
+        "paired_answer_accuracy": 0.9,
+        "evidence_update_rate": 0.7,
+        "answer_update_rate": 0.9,
+        "non_target_consistency": 0.6
+      },
+      "ratio": {
+        "n": 10,
+        "paired_answer_accuracy": 1.0,
+        "evidence_update_rate": 0.6,
+        "answer_update_rate": 1.0,
+        "non_target_consistency": 0.4
+      },
+      "sum": {
+        "n": 10,
+        "paired_answer_accuracy": 1.0,
+        "evidence_update_rate": 0.6,
+        "answer_update_rate": 1.0,
+        "non_target_consistency": 0.6
+      }
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": "cf_sum_01",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_sum_02",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_sum_03",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_sum_04",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_sum_05",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_sum_06",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_sum_07",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_sum_08",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_sum_09",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_sum_10",
+      "operation": "sum",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_difference_01",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_difference_02",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_difference_03",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_difference_04",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_difference_05",
+      "operation": "difference",
+      "original_answer_correct": false,
+      "counterfactual_answer_correct": false,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_difference_06",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_difference_07",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_difference_08",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_difference_09",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_difference_10",
+      "operation": "difference",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_average_01",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_02",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_03",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_04",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_05",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_06",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_average_07",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_average_08",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_09",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_average_10",
+      "operation": "average",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_ratio_01",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_ratio_02",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_ratio_03",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_ratio_04",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_ratio_05",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": false,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": false,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_ratio_06",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_ratio_07",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_ratio_08",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    },
+    {
+      "pair_id": "cf_ratio_09",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": false,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": false,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": false
+    },
+    {
+      "pair_id": "cf_ratio_10",
+      "operation": "ratio",
+      "original_answer_correct": true,
+      "counterfactual_answer_correct": true,
+      "original_target_evidence_correct": true,
+      "counterfactual_target_evidence_correct": true,
+      "original_non_target_evidence_correct": true,
+      "counterfactual_non_target_evidence_correct": true,
+      "non_target_both_present": true
+    }
+  ]
+}

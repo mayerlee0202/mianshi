@@ -1,0 +1,1866 @@
+{
+  "schema": "v5_d6_2_counterfactual_results_v1",
+  "protocol_path": "v5/d6/d62_protocol.json",
+  "protocol_sha256": "f0c606907edf4efd32cd253d2bb53f146797b632127a50baeb1bde9fb978f345",
+  "frozen_commit": "e9f2cc5",
+  "counterfactual_manifest_sha256": "0343d06ffb7565e5ef8fe1a18e2dc48281bd55e8deb9820536df21730e4ed132",
+  "eval_manifest_sha256": "6fd639d061c6109e6927de171549e336c7a4719e96dd9eb9985b31b4b1e89b04",
+  "p2_sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23",
+  "scoring_script_sha256": "2bd1a0e859d6f9d6c5e6b11fa46966f85f106cd43c6efada6406e797a93c80ce",
+  "models": {
+    "e7_150": {
+      "name": "E7-150",
+      "key": "e7_150",
+      "adapter": "v4/runs/full_E7_s42/checkpoint-150",
+      "adapter_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718",
+      "prediction_dir": "v5/predictions/d62_e7_150",
+      "frozen_eval": "v5/reports/d6/d62/frozen_eval_e7_150.json",
+      "verification": {
+        "prediction_dir": "v5/predictions/d62_e7_150",
+        "run_config": {
+          "experiment": "v5_d62_e7_150",
+          "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+          "model_dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "manifest": "v5/d6/d62_eval_manifest.jsonl",
+          "manifest_sha256": "6fd639d061c6109e6927de171549e336c7a4719e96dd9eb9985b31b4b1e89b04",
+          "n_samples": 80,
+          "evidence": "none",
+          "no_image": false,
+          "record_prompt": true,
+          "parse_final": false,
+          "crop_manifest": null,
+          "crop_manifest_sha256": null,
+          "adapter": "v4/runs/full_E7_s42/checkpoint-150",
+          "adapter_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718",
+          "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+          "max_new_tokens": 512,
+          "do_sample": false,
+          "image_max_pixels": 16777216,
+          "image_min_pixels": 65536,
+          "device": "cuda:0",
+          "cuda_visible_devices": "2",
+          "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+          "gpu_total_memory_gb": 50.87,
+          "torch_version": "2.8.0+cu128",
+          "transformers_version": "4.57.6",
+          "qwen_vl_utils_version": "unknown",
+          "started_at": "2026-12-16T19:07:12",
+          "finished_at": "2026-12-16T19:10:35",
+          "peak_memory_allocated_gb": 4.55,
+          "peak_memory_reserved_gb": 4.664
+        },
+        "checks": {
+          "prediction_rows_80": true,
+          "prediction_ids_exact_unique": true,
+          "no_inference_errors": true,
+          "raw_output_complete_saved": true,
+          "run_manifest_sha256_matches": true,
+          "run_adapter_sha256_matches": true,
+          "run_record_prompt_true": true,
+          "run_evidence_none": true,
+          "run_no_image_false": true,
+          "run_crop_manifest_none": true,
+          "run_no_sample_false": true,
+          "run_max_new_tokens_512": true,
+          "run_image_pixels_match": true,
+          "run_attn_sdpa": true,
+          "run_model_dtype_bfloat16": true,
+          "run_n_samples_80": true,
+          "run_started_finished_recorded": true,
+          "raw_outputs_have_p2_tags": true
+        },
+        "all_checks_pass": true
+      },
+      "metrics": {
+        "n_pairs": 40,
+        "n_outputs": 80,
+        "original_answer_accuracy": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "counterfactual_answer_accuracy": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "paired_answer_accuracy": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "evidence_update_accuracy": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "answer_update_accuracy": {
+          "numerator": 39,
+          "denominator": 39,
+          "rate": 1.0
+        },
+        "non_target_evidence_consistency": {
+          "numerator": 37,
+          "denominator": 40,
+          "rate": 0.925
+        },
+        "non_target_evidence_consistency_both_present": {
+          "numerator": 37,
+          "denominator": 37,
+          "rate": 1.0
+        },
+        "evidence_parse_success_rate": {
+          "numerator": 80,
+          "denominator": 80,
+          "rate": 1.0
+        },
+        "evidence_parse_success_original": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "evidence_parse_success_counterfactual": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "output_truncation_rate": {
+          "numerator": 0,
+          "denominator": 80,
+          "rate": 0.0
+        },
+        "output_truncation_original": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        },
+        "output_truncation_counterfactual": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        }
+      },
+      "by_operation": {
+        "sum": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "difference": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "paired_answer_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "evidence_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "average": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "ratio": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        }
+      },
+      "error_analysis": {
+        "definitions": {
+          "original_correct_counterfactual_wrong": "original answer correct AND counterfactual answer not correct",
+          "still_outputs_original_answer": "counterfactual raw answer is correct for original gold under frozen scorer",
+          "target_evidence_not_updated": "counterfactual target evidence matches original target gold AND does not match counterfactual target gold",
+          "target_evidence_updated_but_calculation_wrong": "counterfactual target evidence matches changed gold BUT counterfactual answer not correct",
+          "non_target_evidence_changed_wrong": "original non-target evidence correct AND counterfactual non-target evidence not correct",
+          "evidence_missing_or_parse_failed": "original OR counterfactual output lacks complete non-empty parseable evidence"
+        },
+        "counts": {
+          "original_correct_counterfactual_wrong": 0,
+          "still_outputs_original_answer": 1,
+          "target_evidence_not_updated": 0,
+          "target_evidence_updated_but_calculation_wrong": 1,
+          "non_target_evidence_changed_wrong": 0,
+          "evidence_missing_or_parse_failed": 0
+        },
+        "pair_ids": {
+          "original_correct_counterfactual_wrong": [],
+          "still_outputs_original_answer": [
+            "cf_difference_02"
+          ],
+          "target_evidence_not_updated": [],
+          "target_evidence_updated_but_calculation_wrong": [
+            "cf_difference_02"
+          ],
+          "non_target_evidence_changed_wrong": [],
+          "evidence_missing_or_parse_failed": []
+        }
+      },
+      "generation": {
+        "n_outputs": 80,
+        "output_tokens": {
+          "mean": 64.875,
+          "p50": 63.0,
+          "p95": 81.0,
+          "min": 47,
+          "max": 109
+        },
+        "latency_ms": {
+          "mean": 2516.99025,
+          "p50": 2430.455,
+          "p95": 3085.7875,
+          "min": 1765.68,
+          "max": 4180.74
+        },
+        "truncated": 0,
+        "errors": 0
+      }
+    },
+    "mix": {
+      "name": "Mix",
+      "key": "mix",
+      "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+      "adapter_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+      "prediction_dir": "v5/predictions/d62_mix",
+      "frozen_eval": "v5/reports/d6/d62/frozen_eval_mix.json",
+      "verification": {
+        "prediction_dir": "v5/predictions/d62_mix",
+        "run_config": {
+          "experiment": "v5_d62_mix",
+          "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+          "model_dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "manifest": "v5/d6/d62_eval_manifest.jsonl",
+          "manifest_sha256": "6fd639d061c6109e6927de171549e336c7a4719e96dd9eb9985b31b4b1e89b04",
+          "n_samples": 80,
+          "evidence": "none",
+          "no_image": false,
+          "record_prompt": true,
+          "parse_final": false,
+          "crop_manifest": null,
+          "crop_manifest_sha256": null,
+          "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+          "adapter_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+          "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+          "max_new_tokens": 512,
+          "do_sample": false,
+          "image_max_pixels": 16777216,
+          "image_min_pixels": 65536,
+          "device": "cuda:0",
+          "cuda_visible_devices": "3",
+          "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+          "gpu_total_memory_gb": 50.87,
+          "torch_version": "2.8.0+cu128",
+          "transformers_version": "4.57.6",
+          "qwen_vl_utils_version": "unknown",
+          "started_at": "2026-12-16T19:07:12",
+          "finished_at": "2026-12-16T19:10:38",
+          "peak_memory_allocated_gb": 4.55,
+          "peak_memory_reserved_gb": 4.664
+        },
+        "checks": {
+          "prediction_rows_80": true,
+          "prediction_ids_exact_unique": true,
+          "no_inference_errors": true,
+          "raw_output_complete_saved": true,
+          "run_manifest_sha256_matches": true,
+          "run_adapter_sha256_matches": true,
+          "run_record_prompt_true": true,
+          "run_evidence_none": true,
+          "run_no_image_false": true,
+          "run_crop_manifest_none": true,
+          "run_no_sample_false": true,
+          "run_max_new_tokens_512": true,
+          "run_image_pixels_match": true,
+          "run_attn_sdpa": true,
+          "run_model_dtype_bfloat16": true,
+          "run_n_samples_80": true,
+          "run_started_finished_recorded": true,
+          "raw_outputs_have_p2_tags": true
+        },
+        "all_checks_pass": true
+      },
+      "metrics": {
+        "n_pairs": 40,
+        "n_outputs": 80,
+        "original_answer_accuracy": {
+          "numerator": 38,
+          "denominator": 40,
+          "rate": 0.95
+        },
+        "counterfactual_answer_accuracy": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "paired_answer_accuracy": {
+          "numerator": 38,
+          "denominator": 40,
+          "rate": 0.95
+        },
+        "evidence_update_accuracy": {
+          "numerator": 14,
+          "denominator": 14,
+          "rate": 1.0
+        },
+        "answer_update_accuracy": {
+          "numerator": 38,
+          "denominator": 38,
+          "rate": 1.0
+        },
+        "non_target_evidence_consistency": {
+          "numerator": 14,
+          "denominator": 40,
+          "rate": 0.35
+        },
+        "non_target_evidence_consistency_both_present": {
+          "numerator": 14,
+          "denominator": 14,
+          "rate": 1.0
+        },
+        "evidence_parse_success_rate": {
+          "numerator": 76,
+          "denominator": 80,
+          "rate": 0.95
+        },
+        "evidence_parse_success_original": {
+          "numerator": 38,
+          "denominator": 40,
+          "rate": 0.95
+        },
+        "evidence_parse_success_counterfactual": {
+          "numerator": 38,
+          "denominator": 40,
+          "rate": 0.95
+        },
+        "output_truncation_rate": {
+          "numerator": 0,
+          "denominator": 80,
+          "rate": 0.0
+        },
+        "output_truncation_original": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        },
+        "output_truncation_counterfactual": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        }
+      },
+      "by_operation": {
+        "sum": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 3,
+            "denominator": 10,
+            "rate": 0.3
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "difference": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "evidence_update_accuracy": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 5,
+            "denominator": 10,
+            "rate": 0.5
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 16,
+            "denominator": 20,
+            "rate": 0.8
+          },
+          "evidence_parse_success_original": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "average": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 4,
+            "denominator": 4,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 4,
+            "denominator": 10,
+            "rate": 0.4
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 4,
+            "denominator": 4,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "ratio": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 2,
+            "denominator": 10,
+            "rate": 0.2
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        }
+      },
+      "error_analysis": {
+        "definitions": {
+          "original_correct_counterfactual_wrong": "original answer correct AND counterfactual answer not correct",
+          "still_outputs_original_answer": "counterfactual raw answer is correct for original gold under frozen scorer",
+          "target_evidence_not_updated": "counterfactual target evidence matches original target gold AND does not match counterfactual target gold",
+          "target_evidence_updated_but_calculation_wrong": "counterfactual target evidence matches changed gold BUT counterfactual answer not correct",
+          "non_target_evidence_changed_wrong": "original non-target evidence correct AND counterfactual non-target evidence not correct",
+          "evidence_missing_or_parse_failed": "original OR counterfactual output lacks complete non-empty parseable evidence"
+        },
+        "counts": {
+          "original_correct_counterfactual_wrong": 0,
+          "still_outputs_original_answer": 0,
+          "target_evidence_not_updated": 0,
+          "target_evidence_updated_but_calculation_wrong": 0,
+          "non_target_evidence_changed_wrong": 0,
+          "evidence_missing_or_parse_failed": 2
+        },
+        "pair_ids": {
+          "original_correct_counterfactual_wrong": [],
+          "still_outputs_original_answer": [],
+          "target_evidence_not_updated": [],
+          "target_evidence_updated_but_calculation_wrong": [],
+          "non_target_evidence_changed_wrong": [],
+          "evidence_missing_or_parse_failed": [
+            "cf_difference_04",
+            "cf_difference_07"
+          ]
+        }
+      },
+      "generation": {
+        "n_outputs": 80,
+        "output_tokens": {
+          "mean": 65.95,
+          "p50": 64.5,
+          "p95": 82.05,
+          "min": 47,
+          "max": 109
+        },
+        "latency_ms": {
+          "mean": 2543.788625,
+          "p50": 2490.705,
+          "p95": 3142.9234999999994,
+          "min": 1822.13,
+          "max": 4290.21
+        },
+        "truncated": 0,
+        "errors": 0
+      }
+    },
+    "e8": {
+      "name": "E8",
+      "key": "e8",
+      "adapter": "v5/runs/full_e8_s42/checkpoint-432",
+      "adapter_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+      "prediction_dir": "v5/predictions/d62_e8",
+      "frozen_eval": "v5/reports/d6/d62/frozen_eval_e8.json",
+      "verification": {
+        "prediction_dir": "v5/predictions/d62_e8",
+        "run_config": {
+          "experiment": "v5_d62_e8",
+          "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+          "model_dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "manifest": "v5/d6/d62_eval_manifest.jsonl",
+          "manifest_sha256": "6fd639d061c6109e6927de171549e336c7a4719e96dd9eb9985b31b4b1e89b04",
+          "n_samples": 80,
+          "evidence": "none",
+          "no_image": false,
+          "record_prompt": true,
+          "parse_final": false,
+          "crop_manifest": null,
+          "crop_manifest_sha256": null,
+          "adapter": "v5/runs/full_e8_s42/checkpoint-432",
+          "adapter_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+          "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+          "max_new_tokens": 512,
+          "do_sample": false,
+          "image_max_pixels": 16777216,
+          "image_min_pixels": 65536,
+          "device": "cuda:0",
+          "cuda_visible_devices": "6",
+          "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+          "gpu_total_memory_gb": 50.87,
+          "torch_version": "2.8.0+cu128",
+          "transformers_version": "4.57.6",
+          "qwen_vl_utils_version": "unknown",
+          "started_at": "2026-12-16T19:07:12",
+          "finished_at": "2026-12-16T19:11:28",
+          "peak_memory_allocated_gb": 4.55,
+          "peak_memory_reserved_gb": 4.664
+        },
+        "checks": {
+          "prediction_rows_80": true,
+          "prediction_ids_exact_unique": true,
+          "no_inference_errors": true,
+          "raw_output_complete_saved": true,
+          "run_manifest_sha256_matches": true,
+          "run_adapter_sha256_matches": true,
+          "run_record_prompt_true": true,
+          "run_evidence_none": true,
+          "run_no_image_false": true,
+          "run_crop_manifest_none": true,
+          "run_no_sample_false": true,
+          "run_max_new_tokens_512": true,
+          "run_image_pixels_match": true,
+          "run_attn_sdpa": true,
+          "run_model_dtype_bfloat16": true,
+          "run_n_samples_80": true,
+          "run_started_finished_recorded": true,
+          "raw_outputs_have_p2_tags": true
+        },
+        "all_checks_pass": true
+      },
+      "metrics": {
+        "n_pairs": 40,
+        "n_outputs": 80,
+        "original_answer_accuracy": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "counterfactual_answer_accuracy": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "paired_answer_accuracy": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "evidence_update_accuracy": {
+          "numerator": 24,
+          "denominator": 25,
+          "rate": 0.96
+        },
+        "answer_update_accuracy": {
+          "numerator": 39,
+          "denominator": 39,
+          "rate": 1.0
+        },
+        "non_target_evidence_consistency": {
+          "numerator": 24,
+          "denominator": 40,
+          "rate": 0.6
+        },
+        "non_target_evidence_consistency_both_present": {
+          "numerator": 24,
+          "denominator": 24,
+          "rate": 1.0
+        },
+        "evidence_parse_success_rate": {
+          "numerator": 73,
+          "denominator": 80,
+          "rate": 0.9125
+        },
+        "evidence_parse_success_original": {
+          "numerator": 36,
+          "denominator": 40,
+          "rate": 0.9
+        },
+        "evidence_parse_success_counterfactual": {
+          "numerator": 37,
+          "denominator": 40,
+          "rate": 0.925
+        },
+        "output_truncation_rate": {
+          "numerator": 0,
+          "denominator": 80,
+          "rate": 0.0
+        },
+        "output_truncation_original": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        },
+        "output_truncation_counterfactual": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        }
+      },
+      "by_operation": {
+        "sum": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 6,
+            "denominator": 10,
+            "rate": 0.6
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "difference": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "paired_answer_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "evidence_update_accuracy": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 6,
+            "denominator": 10,
+            "rate": 0.6
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 16,
+            "denominator": 20,
+            "rate": 0.8
+          },
+          "evidence_parse_success_original": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "average": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 8,
+            "denominator": 10,
+            "rate": 0.8
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 18,
+            "denominator": 20,
+            "rate": 0.9
+          },
+          "evidence_parse_success_original": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "ratio": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 4,
+            "denominator": 5,
+            "rate": 0.8
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 4,
+            "denominator": 10,
+            "rate": 0.4
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 4,
+            "denominator": 4,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 19,
+            "denominator": 20,
+            "rate": 0.95
+          },
+          "evidence_parse_success_original": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        }
+      },
+      "error_analysis": {
+        "definitions": {
+          "original_correct_counterfactual_wrong": "original answer correct AND counterfactual answer not correct",
+          "still_outputs_original_answer": "counterfactual raw answer is correct for original gold under frozen scorer",
+          "target_evidence_not_updated": "counterfactual target evidence matches original target gold AND does not match counterfactual target gold",
+          "target_evidence_updated_but_calculation_wrong": "counterfactual target evidence matches changed gold BUT counterfactual answer not correct",
+          "non_target_evidence_changed_wrong": "original non-target evidence correct AND counterfactual non-target evidence not correct",
+          "evidence_missing_or_parse_failed": "original OR counterfactual output lacks complete non-empty parseable evidence"
+        },
+        "counts": {
+          "original_correct_counterfactual_wrong": 0,
+          "still_outputs_original_answer": 0,
+          "target_evidence_not_updated": 0,
+          "target_evidence_updated_but_calculation_wrong": 1,
+          "non_target_evidence_changed_wrong": 1,
+          "evidence_missing_or_parse_failed": 4
+        },
+        "pair_ids": {
+          "original_correct_counterfactual_wrong": [],
+          "still_outputs_original_answer": [],
+          "target_evidence_not_updated": [],
+          "target_evidence_updated_but_calculation_wrong": [
+            "cf_difference_05"
+          ],
+          "non_target_evidence_changed_wrong": [
+            "cf_ratio_01"
+          ],
+          "evidence_missing_or_parse_failed": [
+            "cf_difference_07",
+            "cf_difference_10",
+            "cf_average_06",
+            "cf_ratio_09"
+          ]
+        }
+      },
+      "generation": {
+        "n_outputs": 80,
+        "output_tokens": {
+          "mean": 65.525,
+          "p50": 64.5,
+          "p95": 81.0,
+          "min": 47,
+          "max": 107
+        },
+        "latency_ms": {
+          "mean": 3144.30325,
+          "p50": 3126.125,
+          "p95": 3842.159,
+          "min": 2322.95,
+          "max": 4998.7
+        },
+        "truncated": 0,
+        "errors": 0
+      }
+    },
+    "e9_432": {
+      "name": "E9-432",
+      "key": "e9_432",
+      "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+      "prediction_dir": "v5/predictions/d62_e9_432",
+      "frozen_eval": "v5/reports/d6/d62/frozen_eval_e9_432.json",
+      "verification": {
+        "prediction_dir": "v5/predictions/d62_e9_432",
+        "run_config": {
+          "experiment": "v5_d62_e9_432",
+          "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+          "model_dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "manifest": "v5/d6/d62_eval_manifest.jsonl",
+          "manifest_sha256": "6fd639d061c6109e6927de171549e336c7a4719e96dd9eb9985b31b4b1e89b04",
+          "n_samples": 80,
+          "evidence": "none",
+          "no_image": false,
+          "record_prompt": true,
+          "parse_final": false,
+          "crop_manifest": null,
+          "crop_manifest_sha256": null,
+          "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+          "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+          "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+          "max_new_tokens": 512,
+          "do_sample": false,
+          "image_max_pixels": 16777216,
+          "image_min_pixels": 65536,
+          "device": "cuda:0",
+          "cuda_visible_devices": "7",
+          "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+          "gpu_total_memory_gb": 50.87,
+          "torch_version": "2.8.0+cu128",
+          "transformers_version": "4.57.6",
+          "qwen_vl_utils_version": "unknown",
+          "started_at": "2026-12-16T19:07:12",
+          "finished_at": "2026-12-16T19:11:34",
+          "peak_memory_allocated_gb": 4.55,
+          "peak_memory_reserved_gb": 4.664
+        },
+        "checks": {
+          "prediction_rows_80": true,
+          "prediction_ids_exact_unique": true,
+          "no_inference_errors": true,
+          "raw_output_complete_saved": true,
+          "run_manifest_sha256_matches": true,
+          "run_adapter_sha256_matches": true,
+          "run_record_prompt_true": true,
+          "run_evidence_none": true,
+          "run_no_image_false": true,
+          "run_crop_manifest_none": true,
+          "run_no_sample_false": true,
+          "run_max_new_tokens_512": true,
+          "run_image_pixels_match": true,
+          "run_attn_sdpa": true,
+          "run_model_dtype_bfloat16": true,
+          "run_n_samples_80": true,
+          "run_started_finished_recorded": true,
+          "raw_outputs_have_p2_tags": true
+        },
+        "all_checks_pass": true
+      },
+      "metrics": {
+        "n_pairs": 40,
+        "n_outputs": 80,
+        "original_answer_accuracy": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "counterfactual_answer_accuracy": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "paired_answer_accuracy": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "evidence_update_accuracy": {
+          "numerator": 28,
+          "denominator": 29,
+          "rate": 0.9655172413793104
+        },
+        "answer_update_accuracy": {
+          "numerator": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "non_target_evidence_consistency": {
+          "numerator": 28,
+          "denominator": 40,
+          "rate": 0.7
+        },
+        "non_target_evidence_consistency_both_present": {
+          "numerator": 28,
+          "denominator": 28,
+          "rate": 1.0
+        },
+        "evidence_parse_success_rate": {
+          "numerator": 78,
+          "denominator": 80,
+          "rate": 0.975
+        },
+        "evidence_parse_success_original": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "evidence_parse_success_counterfactual": {
+          "numerator": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "output_truncation_rate": {
+          "numerator": 0,
+          "denominator": 80,
+          "rate": 0.0
+        },
+        "output_truncation_original": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        },
+        "output_truncation_counterfactual": {
+          "numerator": 0,
+          "denominator": 40,
+          "rate": 0.0
+        }
+      },
+      "by_operation": {
+        "sum": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 6,
+            "denominator": 10,
+            "rate": 0.6
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "difference": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 7,
+            "denominator": 7,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 7,
+            "denominator": 10,
+            "rate": 0.7
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 7,
+            "denominator": 7,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 18,
+            "denominator": 20,
+            "rate": 0.9
+          },
+          "evidence_parse_success_original": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "average": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 9,
+            "denominator": 10,
+            "rate": 0.9
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        },
+        "ratio": {
+          "n_pairs": 10,
+          "n_outputs": 20,
+          "original_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "counterfactual_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "paired_answer_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_update_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "rate": 0.8571428571428571
+          },
+          "answer_update_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "non_target_evidence_consistency": {
+            "numerator": 6,
+            "denominator": 10,
+            "rate": 0.6
+          },
+          "non_target_evidence_consistency_both_present": {
+            "numerator": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "evidence_parse_success_rate": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0
+          },
+          "evidence_parse_success_original": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "evidence_parse_success_counterfactual": {
+            "numerator": 10,
+            "denominator": 10,
+            "rate": 1.0
+          },
+          "output_truncation_rate": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0
+          },
+          "output_truncation_original": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          },
+          "output_truncation_counterfactual": {
+            "numerator": 0,
+            "denominator": 10,
+            "rate": 0.0
+          }
+        }
+      },
+      "error_analysis": {
+        "definitions": {
+          "original_correct_counterfactual_wrong": "original answer correct AND counterfactual answer not correct",
+          "still_outputs_original_answer": "counterfactual raw answer is correct for original gold under frozen scorer",
+          "target_evidence_not_updated": "counterfactual target evidence matches original target gold AND does not match counterfactual target gold",
+          "target_evidence_updated_but_calculation_wrong": "counterfactual target evidence matches changed gold BUT counterfactual answer not correct",
+          "non_target_evidence_changed_wrong": "original non-target evidence correct AND counterfactual non-target evidence not correct",
+          "evidence_missing_or_parse_failed": "original OR counterfactual output lacks complete non-empty parseable evidence"
+        },
+        "counts": {
+          "original_correct_counterfactual_wrong": 0,
+          "still_outputs_original_answer": 0,
+          "target_evidence_not_updated": 0,
+          "target_evidence_updated_but_calculation_wrong": 0,
+          "non_target_evidence_changed_wrong": 1,
+          "evidence_missing_or_parse_failed": 1
+        },
+        "pair_ids": {
+          "original_correct_counterfactual_wrong": [],
+          "still_outputs_original_answer": [],
+          "target_evidence_not_updated": [],
+          "target_evidence_updated_but_calculation_wrong": [],
+          "non_target_evidence_changed_wrong": [
+            "cf_ratio_09"
+          ],
+          "evidence_missing_or_parse_failed": [
+            "cf_difference_07"
+          ]
+        }
+      },
+      "generation": {
+        "n_outputs": 80,
+        "output_tokens": {
+          "mean": 65.575,
+          "p50": 64.5,
+          "p95": 82.05,
+          "min": 45,
+          "max": 107
+        },
+        "latency_ms": {
+          "mean": 3225.2133750000003,
+          "p50": 3112.415,
+          "p95": 4048.5820000000003,
+          "min": 2268.64,
+          "max": 5179.54
+        },
+        "truncated": 0,
+        "errors": 0
+      }
+    }
+  },
+  "notes": {
+    "evidence_parse_success_rate": "complete <evidence>...</evidence> with non-empty content parsed by frozen chart_eval.parse_evidence into >=1 item; denominator is 80 outputs per model; original/counterfactual split denominators are 40 each",
+    "truncation": "frozen run_inference truncated flag; denominator 80 outputs per model; split denominators 40",
+    "answer_scores": "frozen v5/d6/evaluate_counterfactual.py at commit e9f2cc5",
+    "generation": "latency_ms is model generation wall time after preprocessing, recorded by run_inference.py"
+  }
+}

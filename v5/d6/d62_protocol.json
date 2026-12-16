@@ -1,0 +1,153 @@
+{
+  "schema": "v5_d6_2_protocol_v1",
+  "created_at": "2026-12-16T19:06:11",
+  "frozen_commit": "e9f2cc5",
+  "counterfactual_manifest": "v5/d6/counterfactual_manifest.jsonl",
+  "counterfactual_manifest_sha256": "0343d06ffb7565e5ef8fe1a18e2dc48281bd55e8deb9820536df21730e4ed132",
+  "counterfactual_audit_sha256": "2d1bac1512a2ba76c45222de0979a94e7f918231f512849e1d6838ab5855f0ab",
+  "eval_manifest": "v5/d6/d62_eval_manifest.jsonl",
+  "eval_manifest_sha256": "6fd639d061c6109e6927de171549e336c7a4719e96dd9eb9985b31b4b1e89b04",
+  "pairs": {
+    "n": 40,
+    "operations": {
+      "sum": 10,
+      "difference": 10,
+      "average": 10,
+      "ratio": 10
+    }
+  },
+  "evaluation_records": {
+    "n": 80,
+    "original": 40,
+    "counterfactual": 40,
+    "inferences": 320
+  },
+  "models": [
+    {
+      "name": "E7-150",
+      "key": "e7_150",
+      "adapter": "v4/runs/full_E7_s42/checkpoint-150",
+      "checkpoint_step": 150,
+      "selection_reference": "v4/reports/selection_subset_E7.json"
+    },
+    {
+      "name": "Mix",
+      "key": "mix",
+      "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+      "checkpoint_step": 432,
+      "selection_reference": "v5/reports/d4/eval_manifest.json"
+    },
+    {
+      "name": "E8",
+      "key": "e8",
+      "adapter": "v5/runs/full_e8_s42/checkpoint-432",
+      "checkpoint_step": 432,
+      "selection_reference": "v5/reports/d4/eval_manifest.json"
+    },
+    {
+      "name": "E9-432",
+      "key": "e9_432",
+      "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+      "checkpoint_step": 432,
+      "selection_reference": "v5/reports/e9/eval/evaluation_integrity.json"
+    }
+  ],
+  "adapter_checks": [
+    {
+      "name": "E7-150",
+      "key": "e7_150",
+      "adapter": "v4/runs/full_E7_s42/checkpoint-150",
+      "adapter_model_sha256": "a19f871a80ac48235c0394f34bb28e0787501d45bb36860ea280e192cad30718",
+      "adapter_config_sha256": "fd2ea40590ed27eca7be49aef483760b888aa6ee1362cca625b0ae37396e4637",
+      "adapter_exists": true,
+      "sha256_matches_frozen": true,
+      "base_model_name_or_path": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct"
+    },
+    {
+      "name": "Mix",
+      "key": "mix",
+      "adapter": "v5/runs/full_mix_s42/checkpoint-432",
+      "adapter_model_sha256": "f2829d1e41a19f93146e0746f03202e4daee22821e716fe96b5d15db2476db0f",
+      "adapter_config_sha256": "494c551dc847647f8ff5a2d359a4aae510dabd3db86e98ce4473abf9ffb7e812",
+      "adapter_exists": true,
+      "sha256_matches_frozen": true,
+      "base_model_name_or_path": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct"
+    },
+    {
+      "name": "E8",
+      "key": "e8",
+      "adapter": "v5/runs/full_e8_s42/checkpoint-432",
+      "adapter_model_sha256": "828c0ecd101a36aad12daf74d1f902083e3010272274f41fff9250b85d13c50d",
+      "adapter_config_sha256": "e64fb4855a1a141cd8199e9e02ffbd6c731666cc6d69ebc4b54b7f76431f5043",
+      "adapter_exists": true,
+      "sha256_matches_frozen": true,
+      "base_model_name_or_path": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct"
+    },
+    {
+      "name": "E9-432",
+      "key": "e9_432",
+      "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_model_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+      "adapter_config_sha256": "f3e73c343c49148f33a2bdf5e93afb15b4612532672a3016b3975a030de40b60",
+      "adapter_exists": true,
+      "sha256_matches_frozen": true,
+      "base_model_name_or_path": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct"
+    }
+  ],
+  "prompt": {
+    "name": "P2",
+    "path": "v4/prompts/v3/P2.txt",
+    "sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23",
+    "template": "{question}\nFirst identify only the chart values needed. Then write a short calculation using the evidence variable names, then the final answer.\nUse exactly this format:\n<evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nReplace every placeholder with actual chart labels and numbers. Do not write the words \"category\", \"series\", \"value\", or \"unit\" literally. Use as many entries as needed; if no calculation is needed, leave the expression empty.\n",
+    "record_prompt": true,
+    "model_input_fields": [
+      "image",
+      "prompt"
+    ],
+    "forbidden_model_inputs": [
+      "gold",
+      "answer",
+      "table",
+      "evidence values",
+      "operands list",
+      "standard answer"
+    ]
+  },
+  "inference": {
+    "script": "scripts/run_inference.py",
+    "prompt": "P2",
+    "decoding": "greedy",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "max_pixels": 16777216,
+    "min_pixels": 65536,
+    "attn_implementation": "sdpa",
+    "model_dtype": "bfloat16",
+    "evidence": "none",
+    "no_image": false,
+    "crop_manifest": null,
+    "record_prompt": true,
+    "parse_final": false,
+    "batch_size": 1,
+    "device": "cuda:0",
+    "original_counterfactual_independent": true,
+    "shared_context": false,
+    "total_inferences": 320
+  },
+  "scoring": {
+    "script": "v5/d6/evaluate_counterfactual.py (frozen at e9f2cc5)",
+    "script_sha256": "2bd1a0e859d6f9d6c5e6b11fa46966f85f106cd43c6efada6406e797a93c80ce",
+    "answer_scorer": "scripts/chart_eval.py::evaluate(raw, {'answer': gold}, prompt='P0') via evaluate_counterfactual.answer_ok",
+    "evidence_scorer": "evidence_value_matches tolerance 1e-9 * max(1, abs(gold))",
+    "evidence_parse_success": "complete <evidence>...</evidence> tag with non-empty content that parse_evidence parses into >=1 item",
+    "truncation": "run_inference strict truncated flag (output_tokens >= max_new_tokens and no EOS)"
+  },
+  "boundaries": {
+    "no_retraining": true,
+    "no_scoring_changes": true,
+    "no_checkpoint_reselection": true,
+    "clean_test_not_run": true,
+    "official_test_not_run": true,
+    "chartqapro_holdout_not_run": true
+  }
+}
