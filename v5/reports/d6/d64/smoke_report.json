@@ -1,0 +1,38 @@
+{
+  "schema": "v5_d64_smoke_v1",
+  "dev_records": [
+    {
+      "id": "dev_h_0001",
+      "direct_content_correct": false,
+      "structured_answer_content_correct": false,
+      "format_valid": false,
+      "execution_mode": "direct_fallback",
+      "execution_content_correct": false,
+      "score_record_direct": 0.0,
+      "score_record_answer": 0.0,
+      "score_record_execution": 0.0,
+      "raw_direct": "Based on the provided bar chart, there are two bars.\n\nThe chart displays data for two countries:\n- Mauritius\n- Cyprus\n\nTherefore, there are 2 bars in the graph.",
+      "raw_p2": "Mauritius|1|6.47|per 100,000 population; Cyprus|2|1.34|per 100,000 population\n\n6.47 - 1.34 = 5.13\n\n5.13\n\n<evidence>Mauritius|1|6.47|per 100,000 population; Cyprus|2|1.34|per 100,000 population</evidence><expression>6.47 - 1.34</expression><answer>5.13</answer>"
+    },
+    {
+      "id": "dev_h_0002",
+      "direct_content_correct": false,
+      "structured_answer_content_correct": false,
+      "format_valid": false,
+      "execution_mode": "direct_fallback",
+      "execution_content_correct": false,
+      "score_record_direct": 0.0,
+      "score_record_answer": 0.0,
+      "score_record_execution": 0.0,
+      "raw_direct": "12.4",
+      "raw_p2": "<evidence>United States=United States|12.4%</evidence><expression>12.4</expression><answer>12.4</answer>"
+    }
+  ],
+  "synthetic_qpro": {
+    "direct_prompt_has_prev_answer_no_final_gold": true,
+    "structured_prompt_has_paragraph_no_final_gold": true,
+    "structured_answer_prediction": "7.5",
+    "synthetic_score": 1.0
+  },
+  "all_smoke_pass": true
+}

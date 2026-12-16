@@ -1,0 +1,100 @@
+{
+  "schema": "v5_d64_preflight_v1",
+  "freeze_manifest_sha256": "3ec671b818fd08447f0659bd68743a45d08d29e540a10f235b53118f0f64e31d",
+  "all_preflight_checks_pass": true,
+  "checks": {
+    "protocol_hash_matches_freeze": true,
+    "protocol_md_hash_matches_freeze": true,
+    "template_hash_matches_freeze": true,
+    "prompt_builder_hash_matches_freeze": true,
+    "policy_hash_matches_freeze": true,
+    "policy_manifest_hash_matches_freeze": true,
+    "p2_hash_matches_freeze": true,
+    "model_E0": true,
+    "model_E7": true,
+    "model_Mix": true,
+    "model_E8": true,
+    "model_E9": true,
+    "dataset_official": true,
+    "dataset_clean": true,
+    "dataset_chartqapro_holdout": true,
+    "all_script_hashes_match": true,
+    "holdout_all_300_unique": true,
+    "holdout_stored_image_sha256_matches": true,
+    "holdout_no_train_overlap": true,
+    "holdout_no_historical_chartqapro_eval_overlap": true,
+    "holdout_answers_not_read_for_isolation": true
+  },
+  "model_checks": {
+    "E0": {
+      "adapter_none": true,
+      "base_config.json_sha256": true,
+      "base_generation_config.json_sha256": true,
+      "base_model.safetensors_sha256": true
+    },
+    "E7": {
+      "adapter_model_sha256": true,
+      "adapter_config_exists": true,
+      "adapter_config_sha256": true
+    },
+    "Mix": {
+      "adapter_model_sha256": true,
+      "adapter_config_exists": true,
+      "adapter_config_sha256": true
+    },
+    "E8": {
+      "adapter_model_sha256": true,
+      "adapter_config_exists": true,
+      "adapter_config_sha256": true
+    },
+    "E9": {
+      "adapter_model_sha256": true,
+      "adapter_config_exists": true,
+      "adapter_config_sha256": true
+    }
+  },
+  "dataset_checks": {
+    "official": {
+      "exists": true,
+      "sha256_matches": true,
+      "n": 2500
+    },
+    "clean": {
+      "exists": true,
+      "sha256_matches": true,
+      "n": 2471
+    },
+    "chartqapro_holdout": {
+      "exists": true,
+      "sha256_matches": true,
+      "n": 300
+    }
+  },
+  "script_checks": {
+    "v5/d6/d64_prompts.py": true,
+    "v5/d6/execution_policy.py": true,
+    "v5/d6/run_final_eval.py": true,
+    "v5/d6/evaluate_counterfactual.py": true,
+    "scripts/chart_eval.py": true,
+    "scripts/scoring.py": true,
+    "scripts/run_chartqapro_eval.py": true,
+    "scripts/run_inference.py": true
+  },
+  "holdout_image_isolation": {
+    "holdout_records": 300,
+    "holdout_unique_image_paths": 300,
+    "holdout_unique_image_sha256": 300,
+    "holdout_all_300_unique": true,
+    "holdout_stored_image_sha256_matches_actual": true,
+    "training_records_used_for_mix": 3448,
+    "training_unique_images": 1941,
+    "historical_chartqapro_eval_records": 300,
+    "historical_unique_images": 300,
+    "holdout_train_path_overlap": 0,
+    "holdout_train_sha256_overlap": 0,
+    "holdout_historical_eval_path_overlap": 0,
+    "holdout_historical_eval_sha256_overlap": 0,
+    "holds_out_answer_values_read": false
+  },
+  "final_inference_started": false
+}
