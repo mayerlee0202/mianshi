@@ -1,0 +1,79 @@
+{
+  "schema": "v5_d63_policy_audit_v1",
+  "policy_schema": "v5_d63_execution_policy_v1",
+  "source_predictions": "existing 320 D6.2 predictions; no new inference",
+  "input_sha256": {
+    "execution_policy.py": "5132b04ca208263fe90a34b6c16b363b15782fad015df990a07ed024b4d0f705",
+    "d62_protocol.json": "f0c606907edf4efd32cd253d2bb53f146797b632127a50baeb1bde9fb978f345",
+    "d62_predictions": {
+      "e7_150": "4044191fed66a28990ddae4b786074551f60313a7c62cd0205b5a54474efbe8a",
+      "mix": "9958f66b81ea2bc015aa1c1d0aa18f585bc3ac428ebd2287be9e94eece96ce29",
+      "e8": "154640ff0c173305f76c43d78d9bb0cdc6deab1086f85761d914d8060b263118",
+      "e9_432": "924af1894122831142f5cdaf0f298b683b3f1aa750c7c3b8d74d65c286953d6e"
+    }
+  },
+  "n_outputs": 320,
+  "models": {
+    "e7_150": {
+      "name": "E7-150",
+      "n": 80,
+      "mode_counts": {
+        "structured_execution": 80
+      },
+      "fallback_reason_counts": {},
+      "structured_execution_rate": 1.0,
+      "direct_fallback_rate": 0.0,
+      "no_answer_rate": 0.0
+    },
+    "mix": {
+      "name": "Mix",
+      "n": 80,
+      "mode_counts": {
+        "structured_execution": 76,
+        "direct_fallback": 4
+      },
+      "fallback_reason_counts": {
+        "evidence_parse_failed:ValueError:bad pipe evidence: 'a=0-2 yrs|0-2 yrs|2012|101|'": 1,
+        "evidence_parse_failed:ValueError:bad pipe evidence: 'a=0-2 yrs|0-2 yrs|2013|127.65|'": 1,
+        "evidence_parse_failed:ValueError:could not convert string to float: 'Feb 12'": 1,
+        "evidence_parse_failed:ValueError:could not convert string to float: 'Series'": 1
+      },
+      "structured_execution_rate": 0.95,
+      "direct_fallback_rate": 0.05,
+      "no_answer_rate": 0.0
+    },
+    "e8": {
+      "name": "E8",
+      "n": 80,
+      "mode_counts": {
+        "structured_execution": 73,
+        "direct_fallback": 7
+      },
+      "fallback_reason_counts": {
+        "evidence_parse_failed:ValueError:could not convert string to float: 'Series'": 5,
+        "evidence_parse_failed:ValueError:bad pipe evidence: 'a=2019|Revenue in million U.S. dollars|2540.13'": 1,
+        "evidence_parse_failed:ValueError:bad pipe evidence: 'a=2019|Revenue in million U.S. dollars|3175.16'": 1
+      },
+      "structured_execution_rate": 0.9125,
+      "direct_fallback_rate": 0.0875,
+      "no_answer_rate": 0.0
+    },
+    "e9_432": {
+      "name": "E9-432",
+      "n": 80,
+      "mode_counts": {
+        "structured_execution": 78,
+        "direct_fallback": 2
+      },
+      "fallback_reason_counts": {
+        "evidence_parse_failed:ValueError:bad pipe evidence: 'a=Jul 12|Asia|Series|10|'": 1,
+        "evidence_parse_failed:ValueError:bad pipe evidence: 'a=Jul 12|Asia|Series|13.5|'": 1
+      },
+      "structured_execution_rate": 0.975,
+      "direct_fallback_rate": 0.025,
+      "no_answer_rate": 0.0
+    }
+  },
+  "cross_check_with_d62_supplement_executable_mismatches": [],
+  "all_execution_flags_match_d62_supplement": true
+}

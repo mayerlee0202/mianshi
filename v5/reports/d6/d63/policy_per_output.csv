@@ -1,0 +1,321 @@
+model,model_key,prediction_id,pair_id,variant,mode,answer,direct_answer,value,fallback_used,fallback_reason,execution_error,evidence_count,expression
+E7-150,e7_150,cf_sum_01__original,cf_sum_01,original,structured_execution,24.4,24.4 thousands,24.4,False,,,2,a+b
+E7-150,e7_150,cf_sum_01__counterfactual,cf_sum_01,counterfactual,structured_execution,27.95,27.95 thousand,27.95,False,,,2,a+b
+E7-150,e7_150,cf_sum_02__original,cf_sum_02,original,structured_execution,7214,7214,7214.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_02__counterfactual,cf_sum_02,counterfactual,structured_execution,8113.5,8113.5,8113.5,False,,,2,a+b
+E7-150,e7_150,cf_sum_03__original,cf_sum_03,original,structured_execution,12375,12375 million,12375.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_03__counterfactual,cf_sum_03,counterfactual,structured_execution,14064.8,14064.8 million,14064.8,False,,,2,a+b
+E7-150,e7_150,cf_sum_04__original,cf_sum_04,original,structured_execution,77.3,77.3,77.3,False,,,2,a+b
+E7-150,e7_150,cf_sum_04__counterfactual,cf_sum_04,counterfactual,structured_execution,87,87.0 dollars,87.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_05__original,cf_sum_05,original,structured_execution,5090,5090,5090.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_05__counterfactual,cf_sum_05,counterfactual,structured_execution,5726.5,5726.5,5726.5,False,,,2,a+b
+E7-150,e7_150,cf_sum_06__original,cf_sum_06,original,structured_execution,5060,5060,5060.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_06__counterfactual,cf_sum_06,counterfactual,structured_execution,5669,5669,5669.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_07__original,cf_sum_07,original,structured_execution,75295,75295,75295.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_07__counterfactual,cf_sum_07,counterfactual,structured_execution,84741.75,84741.75,84741.75,False,,,2,a+b
+E7-150,e7_150,cf_sum_08__original,cf_sum_08,original,structured_execution,70.1,70.1 billion,70.1,False,,,2,a+b
+E7-150,e7_150,cf_sum_08__counterfactual,cf_sum_08,counterfactual,structured_execution,79.75,80.25 billion,79.75,False,,,2,a+b
+E7-150,e7_150,cf_sum_09__original,cf_sum_09,original,structured_execution,98,98,98.0,False,,,2,a+b
+E7-150,e7_150,cf_sum_09__counterfactual,cf_sum_09,counterfactual,structured_execution,108.65,108.65,108.65,False,,,2,a+b
+E7-150,e7_150,cf_sum_10__original,cf_sum_10,original,structured_execution,138.55,138.55 dollars,138.55,False,,,2,a+b
+E7-150,e7_150,cf_sum_10__counterfactual,cf_sum_10,counterfactual,structured_execution,157.95,157.95 dollars,157.95,False,,,2,a+b
+E7-150,e7_150,cf_difference_01__original,cf_difference_01,original,structured_execution,5.349999999999994,5.35 billion,5.349999999999994,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_01__counterfactual,cf_difference_01,counterfactual,structured_execution,14.659999999999997,14.66 billion,14.659999999999997,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_02__original,cf_difference_02,original,structured_execution,10856148,9560148,10856148.0,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_02__counterfactual,cf_difference_02,counterfactual,structured_execution,12506170.2,11210170.2,12506170.2,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_03__original,cf_difference_03,original,structured_execution,201.10000000000014,201.1,201.10000000000014,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_03__counterfactual,cf_difference_03,counterfactual,structured_execution,501.3100000000002,501.31,501.3100000000002,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_04__original,cf_difference_04,original,structured_execution,10,10,10.0,False,,,2,a-b
+E7-150,e7_150,cf_difference_04__counterfactual,cf_difference_04,counterfactual,structured_execution,26.650000000000006,26.65,26.650000000000006,False,,,2,a-b
+E7-150,e7_150,cf_difference_05__original,cf_difference_05,original,structured_execution,471,471 thousand,471.0,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_05__counterfactual,cf_difference_05,counterfactual,structured_execution,354.29999999999995,354.3 thousand,354.29999999999995,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_06__original,cf_difference_06,original,structured_execution,4088,4088,4088.0,False,,,2,a-b
+E7-150,e7_150,cf_difference_06__counterfactual,cf_difference_06,counterfactual,structured_execution,4709.15,4709.15,4709.15,False,,,2,a-b
+E7-150,e7_150,cf_difference_07__original,cf_difference_07,original,structured_execution,27,27,27.0,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_07__counterfactual,cf_difference_07,counterfactual,structured_execution,23.5,23.5,23.5,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_08__original,cf_difference_08,original,structured_execution,75,75,75.0,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_08__counterfactual,cf_difference_08,counterfactual,structured_execution,180.14999999999998,180.15,180.14999999999998,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_09__original,cf_difference_09,original,structured_execution,400.57,400.57 billion,400.57,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_09__counterfactual,cf_difference_09,counterfactual,structured_execution,337.21,337.21 billion,337.21,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_10__original,cf_difference_10,original,structured_execution,10057,10057,10057.0,False,,,2,abs(a-b)
+E7-150,e7_150,cf_difference_10__counterfactual,cf_difference_10,counterfactual,structured_execution,17680.75,17680.75,17680.75,False,,,2,a-b
+E7-150,e7_150,cf_average_01__original,cf_average_01,original,structured_execution,194,194,194.0,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_01__counterfactual,cf_average_01,counterfactual,structured_execution,219.25,219.25,219.25,False,,,2,(a + b)/2
+E7-150,e7_150,cf_average_02__original,cf_average_02,original,structured_execution,5818.5,5818.5 thousand,5818.5,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_02__counterfactual,cf_average_02,counterfactual,structured_execution,6615.5,6615.5 thousand,6615.5,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_03__original,cf_average_03,original,structured_execution,41.165,41.17 million,41.165,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_03__counterfactual,cf_average_03,counterfactual,structured_execution,46.325,46.32 million,46.325,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_04__original,cf_average_04,original,structured_execution,43.275,43.27 billion,43.275,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_04__counterfactual,cf_average_04,counterfactual,structured_execution,48.754999999999995,48.75 billion,48.754999999999995,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_05__original,cf_average_05,original,structured_execution,638.5250000000001,638.52 million,638.5250000000001,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_05__counterfactual,cf_average_05,counterfactual,structured_execution,720.475,720.47 million,720.475,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_06__original,cf_average_06,original,structured_execution,2484.215,2484.21 million,2484.215,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_06__counterfactual,cf_average_06,counterfactual,structured_execution,2801.73,2801.73 million,2801.73,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_07__original,cf_average_07,original,structured_execution,1951,1951 billion,1951.0,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_07__counterfactual,cf_average_07,counterfactual,structured_execution,2216.875,2216.88 billion,2216.875,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_08__original,cf_average_08,original,structured_execution,46.5,46.5,46.5,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_08__counterfactual,cf_average_08,counterfactual,structured_execution,51.875,51.88,51.875,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_09__original,cf_average_09,original,structured_execution,23644.5,23644.5,23644.5,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_09__counterfactual,cf_average_09,counterfactual,structured_execution,26850.075,26850.07,26850.075,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_10__original,cf_average_10,original,structured_execution,22.990000000000002,23.0,22.990000000000002,False,,,2,(a+b)/2
+E7-150,e7_150,cf_average_10__counterfactual,cf_average_10,counterfactual,structured_execution,26.725,26.73 billion,26.725,False,,,2,(a+b)/2
+E7-150,e7_150,cf_ratio_01__original,cf_ratio_01,original,structured_execution,1.9402390438247012,1.94,1.9402390438247012,False,,,2,a/b
+E7-150,e7_150,cf_ratio_01__counterfactual,cf_ratio_01,counterfactual,structured_execution,2.2312749003984065,2.23,2.2312749003984065,False,,,2,a/b
+E7-150,e7_150,cf_ratio_02__original,cf_ratio_02,original,structured_execution,0.7794117647058824,0.78,0.7794117647058824,False,,,2,a/b
+E7-150,e7_150,cf_ratio_02__counterfactual,cf_ratio_02,counterfactual,structured_execution,0.8963235294117647,0.89,0.8963235294117647,False,,,2,a/b
+E7-150,e7_150,cf_ratio_03__original,cf_ratio_03,original,structured_execution,1.2777777777777777,1.28,1.2777777777777777,False,,,2,a/b
+E7-150,e7_150,cf_ratio_03__counterfactual,cf_ratio_03,counterfactual,structured_execution,1.4694444444444443,1.47,1.4694444444444443,False,,,2,a/b
+E7-150,e7_150,cf_ratio_04__original,cf_ratio_04,original,structured_execution,1.5916687453230232,1.59,1.5916687453230232,False,,,2,a/b
+E7-150,e7_150,cf_ratio_04__counterfactual,cf_ratio_04,counterfactual,structured_execution,1.8304190571214767,1.83,1.8304190571214767,False,,,2,a/b
+E7-150,e7_150,cf_ratio_05__original,cf_ratio_05,original,structured_execution,1.5242718446601942,1.53,1.5242718446601942,False,,,2,a/b
+E7-150,e7_150,cf_ratio_05__counterfactual,cf_ratio_05,counterfactual,structured_execution,1.7529126213592234,1.75,1.7529126213592234,False,,,2,a/b
+E7-150,e7_150,cf_ratio_06__original,cf_ratio_06,original,structured_execution,1.1666666666666667,1.17,1.1666666666666667,False,,,2,a/b
+E7-150,e7_150,cf_ratio_06__counterfactual,cf_ratio_06,counterfactual,structured_execution,1.3416666666666668,1.34,1.3416666666666668,False,,,2,a/b
+E7-150,e7_150,cf_ratio_07__original,cf_ratio_07,original,structured_execution,0.7594318008248052,0.75,0.7594318008248052,False,,,2,a/b
+E7-150,e7_150,cf_ratio_07__counterfactual,cf_ratio_07,counterfactual,structured_execution,0.8733465709485261,0.86,0.8733465709485261,False,,,2,a/b
+E7-150,e7_150,cf_ratio_08__original,cf_ratio_08,original,structured_execution,0.82370297516597,0.83,0.82370297516597,False,,,2,a/b
+E7-150,e7_150,cf_ratio_08__counterfactual,cf_ratio_08,counterfactual,structured_execution,0.9471354806983034,0.95,0.9471354806983034,False,,,2,a/b
+E7-150,e7_150,cf_ratio_09__original,cf_ratio_09,original,structured_execution,1.9696969696969697,1.97,1.9696969696969697,False,,,2,a/b
+E7-150,e7_150,cf_ratio_09__counterfactual,cf_ratio_09,counterfactual,structured_execution,2.272727272727273,2.27,2.272727272727273,False,,,2,a/b
+E7-150,e7_150,cf_ratio_10__original,cf_ratio_10,original,structured_execution,5.439024390243903,5.37,5.439024390243903,False,,,2,a/b
+E7-150,e7_150,cf_ratio_10__counterfactual,cf_ratio_10,counterfactual,structured_execution,6.253658536585367,6.22,6.253658536585367,False,,,2,a/b
+Mix,mix,cf_sum_01__original,cf_sum_01,original,structured_execution,24.4,24.4 thousands,24.4,False,,,2,a+b
+Mix,mix,cf_sum_01__counterfactual,cf_sum_01,counterfactual,structured_execution,27.95,27.95 thousand,27.95,False,,,2,a+b
+Mix,mix,cf_sum_02__original,cf_sum_02,original,structured_execution,7214,7214,7214.0,False,,,2,a+b
+Mix,mix,cf_sum_02__counterfactual,cf_sum_02,counterfactual,structured_execution,8113.5,8113.5,8113.5,False,,,2,a+b
+Mix,mix,cf_sum_03__original,cf_sum_03,original,structured_execution,12375,12375 million,12375.0,False,,,2,a+b
+Mix,mix,cf_sum_03__counterfactual,cf_sum_03,counterfactual,structured_execution,14064.8,14064.8 million,14064.8,False,,,2,a+b
+Mix,mix,cf_sum_04__original,cf_sum_04,original,structured_execution,77.3,77.3,77.3,False,,,2,a+b
+Mix,mix,cf_sum_04__counterfactual,cf_sum_04,counterfactual,structured_execution,87,87,87.0,False,,,2,a+b
+Mix,mix,cf_sum_05__original,cf_sum_05,original,structured_execution,5090,5090,5090.0,False,,,2,a+b
+Mix,mix,cf_sum_05__counterfactual,cf_sum_05,counterfactual,structured_execution,5726.5,5726.5,5726.5,False,,,2,a+b
+Mix,mix,cf_sum_06__original,cf_sum_06,original,structured_execution,5060,5060,5060.0,False,,,2,a+b
+Mix,mix,cf_sum_06__counterfactual,cf_sum_06,counterfactual,structured_execution,5669,5669,5669.0,False,,,2,a+b
+Mix,mix,cf_sum_07__original,cf_sum_07,original,structured_execution,75295,75295,75295.0,False,,,2,a+b
+Mix,mix,cf_sum_07__counterfactual,cf_sum_07,counterfactual,structured_execution,84741.75,84741.75,84741.75,False,,,2,a+b
+Mix,mix,cf_sum_08__original,cf_sum_08,original,structured_execution,70.1,70.1 billion,70.1,False,,,2,a+b
+Mix,mix,cf_sum_08__counterfactual,cf_sum_08,counterfactual,structured_execution,79.75,80.25 billion,79.75,False,,,2,a+b
+Mix,mix,cf_sum_09__original,cf_sum_09,original,structured_execution,98,98,98.0,False,,,2,a+b
+Mix,mix,cf_sum_09__counterfactual,cf_sum_09,counterfactual,structured_execution,108.65,108.65,108.65,False,,,2,a+b
+Mix,mix,cf_sum_10__original,cf_sum_10,original,structured_execution,138.55,138.55,138.55,False,,,2,a+b
+Mix,mix,cf_sum_10__counterfactual,cf_sum_10,counterfactual,structured_execution,157.95,157.95 dollars,157.95,False,,,2,a+b
+Mix,mix,cf_difference_01__original,cf_difference_01,original,structured_execution,5.349999999999994,5.35 billion,5.349999999999994,False,,,2,abs(a-b)
+Mix,mix,cf_difference_01__counterfactual,cf_difference_01,counterfactual,structured_execution,14.659999999999997,14.66 billion,14.659999999999997,False,,,2,abs(a-b)
+Mix,mix,cf_difference_02__original,cf_difference_02,original,structured_execution,10856148,9560148,10856148.0,False,,,2,abs(a-b)
+Mix,mix,cf_difference_02__counterfactual,cf_difference_02,counterfactual,structured_execution,12506170.2,12506170.2,12506170.2,False,,,2,abs(a-b)
+Mix,mix,cf_difference_03__original,cf_difference_03,original,structured_execution,201.10000000000014,201.1,201.10000000000014,False,,,2,b-a
+Mix,mix,cf_difference_03__counterfactual,cf_difference_03,counterfactual,structured_execution,501.3100000000002,501.31,501.3100000000002,False,,,2,a-b
+Mix,mix,cf_difference_04__original,cf_difference_04,original,direct_fallback,10,10,,True,evidence_parse_failed:ValueError:bad pipe evidence: 'a=0-2 yrs|0-2 yrs|2012|101|',evidence_parse_failed:ValueError:bad pipe evidence: 'a=0-2 yrs|0-2 yrs|2012|101|',0,abs(a-b)
+Mix,mix,cf_difference_04__counterfactual,cf_difference_04,counterfactual,direct_fallback,26.65,26.65,,True,evidence_parse_failed:ValueError:bad pipe evidence: 'a=0-2 yrs|0-2 yrs|2013|127.65|',evidence_parse_failed:ValueError:bad pipe evidence: 'a=0-2 yrs|0-2 yrs|2013|127.65|',0,a-b
+Mix,mix,cf_difference_05__original,cf_difference_05,original,structured_execution,-471,-471 thousand,-471.0,False,,,2,a-b
+Mix,mix,cf_difference_05__counterfactual,cf_difference_05,counterfactual,structured_execution,354.29999999999995,354.3 thousand,354.29999999999995,False,,,2,abs(a-b)
+Mix,mix,cf_difference_06__original,cf_difference_06,original,structured_execution,4088,4088,4088.0,False,,,2,a-b
+Mix,mix,cf_difference_06__counterfactual,cf_difference_06,counterfactual,structured_execution,4709.15,4709.15,4709.15,False,,,2,a-b
+Mix,mix,cf_difference_07__original,cf_difference_07,original,direct_fallback,27,27,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Feb 12',evidence_parse_failed:ValueError:could not convert string to float: 'Feb 12',0,a-b
+Mix,mix,cf_difference_07__counterfactual,cf_difference_07,counterfactual,direct_fallback,23.5,23.5,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Series',evidence_parse_failed:ValueError:could not convert string to float: 'Series',0,a-b
+Mix,mix,cf_difference_08__original,cf_difference_08,original,structured_execution,75,75,75.0,False,,,2,a-b
+Mix,mix,cf_difference_08__counterfactual,cf_difference_08,counterfactual,structured_execution,180.14999999999998,180.15,180.14999999999998,False,,,2,a-b
+Mix,mix,cf_difference_09__original,cf_difference_09,original,structured_execution,400.57,400.57 billion,400.57,False,,,2,a-b
+Mix,mix,cf_difference_09__counterfactual,cf_difference_09,counterfactual,structured_execution,337.21,337.21 billion,337.21,False,,,2,abs(a-b)
+Mix,mix,cf_difference_10__original,cf_difference_10,original,structured_execution,10057,10057,10057.0,False,,,2,a-b
+Mix,mix,cf_difference_10__counterfactual,cf_difference_10,counterfactual,structured_execution,17680.75,17680.75,17680.75,False,,,2,a-b
+Mix,mix,cf_average_01__original,cf_average_01,original,structured_execution,194,194,194.0,False,,,2,(a+b)/2
+Mix,mix,cf_average_01__counterfactual,cf_average_01,counterfactual,structured_execution,219.25,219.25,219.25,False,,,2,(a+b)/2
+Mix,mix,cf_average_02__original,cf_average_02,original,structured_execution,5818.5,5818.5 thousand,5818.5,False,,,2,(a+b)/2
+Mix,mix,cf_average_02__counterfactual,cf_average_02,counterfactual,structured_execution,6615.5,6615.5 thousand,6615.5,False,,,2,(a+b)/2
+Mix,mix,cf_average_03__original,cf_average_03,original,structured_execution,41.165,41.17 million,41.165,False,,,2,(a+b)/2
+Mix,mix,cf_average_03__counterfactual,cf_average_03,counterfactual,structured_execution,46.325,46.32 million,46.325,False,,,2,(a+b)/2
+Mix,mix,cf_average_04__original,cf_average_04,original,structured_execution,43.275,43.28 billion,43.275,False,,,2,(a+b)/2
+Mix,mix,cf_average_04__counterfactual,cf_average_04,counterfactual,structured_execution,48.754999999999995,48.75 billion,48.754999999999995,False,,,2,(a+b)/2
+Mix,mix,cf_average_05__original,cf_average_05,original,structured_execution,638.5250000000001,638.52 million,638.5250000000001,False,,,2,(a+b)/2
+Mix,mix,cf_average_05__counterfactual,cf_average_05,counterfactual,structured_execution,720.475,720.47 million,720.475,False,,,2,(a+b)/2
+Mix,mix,cf_average_06__original,cf_average_06,original,structured_execution,2484.215,2484.22 million,2484.215,False,,,2,(a+b)/2
+Mix,mix,cf_average_06__counterfactual,cf_average_06,counterfactual,structured_execution,2801.73,2801.73 million,2801.73,False,,,2,(a+b)/2
+Mix,mix,cf_average_07__original,cf_average_07,original,structured_execution,1951,1951 billion,1951.0,False,,,2,(a+b)/2
+Mix,mix,cf_average_07__counterfactual,cf_average_07,counterfactual,structured_execution,2216.875,2216.88 billion,2216.875,False,,,2,(a+b)/2
+Mix,mix,cf_average_08__original,cf_average_08,original,structured_execution,46.5,46.5,46.5,False,,,2,(a+b)/2
+Mix,mix,cf_average_08__counterfactual,cf_average_08,counterfactual,structured_execution,51.875,51.88,51.875,False,,,2,(a+b)/2
+Mix,mix,cf_average_09__original,cf_average_09,original,structured_execution,23644.5,23644.5,23644.5,False,,,2,(a+b)/2
+Mix,mix,cf_average_09__counterfactual,cf_average_09,counterfactual,structured_execution,26850.075,26850.08,26850.075,False,,,2,(a+b)/2
+Mix,mix,cf_average_10__original,cf_average_10,original,structured_execution,22.990000000000002,23.0,22.990000000000002,False,,,2,(a+b)/2
+Mix,mix,cf_average_10__counterfactual,cf_average_10,counterfactual,structured_execution,26.725,26.73 billion,26.725,False,,,2,(a+b)/2
+Mix,mix,cf_ratio_01__original,cf_ratio_01,original,structured_execution,1.9402390438247012,1.94,1.9402390438247012,False,,,2,a/b
+Mix,mix,cf_ratio_01__counterfactual,cf_ratio_01,counterfactual,structured_execution,2.2312749003984065,2.23,2.2312749003984065,False,,,2,a/b
+Mix,mix,cf_ratio_02__original,cf_ratio_02,original,structured_execution,0.7794117647058824,0.78,0.7794117647058824,False,,,2,a/b
+Mix,mix,cf_ratio_02__counterfactual,cf_ratio_02,counterfactual,structured_execution,0.8963235294117647,0.91,0.8963235294117647,False,,,2,a/b
+Mix,mix,cf_ratio_03__original,cf_ratio_03,original,structured_execution,1.2777777777777777,1.28,1.2777777777777777,False,,,2,a/b
+Mix,mix,cf_ratio_03__counterfactual,cf_ratio_03,counterfactual,structured_execution,1.4694444444444443,1.47,1.4694444444444443,False,,,2,a/b
+Mix,mix,cf_ratio_04__original,cf_ratio_04,original,structured_execution,1.5916687453230232,1.59,1.5916687453230232,False,,,2,a/b
+Mix,mix,cf_ratio_04__counterfactual,cf_ratio_04,counterfactual,structured_execution,1.8304190571214767,1.83,1.8304190571214767,False,,,2,a/b
+Mix,mix,cf_ratio_05__original,cf_ratio_05,original,structured_execution,1.5242718446601942,1.53,1.5242718446601942,False,,,2,a/b
+Mix,mix,cf_ratio_05__counterfactual,cf_ratio_05,counterfactual,structured_execution,1.7529126213592234,1.76,1.7529126213592234,False,,,2,a/b
+Mix,mix,cf_ratio_06__original,cf_ratio_06,original,structured_execution,1.1666666666666667,1.17,1.1666666666666667,False,,,2,a/b
+Mix,mix,cf_ratio_06__counterfactual,cf_ratio_06,counterfactual,structured_execution,1.3416666666666668,1.34,1.3416666666666668,False,,,2,a/b
+Mix,mix,cf_ratio_07__original,cf_ratio_07,original,structured_execution,0.7594318008248052,0.75,0.7594318008248052,False,,,2,a/b
+Mix,mix,cf_ratio_07__counterfactual,cf_ratio_07,counterfactual,structured_execution,0.8733465709485261,0.86,0.8733465709485261,False,,,2,a/b
+Mix,mix,cf_ratio_08__original,cf_ratio_08,original,structured_execution,0.82370297516597,0.83,0.82370297516597,False,,,2,b/a
+Mix,mix,cf_ratio_08__counterfactual,cf_ratio_08,counterfactual,structured_execution,0.9471354806983034,0.95,0.9471354806983034,False,,,2,b/a
+Mix,mix,cf_ratio_09__original,cf_ratio_09,original,structured_execution,1.9696969696969697,1.97,1.9696969696969697,False,,,2,a/b
+Mix,mix,cf_ratio_09__counterfactual,cf_ratio_09,counterfactual,structured_execution,2.272727272727273,2.27,2.272727272727273,False,,,2,a/b
+Mix,mix,cf_ratio_10__original,cf_ratio_10,original,structured_execution,5.439024390243903,5.36,5.439024390243903,False,,,2,a/b
+Mix,mix,cf_ratio_10__counterfactual,cf_ratio_10,counterfactual,structured_execution,6.253658536585367,6.2,6.253658536585367,False,,,2,a/b
+E8,e8,cf_sum_01__original,cf_sum_01,original,structured_execution,24.4,24.4 thousands,24.4,False,,,2,a+b
+E8,e8,cf_sum_01__counterfactual,cf_sum_01,counterfactual,structured_execution,27.95,27.95 thousands,27.95,False,,,2,a+b
+E8,e8,cf_sum_02__original,cf_sum_02,original,structured_execution,7214,7214,7214.0,False,,,2,a+b
+E8,e8,cf_sum_02__counterfactual,cf_sum_02,counterfactual,structured_execution,8113.5,8113.5,8113.5,False,,,2,a+b
+E8,e8,cf_sum_03__original,cf_sum_03,original,structured_execution,12375,12375 million,12375.0,False,,,2,a+b
+E8,e8,cf_sum_03__counterfactual,cf_sum_03,counterfactual,structured_execution,14064.8,14064.8 million,14064.8,False,,,2,a+b
+E8,e8,cf_sum_04__original,cf_sum_04,original,structured_execution,77.3,77.3 dollars,77.3,False,,,2,a+b
+E8,e8,cf_sum_04__counterfactual,cf_sum_04,counterfactual,structured_execution,87,87.0 dollars,87.0,False,,,2,a+b
+E8,e8,cf_sum_05__original,cf_sum_05,original,structured_execution,5090,5090,5090.0,False,,,2,a+b
+E8,e8,cf_sum_05__counterfactual,cf_sum_05,counterfactual,structured_execution,5726.5,5726.5,5726.5,False,,,2,a+b
+E8,e8,cf_sum_06__original,cf_sum_06,original,structured_execution,5060,5060,5060.0,False,,,2,a+b
+E8,e8,cf_sum_06__counterfactual,cf_sum_06,counterfactual,structured_execution,5669,5669,5669.0,False,,,2,a+b
+E8,e8,cf_sum_07__original,cf_sum_07,original,structured_execution,75295,75295 euro,75295.0,False,,,2,a+b
+E8,e8,cf_sum_07__counterfactual,cf_sum_07,counterfactual,structured_execution,84741.75,84741.75 euro,84741.75,False,,,2,a+b
+E8,e8,cf_sum_08__original,cf_sum_08,original,structured_execution,70.1,70.1 billion,70.1,False,,,2,a+b
+E8,e8,cf_sum_08__counterfactual,cf_sum_08,counterfactual,structured_execution,79.75,80.75 billion,79.75,False,,,2,a+b
+E8,e8,cf_sum_09__original,cf_sum_09,original,structured_execution,98,98,98.0,False,,,2,a+b
+E8,e8,cf_sum_09__counterfactual,cf_sum_09,counterfactual,structured_execution,108.65,108.65,108.65,False,,,2,a+b
+E8,e8,cf_sum_10__original,cf_sum_10,original,structured_execution,138.55,138.55 dollars,138.55,False,,,2,a+b
+E8,e8,cf_sum_10__counterfactual,cf_sum_10,counterfactual,structured_execution,157.95,157.95 dollars,157.95,False,,,2,a+b
+E8,e8,cf_difference_01__original,cf_difference_01,original,structured_execution,5.349999999999994,5.35 billion,5.349999999999994,False,,,2,abs(a-b)
+E8,e8,cf_difference_01__counterfactual,cf_difference_01,counterfactual,structured_execution,14.659999999999997,14.66 billion,14.659999999999997,False,,,2,a-b
+E8,e8,cf_difference_02__original,cf_difference_02,original,structured_execution,10856148,10556148 person,10856148.0,False,,,2,a-b
+E8,e8,cf_difference_02__counterfactual,cf_difference_02,counterfactual,structured_execution,12506170.2,12506170.2,12506170.2,False,,,2,a-b
+E8,e8,cf_difference_03__original,cf_difference_03,original,structured_execution,201.10000000000014,201.1,201.10000000000014,False,,,2,b-a
+E8,e8,cf_difference_03__counterfactual,cf_difference_03,counterfactual,structured_execution,501.3100000000002,501.31,501.3100000000002,False,,,2,a-b
+E8,e8,cf_difference_04__original,cf_difference_04,original,structured_execution,10,10,10.0,False,,,2,a-b
+E8,e8,cf_difference_04__counterfactual,cf_difference_04,counterfactual,structured_execution,26.650000000000006,26.65,26.650000000000006,False,,,2,a-b
+E8,e8,cf_difference_05__original,cf_difference_05,original,structured_execution,-471,-471 thousand metric tons,-471.0,False,,,2,a-b
+E8,e8,cf_difference_05__counterfactual,cf_difference_05,counterfactual,structured_execution,-354.29999999999995,-354.3 thousand metric tons,-354.29999999999995,False,,,2,a-b
+E8,e8,cf_difference_06__original,cf_difference_06,original,structured_execution,4088,4088pp,4088.0,False,,,2,abs(a-b)
+E8,e8,cf_difference_06__counterfactual,cf_difference_06,counterfactual,structured_execution,4709.15,4709.15,4709.15,False,,,2,a-b
+E8,e8,cf_difference_07__original,cf_difference_07,original,direct_fallback,27,27,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Series',evidence_parse_failed:ValueError:could not convert string to float: 'Series',0,a-b
+E8,e8,cf_difference_07__counterfactual,cf_difference_07,counterfactual,direct_fallback,23.5,23.5,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Series',evidence_parse_failed:ValueError:could not convert string to float: 'Series',0,a-b
+E8,e8,cf_difference_08__original,cf_difference_08,original,structured_execution,75,75,75.0,False,,,2,a-b
+E8,e8,cf_difference_08__counterfactual,cf_difference_08,counterfactual,structured_execution,180.14999999999998,180.15,180.14999999999998,False,,,2,a-b
+E8,e8,cf_difference_09__original,cf_difference_09,original,structured_execution,400.57,400.57 billion,400.57,False,,,2,b-a
+E8,e8,cf_difference_09__counterfactual,cf_difference_09,counterfactual,structured_execution,337.21,337.21 billion,337.21,False,,,2,b-a
+E8,e8,cf_difference_10__original,cf_difference_10,original,direct_fallback,10057,10057,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Series',evidence_parse_failed:ValueError:could not convert string to float: 'Series',0,a-b
+E8,e8,cf_difference_10__counterfactual,cf_difference_10,counterfactual,direct_fallback,17680.75,17680.75,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Series',evidence_parse_failed:ValueError:could not convert string to float: 'Series',0,a-b
+E8,e8,cf_average_01__original,cf_average_01,original,structured_execution,194,194 day,194.0,False,,,2,(a+b)/2
+E8,e8,cf_average_01__counterfactual,cf_average_01,counterfactual,structured_execution,219.25,219.25,219.25,False,,,2,(a+b)/2
+E8,e8,cf_average_02__original,cf_average_02,original,structured_execution,5818.5,5818.5 thousand barrels per day,5818.5,False,,,2,(a+b)/2
+E8,e8,cf_average_02__counterfactual,cf_average_02,counterfactual,structured_execution,6615.5,6615.5 thousand barrels per day,6615.5,False,,,2,(a+b)/2
+E8,e8,cf_average_03__original,cf_average_03,original,structured_execution,41.165,41.17 million,41.165,False,,,2,(a+b)/2
+E8,e8,cf_average_03__counterfactual,cf_average_03,counterfactual,structured_execution,46.325,46.32 million,46.325,False,,,2,(a+b)/2
+E8,e8,cf_average_04__original,cf_average_04,original,structured_execution,43.275,43.28 billion,43.275,False,,,2,(a+b)/2
+E8,e8,cf_average_04__counterfactual,cf_average_04,counterfactual,structured_execution,48.754999999999995,48.75 billion,48.754999999999995,False,,,2,(a+b)/2
+E8,e8,cf_average_05__original,cf_average_05,original,structured_execution,638.5250000000001,638.52 million,638.5250000000001,False,,,2,(a+b)/2
+E8,e8,cf_average_05__counterfactual,cf_average_05,counterfactual,structured_execution,720.475,720.47 million,720.475,False,,,2,(a+b)/2
+E8,e8,cf_average_06__original,cf_average_06,original,direct_fallback,2484.21,2484.21,,True,evidence_parse_failed:ValueError:bad pipe evidence: 'a=2019|Revenue in million U.S. dollars|2540.13',evidence_parse_failed:ValueError:bad pipe evidence: 'a=2019|Revenue in million U.S. dollars|2540.13',0,(a+b)/2
+E8,e8,cf_average_06__counterfactual,cf_average_06,counterfactual,direct_fallback,2801.73,2801.73,,True,evidence_parse_failed:ValueError:bad pipe evidence: 'a=2019|Revenue in million U.S. dollars|3175.16',evidence_parse_failed:ValueError:bad pipe evidence: 'a=2019|Revenue in million U.S. dollars|3175.16',0,(a+b)/2
+E8,e8,cf_average_07__original,cf_average_07,original,structured_execution,1951,1951 billion,1951.0,False,,,2,(a+b)/2
+E8,e8,cf_average_07__counterfactual,cf_average_07,counterfactual,structured_execution,2216.875,2216.88 billion,2216.875,False,,,2,(a+b)/2
+E8,e8,cf_average_08__original,cf_average_08,original,structured_execution,46.5,46.5,46.5,False,,,2,(a+b)/2
+E8,e8,cf_average_08__counterfactual,cf_average_08,counterfactual,structured_execution,51.875,51.88,51.875,False,,,2,(a+b)/2
+E8,e8,cf_average_09__original,cf_average_09,original,structured_execution,23644.5,23644.5,23644.5,False,,,2,(a+b)/2
+E8,e8,cf_average_09__counterfactual,cf_average_09,counterfactual,structured_execution,26850.075,26850.08,26850.075,False,,,2,(a+b)/2
+E8,e8,cf_average_10__original,cf_average_10,original,structured_execution,22.990000000000002,23.04 billion,22.990000000000002,False,,,2,(a+b)/2
+E8,e8,cf_average_10__counterfactual,cf_average_10,counterfactual,structured_execution,26.725,26.73 billion,26.725,False,,,2,(a+b)/2
+E8,e8,cf_ratio_01__original,cf_ratio_01,original,structured_execution,1.9402390438247012,1.94,1.9402390438247012,False,,,2,a/b
+E8,e8,cf_ratio_01__counterfactual,cf_ratio_01,counterfactual,structured_execution,2.2312749003984065,2.23,2.2312749003984065,False,,,2,a/b
+E8,e8,cf_ratio_02__original,cf_ratio_02,original,structured_execution,0.7794117647058824,0.78,0.7794117647058824,False,,,2,a/b
+E8,e8,cf_ratio_02__counterfactual,cf_ratio_02,counterfactual,structured_execution,0.8963235294117647,0.89,0.8963235294117647,False,,,2,a/b
+E8,e8,cf_ratio_03__original,cf_ratio_03,original,structured_execution,1.2777777777777777,1.28,1.2777777777777777,False,,,2,a/b
+E8,e8,cf_ratio_03__counterfactual,cf_ratio_03,counterfactual,structured_execution,1.4694444444444443,1.46,1.4694444444444443,False,,,2,a/b
+E8,e8,cf_ratio_04__original,cf_ratio_04,original,structured_execution,1.5916687453230232,1.59,1.5916687453230232,False,,,2,a/b
+E8,e8,cf_ratio_04__counterfactual,cf_ratio_04,counterfactual,structured_execution,1.8304190571214767,1.83,1.8304190571214767,False,,,2,a/b
+E8,e8,cf_ratio_05__original,cf_ratio_05,original,structured_execution,1.5242718446601942,1.53,1.5242718446601942,False,,,2,a/b
+E8,e8,cf_ratio_05__counterfactual,cf_ratio_05,counterfactual,structured_execution,1.7529126213592234,1.76,1.7529126213592234,False,,,2,a/b
+E8,e8,cf_ratio_06__original,cf_ratio_06,original,structured_execution,1.1666666666666667,1.17,1.1666666666666667,False,,,2,a/b
+E8,e8,cf_ratio_06__counterfactual,cf_ratio_06,counterfactual,structured_execution,1.3416666666666668,1.34,1.3416666666666668,False,,,2,a/b
+E8,e8,cf_ratio_07__original,cf_ratio_07,original,structured_execution,0.7594318008248052,0.75,0.7594318008248052,False,,,2,a/b
+E8,e8,cf_ratio_07__counterfactual,cf_ratio_07,counterfactual,structured_execution,0.8733465709485261,0.87,0.8733465709485261,False,,,2,a/b
+E8,e8,cf_ratio_08__original,cf_ratio_08,original,structured_execution,0.82370297516597,0.83,0.82370297516597,False,,,2,a/b
+E8,e8,cf_ratio_08__counterfactual,cf_ratio_08,counterfactual,structured_execution,0.9471354806983034,0.95,0.9471354806983034,False,,,2,a/b
+E8,e8,cf_ratio_09__original,cf_ratio_09,original,direct_fallback,2.03,2.03,,True,evidence_parse_failed:ValueError:could not convert string to float: 'Series',evidence_parse_failed:ValueError:could not convert string to float: 'Series',0,a/b
+E8,e8,cf_ratio_09__counterfactual,cf_ratio_09,counterfactual,structured_execution,2.272727272727273,2.27,2.272727272727273,False,,,2,a/b
+E8,e8,cf_ratio_10__original,cf_ratio_10,original,structured_execution,5.439024390243903,5.37,5.439024390243903,False,,,2,a/b
+E8,e8,cf_ratio_10__counterfactual,cf_ratio_10,counterfactual,structured_execution,6.253658536585367,6.22,6.253658536585367,False,,,2,a/b
+E9-432,e9_432,cf_sum_01__original,cf_sum_01,original,structured_execution,24.4,24.4 thousands,24.4,False,,,2,a+b
+E9-432,e9_432,cf_sum_01__counterfactual,cf_sum_01,counterfactual,structured_execution,27.95,27.95 thousands,27.95,False,,,2,a+b
+E9-432,e9_432,cf_sum_02__original,cf_sum_02,original,structured_execution,7214,7214,7214.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_02__counterfactual,cf_sum_02,counterfactual,structured_execution,8113.5,8113.5,8113.5,False,,,2,a+b
+E9-432,e9_432,cf_sum_03__original,cf_sum_03,original,structured_execution,12375,12375 million,12375.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_03__counterfactual,cf_sum_03,counterfactual,structured_execution,14064.8,14064.8 million,14064.8,False,,,2,a+b
+E9-432,e9_432,cf_sum_04__original,cf_sum_04,original,structured_execution,77.3,77.3 dollars,77.3,False,,,2,a+b
+E9-432,e9_432,cf_sum_04__counterfactual,cf_sum_04,counterfactual,structured_execution,87,87,87.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_05__original,cf_sum_05,original,structured_execution,5090,5090,5090.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_05__counterfactual,cf_sum_05,counterfactual,structured_execution,5726.5,5726.5,5726.5,False,,,2,a+b
+E9-432,e9_432,cf_sum_06__original,cf_sum_06,original,structured_execution,5060,5060,5060.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_06__counterfactual,cf_sum_06,counterfactual,structured_execution,5669,5669,5669.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_07__original,cf_sum_07,original,structured_execution,75295,75295 euro,75295.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_07__counterfactual,cf_sum_07,counterfactual,structured_execution,84741.75,84741.75 euro,84741.75,False,,,2,a+b
+E9-432,e9_432,cf_sum_08__original,cf_sum_08,original,structured_execution,70.1,70.1 billion,70.1,False,,,2,a+b
+E9-432,e9_432,cf_sum_08__counterfactual,cf_sum_08,counterfactual,structured_execution,79.75,80.75 billion,79.75,False,,,2,a+b
+E9-432,e9_432,cf_sum_09__original,cf_sum_09,original,structured_execution,98,98,98.0,False,,,2,a+b
+E9-432,e9_432,cf_sum_09__counterfactual,cf_sum_09,counterfactual,structured_execution,108.65,108.65,108.65,False,,,2,a+b
+E9-432,e9_432,cf_sum_10__original,cf_sum_10,original,structured_execution,138.55,138.55 dollars,138.55,False,,,2,a+b
+E9-432,e9_432,cf_sum_10__counterfactual,cf_sum_10,counterfactual,structured_execution,157.95,157.95 dollars,157.95,False,,,2,a+b
+E9-432,e9_432,cf_difference_01__original,cf_difference_01,original,structured_execution,5.349999999999994,5.35 billion,5.349999999999994,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_01__counterfactual,cf_difference_01,counterfactual,structured_execution,14.659999999999997,14.66 billion,14.659999999999997,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_02__original,cf_difference_02,original,structured_execution,10856148,10856148,10856148.0,False,,,2,a-b
+E9-432,e9_432,cf_difference_02__counterfactual,cf_difference_02,counterfactual,structured_execution,12506170.2,12506170.2,12506170.2,False,,,2,a-b
+E9-432,e9_432,cf_difference_03__original,cf_difference_03,original,structured_execution,201.10000000000014,201.1,201.10000000000014,False,,,2,a-b
+E9-432,e9_432,cf_difference_03__counterfactual,cf_difference_03,counterfactual,structured_execution,501.3100000000002,501.31,501.3100000000002,False,,,2,a-b
+E9-432,e9_432,cf_difference_04__original,cf_difference_04,original,structured_execution,10,10,10.0,False,,,2,a-b
+E9-432,e9_432,cf_difference_04__counterfactual,cf_difference_04,counterfactual,structured_execution,26.650000000000006,26.65,26.650000000000006,False,,,2,a-b
+E9-432,e9_432,cf_difference_05__original,cf_difference_05,original,structured_execution,471,471 thousand,471.0,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_05__counterfactual,cf_difference_05,counterfactual,structured_execution,354.29999999999995,354.3 thousand metric tons,354.29999999999995,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_06__original,cf_difference_06,original,structured_execution,4088,4088pp,4088.0,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_06__counterfactual,cf_difference_06,counterfactual,structured_execution,4709.15,4709.15,4709.15,False,,,2,a-b
+E9-432,e9_432,cf_difference_07__original,cf_difference_07,original,direct_fallback,27,27,,True,evidence_parse_failed:ValueError:bad pipe evidence: 'a=Jul 12|Asia|Series|10|',evidence_parse_failed:ValueError:bad pipe evidence: 'a=Jul 12|Asia|Series|10|',0,abs(a-b)
+E9-432,e9_432,cf_difference_07__counterfactual,cf_difference_07,counterfactual,direct_fallback,23.5,23.5,,True,evidence_parse_failed:ValueError:bad pipe evidence: 'a=Jul 12|Asia|Series|13.5|',evidence_parse_failed:ValueError:bad pipe evidence: 'a=Jul 12|Asia|Series|13.5|',0,abs(a-b)
+E9-432,e9_432,cf_difference_08__original,cf_difference_08,original,structured_execution,75,75,75.0,False,,,2,a-b
+E9-432,e9_432,cf_difference_08__counterfactual,cf_difference_08,counterfactual,structured_execution,180.14999999999998,180.15,180.14999999999998,False,,,2,a-b
+E9-432,e9_432,cf_difference_09__original,cf_difference_09,original,structured_execution,400.57,400.57 billion,400.57,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_09__counterfactual,cf_difference_09,counterfactual,structured_execution,337.21,337.21 billion,337.21,False,,,2,abs(a-b)
+E9-432,e9_432,cf_difference_10__original,cf_difference_10,original,structured_execution,10057,10057,10057.0,False,,,2,a-b
+E9-432,e9_432,cf_difference_10__counterfactual,cf_difference_10,counterfactual,structured_execution,17680.75,17680.75,17680.75,False,,,2,a-b
+E9-432,e9_432,cf_average_01__original,cf_average_01,original,structured_execution,194,194,194.0,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_01__counterfactual,cf_average_01,counterfactual,structured_execution,219.25,219.25,219.25,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_02__original,cf_average_02,original,structured_execution,5818.5,5818.5 thousand barrels per day,5818.5,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_02__counterfactual,cf_average_02,counterfactual,structured_execution,6615.5,6615.5 thousand barrels per day,6615.5,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_03__original,cf_average_03,original,structured_execution,41.165,41.17 million,41.165,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_03__counterfactual,cf_average_03,counterfactual,structured_execution,46.325,46.32 million,46.325,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_04__original,cf_average_04,original,structured_execution,43.275,43.28 billion,43.275,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_04__counterfactual,cf_average_04,counterfactual,structured_execution,48.754999999999995,48.75 billion,48.754999999999995,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_05__original,cf_average_05,original,structured_execution,638.5250000000001,638.52 million,638.5250000000001,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_05__counterfactual,cf_average_05,counterfactual,structured_execution,720.475,720.47 million,720.475,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_06__original,cf_average_06,original,structured_execution,2484.215,2484.22 million,2484.215,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_06__counterfactual,cf_average_06,counterfactual,structured_execution,2801.73,2801.73 million,2801.73,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_07__original,cf_average_07,original,structured_execution,1951,1951 billion,1951.0,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_07__counterfactual,cf_average_07,counterfactual,structured_execution,2216.875,2216.88 billion,2216.875,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_08__original,cf_average_08,original,structured_execution,46.5,46.5,46.5,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_08__counterfactual,cf_average_08,counterfactual,structured_execution,51.875,51.88,51.875,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_09__original,cf_average_09,original,structured_execution,23644.5,23644.5,23644.5,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_09__counterfactual,cf_average_09,counterfactual,structured_execution,26850.075,26850.08,26850.075,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_10__original,cf_average_10,original,structured_execution,22.990000000000002,23.0 billion,22.990000000000002,False,,,2,(a+b)/2
+E9-432,e9_432,cf_average_10__counterfactual,cf_average_10,counterfactual,structured_execution,26.725,26.73 billion,26.725,False,,,2,(a+b)/2
+E9-432,e9_432,cf_ratio_01__original,cf_ratio_01,original,structured_execution,1.9402390438247012,1.94,1.9402390438247012,False,,,2,a/b
+E9-432,e9_432,cf_ratio_01__counterfactual,cf_ratio_01,counterfactual,structured_execution,2.2312749003984065,2.23,2.2312749003984065,False,,,2,a/b
+E9-432,e9_432,cf_ratio_02__original,cf_ratio_02,original,structured_execution,0.7794117647058824,0.78,0.7794117647058824,False,,,2,a/b
+E9-432,e9_432,cf_ratio_02__counterfactual,cf_ratio_02,counterfactual,structured_execution,0.8963235294117647,0.89,0.8963235294117647,False,,,2,a/b
+E9-432,e9_432,cf_ratio_03__original,cf_ratio_03,original,structured_execution,1.2777777777777777,1.28,1.2777777777777777,False,,,2,a/b
+E9-432,e9_432,cf_ratio_03__counterfactual,cf_ratio_03,counterfactual,structured_execution,1.4694444444444443,1.47,1.4694444444444443,False,,,2,a/b
+E9-432,e9_432,cf_ratio_04__original,cf_ratio_04,original,structured_execution,1.5916687453230232,1.59,1.5916687453230232,False,,,2,a/b
+E9-432,e9_432,cf_ratio_04__counterfactual,cf_ratio_04,counterfactual,structured_execution,1.8304190571214767,1.83,1.8304190571214767,False,,,2,a/b
+E9-432,e9_432,cf_ratio_05__original,cf_ratio_05,original,structured_execution,1.5242718446601942,1.53,1.5242718446601942,False,,,2,a/b
+E9-432,e9_432,cf_ratio_05__counterfactual,cf_ratio_05,counterfactual,structured_execution,1.7529126213592234,1.75,1.7529126213592234,False,,,2,a/b
+E9-432,e9_432,cf_ratio_06__original,cf_ratio_06,original,structured_execution,1.1666666666666667,1.17,1.1666666666666667,False,,,2,a/b
+E9-432,e9_432,cf_ratio_06__counterfactual,cf_ratio_06,counterfactual,structured_execution,1.3416666666666668,1.34,1.3416666666666668,False,,,2,a/b
+E9-432,e9_432,cf_ratio_07__original,cf_ratio_07,original,structured_execution,0.7594318008248052,0.75,0.7594318008248052,False,,,2,a/b
+E9-432,e9_432,cf_ratio_07__counterfactual,cf_ratio_07,counterfactual,structured_execution,0.8733465709485261,0.87,0.8733465709485261,False,,,2,a/b
+E9-432,e9_432,cf_ratio_08__original,cf_ratio_08,original,structured_execution,0.82370297516597,0.83,0.82370297516597,False,,,2,a/b
+E9-432,e9_432,cf_ratio_08__counterfactual,cf_ratio_08,counterfactual,structured_execution,0.9471354806983034,0.95,0.9471354806983034,False,,,2,a/b
+E9-432,e9_432,cf_ratio_09__original,cf_ratio_09,original,structured_execution,1.9696969696969697,1.97,1.9696969696969697,False,,,2,a/b
+E9-432,e9_432,cf_ratio_09__counterfactual,cf_ratio_09,counterfactual,structured_execution,2.272727272727273,2.27,2.272727272727273,False,,,2,a/b
+E9-432,e9_432,cf_ratio_10__original,cf_ratio_10,original,structured_execution,5.439024390243903,5.37,5.439024390243903,False,,,2,a/b
+E9-432,e9_432,cf_ratio_10__counterfactual,cf_ratio_10,counterfactual,structured_execution,6.253658536585367,6.22,6.253658536585367,False,,,2,a/b
