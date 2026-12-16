@@ -1,8 +1,8 @@
 # D6.3 Policy v2 Boundary Fix and Policy Effect Report
 
-Policy version: `v5_d63_execution_policy_v2`  
-New policy SHA256: `be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3`  
-Previous v1 policy: `v5_d63_execution_policy_v1` at `1fd535b`, SHA256 `5132b04ca208263fe90a34b6c16b363b15782fad015df990a07ed024b4d0f705`  
+Policy version: `v5_d63_execution_policy_v2`
+New policy SHA256: `be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3`
+Previous v1 policy: `v5_d63_execution_policy_v1` at `1fd535b`, SHA256 `5132b04ca208263fe90a34b6c16b363b15782fad015df990a07ed024b4d0f705`
 Scope: existing frozen 320 D6.2 predictions only; no training, no re-inference, no final test data.
 
 ## Boundary fixes

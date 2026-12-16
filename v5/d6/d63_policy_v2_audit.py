@@ -286,9 +286,9 @@ def main():
     # Markdown report.
     L = [
         "# D6.3 Policy v2 Boundary Fix and Policy Effect Report", "",
-        f"Policy version: `{POLICY_VERSION}`  ",
-        f"New policy SHA256: `{summary['policy_sha256']}`  ",
-        f"Previous v1 policy: `{summary['previous_policy_version']}` at `{OLD_COMMIT}`, SHA256 `{summary['previous_policy_sha256']}`  ",
+        f"Policy version: `{POLICY_VERSION}`",
+        f"New policy SHA256: `{summary['policy_sha256']}`",
+        f"Previous v1 policy: `{summary['previous_policy_version']}` at `{OLD_COMMIT}`, SHA256 `{summary['previous_policy_sha256']}`",
         "Scope: existing frozen 320 D6.2 predictions only; no training, no re-inference, no final test data.", "",
         "## Boundary fixes", "",
         "- All evidence numeric values must satisfy `math.isfinite()` before execution; `nan`, `inf`, `-inf` operands reject the whole execution even if a downstream operation could yield a finite-looking value.",
