@@ -1,0 +1,29 @@
+{
+  "mode": "existing_predictions",
+  "predictions": "v4/predictions/dev_300_E0_native/predictions.jsonl",
+  "config": {
+    "batch_size": 1,
+    "do_sample": false,
+    "torch_dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "max_new_tokens": 512,
+    "warmup": 5,
+    "same_hardware_required": true,
+    "same_generation_params_required": true,
+    "observed_max_new_tokens": 128,
+    "observed_batch_size": 1,
+    "observed_do_sample": false
+  },
+  "metrics": {
+    "n": 300,
+    "mean_output_tokens": 4.323333333333333,
+    "p95_output_tokens": 7.0,
+    "mean_latency_ms": 405.3551,
+    "p95_latency_ms": 525.824,
+    "mean_preprocess_ms": 28.148999999999997,
+    "peak_memory_gb": 4.494,
+    "tokens_per_second": 10.665545674233119,
+    "total_generation_time_s": 121.60652999999999,
+    "total_output_tokens": 1297
+  }
+}

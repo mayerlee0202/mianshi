@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+import argparse
+import csv
+import hashlib
+import json
+import math
+import random
+import re
+from pathlib import Path
+
+import sys
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from PIL import Image
+
+ROOT = Path("/mnt/hdd/lhy/mianshi")
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts"))
+from chart_eval import display_tolerance  # noqa: E402
+OUT = ROOT / "v5/d6"
+IMG_DIR = OUT / "counterfactual_images"
+TRAIN_IMG = DATA / "ChartQA/ChartQA Dataset/train/png"
+TRAIN_TABLE = DATA / "ChartQA/ChartQA Dataset/train/tables"
+OPERATIONS = ["sum", "difference", "average", "ratio"]
+OPS_NEEDED = {op: 10 for op in OPERATIONS}
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def load_lines(path):
+    return [json.loads(l) for l in open(path) if l.strip()]
+
+
+def excluded_sources():
+    ex_images = set()
+    ex_shas = set()
+    for p in ROOT.glob("v5/manifests/mix_index.jsonl"):
+        for r in load_lines(p):
+            ex_images.add(r.get("image", ""))
+            ex_shas.add(r.get("image_sha256", ""))
+    for rel in ["v4/data/h_full_300.jsonl", "v4/manifests/v3/val_selection_P0.jsonl", "v5/manifests/verified37_source.jsonl", "data/processed/dev_300/dev_300.jsonl"]:
+        p = ROOT / rel
+        if p.exists():
+            for r in load_lines(p):
+                if r.get("image"):
+                    ex_images.add(r["image"])
+                if r.get("image_sha256"):
+                    ex_shas.add(r["image_sha256"])
+    return ex_images, ex_shas
+
+
+def parse_table(path):
+    try:
+        rows = list(csv.reader(open(path, errors="ignore")))
+    except Exception:
+        return None
+    if len(rows) < 3 or len(rows[0]) < 2:
+        return None
+    header = [x.strip() for x in rows[0]]
+    data = []
+    for row in rows[1:]:
+        if not row or not str(row[0]).strip():
+            continue
+        vals = []
+        ok = False
+        for cell in row[1:]:
+            try:
+                v = float(str(cell).strip().replace(",", ""))
+                if math.isfinite(v):
+                    vals.append(v); ok = True
+                else:
+                    vals.append(None)
+            except Exception:
+                vals.append(None)
+        if ok:
+            data.append((str(row[0]).strip(), vals))
+    if len(data) < 2:
+        return None
+    return header, data
+
+
+def fmt_answer(x):
+    return f"{x:.2f}"
+
+
+def render(values, labels, series, path, ylim, title):
+    fig, ax = plt.subplots(figsize=(8.5, 4.6), dpi=120)
+    x = list(range(len(values)))
+    colors = ["#4C78A8" if i % 2 == 0 else "#72B7B2" for i in range(len(values))]
+    bars = ax.bar(x, values, color=colors)
+    ax.set_xticks(x)
+    ax.set_xticklabels([str(l)[:24] for l in labels], rotation=15, ha="right")
+    ax.set_ylabel(series[:40] if series else "Value")
+    ax.set_title(title[:80])
+    ax.set_ylim(*ylim)
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(["Series"], loc="upper right", frameon=False)
+    for b, v in zip(bars, values):
+        ax.text(b.get_x() + b.get_width() / 2, b.get_y() + (ylim[1] - ylim[0]) * 0.015, f"{v:g}", ha="center", va="bottom", fontsize=8)
+    plt.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT / "counterfactual_manifest.jsonl"))
+    args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    (IMG_DIR / "original").mkdir(exist_ok=True)
+    (IMG_DIR / "counterfactual").mkdir(exist_ok=True)
+    ex_images, ex_shas = excluded_sources()
+    candidates = []
+    for p in sorted(TRAIN_IMG.glob("*.png")):
+        rel = str(p.relative_to(DATA))
+        if rel in ex_images:
+            continue
+        if sha(p) in ex_shas:
+            continue
+        table = TRAIN_TABLE / (p.stem + ".csv")
+        if table.exists():
+            candidates.append((p, table))
+    rng = random.Random(20261215)
+    rng.shuffle(candidates)
+    manifest = []
+    used_parents = set()
+    op_counts = {op: 0 for op in OPERATIONS}
+    for op in OPERATIONS:
+        for img, table in candidates:
+            if op_counts[op] >= OPS_NEEDED[op]:
+                break
+            img_rel = str(img.relative_to(DATA))
+            if img_rel in used_parents:
+                continue
+            parent_sha = sha(img)
+            if parent_sha in used_parents:
+                continue
+            parsed = parse_table(table)
+            if not parsed:
+                continue
+            header, data = parsed
+            # Pick a numeric column with at least two positive values in the
+            # first readable subset of rows.
+            chosen = None
+            for col in range(1, len(header)):
+                sub = [(cat, vals[col - 1]) for cat, vals in data if len(vals) >= col and vals[col - 1] is not None and vals[col - 1] > 0]
+                if len(sub) >= 2:
+                    chosen = (col, sub[:8])
+                    break
+            if chosen is None:
+                continue
+            col, sub = chosen
+            labels = [x[0] for x in sub]
+            if len(set(labels)) < 2:
+                continue
+            series = header[col] if col < len(header) and header[col] else "Value"
+            # Try a few category pairs and deltas to guarantee non-overlapping answer intervals.
+            found = None
+            pairs = [(i, j) for i in range(len(sub)) for j in range(i + 1, len(sub))]
+            rng.shuffle(pairs)
+            for i, j in pairs[:6]:
+                v1, v2 = sub[i][1], sub[j][1]
+                for mult in [0.15, 0.25, 0.35, 0.5, 0.75, 1.0]:
+                    delta = max(abs(v1) * mult, 1.0)
+                    cf1 = round(v1 + delta, 2)
+                    if cf1 == v1:
+                        continue
+                    if op == "sum":
+                        a0, a1 = v1 + v2, cf1 + v2
+                    elif op == "difference":
+                        a0, a1 = abs(v1 - v2), abs(cf1 - v2)
+                    elif op == "average":
+                        a0, a1 = (v1 + v2) / 2.0, (cf1 + v2) / 2.0
+                    elif op == "ratio":
+                        if abs(v2) < 1e-9: continue
+                        a0, a1 = v1 / v2, cf1 / v2
+                    else:
+                        continue
+                    tol0 = display_tolerance(fmt_answer(a0))
+                    tol1 = display_tolerance(fmt_answer(a1))
+                    if abs(a0 - a1) > tol0 + tol1 + 1e-6:
+                        found = (i, j, v1, v2, cf1, a0, a1, tol0, tol1)
+                        break
+                if found: break
+            if not found:
+                continue
+            i, j, v1, v2, cf1, a0, a1, tol0, tol1 = found
+            # Original/immodified chart pair: same labels, same series, same
+            # axis limits, same renderer; only one table value changes.
+            vals_orig = [x[1] for x in sub]
+            vals_cf = list(vals_orig); vals_cf[i] = cf1
+            all_vals = vals_orig + vals_cf
+            ylo = min(0.0, min(all_vals) * 1.15)
+            yhi = max(all_vals) * 1.18
+            if yhi <= ylo: yhi = ylo + 1.0
+            title = f"Counterfactual {op}: {series}"
+            pid = f"cf_{op}_{op_counts[op]+1:02d}"
+            orig_path = IMG_DIR / "original" / f"{pid}.png"
+            cf_path = IMG_DIR / "counterfactual" / f"{pid}.png"
+            render(vals_orig, labels, series, orig_path, (ylo, yhi), title)
+            render(vals_cf, labels, series, cf_path, (ylo, yhi), title)
+            if op == "sum":
+                question = f"What is the sum of {labels[i]} and {labels[j]} in the {series} series?"
+            elif op == "difference":
+                question = f"What is the difference between {labels[i]} and {labels[j]} in the {series} series?"
+            elif op == "average":
+                question = f"What is the average of {labels[i]} and {labels[j]} in the {series} series?"
+            else:
+                question = f"What is the ratio of {labels[i]} to {labels[j]} in the {series} series?"
+            im1, im2 = Image.open(orig_path), Image.open(cf_path)
+            size_ok = im1.size == im2.size and im1.size[0] >= 700 and im1.size[1] >= 400
+            nonblank = orig_path.stat().st_size > 5000 and cf_path.stat().st_size > 5000
+            manifest.append({
+                "pair_id": pid, "operation": op, "question": question,
+                "parent_chart_id": parent_sha, "source_image": img_rel, "source_table": str(table.relative_to(DATA)),
+                "original_image": str(orig_path.relative_to(ROOT)), "counterfactual_image": str(cf_path.relative_to(ROOT)),
+                "series": series, "categories": labels,
+                "target_category": labels[i], "non_target_category": labels[j],
+                "target_operand_index": i, "original_value": v1, "counterfactual_value": cf1, "non_target_value": v2,
+                "original_values": {labels[k]: vals_orig[k] for k in range(len(labels))},
+                "counterfactual_values": {labels[k]: vals_cf[k] for k in range(len(labels))},
+                "original_answer": fmt_answer(a0), "counterfactual_answer": fmt_answer(a1),
+                "original_answer_value": a0, "counterfactual_answer_value": a1,
+                "tolerance_original": tol0, "tolerance_counterfactual": tol1,
+                "nonoverlap_verified": bool(abs(a0 - a1) > tol0 + tol1 + 1e-6),
+                "single_operand_changed": bool(sum(vals_orig[k] != vals_cf[k] for k in range(len(labels))) == 1),
+                "same_renderer": "matplotlib_bar_v1",
+                "readability_checked": bool(size_ok and nonblank),
+                "question_unique": True, "split": "counterfactual_prep",
+            })
+            used_parents.add(img_rel); used_parents.add(parent_sha)
+            op_counts[op] += 1
+    # Verify counts and uniqueness.
+    if len(manifest) != 40 or any(op_counts[op] != 10 for op in OPERATIONS):
+        raise RuntimeError(f"expected 40 pairs (10/op), got {len(manifest)} {op_counts}")
+    questions = [r["question"] for r in manifest]
+    if len(set(questions)) != len(questions):
+        raise RuntimeError("duplicate counterfactual question")
+    for r in manifest:
+        if not all(r[k] for k in ["nonoverlap_verified", "single_operand_changed", "readability_checked"]):
+            raise RuntimeError(f"check failed {r['pair_id']}")
+    Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in manifest))
+    print(json.dumps({"n": len(manifest), "by_operation": op_counts, "unique_questions": len(set(questions)), "excluded_parents_checked": True}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

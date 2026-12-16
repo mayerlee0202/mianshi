@@ -50,8 +50,8 @@ def build_args(args):
         "--max_length", "4096",
         "--packing", "false",
         "--attn_impl", "sdpa",
-        "--seed", "42",
-        "--data_seed", "42",
+        "--seed", str(args.seed),
+        "--data_seed", str(args.data_seed),
         "--logging_steps", "1",
         "--save_strategy", "steps",
         "--save_steps", str(save_steps),
@@ -78,6 +78,8 @@ def main():
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--save-steps", type=int)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--data-seed", type=int, default=42)
     args = ap.parse_args()
     argv = build_args(args)
     print("V5_TRAINER Seq2SeqTrainer (swift 4.6.2); loss_type=", argv[argv.index("--loss_type") + 1])
