@@ -1,0 +1,50 @@
+{
+  "schema": "v5_d6_counterfactual_audit_v1",
+  "checks": {
+    "n_pairs_40": true,
+    "unique_parent_charts_40": true,
+    "unique_source_parents_40": true,
+    "rendered_images_80_present": true,
+    "operations_each_10": true,
+    "single_operand_changed_all": true,
+    "display_tolerance_disjoint_all": true,
+    "relative_5pct_disjoint_all": true,
+    "constant_answer_cannot_pass_both": true,
+    "no_operation_hint_in_rendered_title": true,
+    "labels_series_full_in_question": true,
+    "readability_all": true,
+    "unique_questions_40": true,
+    "excluded_parents_none": true,
+    "review_html_contains_80_images": true,
+    "all_nonempty_image_files": true,
+    "counterfactual_duplicate_rejected": true,
+    "counterfactual_missing_rejected": true,
+    "counterfactual_extra_rejected": true,
+    "final_eval_duplicate_rejected": true,
+    "final_eval_missing_rejected": true,
+    "final_eval_extra_rejected": true,
+    "qpro_xml_answer_extracted": true
+  },
+  "all_pass": true,
+  "counts": {
+    "n_pairs": 40,
+    "unique_parents": 40,
+    "unique_source_images": 40,
+    "rendered_images": 80,
+    "unique_image_hashes": 80,
+    "operation_counts": {
+      "sum": 10,
+      "difference": 10,
+      "average": 10,
+      "ratio": 10
+    },
+    "display_disjoint": 40,
+    "relative_5pct_disjoint": 40,
+    "constant_answer_cannot_pass_both": 40,
+    "title_series_only": 40,
+    "readability": 40,
+    "unique_questions": 40,
+    "min_nonblank_fraction": 0.09492105263157895,
+    "review_html_images": 80
+  }
+}

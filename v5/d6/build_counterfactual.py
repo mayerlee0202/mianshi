@@ -20,7 +20,15 @@ ROOT = Path("/mnt/hdd/lhy/mianshi")
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 from chart_eval import display_tolerance  # noqa: E402
-from scoring import answer_correct  # noqa: E402
+
+
+def disjoint_5pct(ans0, ans1):
+    x, y = float(ans0), float(ans1)
+    if not (math.isfinite(x) and math.isfinite(y)):
+        return False
+    def radius(v):
+        return 1e-9 if v == 0 else 0.05 * abs(v)
+    return abs(x - y) > radius(x) + radius(y) + 1e-9
 OUT = ROOT / "v5/d6"
 IMG_DIR = OUT / "counterfactual_images"
 TRAIN_IMG = DATA / "ChartQA/ChartQA Dataset/train/png"
@@ -193,10 +201,9 @@ def main():
                     tol1 = display_tolerance(fmt_answer(a1))
                     strict_sep = abs(a0 - a1) > tol0 + tol1 + 1e-6
                     ans0, ans1 = fmt_answer(a0), fmt_answer(a1)
-                    # Use the actual evaluation scorer (5% relative tolerance)
-                    # in both directions, so the two answers are in disjoint
-                    # acceptance regions under both strict and lenient scoring.
-                    actual_sep = (not answer_correct(ans0, ans1)) and (not answer_correct(ans1, ans0))
+                    # Use the actual 5% relative tolerance interval disjointness
+                    # check, plus the strict display-precision check.
+                    actual_sep = disjoint_5pct(ans0, ans1)
                     if strict_sep and actual_sep:
                         found = (i, j, v1, v2, cf1, a0, a1, tol0, tol1)
                         break
@@ -212,7 +219,7 @@ def main():
             ylo = min(0.0, min(all_vals) * 1.15)
             yhi = max(all_vals) * 1.18
             if yhi <= ylo: yhi = ylo + 1.0
-            title = f"Counterfactual {op}: {series}"
+            title = series
             pid = f"cf_{op}_{op_counts[op]+1:02d}"
             orig_path = IMG_DIR / "original" / f"{pid}.png"
             cf_path = IMG_DIR / "counterfactual" / f"{pid}.png"
@@ -242,7 +249,10 @@ def main():
                 "original_answer_value": a0, "counterfactual_answer_value": a1,
                 "tolerance_original": tol0, "tolerance_counterfactual": tol1,
                 "nonoverlap_verified": bool(abs(a0 - a1) > tol0 + tol1 + 1e-6),
-                "nonoverlap_5pct_verified": bool((not answer_correct(fmt_answer(a0), fmt_answer(a1))) and (not answer_correct(fmt_answer(a1), fmt_answer(a0)))),
+                "nonoverlap_5pct_verified": bool(disjoint_5pct(fmt_answer(a0), fmt_answer(a1))),
+                "constant_answer_cannot_pass_both": bool(disjoint_5pct(fmt_answer(a0), fmt_answer(a1))),
+                "rendered_title": series,
+                "title_is_series_only": bool(title == series),
                 "single_operand_changed": bool(sum(vals_orig[k] != vals_cf[k] for k in range(len(labels))) == 1),
                 "same_renderer": "matplotlib_bar_v1_v2",
                 "readability_checked": bool(size_ok and nonblank and all(l in question for l in [labels[i], labels[j]]) and (series in question)),
@@ -258,7 +268,7 @@ def main():
     if len(set(questions)) != len(questions):
         raise RuntimeError("duplicate counterfactual question")
     for r in manifest:
-        if not all(r[k] for k in ["nonoverlap_verified", "nonoverlap_5pct_verified", "single_operand_changed", "readability_checked"]):
+        if not all(r[k] for k in ["nonoverlap_verified", "nonoverlap_5pct_verified", "constant_answer_cannot_pass_both", "single_operand_changed", "readability_checked", "title_is_series_only"]):
             raise RuntimeError(f"check failed {r['pair_id']}")
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in manifest))
     # Human-review HTML with original/counterfactual pairs and full labels.

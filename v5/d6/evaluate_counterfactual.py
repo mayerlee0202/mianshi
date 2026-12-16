@@ -14,6 +14,18 @@ def load_jsonl(path):
     return [json.loads(l) for l in open(path) if l.strip()]
 
 
+def load_predictions_checked(path, expected_ids):
+    rows = load_jsonl(path)
+    ids = [(r.get("pair_id") or r.get("id")) for r in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"duplicate prediction IDs in {path}")
+    if set(ids) != set(expected_ids):
+        missing = sorted(set(expected_ids) - set(ids))
+        extra = sorted(set(ids) - set(expected_ids))
+        raise ValueError(f"prediction IDs mismatch in {path}: missing={missing[:5]} extra={extra[:5]}")
+    return {(r.get("pair_id") or r.get("id")): r for r in rows}
+
+
 def answer_ok(raw, answer):
     return bool(evaluate(raw or "", {"answer": answer}, prompt="P0")["content_answer_accuracy"])
 
@@ -93,15 +105,13 @@ def main():
     else:
         if not args.original_predictions or not args.counterfactual_predictions:
             raise SystemExit("provide --original-predictions and --counterfactual-predictions, or --self-test")
-        def keyed(path):
-            rows = load_jsonl(path)
-            return {(r.get("pair_id") or r.get("id")): r for r in rows}
-        orig = keyed(args.original_predictions)
-        cf = keyed(args.counterfactual_predictions)
+        expected_ids = [r["pair_id"] for r in manifest]
+        orig = load_predictions_checked(args.original_predictions, expected_ids)
+        cf = load_predictions_checked(args.counterfactual_predictions, expected_ids)
     rows = []
     for r in manifest:
         if r["pair_id"] not in orig or r["pair_id"] not in cf:
-            continue
+            raise ValueError(f"missing expected pair: {r['pair_id']}")
         rows.append(evaluate_pair(r, orig[r["pair_id"]], cf[r["pair_id"]]))
     result = {"schema": "v5_d6_counterfactual_eval_v1", "manifest": args.manifest, "metric_definitions": {
         "paired_answer_accuracy": "both original and counterfactual final answers correct",
