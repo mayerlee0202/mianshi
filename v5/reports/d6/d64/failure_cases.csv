@@ -1,0 +1,123 @@
+dataset,model,model_key,protocol,id,score,gold,reason,raw_output
+official,E0,E0,direct,chartqa_test_augmented_00000,0.0,47,incorrect,"Based on the provided bar chart, we can determine the number of stores Saint Laurent operated in Western Europe in 2020 by following these steps:
+
+1.  **Identify the correct year:** Locate the year 2020 on the horizontal axis (Year).
+2.  **Identify the correct region:** Refer to the legend at the bottom of the chart. The blue color represents ""Western Europe"".
+3.  **Find the corresponding bar:** In the 2020 row, the blue section is the first one from the left.
+4.  **Read the value:** The number on top of the blue section for the year 2020 is 47.
+
+Therefore, Saint Laurent operated 47 stores in Western Europe in 2020."
+official,E0,E0,direct,chartqa_test_augmented_00003,0.0,11,incorrect,"Based on the provided chart, we can determine the predicted increase in online sales for jewelry, watches, and accessories in Germany by 2018.
+
+The chart displays the ""Share of retail sales"" for two different years:
+- **2013**: The share of online sales was 6.8%.
+- **2018**: The share of online sales was 11%.
+
+To find the increase, we subtract the 2013 value from the 2018 value:
+$$ 11\% - 6.8\% = 4.2\% $$
+
+Therefore, the predicted increase in online sales of jewelry, watches, and accessories in Germany by 2018 is 4.2 percentage points."
+official,E0,E0,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>1=Western Europe|31|31|stores; 2=Western Europe|47|47|stores</evidence><expression>31 + 47</expression><answer>78</answer>
+official,E0,E0,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect; format_invalid,<evidence>2013=Offline sales|93.2%; 2013=Online sales|6.8%</evidence><expression>93.2 - 6.8</expression><answer>86.4</answer>
+official,E0,E0,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect; execution_mode=direct_fallback,<evidence>1=Western Europe|31|31|stores; 2=Western Europe|47|47|stores</evidence><expression>31 + 47</expression><answer>78</answer>
+official,E0,E0,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect; execution_mode=direct_fallback,<evidence>2013=Offline sales|93.2%; 2013=Online sales|6.8%</evidence><expression>93.2 - 6.8</expression><answer>86.4</answer>
+official,E7-150,E7,direct,chartqa_test_augmented_00003,0.0,11,incorrect,<evidence>a=2018|Offline sales|89|%; b=2018|Online sales|11|%</evidence><expression>abs(a-b)</expression><answer>78pp</answer>
+official,E7-150,E7,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<evidence>a=2019|Domestic market|23|; b=2019|Total market|28|</evidence><expression>a+b</expression><answer>51</answer>
+official,E7-150,E7,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=2020|Western Europe|47|; b=2020|Emerging countries|113|</evidence><expression>a|Western Europe|47|; b|Emerging countries|113|</expression><answer>113</answer>
+official,E7-150,E7,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a|b</expression><answer>93.2|%; 6.8|%</answer>
+official,E7-150,E7,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect; execution_mode=direct_fallback,<evidence>a=2020|Western Europe|47|; b=2020|Emerging countries|113|</evidence><expression>a|Western Europe|47|; b|Emerging countries|113|</expression><answer>113</answer>
+official,E7-150,E7,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect; execution_mode=direct_fallback,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a|b</expression><answer>93.2|%; 6.8|%</answer>
+official,Mix-432,Mix,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<answer>28</answer>
+official,Mix-432,Mix,direct,chartqa_test_augmented_00011,0.0,74,incorrect,<answer>209</answer>
+official,Mix-432,Mix,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2013|31|</evidence><expression>a-b</expression><answer>16</answer>
+official,Mix-432,Mix,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+official,Mix-432,Mix,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect; execution_mode=structured_execution,<evidence>a=Western Europe|2020|47|; b=Western Europe|2013|31|</evidence><expression>a-b</expression><answer>16</answer>
+official,Mix-432,Mix,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect; execution_mode=structured_execution,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+official,E8-432,E8,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<answer>28</answer>
+official,E8-432,E8,direct,chartqa_test_augmented_00012,0.0,32,incorrect,<answer>17</answer>
+official,E8-432,E8,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+official,E8-432,E8,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect; format_invalid,<evidence>a=2013|Offline sales|93.2%; b=2013|Online sales|6.8%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+official,E8-432,E8,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect; execution_mode=structured_execution,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+official,E8-432,E8,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect; execution_mode=direct_fallback,<evidence>a=2013|Offline sales|93.2%; b=2013|Online sales|6.8%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+official,E9-432,E9,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<answer>28</answer>
+official,E9-432,E9,direct,chartqa_test_augmented_00012,0.0,32,incorrect,<answer>17</answer>
+official,E9-432,E9,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+official,E9-432,E9,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+official,E9-432,E9,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect; execution_mode=structured_execution,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+official,E9-432,E9,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect; execution_mode=structured_execution,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+clean,E0,E0,direct,chartqa_test_augmented_00000,0.0,47,incorrect,"Based on the provided bar chart, we can determine the number of stores Saint Laurent operated in Western Europe in 2020 by following these steps:
+
+1.  **Identify the correct year:** Locate the year 2020 on the horizontal axis (Year).
+2.  **Identify the correct region:** Refer to the legend at the bottom of the chart. The blue color represents ""Western Europe"".
+3.  **Find the corresponding bar:** In the 2020 row, the blue section is the first one from the left.
+4.  **Read the value:** The number on top of the blue section for the year 2020 is 47.
+
+Therefore, Saint Laurent operated 47 stores in Western Europe in 2020."
+clean,E0,E0,direct,chartqa_test_augmented_00003,0.0,11,incorrect,"Based on the provided chart, we can determine the predicted increase in online sales for jewelry, watches, and accessories in Germany by 2018.
+
+The chart displays the ""Share of retail sales"" for two different years:
+- **2013**: The share of online sales was 6.8%.
+- **2018**: The share of online sales was 11%.
+
+To find the increase, we subtract the 2013 value from the 2018 value:
+$$ 11\% - 6.8\% = 4.2\% $$
+
+Therefore, the predicted increase in online sales of jewelry, watches, and accessories in Germany by 2018 is 4.2 percentage points."
+clean,E0,E0,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>1=Western Europe|31|31|stores; 2=Western Europe|47|47|stores</evidence><expression>31 + 47</expression><answer>78</answer>
+clean,E0,E0,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>2013=Offline sales|93.2%; 2013=Online sales|6.8%</evidence><expression>93.2 - 6.8</expression><answer>86.4</answer>
+clean,E0,E0,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>1=Western Europe|31|31|stores; 2=Western Europe|47|47|stores</evidence><expression>31 + 47</expression><answer>78</answer>
+clean,E0,E0,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>2013=Offline sales|93.2%; 2013=Online sales|6.8%</evidence><expression>93.2 - 6.8</expression><answer>86.4</answer>
+clean,E7-150,E7,direct,chartqa_test_augmented_00003,0.0,11,incorrect,<evidence>a=2018|Offline sales|89|%; b=2018|Online sales|11|%</evidence><expression>abs(a-b)</expression><answer>78pp</answer>
+clean,E7-150,E7,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<evidence>a=2019|Domestic market|23|; b=2019|Total market|28|</evidence><expression>a+b</expression><answer>51</answer>
+clean,E7-150,E7,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=2020|Western Europe|47|; b=2020|Emerging countries|113|</evidence><expression>a|Western Europe|47|; b|Emerging countries|113|</expression><answer>113</answer>
+clean,E7-150,E7,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a|b</expression><answer>93.2|%; 6.8|%</answer>
+clean,E7-150,E7,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=2020|Western Europe|47|; b=2020|Emerging countries|113|</evidence><expression>a|Western Europe|47|; b|Emerging countries|113|</expression><answer>113</answer>
+clean,E7-150,E7,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a|b</expression><answer>93.2|%; 6.8|%</answer>
+clean,Mix-432,Mix,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<answer>28</answer>
+clean,Mix-432,Mix,direct,chartqa_test_augmented_00011,0.0,74,incorrect,<answer>209</answer>
+clean,Mix-432,Mix,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2013|31|</evidence><expression>a-b</expression><answer>16</answer>
+clean,Mix-432,Mix,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+clean,Mix-432,Mix,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2013|31|</evidence><expression>a-b</expression><answer>16</answer>
+clean,Mix-432,Mix,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+clean,E8-432,E8,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<answer>28</answer>
+clean,E8-432,E8,direct,chartqa_test_augmented_00012,0.0,32,incorrect,<answer>17</answer>
+clean,E8-432,E8,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+clean,E8-432,E8,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2%; b=2013|Online sales|6.8%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+clean,E8-432,E8,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+clean,E8-432,E8,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2%; b=2013|Online sales|6.8%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+clean,E9-432,E9,direct,chartqa_test_augmented_00005,0.0,23,incorrect,<answer>28</answer>
+clean,E9-432,E9,direct,chartqa_test_augmented_00012,0.0,32,incorrect,<answer>17</answer>
+clean,E9-432,E9,structured_answer,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+clean,E9-432,E9,structured_answer,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+clean,E9-432,E9,structured_execution,chartqa_test_augmented_00000,0.0,47,incorrect,<evidence>a=Western Europe|2020|47|; b=Western Europe|2019|46|</evidence><expression>a-b</expression><answer>1</answer>
+clean,E9-432,E9,structured_execution,chartqa_test_augmented_00001,0.0,2013,incorrect,<evidence>a=2013|Offline sales|93.2|%; b=2013|Online sales|6.8|%</evidence><expression>a-b</expression><answer>86.4pp</answer>
+chartqapro_holdout,E0,E0,direct,chartqapro_01055,0.0,Less,incorrect,['less than']
+chartqapro_holdout,E0,E0,direct,chartqapro_01057,0.0,Marlon Samuels,incorrect,[Sunil Narine]
+chartqapro_holdout,E0,E0,structured_answer,chartqapro_01055,0.0,Less,incorrect,<evidence>a=CAC|CAC|248|USD; b=Active Trial Accounts|Active Trial Accounts|3821|count</evidence><expression>abs(248 - 248) / 248 * 100; abs(3821 - 3821) / 3821 * 100</expression><answer>0</answer>
+chartqapro_holdout,E0,E0,structured_answer,chartqapro_01057,0.0,Marlon Samuels,incorrect; format_invalid,<evidence>ANGELO MATHEWS|MANHATTAN|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|1
+chartqapro_holdout,E0,E0,structured_execution,chartqapro_01055,0.0,Less,incorrect; execution_mode=direct_fallback,<evidence>a=CAC|CAC|248|USD; b=Active Trial Accounts|Active Trial Accounts|3821|count</evidence><expression>abs(248 - 248) / 248 * 100; abs(3821 - 3821) / 3821 * 100</expression><answer>0</answer>
+chartqapro_holdout,E0,E0,structured_execution,chartqapro_01057,0.0,Marlon Samuels,incorrect; execution_mode=no_answer,<evidence>ANGELO MATHEWS|MANHATTAN|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|15|1
+chartqapro_holdout,E7-150,E7,direct,chartqapro_01055,0.0,Less,incorrect,['less than']
+chartqapro_holdout,E7-150,E7,direct,chartqapro_01059,0.0,7%,incorrect,['1.02']
+chartqapro_holdout,E7-150,E7,structured_answer,chartqapro_01055,0.0,Less,incorrect,<evidence>a=CAC|MoM MRR Growth|3.60|%; b=Active Trial Accounts|Active Trial Accounts|3821|</evidence><expression>abs(a)|%|abs(b)|</expression><answer>less than</answer>
+chartqapro_holdout,E7-150,E7,structured_answer,chartqapro_01057,0.0,Marlon Samuels,incorrect; format_invalid,<evidence>a=PERFORMANCE AGAINST ALL BOWLERS|BOWLERS|MARLON SAMUELS|RUNS|1|; b=PERFORMANCE AGAINST ALL BOWLERS|BOWLERS|ANDRE RUSSELL|RUNS|14|</evidence><expression>a-b</expression><answer>-13</answer>
+chartqapro_holdout,E7-150,E7,structured_execution,chartqapro_01055,0.0,Less,incorrect; execution_mode=direct_fallback,<evidence>a=CAC|MoM MRR Growth|3.60|%; b=Active Trial Accounts|Active Trial Accounts|3821|</evidence><expression>abs(a)|%|abs(b)|</expression><answer>less than</answer>
+chartqapro_holdout,E7-150,E7,structured_execution,chartqapro_01057,0.0,Marlon Samuels,incorrect; execution_mode=direct_fallback,<evidence>a=PERFORMANCE AGAINST ALL BOWLERS|BOWLERS|MARLON SAMUELS|RUNS|1|; b=PERFORMANCE AGAINST ALL BOWLERS|BOWLERS|ANDRE RUSSELL|RUNS|14|</evidence><expression>a-b</expression><answer>-13</answer>
+chartqapro_holdout,Mix-432,Mix,direct,chartqapro_01055,0.0,Less,incorrect,['less than']
+chartqapro_holdout,Mix-432,Mix,direct,chartqapro_01059,0.0,7%,incorrect,['10']
+chartqapro_holdout,Mix-432,Mix,structured_answer,chartqapro_01055,0.0,Less,incorrect,<evidence>a=CAC|CAC|248|$; b=Active Trial Accounts|Active Trial Accounts|3821|count</evidence><expression>abs(a-b)</expression><answer>1573</answer>
+chartqapro_holdout,Mix-432,Mix,structured_answer,chartqapro_01057,0.0,Marlon Samuels,incorrect; format_invalid,<evidence>a=bowlers|Marlon Samuels|RUNS|1; b=bowlers|Andre Russell|RUNS|14</evidence><expression>a-b</expression><answer>13</answer>
+chartqapro_holdout,Mix-432,Mix,structured_execution,chartqapro_01055,0.0,Less,incorrect; execution_mode=structured_execution,<evidence>a=CAC|CAC|248|$; b=Active Trial Accounts|Active Trial Accounts|3821|count</evidence><expression>abs(a-b)</expression><answer>1573</answer>
+chartqapro_holdout,Mix-432,Mix,structured_execution,chartqapro_01057,0.0,Marlon Samuels,incorrect; execution_mode=direct_fallback,<evidence>a=bowlers|Marlon Samuels|RUNS|1; b=bowlers|Andre Russell|RUNS|14</evidence><expression>a-b</expression><answer>13</answer>
+chartqapro_holdout,E8-432,E8,direct,chartqapro_01055,0.0,Less,incorrect,['less than']
+chartqapro_holdout,E8-432,E8,direct,chartqapro_01057,0.0,Marlon Samuels,incorrect,['Sunil Narine']
+chartqapro_holdout,E8-432,E8,structured_answer,chartqapro_01055,0.0,Less,incorrect,<evidence>a=CAC|CAC|248|$; b=Active Trial Accounts|Active Trial Accounts|3821|accounts</evidence><expression>abs(a-b)</expression><answer>1373 accounts</answer>
+chartqapro_holdout,E8-432,E8,structured_answer,chartqapro_01057,0.0,Marlon Samuels,incorrect; format_invalid,<evidence>a=bowlers|Marlon Samuels|RUNS|1; b=bowlers|Andre Russell|RUNS|14</evidence><expression>a-b</expression><answer>13</answer>
+chartqapro_holdout,E8-432,E8,structured_execution,chartqapro_01055,0.0,Less,incorrect; execution_mode=structured_execution,<evidence>a=CAC|CAC|248|$; b=Active Trial Accounts|Active Trial Accounts|3821|accounts</evidence><expression>abs(a-b)</expression><answer>1373 accounts</answer>
+chartqapro_holdout,E8-432,E8,structured_execution,chartqapro_01057,0.0,Marlon Samuels,incorrect; execution_mode=direct_fallback,<evidence>a=bowlers|Marlon Samuels|RUNS|1; b=bowlers|Andre Russell|RUNS|14</evidence><expression>a-b</expression><answer>13</answer>
+chartqapro_holdout,E9-432,E9,direct,chartqapro_01055,0.0,Less,incorrect,['less than']
+chartqapro_holdout,E9-432,E9,direct,chartqapro_01057,0.0,Marlon Samuels,incorrect,['Sunil Narine']
+chartqapro_holdout,E9-432,E9,structured_answer,chartqapro_01055,0.0,Less,incorrect,<evidence>a=CAC|CAC|248|USD; b=Active Trial Accounts|Active Trial Accounts|3821|USD</evidence><expression>abs(a-b)</expression><answer>1573 USD</answer>
+chartqapro_holdout,E9-432,E9,structured_answer,chartqapro_01057,0.0,Marlon Samuels,incorrect; format_invalid,<evidence>a=bowler|Marlon Samuels|RUNS|1; b=bowler|Andre Russell|RUNS|14</evidence><expression>a-b</expression><answer>13</answer>
+chartqapro_holdout,E9-432,E9,structured_execution,chartqapro_01055,0.0,Less,incorrect; execution_mode=structured_execution,<evidence>a=CAC|CAC|248|USD; b=Active Trial Accounts|Active Trial Accounts|3821|USD</evidence><expression>abs(a-b)</expression><answer>1573 USD</answer>
+chartqapro_holdout,E9-432,E9,structured_execution,chartqapro_01057,0.0,Marlon Samuels,incorrect; execution_mode=direct_fallback,<evidence>a=bowler|Marlon Samuels|RUNS|1; b=bowler|Andre Russell|RUNS|14</evidence><expression>a-b</expression><answer>13</answer>

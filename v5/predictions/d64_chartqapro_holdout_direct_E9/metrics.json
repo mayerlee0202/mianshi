@@ -1,0 +1,16 @@
+{
+  "schema": "v5_d64_job_metrics_v1",
+  "experiment": "chartqapro_holdout_direct_E9",
+  "n": 300,
+  "new_in_this_run": 300,
+  "errors": 0,
+  "truncated": 1,
+  "latency_ms_mean": 744.5240333333333,
+  "latency_ms_p50": 387.78,
+  "latency_ms_p95": 2060.2945000000022,
+  "output_tokens_mean": 10.353333333333333,
+  "output_tokens_p50": 6.0,
+  "output_tokens_p95": 17.05000000000001,
+  "peak_memory_allocated_gb": 8.476,
+  "peak_memory_reserved_gb": 10.089
+}

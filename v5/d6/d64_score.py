@@ -186,13 +186,14 @@ def score_record(dataset, model_key, protocol, rec, pred):
 
 
 def load_predictions(dataset, protocol, model_key, source_by_id):
+    raw_protocol = "direct" if protocol == "direct" else "p2"
     if dataset == "clean":
         # Reuse Official predictions by exact ID filtering; write a clean filtered copy once.
-        official_dir = ROOT / f"v5/predictions/d64_official_{protocol}_{model_key}"
+        official_dir = ROOT / f"v5/predictions/d64_official_{raw_protocol}_{model_key}"
         rows = load_jsonl(official_dir / "predictions.jsonl")
         clean_ids = set(source_by_id)
         filtered = [r for r in rows if r["id"] in clean_ids]
-        clean_dir = ROOT / f"v5/predictions/d64_clean_{protocol}_{model_key}"
+        clean_dir = ROOT / f"v5/predictions/d64_clean_{raw_protocol}_{model_key}"
         clean_dir.mkdir(parents=True, exist_ok=True)
         with open(clean_dir / "predictions.jsonl", "w") as f:
             for r in filtered:
@@ -203,7 +204,7 @@ def load_predictions(dataset, protocol, model_key, source_by_id):
             if srcp.exists():
                 (clean_dir / fn).write_text(srcp.read_text())
         return filtered, clean_dir, official_dir
-    pdir = ROOT / f"v5/predictions/d64_{dataset}_{protocol}_{model_key}"
+    pdir = ROOT / f"v5/predictions/d64_{dataset}_{raw_protocol}_{model_key}"
     return load_jsonl(pdir / "predictions.jsonl"), pdir, pdir
 
 
@@ -254,7 +255,13 @@ def aggregate_records(records, dataset):
             "fallback_rate": sum(1 for r in records if r["execution_mode"] == "direct_fallback") / n,
             "no_answer_rate": sum(1 for r in records if r["execution_mode"] == "no_answer") / n,
             "mode_counts": dict(modes),
-            "execution_error_counts": dict(Counter(str(r.get("execution_error") or "none").split(";")[0] for r in records if r["execution_mode"] != "structured_execution")),
+            "execution_error_counts": dict(Counter(
+                ("expression_failed" if str(r.get("execution_error") or "").startswith("expression_failed:") else
+                 "evidence_parse_failed" if str(r.get("execution_error") or "").startswith("evidence_parse_failed:") else
+                 "missing_expression_tag" if "missing_expression_tag" in str(r.get("execution_error") or "") else
+                 str(r.get("execution_error") or "none").split(":")[0][:80])
+                for r in records if r["execution_mode"] != "structured_execution"
+            )),
         }
     return {
         "n": n, "errors": sum(1 for r in records if r.get("error")),
@@ -470,7 +477,8 @@ def main():
             for proto in PROTOCOLS:
                 preds, pdir, official_dir = load_predictions(dataset, proto, mk, rec_by)
                 validate_predictions(dataset, proto, mk, recs, preds)
-                if dataset != "clean":
+                if dataset != "clean" and proto in ("direct", "structured_answer"):
+                    # Unique raw prediction files: Direct and P2; Structured Execution reuses P2.
                     total_raw_predictions += len(preds)
                 pred_by = {p["id"]: p for p in preds}
                 items = [score_record(dataset, mk, proto, rec, pred_by[rec["id"]]) for rec in recs]
@@ -587,7 +595,7 @@ def main():
         bootstrap[key] = res
         bootstrap_rows.append({"dataset": dataset, "model_a": ma, "model_a_label": MODEL_LABELS[ma], "protocol_a": pa,
                                "model_b": mb, "model_b_label": MODEL_LABELS[mb], "protocol_b": pb, **res})
-    for dataset in DATASETS:
+    for dataset in ["official", "clean", "chartqapro_holdout"]:
         for proto in PROTOCOLS:
             for mk in ["E7", "Mix", "E8", "E9"]:
                 add_comp(dataset, "E0", proto, mk, proto)

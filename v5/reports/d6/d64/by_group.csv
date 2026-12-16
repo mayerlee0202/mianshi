@@ -1,0 +1,136 @@
+dataset,model,model_key,protocol,group_field,group,n,score
+official,E0,E0,direct,source,augmented,1250,0.7856
+official,E0,E0,direct,source,human,1250,0.4128
+official,E0,E0,structured_answer,source,augmented,1250,0.7136
+official,E0,E0,structured_answer,source,human,1250,0.364
+official,E0,E0,structured_execution,source,augmented,1250,0.7136
+official,E0,E0,structured_execution,source,human,1250,0.364
+official,E7-150,E7,direct,source,augmented,1250,0.7608
+official,E7-150,E7,direct,source,human,1250,0.5104
+official,E7-150,E7,structured_answer,source,augmented,1250,0.4496
+official,E7-150,E7,structured_answer,source,human,1250,0.2904
+official,E7-150,E7,structured_execution,source,augmented,1250,0.4488
+official,E7-150,E7,structured_execution,source,human,1250,0.2904
+official,Mix-432,Mix,direct,source,augmented,1250,0.9328
+official,Mix-432,Mix,direct,source,human,1250,0.6744
+official,Mix-432,Mix,structured_answer,source,augmented,1250,0.1112
+official,Mix-432,Mix,structured_answer,source,human,1250,0.2144
+official,Mix-432,Mix,structured_execution,source,augmented,1250,0.108
+official,Mix-432,Mix,structured_execution,source,human,1250,0.2104
+official,E8-432,E8,direct,source,augmented,1250,0.9312
+official,E8-432,E8,direct,source,human,1250,0.6752
+official,E8-432,E8,structured_answer,source,augmented,1250,0.0288
+official,E8-432,E8,structured_answer,source,human,1250,0.196
+official,E8-432,E8,structured_execution,source,augmented,1250,0.028
+official,E8-432,E8,structured_execution,source,human,1250,0.1968
+official,E9-432,E9,direct,source,augmented,1250,0.9296
+official,E9-432,E9,direct,source,human,1250,0.6792
+official,E9-432,E9,structured_answer,source,augmented,1250,0.1224
+official,E9-432,E9,structured_answer,source,human,1250,0.2664
+official,E9-432,E9,structured_execution,source,augmented,1250,0.1208
+official,E9-432,E9,structured_execution,source,human,1250,0.2624
+clean,E0,E0,direct,source,augmented,1237,0.7890056588520614
+clean,E0,E0,direct,source,human,1234,0.4100486223662885
+clean,E0,E0,structured_answer,source,augmented,1237,0.7146321746160065
+clean,E0,E0,structured_answer,source,human,1234,0.36385737439222043
+clean,E0,E0,structured_execution,source,augmented,1237,0.7146321746160065
+clean,E0,E0,structured_execution,source,human,1234,0.36385737439222043
+clean,E7-150,E7,direct,source,augmented,1237,0.7647534357316087
+clean,E7-150,E7,direct,source,human,1234,0.5129659643435981
+clean,E7-150,E7,structured_answer,source,augmented,1237,0.45270816491511723
+clean,E7-150,E7,structured_answer,source,human,1234,0.2909238249594814
+clean,E7-150,E7,structured_execution,source,augmented,1237,0.4518997574777688
+clean,E7-150,E7,structured_execution,source,human,1234,0.2901134521880065
+clean,Mix-432,Mix,direct,source,augmented,1237,0.9329021827000809
+clean,Mix-432,Mix,direct,source,human,1234,0.6750405186385737
+clean,Mix-432,Mix,structured_answer,source,augmented,1237,0.11236863379143087
+clean,Mix-432,Mix,structured_answer,source,human,1234,0.21555915721231766
+clean,Mix-432,Mix,structured_execution,source,augmented,1237,0.10913500404203719
+clean,Mix-432,Mix,structured_execution,source,human,1234,0.21150729335494328
+clean,E8-432,E8,direct,source,augmented,1237,0.931285367825384
+clean,E8-432,E8,direct,source,human,1234,0.6766612641815235
+clean,E8-432,E8,structured_answer,source,augmented,1237,0.02910266774454325
+clean,E8-432,E8,structured_answer,source,human,1234,0.19773095623987033
+clean,E8-432,E8,structured_execution,source,augmented,1237,0.028294260307194827
+clean,E8-432,E8,structured_execution,source,human,1234,0.19773095623987033
+clean,E9-432,E9,direct,source,augmented,1237,0.9296685529506872
+clean,E9-432,E9,direct,source,human,1234,0.679902755267423
+clean,E9-432,E9,structured_answer,source,augmented,1237,0.12206952303961197
+clean,E9-432,E9,structured_answer,source,human,1234,0.26823338735818475
+clean,E9-432,E9,structured_execution,source,augmented,1237,0.12045270816491511
+clean,E9-432,E9,structured_execution,source,human,1234,0.26418152350081037
+chartqapro_holdout,E0,E0,direct,question_type,Conversational,41,0.21707317073170732
+chartqapro_holdout,E0,E0,direct,question_type,Fact Checking,38,0.47368421052631576
+chartqapro_holdout,E0,E0,direct,question_type,Factoid,174,0.15214528978896796
+chartqapro_holdout,E0,E0,direct,question_type,Hypothetical,14,0.2857142857142857
+chartqapro_holdout,E0,E0,direct,question_type,Multi Choice,33,0.21212121212121213
+chartqapro_holdout,E0,E0,structured_answer,question_type,Conversational,41,0.07317073170731707
+chartqapro_holdout,E0,E0,structured_answer,question_type,Fact Checking,38,0.02631578947368421
+chartqapro_holdout,E0,E0,structured_answer,question_type,Factoid,174,0.10626710454296662
+chartqapro_holdout,E0,E0,structured_answer,question_type,Hypothetical,14,0.27380952380952384
+chartqapro_holdout,E0,E0,structured_answer,question_type,Multi Choice,33,0.030303030303030304
+chartqapro_holdout,E0,E0,structured_execution,question_type,Conversational,41,0.07317073170731707
+chartqapro_holdout,E0,E0,structured_execution,question_type,Fact Checking,38,0.02631578947368421
+chartqapro_holdout,E0,E0,structured_execution,question_type,Factoid,174,0.10626710454296662
+chartqapro_holdout,E0,E0,structured_execution,question_type,Hypothetical,14,0.27380952380952384
+chartqapro_holdout,E0,E0,structured_execution,question_type,Multi Choice,33,0.0
+chartqapro_holdout,E7-150,E7,direct,question_type,Conversational,41,0.16074332171893146
+chartqapro_holdout,E7-150,E7,direct,question_type,Fact Checking,38,0.42105263157894735
+chartqapro_holdout,E7-150,E7,direct,question_type,Factoid,174,0.12985769020251778
+chartqapro_holdout,E7-150,E7,direct,question_type,Hypothetical,14,0.31071428571428567
+chartqapro_holdout,E7-150,E7,direct,question_type,Multi Choice,33,0.21212121212121213
+chartqapro_holdout,E7-150,E7,structured_answer,question_type,Conversational,41,0.024390243902439025
+chartqapro_holdout,E7-150,E7,structured_answer,question_type,Fact Checking,38,0.02631578947368421
+chartqapro_holdout,E7-150,E7,structured_answer,question_type,Factoid,174,0.09195402298850575
+chartqapro_holdout,E7-150,E7,structured_answer,question_type,Hypothetical,14,0.19999999999999998
+chartqapro_holdout,E7-150,E7,structured_answer,question_type,Multi Choice,33,0.0
+chartqapro_holdout,E7-150,E7,structured_execution,question_type,Conversational,41,0.04878048780487805
+chartqapro_holdout,E7-150,E7,structured_execution,question_type,Fact Checking,38,0.02631578947368421
+chartqapro_holdout,E7-150,E7,structured_execution,question_type,Factoid,174,0.12643678160919541
+chartqapro_holdout,E7-150,E7,structured_execution,question_type,Hypothetical,14,0.19999999999999998
+chartqapro_holdout,E7-150,E7,structured_execution,question_type,Multi Choice,33,0.0
+chartqapro_holdout,Mix-432,Mix,direct,question_type,Conversational,41,0.21910569105691055
+chartqapro_holdout,Mix-432,Mix,direct,question_type,Fact Checking,38,0.3684210526315789
+chartqapro_holdout,Mix-432,Mix,direct,question_type,Factoid,174,0.14931620924231762
+chartqapro_holdout,Mix-432,Mix,direct,question_type,Hypothetical,14,0.32857142857142857
+chartqapro_holdout,Mix-432,Mix,direct,question_type,Multi Choice,33,0.21212121212121213
+chartqapro_holdout,Mix-432,Mix,structured_answer,question_type,Conversational,41,0.024390243902439025
+chartqapro_holdout,Mix-432,Mix,structured_answer,question_type,Fact Checking,38,0.0
+chartqapro_holdout,Mix-432,Mix,structured_answer,question_type,Factoid,174,0.07126436781609195
+chartqapro_holdout,Mix-432,Mix,structured_answer,question_type,Hypothetical,14,0.07142857142857142
+chartqapro_holdout,Mix-432,Mix,structured_answer,question_type,Multi Choice,33,0.030303030303030304
+chartqapro_holdout,Mix-432,Mix,structured_execution,question_type,Conversational,41,0.04878048780487805
+chartqapro_holdout,Mix-432,Mix,structured_execution,question_type,Fact Checking,38,0.0
+chartqapro_holdout,Mix-432,Mix,structured_execution,question_type,Factoid,174,0.09999999999999999
+chartqapro_holdout,Mix-432,Mix,structured_execution,question_type,Hypothetical,14,0.0
+chartqapro_holdout,Mix-432,Mix,structured_execution,question_type,Multi Choice,33,0.0
+chartqapro_holdout,E8-432,E8,direct,question_type,Conversational,41,0.14767711962833913
+chartqapro_holdout,E8-432,E8,direct,question_type,Fact Checking,38,0.39473684210526316
+chartqapro_holdout,E8-432,E8,direct,question_type,Factoid,174,0.15793689889749002
+chartqapro_holdout,E8-432,E8,direct,question_type,Hypothetical,14,0.36428571428571427
+chartqapro_holdout,E8-432,E8,direct,question_type,Multi Choice,33,0.15151515151515152
+chartqapro_holdout,E8-432,E8,structured_answer,question_type,Conversational,41,0.024390243902439025
+chartqapro_holdout,E8-432,E8,structured_answer,question_type,Fact Checking,38,0.0
+chartqapro_holdout,E8-432,E8,structured_answer,question_type,Factoid,174,0.05967432950191571
+chartqapro_holdout,E8-432,E8,structured_answer,question_type,Hypothetical,14,0.1285714285714286
+chartqapro_holdout,E8-432,E8,structured_answer,question_type,Multi Choice,33,0.0
+chartqapro_holdout,E8-432,E8,structured_execution,question_type,Conversational,41,0.07317073170731707
+chartqapro_holdout,E8-432,E8,structured_execution,question_type,Fact Checking,38,0.0
+chartqapro_holdout,E8-432,E8,structured_execution,question_type,Factoid,174,0.09415708812260536
+chartqapro_holdout,E8-432,E8,structured_execution,question_type,Hypothetical,14,0.1285714285714286
+chartqapro_holdout,E8-432,E8,structured_execution,question_type,Multi Choice,33,0.0
+chartqapro_holdout,E9-432,E9,direct,question_type,Conversational,41,0.1738095238095238
+chartqapro_holdout,E9-432,E9,direct,question_type,Fact Checking,38,0.39473684210526316
+chartqapro_holdout,E9-432,E9,direct,question_type,Factoid,174,0.1536265540699038
+chartqapro_holdout,E9-432,E9,direct,question_type,Hypothetical,14,0.3464285714285714
+chartqapro_holdout,E9-432,E9,direct,question_type,Multi Choice,33,0.18181818181818182
+chartqapro_holdout,E9-432,E9,structured_answer,question_type,Conversational,41,0.024390243902439025
+chartqapro_holdout,E9-432,E9,structured_answer,question_type,Fact Checking,38,0.0
+chartqapro_holdout,E9-432,E9,structured_answer,question_type,Factoid,174,0.056321839080459776
+chartqapro_holdout,E9-432,E9,structured_answer,question_type,Hypothetical,14,0.07142857142857142
+chartqapro_holdout,E9-432,E9,structured_answer,question_type,Multi Choice,33,0.0
+chartqapro_holdout,E9-432,E9,structured_execution,question_type,Conversational,41,0.07317073170731707
+chartqapro_holdout,E9-432,E9,structured_execution,question_type,Fact Checking,38,0.0
+chartqapro_holdout,E9-432,E9,structured_execution,question_type,Factoid,174,0.09080459770114943
+chartqapro_holdout,E9-432,E9,structured_execution,question_type,Hypothetical,14,0.07142857142857142
+chartqapro_holdout,E9-432,E9,structured_execution,question_type,Multi Choice,33,0.0

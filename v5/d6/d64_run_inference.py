@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--cache-dir", default=None)
     ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--shard-index", type=int, default=0)
+    ap.add_argument("--shard-count", type=int, default=1)
     ap.add_argument("--max-new-tokens", type=int, default=512)
     ap.add_argument("--max-pixels", type=int, default=16777216)
     ap.add_argument("--min-pixels", type=int, default=65536)
@@ -87,9 +89,12 @@ def main():
     recs = load_jsonl(source_path)
     if args.limit is not None:
         recs = recs[: args.limit]
+    if args.shard_count > 1:
+        assert 0 <= args.shard_index < args.shard_count
+        recs = [r for i, r in enumerate(recs) if i % args.shard_count == args.shard_index]
     expected_ids = [r["id"] for r in recs]
     assert len(expected_ids) == len(set(expected_ids))
-    if args.dataset != "dev_smoke":
+    if args.dataset != "dev_smoke" and args.shard_count == 1:
         assert len(expected_ids) == spec["n"], len(expected_ids)
     model_spec = MODELS[args.model_key]
     adapter = None
@@ -97,18 +102,32 @@ def main():
         adapter = str(ROOT / model_spec["adapter"])
         assert sha256_file(Path(adapter) / "adapter_model.safetensors") == model_spec["adapter_sha256"]
     tag = f"{args.dataset}_{args.prompt_protocol}_{args.model_key}"
+    if args.shard_count > 1:
+        tag += f"_shard{args.shard_index}of{args.shard_count}"
     out_dir = Path(args.out_dir) if args.out_dir else ROOT / f"v5/predictions/d64_{tag}"
     cache_dir = Path(args.cache_dir) if args.cache_dir else ROOT / f"v5/runs/d64_cache/{args.dataset}/{args.prompt_protocol}/{args.model_key}"
     out_dir.mkdir(parents=True, exist_ok=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_path = cache_dir / "predictions.jsonl"
     done = {}
+    dropped_errors = []
     if cache_path.exists():
+        valid_rows = []
         for r in load_jsonl(cache_path):
             rid = r["id"]
+            if r.get("error") is not None:
+                dropped_errors.append(rid)
+                continue
             if rid in done:
                 raise RuntimeError(f"duplicate cached ID: {rid}")
             done[rid] = r
+            valid_rows.append(r)
+        if dropped_errors:
+            tmp = cache_path.with_suffix(".jsonl.tmp")
+            with open(tmp, "w") as f:
+                for r in valid_rows:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            tmp.replace(cache_path)
         unknown = set(done) - set(expected_ids)
         if unknown:
             raise RuntimeError(f"cache has unknown IDs: {sorted(unknown)[:5]}")
@@ -127,6 +146,8 @@ def main():
     image_token_id = model.config.image_token_id
     torch.cuda.reset_peak_memory_stats()
     new_count = 0
+    if dropped_errors:
+        print(f"retrying {len(dropped_errors)} cached error records", flush=True)
     with open(cache_path, "a") as cache_f:
         for idx, rec in enumerate(recs, 1):
             rid = rec["id"]
@@ -228,7 +249,8 @@ def main():
         "model_dtype": "bfloat16", "do_sample": False, "max_new_tokens": args.max_new_tokens,
         "attn_implementation": "sdpa", "image_max_pixels": args.max_pixels, "image_min_pixels": args.min_pixels,
         "batch_size": 1, "device": args.device, "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
-        "record_prompt": True, "started_at": started, "finished_at": datetime.now().isoformat(timespec="seconds"),
+        "record_prompt": True, "shard_index": args.shard_index, "shard_count": args.shard_count,
+        "started_at": started, "finished_at": datetime.now().isoformat(timespec="seconds"),
         "peak_memory_allocated_gb": round(peak_alloc, 3), "peak_memory_reserved_gb": round(peak_res, 3),
     }
     config_path = out_dir / "run_config.json"
@@ -236,6 +258,8 @@ def main():
     checks = "\n".join(f"{sha256_file(p)}  {p.name}" for p in [pred_path, metrics_path, config_path]) + "\n"
     (out_dir / "checksums.sha256").write_text(checks)
     print(json.dumps({"out_dir": str(out_dir), "runtime": runtime}, ensure_ascii=False, indent=2))
+    if errors:
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":

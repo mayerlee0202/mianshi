@@ -1,0 +1,16 @@
+{
+  "schema": "v5_d64_job_metrics_v1",
+  "experiment": "official_p2_E7",
+  "n": 2500,
+  "new_in_this_run": 2500,
+  "errors": 0,
+  "truncated": 15,
+  "latency_ms_mean": 2714.9934120000003,
+  "latency_ms_p50": 2520.0,
+  "latency_ms_p95": 3632.1220000000003,
+  "output_tokens_mean": 63.0448,
+  "output_tokens_p50": 58.0,
+  "output_tokens_p95": 85.0,
+  "peak_memory_allocated_gb": 4.726,
+  "peak_memory_reserved_gb": 4.918
+}
