@@ -124,4 +124,3 @@ Per-pair raw outputs are in `v5/predictions/d62_<model>/predictions.jsonl`; pair
 - Frozen counterfactual manifest: `v5/d6/counterfactual_manifest.jsonl`
 - Frozen evaluator: `v5/d6/evaluate_counterfactual.py`
 - Model summaries: `model_summary.csv`, `operation_summary.csv`, `pair_errors.csv`, `paired_records.jsonl`, `summary.json`
-

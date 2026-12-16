@@ -323,15 +323,15 @@ def main():
     # CSV files
     if flat_model_rows:
         with open(OUT / "model_summary.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(flat_model_rows[0].keys()))
+            w = csv.DictWriter(f, fieldnames=list(flat_model_rows[0].keys()), lineterminator="\n")
             w.writeheader(); w.writerows(flat_model_rows)
     if flat_op_rows:
         with open(OUT / "operation_summary.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(flat_op_rows[0].keys()))
+            w = csv.DictWriter(f, fieldnames=list(flat_op_rows[0].keys()), lineterminator="\n")
             w.writeheader(); w.writerows(flat_op_rows)
     if pair_error_rows:
         with open(OUT / "pair_errors.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(pair_error_rows[0].keys()))
+            w = csv.DictWriter(f, fieldnames=list(pair_error_rows[0].keys()), lineterminator="\n")
             w.writeheader(); w.writerows(pair_error_rows)
 
     # Markdown report, entirely computed from the summary just produced.
@@ -409,7 +409,7 @@ def main():
               "- Frozen counterfactual manifest: `v5/d6/counterfactual_manifest.jsonl`",
               "- Frozen evaluator: `v5/d6/evaluate_counterfactual.py`",
               "- Model summaries: `model_summary.csv`, `operation_summary.csv`, `pair_errors.csv`, `paired_records.jsonl`, `summary.json`", ""]
-    (OUT / "d62_summary.md").write_text("\n".join(lines) + "\n")
+    (OUT / "d62_summary.md").write_text("\n".join(lines).rstrip("\n") + "\n")
     print(json.dumps({"models": list(model_results), "all_verification": all(r["verification"]["all_checks_pass"] for r in model_results.values()), "out": str(OUT)}, ensure_ascii=False, indent=2))
 
 
