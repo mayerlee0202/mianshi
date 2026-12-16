@@ -7,9 +7,18 @@
     "all_runs_config_seed_match": true,
     "all_runs_no_runtime_errors": true,
     "all_runs_checkpoints_complete": true,
+    "token_sequence_identical_by_seed": true,
+    "sample_id_order_from_manifest_sha256": "38c11051ac4d93ad4f4c885c067c1a9ba5b629045950510148dca14f32f24359",
     "same_data_order_by_seed": true,
     "field_mapping_validation": true,
     "overall_pass": true
+  },
+  "limitations": {
+    "sample_id_order_source": "v5/manifests/mix_index.jsonl (fixed order; train_dataloader_shuffle=false) + per-run token-sequence hash check",
+    "sample_id_order_sha256": "38c11051ac4d93ad4f4c885c067c1a9ba5b629045950510148dca14f32f24359",
+    "initial_lora_param_hash_status": "not_captured_in_training_logs",
+    "initial_lora_hash_independently_verified": false,
+    "seed_control_evidence": "args.json seed/data_seed match per run; same base Qwen3-VL-2B and LoRA config; exact initial LoRA hashes were not saved by the training runs"
   },
   "per_run": {
     "mix_s42": {
@@ -628,6 +637,11 @@
     "no_duplicate_ids": true,
     "no_missing_extra_ids": true,
     "new_inference": 4044,
+    "historical_D4_predictions_available": 4718,
+    "historical_D4_plus_E9_eval_predictions_available": 6066,
+    "historical_available_predictions": 6066,
+    "reused_seed42_predictions": 2022,
+    "total_d5_evaluated_models_predictions": 6066,
     "all_pass": true
   },
   "all_pass": true

@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path("/mnt/hdd/lhy/mianshi")
 sys.path.insert(0, str(ROOT / "scripts"))
-from chart_eval import evaluate  # noqa: E402
-from run_chartqapro_eval import evaluate_predictions_chartqapro  # noqa: E402
+from chart_eval import evaluate, get_tag  # noqa: E402
+from run_chartqapro_eval import evaluate_predictions_chartqapro, parse_answer  # noqa: E402
 
 DATASETS = {
     "dev_300": {"protocol": "chartqa", "source": "v4/manifests/v3/dev_300_P0.jsonl"},
@@ -25,6 +25,17 @@ DATASETS = {
 
 def load_jsonl(path):
     return [json.loads(l) for l in open(path) if l.strip()]
+
+
+def check_predictions(preds, source):
+    ids = [p.get("id") for p in preds]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate prediction IDs")
+    missing = sorted(set(source) - set(ids))
+    extra = sorted(set(ids) - set(source))
+    if missing or extra:
+        raise ValueError(f"prediction/source ID mismatch: missing={missing[:5]} extra={extra[:5]}")
+    return ids
 
 
 def aggregate(rows):
@@ -39,11 +50,10 @@ def aggregate(rows):
 def chartqa_eval(dataset, predictions_path, source_path):
     source = {r["id"]: r for r in load_jsonl(source_path)}
     preds = load_jsonl(predictions_path)
+    check_predictions(preds, source)
     rows = []
     for p in preds:
-        g = source.get(p["id"])
-        if g is None:
-            continue
+        g = source[p["id"]]
         m = evaluate(p.get("raw_output") or "", g, prompt="P0")
         ev = p.get("evidence") or g.get("operation") or ""
         rows.append({"id": p["id"], "model": p.get("experiment"), "source": g.get("source", "unknown"), "chart_type": g.get("chart_type", "unknown"), "operation": ev or g.get("operation") or "unknown", **m})
@@ -58,11 +68,24 @@ def chartqa_eval(dataset, predictions_path, source_path):
 def qpro_eval(dataset, predictions_path, source_path):
     source = {r["id"]: r for r in load_jsonl(source_path)}
     preds = load_jsonl(predictions_path)
+    check_predictions(preds, source)
     official = []
     for p in preds:
-        s = source.get(p["id"])
-        if s is None: continue
-        pred = p.get("prediction", p.get("raw_output", ""))
+        s = source[p["id"]]
+        raw = p.get("raw_output") or ""
+        if p.get("prediction") not in (None, ""):
+            pred = p["prediction"]
+            tag = get_tag(pred, "answer") if isinstance(pred, str) else None
+            if tag is not None and str(tag).strip():
+                pred = str(tag).strip()
+        elif raw:
+            tag = get_tag(raw, "answer")
+            if tag is not None and str(tag).strip():
+                pred = str(tag).strip()
+            else:
+                pred = parse_answer(raw, s["question_type"], s["questions"][-1])
+        else:
+            pred = ""
         official.append({"Answer": s["answers"], "Question Type": s["question_type"], "Year": s["year"], "prediction": pred})
     metrics, per_split = evaluate_predictions_chartqapro(official) if official else ({}, {})
     return {"dataset": dataset, "protocol": "chartqapro_official", "n": len(official), "overall": {"n": len(official), "overall_score": metrics.get("Overall")}, "by_question_type": {k: {"n": len(v), "score": sum(v)/len(v) if v else None} for k, v in per_split.items()}, "by_source": {}, "by_chart_type": {}, "by_operation": {"question_type": {k: {"n": len(v), "score": sum(v)/len(v) if v else None} for k, v in per_split.items()}}}

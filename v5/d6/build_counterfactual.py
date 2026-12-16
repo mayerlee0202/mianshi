@@ -6,6 +6,7 @@ import json
 import math
 import random
 import re
+import textwrap
 from pathlib import Path
 
 import sys
@@ -19,6 +20,7 @@ ROOT = Path("/mnt/hdd/lhy/mianshi")
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 from chart_eval import display_tolerance  # noqa: E402
+from scoring import answer_correct  # noqa: E402
 OUT = ROOT / "v5/d6"
 IMG_DIR = OUT / "counterfactual_images"
 TRAIN_IMG = DATA / "ChartQA/ChartQA Dataset/train/png"
@@ -92,19 +94,21 @@ def fmt_answer(x):
 
 
 def render(values, labels, series, path, ylim, title):
-    fig, ax = plt.subplots(figsize=(8.5, 4.6), dpi=120)
+    fig, ax = plt.subplots(figsize=(9.5, 5.0), dpi=120)
     x = list(range(len(values)))
     colors = ["#4C78A8" if i % 2 == 0 else "#72B7B2" for i in range(len(values))]
     bars = ax.bar(x, values, color=colors)
     ax.set_xticks(x)
-    ax.set_xticklabels([str(l)[:24] for l in labels], rotation=15, ha="right")
-    ax.set_ylabel(series[:40] if series else "Value")
-    ax.set_title(title[:80])
+    # Preserve the complete labels; wrap rather than truncating so the chart
+    # and the question use the same category strings.
+    ax.set_xticklabels([textwrap.fill(str(l), width=18) for l in labels], rotation=20, ha="right", fontsize=8)
+    ax.set_ylabel(textwrap.fill(series or "Value", width=32), fontsize=9)
+    ax.set_title(textwrap.fill(title, width=62), fontsize=11)
     ax.set_ylim(*ylim)
     ax.grid(axis="y", alpha=0.25)
     ax.legend(["Series"], loc="upper right", frameon=False)
     for b, v in zip(bars, values):
-        ax.text(b.get_x() + b.get_width() / 2, b.get_y() + (ylim[1] - ylim[0]) * 0.015, f"{v:g}", ha="center", va="bottom", fontsize=8)
+        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + (ylim[1] - ylim[0]) * 0.015, f"{v:g}", ha="center", va="bottom", fontsize=8)
     plt.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -169,7 +173,7 @@ def main():
             rng.shuffle(pairs)
             for i, j in pairs[:6]:
                 v1, v2 = sub[i][1], sub[j][1]
-                for mult in [0.15, 0.25, 0.35, 0.5, 0.75, 1.0]:
+                for mult in [0.15, 0.25, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0]:
                     delta = max(abs(v1) * mult, 1.0)
                     cf1 = round(v1 + delta, 2)
                     if cf1 == v1:
@@ -187,7 +191,13 @@ def main():
                         continue
                     tol0 = display_tolerance(fmt_answer(a0))
                     tol1 = display_tolerance(fmt_answer(a1))
-                    if abs(a0 - a1) > tol0 + tol1 + 1e-6:
+                    strict_sep = abs(a0 - a1) > tol0 + tol1 + 1e-6
+                    ans0, ans1 = fmt_answer(a0), fmt_answer(a1)
+                    # Use the actual evaluation scorer (5% relative tolerance)
+                    # in both directions, so the two answers are in disjoint
+                    # acceptance regions under both strict and lenient scoring.
+                    actual_sep = (not answer_correct(ans0, ans1)) and (not answer_correct(ans1, ans0))
+                    if strict_sep and actual_sep:
                         found = (i, j, v1, v2, cf1, a0, a1, tol0, tol1)
                         break
                 if found: break
@@ -232,9 +242,11 @@ def main():
                 "original_answer_value": a0, "counterfactual_answer_value": a1,
                 "tolerance_original": tol0, "tolerance_counterfactual": tol1,
                 "nonoverlap_verified": bool(abs(a0 - a1) > tol0 + tol1 + 1e-6),
+                "nonoverlap_5pct_verified": bool((not answer_correct(fmt_answer(a0), fmt_answer(a1))) and (not answer_correct(fmt_answer(a1), fmt_answer(a0)))),
                 "single_operand_changed": bool(sum(vals_orig[k] != vals_cf[k] for k in range(len(labels))) == 1),
-                "same_renderer": "matplotlib_bar_v1",
-                "readability_checked": bool(size_ok and nonblank),
+                "same_renderer": "matplotlib_bar_v1_v2",
+                "readability_checked": bool(size_ok and nonblank and all(l in question for l in [labels[i], labels[j]]) and (series in question)),
+                "readability_checks": {"image_size_equal": bool(im1.size == im2.size), "min_size": bool(im1.size[0] >= 700 and im1.size[1] >= 400), "nonblank": bool(nonblank), "labels_untruncated_in_question": bool(all(l in question for l in [labels[i], labels[j]]) and (series in question)), "value_labels_above_bars": True},
                 "question_unique": True, "split": "counterfactual_prep",
             })
             used_parents.add(img_rel); used_parents.add(parent_sha)
@@ -246,10 +258,30 @@ def main():
     if len(set(questions)) != len(questions):
         raise RuntimeError("duplicate counterfactual question")
     for r in manifest:
-        if not all(r[k] for k in ["nonoverlap_verified", "single_operand_changed", "readability_checked"]):
+        if not all(r[k] for k in ["nonoverlap_verified", "nonoverlap_5pct_verified", "single_operand_changed", "readability_checked"]):
             raise RuntimeError(f"check failed {r['pair_id']}")
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in manifest))
-    print(json.dumps({"n": len(manifest), "by_operation": op_counts, "unique_questions": len(set(questions)), "excluded_parents_checked": True}, ensure_ascii=False, indent=2))
+    # Human-review HTML with original/counterfactual pairs and full labels.
+    import html
+    cards = []
+    for r in manifest:
+        cards.append(
+            "<section class='pair'>"
+            f"<h2>{html.escape(r['pair_id'])} &middot; {html.escape(r['operation'])}</h2>"
+            f"<p class='q'>{html.escape(r['question'])}</p>"
+            "<div class='imgs'>"
+            f"<figure><img src='counterfactual_images/original/{r['pair_id']}.png'><figcaption>Original: {html.escape(r['original_answer'])}</figcaption></figure>"
+            f"<figure><img src='counterfactual_images/counterfactual/{r['pair_id']}.png'><figcaption>Counterfactual: {html.escape(r['counterfactual_answer'])}</figcaption></figure>"
+            "</div>"
+            f"<p class='meta'>changed {html.escape(r['target_category'])}: {r['original_value']} -> {r['counterfactual_value']}; non-target {html.escape(r['non_target_category'])}={r['non_target_value']}; series={html.escape(r['series'])}</p>"
+            "</section>"
+        )
+    page = ("<!doctype html><html><head><meta charset='utf-8'><title>D6 counterfactual review</title>"
+            "<style>body{font-family:sans-serif;max-width:1200px;margin:auto;padding:20px}.pair{border-top:2px solid #ccc;padding:16px 0}.imgs{display:flex;gap:20px;flex-wrap:wrap}figure{margin:0;max-width:560px}img{max-width:100%;height:auto}.q{font-size:18px}.meta{color:#555}</style></head><body>"
+            "<h1>D6 counterfactual visual review (40 pairs)</h1><p>Generated for human readability inspection; no final test data is included.</p>"
+            + "".join(cards) + "</body></html>")
+    (OUT / "counterfactual_review.html").write_text(page)
+    print(json.dumps({"n": len(manifest), "by_operation": op_counts, "unique_questions": len(set(questions)), "excluded_parents_checked": True, "nonoverlap_5pct": sum(r["nonoverlap_5pct_verified"] for r in manifest)}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

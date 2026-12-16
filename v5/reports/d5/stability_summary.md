@@ -1,6 +1,6 @@
 # D5 multi-seed stability summary
 
-Seed 42 is reused from frozen D3/E9 runs; seeds 123 and 2026 are newly trained with the same data, config, outer weights and E9 field weights. Evaluation uses checkpoint-432 and the same D4/E9 dev protocol; new inference = 4,044, historical reuse = 4,718.
+Seed 42 is reused from frozen D3/E9 runs; seeds 123 and 2026 are newly trained with the same data, config, outer weights and E9 field weights. Evaluation uses checkpoint-432 and the same D4/E9 dev protocol; new inference = 4,044, seed42 actually reused = 2,022 (3 models x 674), historical D4 available = 4,718, historical D4+E9 available = 6,066, total D5 evaluated = 6,066.
 
 ## Per-seed metrics (checkpoint-432)
 
@@ -131,7 +131,9 @@ Seed 42 is reused from frozen D3/E9 runs; seeds 123 and 2026 are newly trained w
 
 ## Integrity
 
-- Training integrity: True; evaluation integrity: True; new inference: 4044/4044.
+- Training integrity: True; evaluation integrity: True; new inference: 4044/4044; seed42 actually reused: 2022; historical available: 6066.
+- Sample-ID order SHA256 (fixed manifest order): `38c11051ac4d93ad4f4c885c067c1a9ba5b629045950510148dca14f32f24359`; per-run token-sequence equality check: True.
+- Limitation: initial LoRA parameter hashes were not saved by training runs, so independent initial-parameter hash verification is not claimed; seed/data_seed arguments and identical base/config were verified.
 - Full per-example predictions: `v5/predictions/d5_*`; training logs are archived under `v5/reports/d5/logs/`.
 
 No final test dataset was read; no model was selected or modified from these results.

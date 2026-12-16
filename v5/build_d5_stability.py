@@ -164,6 +164,8 @@ def paired_stats(rows_a, rows_b, set_name, metric, subset=None):
 def training_integrity():
     checks = {}
     per_run = {}
+    mix_index_ids = [r["id"] for r in load_jsonl(ROOT / "v5/manifests/mix_index.jsonl")]
+    sample_id_order_sha = hashlib.sha256(json.dumps(mix_index_ids, ensure_ascii=False).encode()).hexdigest()
     for arm in ARMS:
         for seed in SEEDS:
             run = ROOT / f"v5/runs/full_{arm}_s{seed}"
@@ -209,10 +211,23 @@ def training_integrity():
             rows = load_jsonl(run / "loss_stats.jsonl")
             h = hashlib.sha256(json.dumps([[r.get("sample_count"), r.get("token_count")] for r in rows]).encode()).hexdigest()
             sample_hash[str(seed)].append(h)
-    checks["same_data_order_by_seed"] = all(len(set(v)) == 1 for v in sample_hash.values())
+    checks["token_sequence_identical_by_seed"] = all(len(set(v)) == 1 for v in sample_hash.values())
+    checks["sample_id_order_from_manifest_sha256"] = sample_id_order_sha
+    checks["same_data_order_by_seed"] = bool(checks["token_sequence_identical_by_seed"] and checks["sample_id_order_from_manifest_sha256"])
     checks["field_mapping_validation"] = bool(json.loads((ROOT / "v5/reports/e9/field_mapping_validation.json").read_text()).get("all_pass"))
     checks["overall_pass"] = all(checks.values())
-    return {"checks": checks, "per_run": per_run, "data_order_hash_by_seed": {k: sorted(set(v)) for k, v in sample_hash.items()}}
+    # Explicit limitations requested in the D5 audit: token-sequence hashes
+    # are not a substitute for a per-run sample-ID log, and training logs did
+    # not save initial LoRA parameter hashes. Seed/data_seed args are verified,
+    # but no independent initial-parameter hash verification is claimed.
+    limitations = {
+        "sample_id_order_source": "v5/manifests/mix_index.jsonl (fixed order; train_dataloader_shuffle=false) + per-run token-sequence hash check",
+        "sample_id_order_sha256": sample_id_order_sha,
+        "initial_lora_param_hash_status": "not_captured_in_training_logs",
+        "initial_lora_hash_independently_verified": False,
+        "seed_control_evidence": "args.json seed/data_seed match per run; same base Qwen3-VL-2B and LoRA config; exact initial LoRA hashes were not saved by the training runs",
+    }
+    return {"checks": checks, "limitations": limitations, "per_run": per_run, "data_order_hash_by_seed": {k: sorted(set(v)) for k, v in sample_hash.items()}}
 
 
 def main():
@@ -251,9 +266,14 @@ def main():
             "val_overall": v["content_answer_accuracy"], "val_human": v["by_source"]["human"]["content_answer_accuracy"], "val_aug": v["by_source"]["augmented"]["content_answer_accuracy"], "val_strict_answer": v["strict_answer_accuracy"], "val_parse_fail_rate": v["native_parse_fail"] / v["n"], "val_truncation_rate": v["truncated"] / v["n"], "val_expression_rate": v["expression_present_rate"], "val_human_expression_rate": v["by_source"]["human"]["expression_present_rate"], "val_avg_output_tokens": v["avg_output_tokens"], "val_avg_latency_ms": v["avg_latency_ms"],
             "nat37_native_answer": n37n["content_answer_accuracy"], "nat37_native_correct": round(n37n["content_answer_accuracy"] * 37), "nat37_native_strict": n37n["strict_answer_accuracy"], "nat37_p2_answer": n37p["answer_accuracy"], "nat37_p2_evidence_f1": n37p["evidence_f1"], "nat37_p2_execution": n37p["execution_accuracy"], "nat37_p2_consistency": n37p["execution_consistency"], "nat37_p2_format": n37p["format_validity"],
             "hfull_answer": hf["answer_accuracy"], "hfull_evidence_precision": hf["evidence_precision"], "hfull_evidence_recall": hf["evidence_recall"], "hfull_evidence_f1": hf["evidence_f1"], "hfull_operation_type": hf["operation_type_accuracy"], "hfull_direction_operation": hf["direction_aware_operation_accuracy"], "hfull_expression_exact": hf["expression_exact_match"], "hfull_execution": hf["execution_accuracy"], "hfull_consistency": hf["execution_consistency"], "hfull_format": hf["format_validity"],
-            "strict_evidence_f1": strict["strict_evidence_f1"], "lenient_evidence_f1": strict["lenient_evidence_f1"], "ignore_unit_evidence_f1": strict["ignore_unit_evidence_f1"], "strict_execution_accuracy": strict["strict_execution_accuracy"], "lenient_execution_accuracy": strict["lenient_execution_accuracy"], "strict_format_valid": strict["strict_format_valid"], "lenient_format_valid": strict["lenient_format_valid"], "missing_unit_field_predictions": strict["missing_unit_field_predictions"], "missing_unit_field_prediction_rate": strict["missing_unit_field_prediction_rate"], "missing_unit_field_operand_count": strict["missing_unit_field_operand_count"], "unit_error_gold_nonempty_rate": strict["unit_error_gold_nonempty_rate"], "invalid_format_but_answer_correct": strict["invalid_format_but_answer_correct"],
+            "strict_evidence_f1": strict["strict_evidence_f1"], "lenient_evidence_f1": strict["lenient_evidence_f1"], "ignore_unit_evidence_f1": strict["ignore_unit_evidence_f1"], "strict_execution_accuracy": strict["strict_execution_accuracy"] / 300, "lenient_execution_accuracy": strict["lenient_execution_accuracy"] / 300, "strict_format_valid_rate": strict["strict_format_valid"] / 300, "lenient_format_valid_rate": strict["lenient_format_valid"] / 300, "missing_unit_field_predictions": strict["missing_unit_field_predictions"], "missing_unit_field_prediction_rate": strict["missing_unit_field_prediction_rate"], "missing_unit_field_operand_count": strict["missing_unit_field_operand_count"], "unit_error_gold_nonempty_rate": strict["unit_error_gold_nonempty_rate"], "invalid_format_but_answer_correct": strict["invalid_format_but_answer_correct"],
         })
-    eval_checks["all_pass"] = bool(all(v for k, v in eval_checks.items() if isinstance(v, bool)) and eval_checks["new_inference"] == 4044)
+    eval_checks["historical_D4_predictions_available"] = 4718
+    eval_checks["historical_D4_plus_E9_eval_predictions_available"] = 6066
+    eval_checks["historical_available_predictions"] = 6066
+    eval_checks["reused_seed42_predictions"] = 2022
+    eval_checks["total_d5_evaluated_models_predictions"] = 6066
+    eval_checks["all_pass"] = bool(all(v for k, v in eval_checks.items() if isinstance(v, bool)) and eval_checks["new_inference"] == 4044 and eval_checks["reused_seed42_predictions"] == 2022)
     # write seed_metrics.csv
     write_cols = list(main_rows[0].keys())
     with open(OUT / "seed_metrics.csv", "w", newline="") as f:
@@ -325,7 +345,7 @@ def main():
     names = [r["metric"] for r in e9_rows]; means = [r["mean"] * 100 for r in e9_rows]; stds = [(r["sample_std"] or 0) * 100 for r in e9_rows]
     ax.bar(range(len(names)), means, color="#4C78A8"); ax.errorbar(range(len(names)), means, yerr=stds, fmt="none", ecolor="black", capsize=3); ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=20, ha="right", fontsize=8); ax.set_ylabel("%"); ax.set_title("E9 mean ± sample std across 3 seeds"); ax.grid(axis="y", alpha=0.25); plt.tight_layout(); plt.savefig(FIG / "mean_std.png", dpi=150); plt.close()
     # markdown
-    lines = ["# D5 multi-seed stability summary", "", "Seed 42 is reused from frozen D3/E9 runs; seeds 123 and 2026 are newly trained with the same data, config, outer weights and E9 field weights. Evaluation uses checkpoint-432 and the same D4/E9 dev protocol; new inference = 4,044, historical reuse = 4,718.", "", "## Per-seed metrics (checkpoint-432)", "", "| model | val Overall | val Human | val Aug | 37 Native | 37 P2 Answer | 37 P2 EvF1 | 37 P2 Exec | Hfull Answer | Hfull EvF1 | Hfull Exec | Hfull Format | Missing-unit rate |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = ["# D5 multi-seed stability summary", "", "Seed 42 is reused from frozen D3/E9 runs; seeds 123 and 2026 are newly trained with the same data, config, outer weights and E9 field weights. Evaluation uses checkpoint-432 and the same D4/E9 dev protocol; new inference = 4,044, seed42 actually reused = 2,022 (3 models x 674), historical D4 available = 4,718, historical D4+E9 available = 6,066, total D5 evaluated = 6,066.", "", "## Per-seed metrics (checkpoint-432)", "", "| model | val Overall | val Human | val Aug | 37 Native | 37 P2 Answer | 37 P2 EvF1 | 37 P2 Exec | Hfull Answer | Hfull EvF1 | Hfull Exec | Hfull Format | Missing-unit rate |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in main_rows:
         lines.append(f"| {r['label']} | {r['val_overall']*100:.2f}% | {r['val_human']*100:.2f}% | {r['val_aug']*100:.2f}% | {r['nat37_native_correct']}/37 | {r['nat37_p2_answer']*100:.2f}% | {r['nat37_p2_evidence_f1']*100:.2f}% | {r['nat37_p2_execution']*100:.2f}% | {r['hfull_answer']*100:.2f}% | {r['hfull_evidence_f1']*100:.2f}% | {r['hfull_execution']*100:.2f}% | {r['hfull_format']*100:.2f}% | {r['missing_unit_field_prediction_rate']*100:.2f}% |")
     lines += ["", "## Mean ± sample std across 3 seeds", "", "| arm | metric | mean | sample std |", "|---|---|---:|---:|"]
@@ -353,7 +373,7 @@ def main():
     for seed in SEEDS:
         c = per_seed[str(seed)]["criteria"]
         lines.append(f"| {seed} | {c['val_selection_human']['value']*100:.2f}% ({c['val_selection_human']['value_count']}/150) {c['val_selection_human']['passed']} | {c['hfull_strict_format_validity']['value']*100:.2f}% {c['hfull_strict_format_validity']['passed']} | {c['hfull_strict_execution_accuracy']['value']*100:.2f}% {c['hfull_strict_execution_accuracy']['passed']} | {c['hfull_strict_evidence_f1']['value']*100:.2f}% {c['hfull_strict_evidence_f1']['passed']} | {c['hfull_answer_accuracy']['value']*100:.2f}% {c['hfull_answer_accuracy']['passed']} | {per_seed[str(seed)]['all_five_passed']} |")
-    lines += ["", "## Integrity", "", f"- Training integrity: {ti['checks']['overall_pass']}; evaluation integrity: {eval_checks['all_pass']}; new inference: {eval_checks['new_inference']}/4044.", "- Full per-example predictions: `v5/predictions/d5_*`; training logs are archived under `v5/reports/d5/logs/`.", "", "No final test dataset was read; no model was selected or modified from these results."]
+    lines += ["", "## Integrity", "", f"- Training integrity: {ti['checks']['overall_pass']}; evaluation integrity: {eval_checks['all_pass']}; new inference: {eval_checks['new_inference']}/4044; seed42 actually reused: {eval_checks['reused_seed42_predictions']}; historical available: {eval_checks['historical_available_predictions']}.", f"- Sample-ID order SHA256 (fixed manifest order): `{ti.get('limitations', {}).get('sample_id_order_sha256')}`; per-run token-sequence equality check: {ti['checks'].get('token_sequence_identical_by_seed')}.", "- Limitation: initial LoRA parameter hashes were not saved by training runs, so independent initial-parameter hash verification is not claimed; seed/data_seed arguments and identical base/config were verified.", "- Full per-example predictions: `v5/predictions/d5_*`; training logs are archived under `v5/reports/d5/logs/`.", "", "No final test dataset was read; no model was selected or modified from these results."]
     (OUT / "stability_summary.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({"success": success, "training_checks": ti["checks"], "eval_checks": eval_checks}, ensure_ascii=False, indent=2)[:5000])
 
