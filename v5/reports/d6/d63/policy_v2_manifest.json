@@ -1,0 +1,101 @@
+{
+  "schema": "v5_d63_policy_version_manifest_v2",
+  "created_at": "2026-12-16T21:10:16",
+  "policy_version": "v5_d63_execution_policy_v2",
+  "policy_file": "v5/d6/execution_policy.py",
+  "policy_sha256": "be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3",
+  "unit_test_files": {
+    "v5/tests/test_d63_execution_policy.py": "a8b2456b04cd1d5edca05770ba5cd971064ca6c3c7c292ab3f092495cf04ea6b",
+    "v5/tests/test_d63_execution_policy_v2.py": "1929cb8723d4dc18a58ac0962fcc72b4959428a0e4c84c832b465e0f8221b6e7"
+  },
+  "previous_policy": {
+    "version": "v5_d63_execution_policy_v1",
+    "commit": "1fd535b",
+    "sha256": "5132b04ca208263fe90a34b6c16b363b15782fad015df990a07ed024b4d0f705",
+    "old_records_preserved": {
+      "policy_report.md": {
+        "current_sha256": "6ebf7bb08463f353c78f322d8db4636046bc0704ab364d1e8ce23d9b4f935281",
+        "commit_1fd535b_sha256": "6ebf7bb08463f353c78f322d8db4636046bc0704ab364d1e8ce23d9b4f935281",
+        "unchanged_since_v1_commit": true
+      },
+      "policy_audit.json": {
+        "current_sha256": "e9551007b8646d3f9c0173d526974508d088199f5b46acbb0cd39134b725b7b2",
+        "commit_1fd535b_sha256": "e9551007b8646d3f9c0173d526974508d088199f5b46acbb0cd39134b725b7b2",
+        "unchanged_since_v1_commit": true
+      },
+      "policy_per_output.csv": {
+        "current_sha256": "acaf28717602cd7afc6b8e6eaadd0a7121adb7a3ae9546b1e60153cabdfed834",
+        "commit_1fd535b_sha256": "acaf28717602cd7afc6b8e6eaadd0a7121adb7a3ae9546b1e60153cabdfed834",
+        "unchanged_since_v1_commit": true
+      },
+      "unit_tests.txt": {
+        "current_sha256": "f6d4c4e0109136cfdf9c1cd5a4ade7d5cf35abacdc2736e3c42afee3d775d766",
+        "commit_1fd535b_sha256": "f6d4c4e0109136cfdf9c1cd5a4ade7d5cf35abacdc2736e3c42afee3d775d766",
+        "unchanged_since_v1_commit": true
+      }
+    }
+  },
+  "new_report_files": {
+    "policy_v2_report.md": "3b0dbca8f00ac91f56d1ad5083331e122425dd6a9e18a6a03233239cdc04a796",
+    "policy_v2_metrics.json": "d11af253f64dd1c7f1f55a4bfd02322104c72922dff398c1dbee283f97b07ed3",
+    "policy_v2_per_output.csv": "d7d2908098c49c8abb2c4aea4d2aaeb004cac7e1efd983a76c4e58316a6760b3",
+    "policy_v2_per_pair.csv": "e9acd1b5e28b69ce0428096725c32b29a6e85cd6db7d575d4d8f94345860c3d5",
+    "policy_v2_unit_tests.txt": "3b2506b68487ac69069a6d05687b2602f85ae72c7476bd55192fa6c0fb21e562"
+  },
+  "before_after": {
+    "old_v1_records_count": 320,
+    "new_v2_records_count": 320,
+    "old_ids_exact_new_ids": true,
+    "old_unique_ids": true,
+    "new_unique_ids": true,
+    "changed_decision_count": 0,
+    "changed_answer_count": 0,
+    "changed_decisions": [],
+    "changed_answers": []
+  },
+  "sample_id_verification": {
+    "models": {
+      "E7-150": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      },
+      "Mix": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      },
+      "E8": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      },
+      "E9-432": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      }
+    },
+    "all_320_unique": true,
+    "all_models": {
+      "n_outputs": 320,
+      "n_pairs": 160
+    }
+  }
+}

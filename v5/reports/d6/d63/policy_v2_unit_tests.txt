@@ -1,0 +1,27 @@
+test_bare_direct_answer_fallback_without_tags (v5.tests.test_d63_execution_policy.PolicyTests.test_bare_direct_answer_fallback_without_tags) ... ok
+test_changed_evidence_changes_execution_result (v5.tests.test_d63_execution_policy.PolicyTests.test_changed_evidence_changes_execution_result) ... ok
+test_evaluator_accepts_only_raw_output_argument (v5.tests.test_d63_execution_policy.PolicyTests.test_evaluator_accepts_only_raw_output_argument) ... ok
+test_execution_failure_falls_back_to_direct_answer (v5.tests.test_d63_execution_policy.PolicyTests.test_execution_failure_falls_back_to_direct_answer) ... ok
+test_missing_direct_answer_returns_no_answer (v5.tests.test_d63_execution_policy.PolicyTests.test_missing_direct_answer_returns_no_answer) ... ok
+test_policy_uses_only_model_evidence_and_expression (v5.tests.test_d63_execution_policy.PolicyTests.test_policy_uses_only_model_evidence_and_expression) ... ok
+test_structured_output_status (v5.tests.test_d63_execution_policy.PolicyTests.test_structured_output_status) ... ok
+test_basic_operations_whitelist (v5.tests.test_d63_execution_policy.SafeExpressionTests.test_basic_operations_whitelist) ... ok
+test_division_zero_unknown_variable_nonfinite (v5.tests.test_d63_execution_policy.SafeExpressionTests.test_division_zero_unknown_variable_nonfinite) ... ok
+test_format_numeric_answer (v5.tests.test_d63_execution_policy.SafeExpressionTests.test_format_numeric_answer) ... ok
+test_limits_reject_long_or_complex (v5.tests.test_d63_execution_policy.SafeExpressionTests.test_limits_reject_long_or_complex) ... ok
+test_unsafe_expressions_rejected (v5.tests.test_d63_execution_policy.SafeExpressionTests.test_unsafe_expressions_rejected) ... ok
+test_constants_allowed_with_evidence_variable (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_constants_allowed_with_evidence_variable) ... ok
+test_finite_divided_by_inf_never_produces_zero (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_finite_divided_by_inf_never_produces_zero) ... ok
+test_invalid_expression_without_direct_answer (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_invalid_expression_without_direct_answer) ... ok
+test_non_finite_operands_rejected (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_non_finite_operands_rejected) ... ok
+test_policy_version_is_v2 (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_policy_version_is_v2) ... ok
+test_pure_constant_expression_rejected_and_falls_back (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_pure_constant_expression_rejected_and_falls_back) ... ok
+test_pure_constant_expression_without_direct_answer (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_pure_constant_expression_without_direct_answer) ... ok
+test_safe_parser_rejects_pure_constant_as_no_variable_check (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_safe_parser_rejects_pure_constant_as_no_variable_check) ... ok
+test_single_variable_expression_allowed (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_single_variable_expression_allowed) ... ok
+test_unknown_variable_and_unsafe_function (v5.tests.test_d63_execution_policy_v2.D63BoundaryPolicyTests.test_unknown_variable_and_unsafe_function) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.003s
+
+OK

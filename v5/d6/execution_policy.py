@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from chart_eval import get_tag, parse_bare_answer, parse_evidence  # noqa: E402
 
-POLICY_SCHEMA = "v5_d63_execution_policy_v1"
+POLICY_VERSION = "v5_d63_execution_policy_v2"
+POLICY_SCHEMA = POLICY_VERSION
 MAX_EXPRESSION_CHARS = 512
 MAX_AST_NODES = 128
 
@@ -128,6 +129,20 @@ def format_numeric_answer(value):
     return s
 
 
+def expression_variables(node):
+    if isinstance(node, ast.Expression):
+        return expression_variables(node.body)
+    if isinstance(node, ast.Name):
+        return {node.id}
+    if isinstance(node, ast.UnaryOp):
+        return expression_variables(node.operand)
+    if isinstance(node, ast.BinOp):
+        return expression_variables(node.left) | expression_variables(node.right)
+    if isinstance(node, ast.Call):
+        return expression_variables(node.args[0])
+    return set()
+
+
 def extract_direct_answer(raw_output):
     tag = get_tag(raw_output or "", "answer")
     if tag is not None and str(tag).strip():
@@ -149,11 +164,26 @@ def execute_structured_output(raw_output):
         return {"executable": False, "value": None, "error": f"evidence_parse_failed:{type(e).__name__}:{e}", "evidence_count": 0, "expression": expression_text}
     if not evidence:
         return {"executable": False, "value": None, "error": "empty_evidence", "evidence_count": 0, "expression": expression_text}
+    for it in evidence:
+        try:
+            val = float(it.get("value"))
+        except Exception:
+            return {"executable": False, "value": None, "error": f"non_numeric_evidence_value:{it.get('var')}", "evidence_count": len(evidence), "expression": expression_text}
+        if not math.isfinite(val):
+            return {"executable": False, "value": None, "error": f"non_finite_evidence_value:{it.get('var')}", "evidence_count": len(evidence), "expression": expression_text}
     if expression_tag is None or not expression_text:
         return {"executable": False, "value": None, "error": "missing_expression_tag", "evidence_count": len(evidence), "expression": expression_text}
     try:
         tree = parse_safe_expression(expression_text)
         env = {it["var"]: float(it["value"]) for it in evidence}
+        names = expression_variables(tree)
+        if not names:
+            raise SafeExpressionError("expression_has_no_evidence_variable")
+        unknown = sorted(n for n in names if n not in env)
+        if unknown:
+            raise SafeExpressionError(f"undefined_variable:{unknown[0]}")
+        if not (names & set(env)):
+            raise SafeExpressionError("expression_has_no_evidence_variable")
         value = evaluate_expression(tree, env)
         if not math.isfinite(value):
             raise SafeExpressionError("non_finite_result")

@@ -1,0 +1,1294 @@
+{
+  "schema": "v5_d63_policy_v2_effect_report_v1",
+  "policy_version": "v5_d63_execution_policy_v2",
+  "policy_sha256": "be1fdf9744250890087081a4b7b8af3b72cc1583db53d4143297fa1d451dc3f3",
+  "previous_policy_version": "v5_d63_execution_policy_v1",
+  "previous_policy_commit": "1fd535b",
+  "previous_policy_sha256": "5132b04ca208263fe90a34b6c16b363b15782fad015df990a07ed024b4d0f705",
+  "source_predictions": "existing 320 D6.2 predictions; no reassessment on final test sets",
+  "definition": {
+    "Direct": "model direct <answer> score from frozen D6.2; no execution",
+    "Execution Only": "deterministic expression execution if executable, otherwise incorrect (no fallback); unexecutable retained in all denominators",
+    "Execution + Fallback": "v2 policy: structured execution if executable; else direct <answer> fallback if present; else no_answer; all retained in denominators",
+    "single_accuracy": "output-level accuracy; original/counterfactual each denominator 40 per model, all single outputs denominator 80",
+    "paired_accuracy": "both original and counterfactual single outputs correct; denominator 40 pairs per model",
+    "execution_coverage": "executable outputs / full output denominator 80 (Direct has no execution stage: 0/80 N/A)",
+    "fallback_rate": "direct_fallback outputs / full output denominator 80 (Direct/Execution Only 0/80; Execution+Fallback actual)",
+    "corrected": "Direct incorrect AND protocol correct / full output denominator 80",
+    "degraded_all_process": "Direct correct AND protocol incorrect / full output denominator 80",
+    "scoring": "5% = frozen D6.2 5% relaxed scorer; high precision = abs error <= 0.005000001 vs unrounded manifest answer value (Decimal)"
+  },
+  "id_verification": {
+    "models": {
+      "E7-150": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      },
+      "Mix": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      },
+      "E8": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      },
+      "E9-432": {
+        "n_predictions": 80,
+        "n_unique_ids": 80,
+        "expected_n": 80,
+        "ids_exact_unique": true,
+        "duplicate_ids": 0,
+        "missing_ids": [],
+        "extra_ids": []
+      }
+    },
+    "all_320_unique": true,
+    "all_models": {
+      "n_outputs": 320,
+      "n_pairs": 160
+    }
+  },
+  "models": {
+    "e7_150": {
+      "n_outputs": 80,
+      "n_pairs": 40,
+      "protocols": {
+        "direct": {
+          "single_original_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_all_5pct": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "paired_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_original_highprec": {
+            "numerator": 34,
+            "denominator": 40,
+            "rate": 0.85
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "single_all_highprec": {
+            "numerator": 69,
+            "denominator": 80,
+            "rate": 0.8625
+          },
+          "paired_highprec": {
+            "numerator": 32,
+            "denominator": 40,
+            "rate": 0.8
+          },
+          "execution_coverage": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "execution_coverage_applicable": false,
+          "fallback_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_only": {
+          "single_original_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_5pct": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_original_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_highprec": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "execution_coverage": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 2,
+            "denominator": 80,
+            "rate": 0.025
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 11,
+            "denominator": 80,
+            "rate": 0.1375
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_with_fallback": {
+          "single_original_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_5pct": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_original_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_highprec": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "execution_coverage": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "fallback_rate_applicable": true,
+          "corrected_5pct": {
+            "numerator": 2,
+            "denominator": 80,
+            "rate": 0.025
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 11,
+            "denominator": 80,
+            "rate": 0.1375
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "mix": {
+      "n_outputs": 80,
+      "n_pairs": 40,
+      "protocols": {
+        "direct": {
+          "single_original_5pct": {
+            "numerator": 38,
+            "denominator": 40,
+            "rate": 0.95
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_5pct": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "paired_5pct": {
+            "numerator": 38,
+            "denominator": 40,
+            "rate": 0.95
+          },
+          "single_original_highprec": {
+            "numerator": 33,
+            "denominator": 40,
+            "rate": 0.825
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "single_all_highprec": {
+            "numerator": 68,
+            "denominator": 80,
+            "rate": 0.85
+          },
+          "paired_highprec": {
+            "numerator": 31,
+            "denominator": 40,
+            "rate": 0.775
+          },
+          "execution_coverage": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "execution_coverage_applicable": false,
+          "fallback_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_only": {
+          "single_original_5pct": {
+            "numerator": 37,
+            "denominator": 40,
+            "rate": 0.925
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 38,
+            "denominator": 40,
+            "rate": 0.95
+          },
+          "single_all_5pct": {
+            "numerator": 75,
+            "denominator": 80,
+            "rate": 0.9375
+          },
+          "paired_5pct": {
+            "numerator": 37,
+            "denominator": 40,
+            "rate": 0.925
+          },
+          "single_original_highprec": {
+            "numerator": 37,
+            "denominator": 40,
+            "rate": 0.925
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 38,
+            "denominator": 40,
+            "rate": 0.95
+          },
+          "single_all_highprec": {
+            "numerator": 75,
+            "denominator": 80,
+            "rate": 0.9375
+          },
+          "paired_highprec": {
+            "numerator": 37,
+            "denominator": 40,
+            "rate": 0.925
+          },
+          "execution_coverage": {
+            "numerator": 76,
+            "denominator": 80,
+            "rate": 0.95
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 4,
+            "denominator": 80,
+            "rate": 0.05
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 1,
+            "denominator": 80,
+            "rate": 0.0125
+          },
+          "degraded_5pct": {
+            "numerator": 4,
+            "denominator": 80,
+            "rate": 0.05
+          },
+          "corrected_highprec": {
+            "numerator": 11,
+            "denominator": 80,
+            "rate": 0.1375
+          },
+          "degraded_highprec": {
+            "numerator": 4,
+            "denominator": 80,
+            "rate": 0.05
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_with_fallback": {
+          "single_original_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_5pct": {
+            "numerator": 79,
+            "denominator": 80,
+            "rate": 0.9875
+          },
+          "paired_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_original_highprec": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_highprec": {
+            "numerator": 79,
+            "denominator": 80,
+            "rate": 0.9875
+          },
+          "paired_highprec": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "execution_coverage": {
+            "numerator": 76,
+            "denominator": 80,
+            "rate": 0.95
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 4,
+            "denominator": 80,
+            "rate": 0.05
+          },
+          "fallback_rate_applicable": true,
+          "corrected_5pct": {
+            "numerator": 1,
+            "denominator": 80,
+            "rate": 0.0125
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 11,
+            "denominator": 80,
+            "rate": 0.1375
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "e8": {
+      "n_outputs": 80,
+      "n_pairs": 40,
+      "protocols": {
+        "direct": {
+          "single_original_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_all_5pct": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "paired_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_original_highprec": {
+            "numerator": 32,
+            "denominator": 40,
+            "rate": 0.8
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 34,
+            "denominator": 40,
+            "rate": 0.85
+          },
+          "single_all_highprec": {
+            "numerator": 66,
+            "denominator": 80,
+            "rate": 0.825
+          },
+          "paired_highprec": {
+            "numerator": 29,
+            "denominator": 40,
+            "rate": 0.725
+          },
+          "execution_coverage": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "execution_coverage_applicable": false,
+          "fallback_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_only": {
+          "single_original_5pct": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 36,
+            "denominator": 40,
+            "rate": 0.9
+          },
+          "single_all_5pct": {
+            "numerator": 71,
+            "denominator": 80,
+            "rate": 0.8875
+          },
+          "paired_5pct": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "single_original_highprec": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 36,
+            "denominator": 40,
+            "rate": 0.9
+          },
+          "single_all_highprec": {
+            "numerator": 71,
+            "denominator": 80,
+            "rate": 0.8875
+          },
+          "paired_highprec": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "execution_coverage": {
+            "numerator": 73,
+            "denominator": 80,
+            "rate": 0.9125
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 7,
+            "denominator": 80,
+            "rate": 0.0875
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 7,
+            "denominator": 80,
+            "rate": 0.0875
+          },
+          "corrected_highprec": {
+            "numerator": 11,
+            "denominator": 80,
+            "rate": 0.1375
+          },
+          "degraded_highprec": {
+            "numerator": 6,
+            "denominator": 80,
+            "rate": 0.075
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_with_fallback": {
+          "single_original_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_all_5pct": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "paired_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_original_highprec": {
+            "numerator": 38,
+            "denominator": 40,
+            "rate": 0.95
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_all_highprec": {
+            "numerator": 77,
+            "denominator": 80,
+            "rate": 0.9625
+          },
+          "paired_highprec": {
+            "numerator": 38,
+            "denominator": 40,
+            "rate": 0.95
+          },
+          "execution_coverage": {
+            "numerator": 73,
+            "denominator": 80,
+            "rate": 0.9125
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 7,
+            "denominator": 80,
+            "rate": 0.0875
+          },
+          "fallback_rate_applicable": true,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 11,
+            "denominator": 80,
+            "rate": 0.1375
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "e9_432": {
+      "n_outputs": 80,
+      "n_pairs": 40,
+      "protocols": {
+        "direct": {
+          "single_original_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_5pct": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_original_highprec": {
+            "numerator": 35,
+            "denominator": 40,
+            "rate": 0.875
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 37,
+            "denominator": 40,
+            "rate": 0.925
+          },
+          "single_all_highprec": {
+            "numerator": 72,
+            "denominator": 80,
+            "rate": 0.9
+          },
+          "paired_highprec": {
+            "numerator": 33,
+            "denominator": 40,
+            "rate": 0.825
+          },
+          "execution_coverage": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "execution_coverage_applicable": false,
+          "fallback_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_only": {
+          "single_original_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_all_5pct": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "paired_5pct": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_original_highprec": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "single_all_highprec": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "paired_highprec": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975
+          },
+          "execution_coverage": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 2,
+            "denominator": 80,
+            "rate": 0.025
+          },
+          "fallback_rate_applicable": false,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 2,
+            "denominator": 80,
+            "rate": 0.025
+          },
+          "corrected_highprec": {
+            "numerator": 8,
+            "denominator": 80,
+            "rate": 0.1
+          },
+          "degraded_highprec": {
+            "numerator": 2,
+            "denominator": 80,
+            "rate": 0.025
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        },
+        "execution_with_fallback": {
+          "single_original_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_5pct": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_5pct": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_original_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_counterfactual_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "single_all_highprec": {
+            "numerator": 80,
+            "denominator": 80,
+            "rate": 1.0
+          },
+          "paired_highprec": {
+            "numerator": 40,
+            "denominator": 40,
+            "rate": 1.0
+          },
+          "execution_coverage": {
+            "numerator": 78,
+            "denominator": 80,
+            "rate": 0.975
+          },
+          "execution_coverage_applicable": true,
+          "fallback_rate": {
+            "numerator": 2,
+            "denominator": 80,
+            "rate": 0.025
+          },
+          "fallback_rate_applicable": true,
+          "corrected_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "degraded_5pct": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "corrected_highprec": {
+            "numerator": 8,
+            "denominator": 80,
+            "rate": 0.1
+          },
+          "degraded_highprec": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          },
+          "no_answer_rate": {
+            "numerator": 0,
+            "denominator": 80,
+            "rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "all_models": {
+    "n_outputs": 320,
+    "n_pairs": 160,
+    "protocols": {
+      "direct": {
+        "single_original_5pct": {
+          "numerator": 156,
+          "denominator": 160,
+          "rate": 0.975
+        },
+        "single_counterfactual_5pct": {
+          "numerator": 158,
+          "denominator": 160,
+          "rate": 0.9875
+        },
+        "single_all_5pct": {
+          "numerator": 314,
+          "denominator": 320,
+          "rate": 0.98125
+        },
+        "paired_5pct": {
+          "numerator": 156,
+          "denominator": 160,
+          "rate": 0.975
+        },
+        "single_original_highprec": {
+          "numerator": 134,
+          "denominator": 160,
+          "rate": 0.8375
+        },
+        "single_counterfactual_highprec": {
+          "numerator": 141,
+          "denominator": 160,
+          "rate": 0.88125
+        },
+        "single_all_highprec": {
+          "numerator": 275,
+          "denominator": 320,
+          "rate": 0.859375
+        },
+        "paired_highprec": {
+          "numerator": 125,
+          "denominator": 160,
+          "rate": 0.78125
+        },
+        "execution_coverage": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "execution_coverage_applicable": false,
+        "fallback_rate": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "fallback_rate_applicable": false,
+        "corrected_5pct": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "degraded_5pct": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "corrected_highprec": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "degraded_highprec": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "no_answer_rate": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        }
+      },
+      "execution_only": {
+        "single_original_5pct": {
+          "numerator": 151,
+          "denominator": 160,
+          "rate": 0.94375
+        },
+        "single_counterfactual_5pct": {
+          "numerator": 153,
+          "denominator": 160,
+          "rate": 0.95625
+        },
+        "single_all_5pct": {
+          "numerator": 304,
+          "denominator": 320,
+          "rate": 0.95
+        },
+        "paired_5pct": {
+          "numerator": 151,
+          "denominator": 160,
+          "rate": 0.94375
+        },
+        "single_original_highprec": {
+          "numerator": 151,
+          "denominator": 160,
+          "rate": 0.94375
+        },
+        "single_counterfactual_highprec": {
+          "numerator": 153,
+          "denominator": 160,
+          "rate": 0.95625
+        },
+        "single_all_highprec": {
+          "numerator": 304,
+          "denominator": 320,
+          "rate": 0.95
+        },
+        "paired_highprec": {
+          "numerator": 151,
+          "denominator": 160,
+          "rate": 0.94375
+        },
+        "execution_coverage": {
+          "numerator": 307,
+          "denominator": 320,
+          "rate": 0.959375
+        },
+        "execution_coverage_applicable": true,
+        "fallback_rate": {
+          "numerator": 13,
+          "denominator": 320,
+          "rate": 0.040625
+        },
+        "fallback_rate_applicable": false,
+        "corrected_5pct": {
+          "numerator": 3,
+          "denominator": 320,
+          "rate": 0.009375
+        },
+        "degraded_5pct": {
+          "numerator": 13,
+          "denominator": 320,
+          "rate": 0.040625
+        },
+        "corrected_highprec": {
+          "numerator": 41,
+          "denominator": 320,
+          "rate": 0.128125
+        },
+        "degraded_highprec": {
+          "numerator": 12,
+          "denominator": 320,
+          "rate": 0.0375
+        },
+        "no_answer_rate": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        }
+      },
+      "execution_with_fallback": {
+        "single_original_5pct": {
+          "numerator": 158,
+          "denominator": 160,
+          "rate": 0.9875
+        },
+        "single_counterfactual_5pct": {
+          "numerator": 159,
+          "denominator": 160,
+          "rate": 0.99375
+        },
+        "single_all_5pct": {
+          "numerator": 317,
+          "denominator": 320,
+          "rate": 0.990625
+        },
+        "paired_5pct": {
+          "numerator": 158,
+          "denominator": 160,
+          "rate": 0.9875
+        },
+        "single_original_highprec": {
+          "numerator": 157,
+          "denominator": 160,
+          "rate": 0.98125
+        },
+        "single_counterfactual_highprec": {
+          "numerator": 159,
+          "denominator": 160,
+          "rate": 0.99375
+        },
+        "single_all_highprec": {
+          "numerator": 316,
+          "denominator": 320,
+          "rate": 0.9875
+        },
+        "paired_highprec": {
+          "numerator": 157,
+          "denominator": 160,
+          "rate": 0.98125
+        },
+        "execution_coverage": {
+          "numerator": 307,
+          "denominator": 320,
+          "rate": 0.959375
+        },
+        "execution_coverage_applicable": true,
+        "fallback_rate": {
+          "numerator": 13,
+          "denominator": 320,
+          "rate": 0.040625
+        },
+        "fallback_rate_applicable": true,
+        "corrected_5pct": {
+          "numerator": 3,
+          "denominator": 320,
+          "rate": 0.009375
+        },
+        "degraded_5pct": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "corrected_highprec": {
+          "numerator": 41,
+          "denominator": 320,
+          "rate": 0.128125
+        },
+        "degraded_highprec": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        },
+        "no_answer_rate": {
+          "numerator": 0,
+          "denominator": 320,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "before_after": {
+    "old_v1_records_count": 320,
+    "new_v2_records_count": 320,
+    "old_ids_exact_new_ids": true,
+    "old_unique_ids": true,
+    "new_unique_ids": true,
+    "changed_decision_count": 0,
+    "changed_answer_count": 0,
+    "changed_decisions": [],
+    "changed_answers": []
+  }
+}
