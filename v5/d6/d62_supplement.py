@@ -791,7 +791,7 @@ def main():
 
     L += ["## 6. Representative error/behavior cases", "",
           "Selected deterministically from actual per-output rows (full cases with raw outputs in `supplement_cases.csv`).", "",
-          "| reason | model | pair_id | variant | op | direct_hp | strict_target | expr_correct | executable | executed_value | exec=gold | outcome_hp |", 
+          "| reason | model | pair_id | variant | op | direct_hp | strict_target | expr_correct | executable | executed_value | exec=gold | outcome_hp |",
           "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|"]
     for c in cases:
         L.append(f"| {c['reason']} | {c['model']} | {c['pair_id']} | {c['variant']} | {c['operation']} | {c['direct_highprec_correct']} | {c['strict_target_evidence']} | {c['expression_correct']} | {c['executable']} | {c['executed_value']} | {c['execution_matches_gold']} | {c['outcome_highprec']} |")
