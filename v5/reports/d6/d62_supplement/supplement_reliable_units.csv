@@ -1,0 +1,41 @@
+pair_id,operation,series,reliable_unit_available,expected_unit_raw,expected_unit_canonical
+cf_sum_01,sum,Number of podcasts in thousands,True,thousands,thousand
+cf_sum_02,sum,Total,False,,
+cf_sum_03,sum,Revenue in million U.S. dollars,True,million U.S. dollars,million usd
+cf_sum_04,sum,Average hourly earnings (in U.S. dollars),True,U.S. dollars,usd
+cf_sum_05,sum,Franchised,False,,
+cf_sum_06,sum,Number of games,False,,
+cf_sum_07,sum,Disposable income in euros,True,euros,eur
+cf_sum_08,sum,Revenue in billion euros,True,billion euros,billion eur
+cf_sum_09,sum,Value,False,,
+cf_sum_10,sum,Average expenditure in U.S. dollars,True,U.S. dollars,usd
+cf_difference_01,difference,Market value in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_difference_02,difference,Number of people affected,False,,
+cf_difference_03,difference,EMEA,False,,
+cf_difference_04,difference,0-2 yrs,False,,
+cf_difference_05,difference,Import volume in thousand metric tons,True,thousand metric tons,thousand metric ton
+cf_difference_06,difference,Confidence in U.S. president,False,,
+cf_difference_07,difference,Asia,False,,
+cf_difference_08,difference,Deaths,False,,
+cf_difference_09,difference,Value of assets in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_difference_10,difference,Units,False,,
+cf_average_01,average,Days of heavy cloud,False,,
+cf_average_02,average,Exports in thousand barrels per day,True,thousand barrels per day,thousand barrel per day
+cf_average_03,average,Unit sales in millions,True,millions,million
+cf_average_04,average,Revenue in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_average_05,average,Value in million U.S. dollars,True,million U.S. dollars,million usd
+cf_average_06,average,Revenue in million U.S. dollars,True,million U.S. dollars,million usd
+cf_average_07,average,Debt securities in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_average_08,average,Very important,False,,
+cf_average_09,average,"Number of deaths from road injuries, 2000",False,,
+cf_average_10,average,Revenue in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_ratio_01,ratio,RMBS mortgage issuance in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_ratio_02,ratio,Disapprove,False,,
+cf_ratio_03,ratio,Leave EU,False,,
+cf_ratio_04,ratio,Rushing yards,False,,
+cf_ratio_05,ratio,Number of stores,False,,
+cf_ratio_06,ratio,Number of polluted rivers,False,,
+cf_ratio_07,ratio,Patents and developed technology,False,,
+cf_ratio_08,ratio,Revenue in billion U.S. dollars,True,billion U.S. dollars,billion usd
+cf_ratio_09,ratio,2016,False,,
+cf_ratio_10,ratio,Average sales in million yen,True,million yen,million jpy
