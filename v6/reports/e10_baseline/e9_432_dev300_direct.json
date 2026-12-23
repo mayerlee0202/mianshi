@@ -1,0 +1,28 @@
+{
+  "schema": "v6_e10_eval_v1",
+  "dataset": "dev300",
+  "protocol": "direct",
+  "model_name": "E9-432",
+  "predictions": "v6/predictions/e9_dev300_direct/predictions.jsonl",
+  "n": 300,
+  "metrics": {
+    "structured_answer_accuracy": {
+      "numerator": 228,
+      "denominator": 300,
+      "rate": 0.76
+    }
+  },
+  "by_source": {
+    "human": {
+      "numerator": 99,
+      "denominator": 150,
+      "rate": 0.66
+    },
+    "augmented": {
+      "numerator": 129,
+      "denominator": 150,
+      "rate": 0.86
+    }
+  },
+  "generated_at": "2026-12-23T22:25:51"
+}

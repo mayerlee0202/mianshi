@@ -1,6 +1,6 @@
 # E9 training data and training audit
 
-Generated: 2026-12-23T21:53:18
+Generated: 2026-12-23T22:22:13
 Sources: `v5/manifests/mix.jsonl`, `mix_index.jsonl`, `v5/configs/{d2,e9}.yaml`, `v5/build_mix.py`, `v5/segment_loss.py`, `v5/field_loss.py`, and E9 full training logs. No ChartQA Test or ChartQAPro Holdout data was read.
 
 ## Frozen E9 data
@@ -48,11 +48,18 @@ Unit distributions:
 | epochs | 2.0 |
 | optimizer_steps | 432 |
 | steps_per_epoch | 216 |
-| microbatches | 3448 |
+| samples_per_epoch | 3448 |
+| microbatches_per_epoch | 1724 |
+| microbatches_total | 3448 |
+| tail_microbatches_last_accum_group_per_epoch | 4 |
 | samples_total | 6896 |
 | per_device_train_batch_size | 2 |
 | gradient_accumulation_steps | 8 |
 | effective_batch_size | 16 |
+| dataset_shuffle | true |
+| train_dataloader_shuffle | false |
+| dataloader_num_workers | 0 |
+| dataloader_drop_last | false |
 | learning_rate | 0.0001 |
 | optimizer | "adamw_torch" |
 | lr_scheduler_type | "cosine" |
@@ -78,6 +85,8 @@ Unit distributions:
 | train_loss | 0.15384076 |
 | peak_memory_gib | 9.26 |
 | training_integrity_overall_pass | true |
+
+Training-order note: E9 had dataset_shuffle=True at the Swift argument/config level, which applies an additional HF Dataset.shuffle before the sequential DataLoader; the exact runtime permutation was not logged. E9 was not retrained. E10 passes dataset_shuffle=false and train_dataloader_shuffle=false so its effective order is the audited seed-42 file permutation recorded in v6/manifests/e10_shuffle_permutation.json; this is a documented confound.
 
 Field loss details:
 - field weights: `[1.0, 1.0, 1.0, 4.0, 3.0, 1.0, 1.0, 1.0]`

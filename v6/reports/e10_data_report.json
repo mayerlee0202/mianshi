@@ -359,12 +359,24 @@
     "lookup_blind_audit_csv": "v6/reports/lookup_blind_audit_100.csv"
   },
   "sha256": {
-    "e10_a": "608938fac3b36d72928a46a52f462f0b9fbfe31b7e8deba86be3ffdebf3e3418",
-    "e10_b": "aac0fddddc441390fafe3ab51bd6012d2869f07d368cd426dbf306a8f346d53b",
-    "e10_a_index": "275fe962b0586548b62b754755cb7c76d458d918d464c4839700cc9a31d4fc72",
-    "e10_b_index": "7c5df6c05126e854f9cf54b1b9e53125530d5d7c9caef97b9255db94e38b4032",
+    "e10_a": "65be4160b671115a02d7a353fe6cb365db59008afa81373851a8c4b51901fd8d",
+    "e10_b": "8ecb024879b995dfc3a73007cfc6724f204b36b31c8a20bc22b0bbb8a95fc168",
+    "e10_a_index": "f8641e4a02189605a939bd9483b16401b3d62d6d3515d49fe7baba1af432549c",
+    "e10_b_index": "152df96e47f7f15940abeb24395104cff5c3a1f8c184be81c9a5d1b3561eebd3",
     "h_lookup": "5f12e2ab257cb38cee54f4a74534bd8614f0bc5751c99c30ddf5a051e5f8266f",
     "lookup_blind_audit_html": "782c2de0fccc9cf362a5144e36609fc3922c686c3bcc626fc7175e06655e9a84",
-    "lookup_blind_audit_csv": "95c0df93a958b328850eb391090ee0d25256dd82ea2228e56c8a035a648a2bf9"
+    "lookup_blind_audit_csv": "95c0df93a958b328850eb391090ee0d25256dd82ea2228e56c8a035a648a2bf9",
+    "permutation": "c2475af8ec509a12db60f8e275dfc8288718a0019a3573ee7581c97c091ee903"
+  },
+  "ordering_audit": {
+    "seed": 42,
+    "pre_max_consecutive": 1500,
+    "post_max_consecutive": 7,
+    "post_counts": {
+      "lookup": 974,
+      "calculate": 974,
+      "natural": 1500
+    },
+    "audit_path": "v6/reports/e10_order_audit.json"
   }
 }

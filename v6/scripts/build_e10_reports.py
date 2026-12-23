@@ -17,15 +17,16 @@ def main():
     val = json.loads((REP / "e10_data_validation.json").read_text())
     dev = json.loads((REP / "dev300_annotation_summary.json").read_text())
     tests = (REP / "unit_tests.txt").read_text() if (REP / "unit_tests.txt").exists() else ""
+    order = json.loads((REP / "e10_order_audit.json").read_text()) if (REP / "e10_order_audit.json").exists() else None
     m = re.search(r"Ran (\d+) tests", tests)
     n_tests = int(m.group(1)) if m else None
     ok_tests = ("OK" in tests and "FAILED" not in tests)
     # E10 data report Markdown
     d = ed["data"]; s = ed["selection"]; lk = ed["lookups"]
     lines = [
-        "# E10 first-phase data construction report", "",
+        "# E10 data construction and order-audit report", "",
         f"Generated: {ed['generated_at']}",
-        "Scope: data audit, E10-A/E10-B construction, H-lookup design, dev_300 annotation, loss compatibility and unit tests only. No training, no inference, no test/holdout access.", "",
+        "Scope: data/order audit, E10-A/E10-B construction and seed-42 shuffle repair, H-lookup design, dev_300 rule annotation, loss compatibility, phase-2 training/eval smoke preparation and baselines. No formal E10 training, no final-test/holdout access.", "",
         "## E10-A / E10-B datasets", "",
         "| item | value |", "|---|---:|",
         f"| E10-A records | {d['e10_a_n']} |", f"| E10-B records | {d['e10_b_n']} |",
@@ -54,7 +55,7 @@ def main():
         "## H-lookup development set", "",
         f"- records: {ed['h_lookup']['n']}; unique parents: {ed['h_lookup']['parents']}; parent set equals H-full: {ed['h_lookup']['parent_set_equals_h_full']}; overlap with E10 training parents: {ed['h_lookup']['parent_overlap_with_e10_training']}.",
         f"- template families: `{ed['h_lookup']['template_family_counts']}`; isolated from v3/H-full/E10-training families: {ed['h_lookup']['template_families_isolated_from_v3_and_hfull_and_e10_train']}.",
-        "- One lookup record per H-full parent with `h_full_pair_id` and `h_full_record_ids`; no model predictions exist yet; no inference was run.", "",
+        "- One lookup record per H-full parent with `h_full_pair_id` and `h_full_record_ids`; phase-2 E9-432 baseline predictions for dev_300 and H-lookup are generated for development evaluation only; no E10 predictions exist yet and no final-test/holdout inference was run.", "",
         "## Token budget differences vs E9 (exact Swift template encode)", "",
         "| dataset | input tokens | supervised tokens | evidence | expression | answer | plan |",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -63,7 +64,17 @@ def main():
         lines.append(f"| {name} | {t['input_tokens']} | {t['supervised_tokens']} | {t['evidence_tokens']} | {t['expression_tokens']} | {t['answer_tokens']} | {t['plan_tokens']} |")
     lines += ["", f"Parent counts: `{d['parent_counts']}`", "",
               "The token counts make the confounds explicit: E10-A has fewer supervised tokens than E9 (lookup replaces half of the arithmetic process examples with shorter empty-expression records); E10-B adds plan-token supervision compared with E10-A. Both E10-A and E10-B retain exactly 1500 natural answer-only records unchanged.", "",
-              "## Data validation and blind audit", "",
+              "## Training order audit", "",
+    ]
+    if order:
+        po = order["post_shuffle"]["summary"]; pr = order["pre_shuffle"]["summary"]
+        lines += [f"- seed={order['seed']} unified permutation applied to E10-A/B bodies and both indexes; permutation SHA256: `{order['permutation_sha256']}`",
+                  f"- max consecutive same task type: before {pr['max_consecutive']} -> after {po['max_consecutive']}",
+                  f"- post-shuffle 16-window task counts (min/max/mean): `{json.dumps(po['window16']['stats'], ensure_ascii=False)}`",
+                  f"- post-shuffle 100-window task counts (min/max/mean): `{json.dumps(po['window100']['stats'], ensure_ascii=False)}`",
+                  "- E9 order/shuffle confound and window CSVs: `v6/reports/e10_order_audit.md` and `e9_order_windows{16,100}.csv`", ""]
+    lines += [
+        "## Data validation and blind audit", "",
               f"- Independent validation all_pass: `{val['all_pass']}` ({len(val['checks'])} checks).",
               f"- 100-case lookup blind audit: {ed['blind_audit']['n']} stratified by chart type `{ed['blind_audit']['chart_type_counts']}`; human reviewed=0; no human pass claimed. Files: `lookup_blind_audit_100.html`, `lookup_blind_audit_100.csv`.", "",
               "## sha256", "",
@@ -120,7 +131,7 @@ def main():
         "2. Map plan tokens to the **existing ANSWER segment (id 2)**. Existing outer weight 0.50 and gradient normalization apply; no new weight is introduced.",
         "3. Keep evidence field mapping unchanged; plan tokens are not evidence fields and never enter E9 field weighting.",
         "4. Use `v6/scripts/loss_compat.py::segment_from_labels_with_plan` (or `e9_loss_with_plan_compat`) as a drop-in compatibility wrapper; v5 source remains untouched.", "",
-        "Plan supervision evidence: E10-B has 1,948 plan-prefixed process samples and 11,688 supervised plan tokens (5,844 calculate + 5,844 lookup) versus 0 in E10-A; unit tests confirm plan tokens receive segment id 2 and finite loss. All 13 tests pass.", "",
+        f"Plan supervision evidence: E10-B has 1,948 plan-prefixed process samples and 11,688 supervised plan tokens (5,844 calculate + 5,844 lookup) versus 0 in E10-A; unit tests confirm plan tokens receive segment id 2 and finite loss. All {n_tests} tests pass.", "",
         "## Test coverage", "",
         "- pure plan compatibility: v5 failure captured, wrapper succeeds",
         "- single-operand / empty-expression lookup",
@@ -128,7 +139,8 @@ def main():
         "- differing units and sequence lengths",
         "- mixed padded batch with plan/lookup/natural",
         "- masked user/image prefix not supervised",
-        "- E10 data construction checks", "",
+        "- E10 data construction checks",
+        "- E10 loss wrappers vs E9 scalar equivalence; plan-token supervision; contribution accounting; training arg construction; evaluator helper checks", "",
     ]
     (REP / "loss_compatibility.md").write_text("\n".join(loss_md))
     print(json.dumps({"data_report": str(REP / "e10_data_report.md"), "loss_report": str(REP / "loss_compatibility.md"), "tests": n_tests, "tests_ok": ok_tests}, ensure_ascii=False))

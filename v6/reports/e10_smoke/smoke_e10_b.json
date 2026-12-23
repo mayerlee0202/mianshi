@@ -1,0 +1,97 @@
+{
+  "schema": "v6_e10_smoke_v1",
+  "arm": "b",
+  "loss_type": "v10_e10_b",
+  "dataset": "/mnt/hdd/lhy/mianshi/v6/data/e10_b.jsonl",
+  "dataset_shuffle": false,
+  "train_dataloader_shuffle": false,
+  "num_train_epochs": 1.0,
+  "max_steps": 5,
+  "per_device_train_batch_size": 2,
+  "gradient_accumulation_steps": 8,
+  "seed": 42,
+  "data_seed": 42,
+  "optimizer_steps_completed": 5,
+  "loss_call_rows": 40,
+  "calls": [
+    1,
+    40
+  ],
+  "gradient_accumulation_denominators": [
+    8
+  ],
+  "nonfinite_rows": 0,
+  "loss_mean_unscaled": {
+    "mean": 2.7740328341722487,
+    "min": 1.5626376867294312,
+    "max": 3.8031067848205566
+  },
+  "loss_mean_scaled": {
+    "mean": 0.3467541042715311
+  },
+  "max_contribution_vs_loss_abs_diff": 2.725406131887098e-07,
+  "plan_token_count_total": 258,
+  "plan_loss_rows": 34,
+  "plan_contribution_mean_rows_positive": 34,
+  "token_totals": {
+    "evidence_token_count": 1480,
+    "expression_token_count": 251,
+    "answer_only_token_count": 940,
+    "plan_token_count": 258
+  },
+  "trainer_steps": [
+    {
+      "loss": 3.2059617042541504,
+      "grad_norm": 10.495749473571777,
+      "learning_rate": 0.0001,
+      "token_acc": 0.6548536209553159,
+      "epoch": 0.004640371229698376,
+      "step": 1
+    },
+    {
+      "loss": 3.3043932914733887,
+      "grad_norm": 13.256172180175781,
+      "learning_rate": 8.535533905932738e-05,
+      "token_acc": 0.6127450980392157,
+      "epoch": 0.009280742459396751,
+      "step": 2
+    },
+    {
+      "loss": 2.645688533782959,
+      "grad_norm": 8.774097442626953,
+      "learning_rate": 5e-05,
+      "token_acc": 0.6487523992322457,
+      "epoch": 0.013921113689095127,
+      "step": 3
+    },
+    {
+      "loss": 2.3351612091064453,
+      "grad_norm": 7.222653865814209,
+      "learning_rate": 1.4644660940672627e-05,
+      "token_acc": 0.6788685524126455,
+      "epoch": 0.018561484918793503,
+      "step": 4
+    },
+    {
+      "loss": 2.3789589405059814,
+      "grad_norm": 6.132356643676758,
+      "learning_rate": 0.0,
+      "token_acc": 0.6391941391941391,
+      "epoch": 0.02320185614849188,
+      "step": 5
+    }
+  ],
+  "trainer_final": {
+    "train_runtime": 18.4951,
+    "train_samples_per_second": 4.325,
+    "train_steps_per_second": 0.27,
+    "total_flos": 510092775751680.0,
+    "train_loss": 2.774032735824585,
+    "epoch": 0.02320185614849188,
+    "step": 5
+  },
+  "peak_memory_gib": 15.05859375,
+  "saved_checkpoint": "/mnt/hdd/lhy/mianshi/v6/runs/smoke_e10_b_s42/checkpoint-5",
+  "saved_checkpoint_committed": false,
+  "note": "5-step smoke only; not an experiment result; checkpoint under ignored v6/runs is not committed."
+}

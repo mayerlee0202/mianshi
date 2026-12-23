@@ -1,0 +1,120 @@
+{
+  "schema": "v6_e10_eval_v1",
+  "dataset": "h_lookup",
+  "protocol": "p2",
+  "model_name": "E9-432",
+  "predictions": "v6/predictions/e9_hlookup_p2/predictions.jsonl",
+  "n": 150,
+  "task_labels_confirmed": true,
+  "task_label_source": "H-lookup gold task_type",
+  "metrics": {
+    "structured_answer_accuracy": {
+      "numerator": 28,
+      "denominator": 150,
+      "rate": 0.18666666666666668
+    },
+    "execution_plus_fallback_accuracy": {
+      "numerator": 28,
+      "denominator": 150,
+      "rate": 0.18666666666666668
+    },
+    "format_validity": {
+      "numerator": 150,
+      "denominator": 150,
+      "rate": 1.0
+    },
+    "evidence_f1": {
+      "mean": 0.5377777777777779,
+      "n": 150
+    },
+    "plan_accuracy": {
+      "numerator": 29,
+      "denominator": 150,
+      "rate": 0.19333333333333333
+    },
+    "plan_accuracy_explicit_den": {
+      "numerator": 29,
+      "denominator": 0,
+      "rate": null
+    },
+    "plan_expression_consistency": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "plan_correct_but_execution_error": {
+      "numerator": 1,
+      "denominator": 150,
+      "rate": 0.006666666666666667
+    },
+    "plan_wrong_but_structured_answer_correct": {
+      "numerator": 0,
+      "denominator": 150,
+      "rate": 0.0
+    },
+    "plan_wrong_but_execution_correct": {
+      "numerator": 0,
+      "denominator": 150,
+      "rate": 0.0
+    },
+    "lookup_unnecessary_computation_rate": {
+      "numerator": 121,
+      "denominator": 150,
+      "rate": 0.8066666666666666
+    },
+    "arithmetic_operation_recall": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "single_evidence_accuracy": {
+      "numerator": 0,
+      "denominator": 150,
+      "rate": 0.0
+    },
+    "empty_expression_validity": {
+      "numerator": 0,
+      "denominator": 150,
+      "rate": 0.0
+    },
+    "explicit_plan_present_rate": {
+      "numerator": 0,
+      "denominator": 150,
+      "rate": 0.0
+    }
+  },
+  "counts": {
+    "n": 150,
+    "format_valid": 150,
+    "structured_answer_correct": 28,
+    "execution_plus_fallback_correct": 28,
+    "explicit_plan_present": 0,
+    "plan_consistent": 150,
+    "plan_exp_consistent_explicit_den": 0,
+    "plan_exp_consistent_explicit_num": 0,
+    "f1_sum": 80.66666666666669,
+    "f1_n": 150,
+    "single_ev_num": 0,
+    "single_ev_n": 150,
+    "plan_true_correct": 29,
+    "plan_correct_exec_error": 1,
+    "plan_wrong_answer_correct": 0,
+    "plan_wrong_exec_correct": 0,
+    "lookup_n": 150,
+    "lookup_unnecessary_operator": 121,
+    "empty_expr_valid": 0,
+    "lookup_sa_correct": 28
+  },
+  "by_task": {
+    "lookup": {
+      "n": 150,
+      "sa_correct": 28,
+      "ex_correct": 28,
+      "plan_correct": 29,
+      "unnecessary_op": 121
+    }
+  },
+  "operation_confusion": {},
+  "operation_gold_counts": {},
+  "generated_at": "2026-12-23T22:25:51"
+}

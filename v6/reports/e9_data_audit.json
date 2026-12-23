@@ -1,6 +1,6 @@
 {
   "schema": "v6_e9_data_audit_v1",
-  "generated_at": "2026-12-23T21:38:03",
+  "generated_at": "2026-12-23T22:22:13",
   "sources": {
     "mix": {
       "path": "v5/manifests/mix.jsonl",
@@ -122,11 +122,18 @@
     "epochs": 2.0,
     "optimizer_steps": 432,
     "steps_per_epoch": 216,
-    "microbatches": 3448,
+    "samples_per_epoch": 3448,
+    "microbatches_per_epoch": 1724,
+    "microbatches_total": 3448,
+    "tail_microbatches_last_accum_group_per_epoch": 4,
     "samples_total": 6896,
     "per_device_train_batch_size": 2,
     "gradient_accumulation_steps": 8,
     "effective_batch_size": 16,
+    "dataset_shuffle": true,
+    "train_dataloader_shuffle": false,
+    "dataloader_num_workers": 0,
+    "dataloader_drop_last": false,
     "learning_rate": 0.0001,
     "optimizer": "adamw_torch",
     "lr_scheduler_type": "cosine",
@@ -192,6 +199,7 @@
       "natural_answer_only": true
     }
   },
+  "training_order_note": "E9 had dataset_shuffle=True at the Swift argument/config level, which applies an additional HF Dataset.shuffle before the sequential DataLoader; the exact runtime permutation was not logged. E9 was not retrained. E10 passes dataset_shuffle=false and train_dataloader_shuffle=false so its effective order is the audited seed-42 file permutation recorded in v6/manifests/e10_shuffle_permutation.json; this is a documented confound.",
   "reference_dev_predictions": {
     "historical_dev_300_e9_predictions": null,
     "note": "No E9 dev_300 prediction manifest found in v5/predictions; only val_selection (selection_300) native/P2-37 and H-full P2 exist. D6.5 uses val_selection references where applicable; no inference was run."

@@ -1,8 +1,10 @@
 {
   "schema": "v6_e10_data_validation_v1",
-  "generated_at": "2026-12-23T21:49:08",
+  "generated_at": "2026-12-23T22:31:16",
   "checks": {
     "counts_3448": true,
+    "shuffled_line_numbers_1_to_3448": true,
+    "A_B_same_shuffled_order": true,
     "unique_sample_ids": true,
     "task_counts": true,
     "process_1948_plan_B_1948": true,
@@ -38,15 +40,15 @@
   "counts": {
     "n": 3448,
     "task_types": {
-      "calculate": 974,
       "lookup": 974,
+      "calculate": 974,
       "natural": 1500
     },
     "calc_ops": {
+      "average": 244,
       "ratio": 194,
-      "sum": 243,
       "difference": 293,
-      "average": 244
+      "sum": 243
     },
     "calc_chart": {
       "bar": 882,
@@ -59,9 +61,9 @@
       "pie": 15
     },
     "lookup_templates": {
+      "lk_train_c": 324,
       "lk_train_a": 325,
-      "lk_train_b": 325,
-      "lk_train_c": 324
+      "lk_train_b": 325
     },
     "h_lookup": 150,
     "dev_annotations": {

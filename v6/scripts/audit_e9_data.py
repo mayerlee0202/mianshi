@@ -97,11 +97,18 @@ def main():
         "epochs": e9_args["num_train_epochs"],
         "optimizer_steps": e9_summary.get("training", {}).get("optimizer_steps") or 432,
         "steps_per_epoch": 216,
-        "microbatches": 3448,
+        "samples_per_epoch": 3448,
+        "microbatches_per_epoch": 3448 // int(e9_args["per_device_train_batch_size"]),
+        "microbatches_total": (3448 // int(e9_args["per_device_train_batch_size"])) * int(e9_args["num_train_epochs"]),
+        "tail_microbatches_last_accum_group_per_epoch": 3448 // int(e9_args["per_device_train_batch_size"]) % int(e9_args["gradient_accumulation_steps"]),
         "samples_total": 6896,
         "per_device_train_batch_size": e9_args["per_device_train_batch_size"],
         "gradient_accumulation_steps": e9_args["gradient_accumulation_steps"],
         "effective_batch_size": e9_args["per_device_train_batch_size"] * e9_args["gradient_accumulation_steps"],
+        "dataset_shuffle": e9_args.get("dataset_shuffle"),
+        "train_dataloader_shuffle": e9_args.get("train_dataloader_shuffle"),
+        "dataloader_num_workers": e9_args.get("dataloader_num_workers"),
+        "dataloader_drop_last": e9_args.get("dataloader_drop_last"),
         "learning_rate": e9_args["learning_rate"],
         "optimizer": e9_args["optim"],
         "lr_scheduler_type": e9_args["lr_scheduler_type"],
@@ -139,6 +146,12 @@ def main():
         "historical_dev_300_e9_predictions": None,
         "note": "No E9 dev_300 prediction manifest found in v5/predictions; only val_selection (selection_300) native/P2-37 and H-full P2 exist. D6.5 uses val_selection references where applicable; no inference was run.",
     }
+    training_order_note = (
+        "E9 had dataset_shuffle=True at the Swift argument/config level, which applies an additional HF Dataset.shuffle "
+        "before the sequential DataLoader; the exact runtime permutation was not logged. E9 was not retrained. "
+        "E10 passes dataset_shuffle=false and train_dataloader_shuffle=false so its effective order is the audited "
+        "seed-42 file permutation recorded in v6/manifests/e10_shuffle_permutation.json; this is a documented confound."
+    )
     report = {
         "schema": "v6_e9_data_audit_v1",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -175,6 +188,7 @@ def main():
             "N_parent_question_counts": dict(sorted(Counter(Counter(i["parent_chart_id"] for i, _ in N).values()).items())),
         },
         "training": training,
+        "training_order_note": training_order_note,
         "reference_dev_predictions": reference,
     }
     (REPORT / "e9_data_audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
@@ -204,6 +218,7 @@ def main():
           "## E9 training configuration actually used", "",
           "| hyperparameter | value |", "|---|---:|",
           *[f"| {k} | {json.dumps(v, ensure_ascii=False)} |" for k, v in training.items() if k not in ("args_source", "summary_source", "integrity_source", "loss_details")], "",
+          f"Training-order note: {training_order_note}", "",
           "Field loss details:", f"- field weights: `{training['loss_details']['field_weights']}`",
           f"- field priority: `{training['loss_details']['field_priority']}`",
           f"- outer segment weights: `{training['outer_weights']}`",

@@ -1,0 +1,23 @@
+{
+  "schema": "v6_e10_eval_v1",
+  "dataset": "h_lookup",
+  "protocol": "direct",
+  "model_name": "E9-432",
+  "predictions": "v6/predictions/e9_hlookup_direct/predictions.jsonl",
+  "n": 150,
+  "metrics": {
+    "structured_answer_accuracy": {
+      "numerator": 145,
+      "denominator": 150,
+      "rate": 0.9666666666666667
+    }
+  },
+  "by_source": {
+    "synthetic_h_lookup": {
+      "numerator": 145,
+      "denominator": 150,
+      "rate": 0.9666666666666667
+    }
+  },
+  "generated_at": "2026-12-23T22:25:51"
+}

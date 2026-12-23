@@ -1,7 +1,7 @@
-# E10 first-phase data construction report
+# E10 data construction and order-audit report
 
 Generated: 2026-12-23T21:45:22
-Scope: data audit, E10-A/E10-B construction, H-lookup design, dev_300 annotation, loss compatibility and unit tests only. No training, no inference, no test/holdout access.
+Scope: data/order audit, E10-A/E10-B construction and seed-42 shuffle repair, H-lookup design, dev_300 rule annotation, loss compatibility, phase-2 training/eval smoke preparation and baselines. No formal E10 training, no final-test/holdout access.
 
 ## E10-A / E10-B datasets
 
@@ -43,7 +43,7 @@ Operation/chart targets preserve exact half proportions from E9 S (243/293/244/1
 
 - records: 150; unique parents: 150; parent set equals H-full: True; overlap with E10 training parents: 0.
 - template families: `{'h_lookup_eval_a': 75, 'h_lookup_eval_b': 75}`; isolated from v3/H-full/E10-training families: True.
-- One lookup record per H-full parent with `h_full_pair_id` and `h_full_record_ids`; no model predictions exist yet; no inference was run.
+- One lookup record per H-full parent with `h_full_pair_id` and `h_full_record_ids`; phase-2 E9-432 baseline predictions for dev_300 and H-lookup are generated for development evaluation only; no E10 predictions exist yet and no final-test/holdout inference was run.
 
 ## Token budget differences vs E9 (exact Swift template encode)
 
@@ -58,19 +58,28 @@ Parent counts: `{'E9_all': 1940, 'E9_S': 985, 'E10_calc': 974, 'E10_lookup': 974
 
 The token counts make the confounds explicit: E10-A has fewer supervised tokens than E9 (lookup replaces half of the arithmetic process examples with shorter empty-expression records); E10-B adds plan-token supervision compared with E10-A. Both E10-A and E10-B retain exactly 1500 natural answer-only records unchanged.
 
+## Training order audit
+
+- seed=42 unified permutation applied to E10-A/B bodies and both indexes; permutation SHA256: `c2475af8ec509a12db60f8e275dfc8288718a0019a3573ee7581c97c091ee903`
+- max consecutive same task type: before 1500 -> after 7
+- post-shuffle 16-window task counts (min/max/mean): `{"calculate": {"min": 0, "max": 9, "mean": 4.511627906976744, "blocks_with": 214, "full_blocks": 215}, "lookup": {"min": 0, "max": 9, "mean": 4.52093023255814, "blocks_with": 214, "full_blocks": 215}, "natural": {"min": 1, "max": 12, "mean": 6.967441860465116, "blocks_with": 215, "full_blocks": 215}}`
+- post-shuffle 100-window task counts (min/max/mean): `{"calculate": {"min": 21, "max": 34, "mean": 28.11764705882353, "blocks_with": 34, "full_blocks": 34}, "lookup": {"min": 18, "max": 42, "mean": 28.352941176470587, "blocks_with": 34, "full_blocks": 34}, "natural": {"min": 34, "max": 54, "mean": 43.529411764705884, "blocks_with": 34, "full_blocks": 34}}`
+- E9 order/shuffle confound and window CSVs: `v6/reports/e10_order_audit.md` and `e9_order_windows{16,100}.csv`
+
 ## Data validation and blind audit
 
-- Independent validation all_pass: `True` (31 checks).
+- Independent validation all_pass: `True` (33 checks).
 - 100-case lookup blind audit: 100 stratified by chart type `{'bar': 90, 'line': 8, 'pie': 2}`; human reviewed=0; no human pass claimed. Files: `lookup_blind_audit_100.html`, `lookup_blind_audit_100.csv`.
 
 ## sha256
 
 ```text
-608938fac3b36d72928a46a52f462f0b9fbfe31b7e8deba86be3ffdebf3e3418  v6/data/e10_a.jsonl
-aac0fddddc441390fafe3ab51bd6012d2869f07d368cd426dbf306a8f346d53b  v6/data/e10_b.jsonl
-275fe962b0586548b62b754755cb7c76d458d918d464c4839700cc9a31d4fc72  v6/manifests/e10_a_index.jsonl
-7c5df6c05126e854f9cf54b1b9e53125530d5d7c9caef97b9255db94e38b4032  v6/manifests/e10_b_index.jsonl
+65be4160b671115a02d7a353fe6cb365db59008afa81373851a8c4b51901fd8d  v6/data/e10_a.jsonl
+8ecb024879b995dfc3a73007cfc6724f204b36b31c8a20bc22b0bbb8a95fc168  v6/data/e10_b.jsonl
+f8641e4a02189605a939bd9483b16401b3d62d6d3515d49fe7baba1af432549c  v6/manifests/e10_a_index.jsonl
+152df96e47f7f15940abeb24395104cff5c3a1f8c184be81c9a5d1b3561eebd3  v6/manifests/e10_b_index.jsonl
 5f12e2ab257cb38cee54f4a74534bd8614f0bc5751c99c30ddf5a051e5f8266f  v6/manifests/h_lookup.jsonl
 782c2de0fccc9cf362a5144e36609fc3922c686c3bcc626fc7175e06655e9a84  v6/reports/lookup_blind_audit_100.html
 95c0df93a958b328850eb391090ee0d25256dd82ea2228e56c8a035a648a2bf9  v6/reports/lookup_blind_audit_100.csv
+c2475af8ec509a12db60f8e275dfc8288718a0019a3573ee7581c97c091ee903  permutation
 ```

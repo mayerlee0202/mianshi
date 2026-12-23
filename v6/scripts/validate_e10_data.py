@@ -53,6 +53,8 @@ def main():
     n_e9 = {i["id"]: r for i, r in zip(mix_idx, mix) if i["source_group"] == "N"}
     checks = {}
     checks["counts_3448"] = len(rec_a) == len(rec_b) == len(idx_a) == len(idx_b) == 3448
+    checks["shuffled_line_numbers_1_to_3448"] = [x.get("line_no") for x in idx_a] == list(range(1, 3449)) and [x.get("line_no") for x in idx_b] == list(range(1, 3449))
+    checks["A_B_same_shuffled_order"] = [x["sample_id"] for x in idx_a] == [x["sample_id"] for x in idx_b]
     checks["unique_sample_ids"] = len({x["sample_id"] for x in idx_a}) == 3448 and {x["sample_id"] for x in idx_a} == {x["sample_id"] for x in idx_b}
     checks["task_counts"] = dict(Counter(x["task_type"] for x in idx_a)) == {"calculate": 974, "lookup": 974, "natural": 1500}
     checks["process_1948_plan_B_1948"] = sum(x["has_process"] for x in idx_a) == 1948 and sum(x["has_plan"] for x in idx_b) == 1948 and sum(x["has_plan"] for x in idx_a) == 0

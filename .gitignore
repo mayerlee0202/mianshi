@@ -10,3 +10,8 @@ nohup.out
 .cache/
 **/.cache/
 v5/runs/
+v6/runs/*
+!v6/runs/.gitkeep
+!v6/data/
+!v6/data/e10_a.jsonl
+!v6/data/e10_b.jsonl

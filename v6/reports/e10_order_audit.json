@@ -1,0 +1,230 @@
+{
+  "schema": "v6_e10_order_audit_v1",
+  "generated_at": "2026-12-23T22:12:26",
+  "seed": 42,
+  "pre_shuffle": {
+    "sha256": {
+      "e10_a": "608938fac3b36d72928a46a52f462f0b9fbfe31b7e8deba86be3ffdebf3e3418",
+      "e10_b": "aac0fddddc441390fafe3ab51bd6012d2869f07d368cd426dbf306a8f346d53b",
+      "e10_a_index": "275fe962b0586548b62b754755cb7c76d458d918d464c4839700cc9a31d4fc72",
+      "e10_b_index": "7c5df6c05126e854f9cf54b1b9e53125530d5d7c9caef97b9255db94e38b4032"
+    },
+    "a_task_hash": "1afe3059d800e52be04b9640e1a579e848704d9faf5d49f1d3754ca7af7640d2",
+    "b_task_hash": "1afe3059d800e52be04b9640e1a579e848704d9faf5d49f1d3754ca7af7640d2",
+    "a_sample_hash": "d2775c198bc3eafa5aa3c7bc478c970e2cc12ed80deca0027b4bf53776998946",
+    "b_sample_hash": "d2775c198bc3eafa5aa3c7bc478c970e2cc12ed80deca0027b4bf53776998946",
+    "a_body_hash": "608938fac3b36d72928a46a52f462f0b9fbfe31b7e8deba86be3ffdebf3e3418",
+    "b_body_hash": "aac0fddddc441390fafe3ab51bd6012d2869f07d368cd426dbf306a8f346d53b",
+    "summary": {
+      "n": 3448,
+      "counts": {
+        "calculate": 974,
+        "lookup": 974,
+        "natural": 1500
+      },
+      "max_consecutive": 1500,
+      "window16": {
+        "full_blocks": 216,
+        "full_blocks_only": 215,
+        "stats": {
+          "calculate": {
+            "min": 0,
+            "max": 16,
+            "mean": 4.530232558139535,
+            "blocks_with": 61,
+            "full_blocks": 215
+          },
+          "lookup": {
+            "min": 0,
+            "max": 16,
+            "mean": 4.530232558139535,
+            "blocks_with": 62,
+            "full_blocks": 215
+          },
+          "natural": {
+            "min": 0,
+            "max": 16,
+            "mean": 6.93953488372093,
+            "blocks_with": 94,
+            "full_blocks": 215
+          }
+        }
+      },
+      "window100": {
+        "full_blocks": 35,
+        "full_blocks_only": 34,
+        "stats": {
+          "calculate": {
+            "min": 0,
+            "max": 100,
+            "mean": 28.647058823529413,
+            "blocks_with": 10,
+            "full_blocks": 34
+          },
+          "lookup": {
+            "min": 0,
+            "max": 100,
+            "mean": 28.647058823529413,
+            "blocks_with": 11,
+            "full_blocks": 34
+          },
+          "natural": {
+            "min": 0,
+            "max": 100,
+            "mean": 42.705882352941174,
+            "blocks_with": 15,
+            "full_blocks": 34
+          }
+        }
+      }
+    }
+  },
+  "post_shuffle": {
+    "sha256": {
+      "e10_a": "65be4160b671115a02d7a353fe6cb365db59008afa81373851a8c4b51901fd8d",
+      "e10_b": "8ecb024879b995dfc3a73007cfc6724f204b36b31c8a20bc22b0bbb8a95fc168",
+      "e10_a_index": "f8641e4a02189605a939bd9483b16401b3d62d6d3515d49fe7baba1af432549c",
+      "e10_b_index": "152df96e47f7f15940abeb24395104cff5c3a1f8c184be81c9a5d1b3561eebd3"
+    },
+    "a_task_hash": "615db85bb8549d2575a4a33951dee660e68622a6e04db88bd5b1b657b30938c8",
+    "b_task_hash": "615db85bb8549d2575a4a33951dee660e68622a6e04db88bd5b1b657b30938c8",
+    "a_sample_hash": "0de1fcf4793d379d3639af9333ca97a327da24dac092838f7a81de05a7025c08",
+    "b_sample_hash": "0de1fcf4793d379d3639af9333ca97a327da24dac092838f7a81de05a7025c08",
+    "summary": {
+      "n": 3448,
+      "counts": {
+        "lookup": 974,
+        "calculate": 974,
+        "natural": 1500
+      },
+      "max_consecutive": 7,
+      "window16": {
+        "full_blocks": 216,
+        "full_blocks_only": 215,
+        "stats": {
+          "calculate": {
+            "min": 0,
+            "max": 9,
+            "mean": 4.511627906976744,
+            "blocks_with": 214,
+            "full_blocks": 215
+          },
+          "lookup": {
+            "min": 0,
+            "max": 9,
+            "mean": 4.52093023255814,
+            "blocks_with": 214,
+            "full_blocks": 215
+          },
+          "natural": {
+            "min": 1,
+            "max": 12,
+            "mean": 6.967441860465116,
+            "blocks_with": 215,
+            "full_blocks": 215
+          }
+        }
+      },
+      "window100": {
+        "full_blocks": 35,
+        "full_blocks_only": 34,
+        "stats": {
+          "calculate": {
+            "min": 21,
+            "max": 34,
+            "mean": 28.11764705882353,
+            "blocks_with": 34,
+            "full_blocks": 34
+          },
+          "lookup": {
+            "min": 18,
+            "max": 42,
+            "mean": 28.352941176470587,
+            "blocks_with": 34,
+            "full_blocks": 34
+          },
+          "natural": {
+            "min": 34,
+            "max": 54,
+            "mean": 43.529411764705884,
+            "blocks_with": 34,
+            "full_blocks": 34
+          }
+        }
+      }
+    }
+  },
+  "permutation_sha256": "c2475af8ec509a12db60f8e275dfc8288718a0019a3573ee7581c97c091ee903",
+  "E9_order_and_shuffle_audit": {
+    "file": "v5/manifests/mix.jsonl",
+    "file_sha256": "4b744335e68d4f4f7eedebaaaf08958735e595607fb67dc25729abfcd9909ca1",
+    "file_index_order": "build_mix.py: random.Random(42).shuffle(mixed); mix.jsonl order is already shuffled",
+    "file_order_max_consecutive_source_group": 12,
+    "file_order_hash_source_group": "5e49f5faa6bb6e45677c74aa9b9e68effa9cc87548399a05ad8bd99a2f45d236",
+    "file_order_window16": {
+      "full_blocks": 216,
+      "full_blocks_only": 215,
+      "stats": {
+        "N": {
+          "min": 1,
+          "max": 12,
+          "mean": 6.967441860465116,
+          "blocks_with": 215,
+          "full_blocks": 215
+        },
+        "S": {
+          "min": 4,
+          "max": 15,
+          "mean": 9.032558139534883,
+          "blocks_with": 215,
+          "full_blocks": 215
+        }
+      }
+    },
+    "file_order_window100": {
+      "full_blocks": 35,
+      "full_blocks_only": 34,
+      "stats": {
+        "N": {
+          "min": 34,
+          "max": 54,
+          "mean": 43.529411764705884,
+          "blocks_with": 34,
+          "full_blocks": 34
+        },
+        "S": {
+          "min": 46,
+          "max": 66,
+          "mean": 56.470588235294116,
+          "blocks_with": 34,
+          "full_blocks": 34
+        }
+      }
+    },
+    "training_args": {
+      "dataset_shuffle": true,
+      "train_dataloader_shuffle": false,
+      "dataloader_drop_last": false,
+      "dataloader_num_workers": 0,
+      "seed": 42,
+      "data_seed": 42,
+      "streaming": false,
+      "group_by_length": false,
+      "dataloader_persistent_workers": true,
+      "dataset": [
+        "/mnt/hdd/lhy/mianshi/v5/manifests/mix.jsonl"
+      ],
+      "num_train_epochs": 2.0,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8
+    },
+    "sampler_interpretation": "Swift SftTrainer: dataset_shuffle=True applies an additional HF Dataset.shuffle inside load_dataset (seed derived from RandomState(42)); train_dataloader_shuffle=False means DataLoader uses sequential sampler over that shuffled dataset. Thus E9 effective order is the already file-shuffled mix.jsonl order transformed by Swift dataset shuffle, not raw mix_index line order. Exact runtime permutation was not logged by Swift; config and framework source path are recorded; E9 was not retrained.",
+    "e9_config_confound_for_e10": "E10 will use explicit seed=42 shuffled files and must disable framework dataset shuffle (and keep train_dataloader_shuffle=false), otherwise the audited file order would be transformed again. This is a documented protocol difference from E9 runtime shuffle and must be considered in interpretation."
+  },
+  "confounds": {
+    "E9_file_order": "already Python-random-shuffled seed42 in build_mix.py; source_group max run=12",
+    "E9_runtime_shuffle": "dataset_shuffle=True plus train_dataloader_shuffle=False: Swift load_dataset applies additional HfDataset.shuffle; training sampler is sequential over shuffled dataset",
+    "E10_order": "explicitly seed42-shuffled shared order; use dataset_shuffle=False and train_dataloader_shuffle=False in E10 training so audited order equals effective training order",
+    "no_E9_retraining": true
+  }
+}

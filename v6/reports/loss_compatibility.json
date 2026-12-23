@@ -1,6 +1,6 @@
 {
   "schema": "v6_e10_loss_compatibility_v1",
-  "generated_at": "2026-12-23T21:51:14",
+  "generated_at": "2026-12-23T22:33:07",
   "e9_loss": {
     "source": "v5/segment_loss.py + v5/field_loss.py",
     "outer_segment_weights": {
@@ -40,7 +40,7 @@
     "E10_A_plan_tokens_total": 0
   },
   "unit_tests": {
-    "n": 13,
+    "n": 19,
     "all_pass": true,
     "log": "v6/reports/unit_tests.txt"
   }

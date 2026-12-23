@@ -1,0 +1,125 @@
+{
+  "schema": "v6_e10_eval_v1",
+  "dataset": "h_full",
+  "protocol": "p2",
+  "model_name": "E9-432",
+  "predictions": "v5/predictions/e9eval_hfull_p2_e9432/predictions.jsonl",
+  "n": 300,
+  "task_labels_confirmed": true,
+  "task_label_source": "H-full synthetic arithmetic",
+  "metrics": {
+    "structured_answer_accuracy": {
+      "numerator": 276,
+      "denominator": 300,
+      "rate": 0.92
+    },
+    "execution_plus_fallback_accuracy": {
+      "numerator": 275,
+      "denominator": 300,
+      "rate": 0.9166666666666666
+    },
+    "format_validity": {
+      "numerator": 290,
+      "denominator": 300,
+      "rate": 0.9666666666666667
+    },
+    "evidence_f1": {
+      "mean": 0.7833333333333333,
+      "n": 300
+    },
+    "plan_accuracy": {
+      "numerator": 298,
+      "denominator": 300,
+      "rate": 0.9933333333333333
+    },
+    "plan_accuracy_explicit_den": {
+      "numerator": 298,
+      "denominator": 0,
+      "rate": null
+    },
+    "plan_expression_consistency": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "plan_correct_but_execution_error": {
+      "numerator": 23,
+      "denominator": 300,
+      "rate": 0.07666666666666666
+    },
+    "plan_wrong_but_structured_answer_correct": {
+      "numerator": 0,
+      "denominator": 300,
+      "rate": 0.0
+    },
+    "plan_wrong_but_execution_correct": {
+      "numerator": 0,
+      "denominator": 300,
+      "rate": 0.0
+    },
+    "lookup_unnecessary_computation_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "arithmetic_operation_recall": {
+      "numerator": 298,
+      "denominator": 300,
+      "rate": 0.9933333333333333
+    },
+    "single_evidence_accuracy": null,
+    "empty_expression_validity": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "explicit_plan_present_rate": {
+      "numerator": 0,
+      "denominator": 300,
+      "rate": 0.0
+    }
+  },
+  "counts": {
+    "n": 300,
+    "format_valid": 290,
+    "structured_answer_correct": 276,
+    "execution_plus_fallback_correct": 275,
+    "explicit_plan_present": 0,
+    "plan_consistent": 300,
+    "plan_exp_consistent_explicit_den": 0,
+    "plan_exp_consistent_explicit_num": 0,
+    "f1_sum": 235.0,
+    "f1_n": 300,
+    "plan_true_correct": 298,
+    "plan_correct_exec_error": 23,
+    "plan_wrong_answer_correct": 0,
+    "plan_wrong_exec_correct": 0,
+    "calc_n": 300,
+    "arithmetic_op_den": 300,
+    "arithmetic_op_num": 298
+  },
+  "by_task": {
+    "calculate": {
+      "n": 300,
+      "sa_correct": 276,
+      "ex_correct": 275,
+      "plan_correct": 298,
+      "unnecessary_op": 0
+    }
+  },
+  "operation_confusion": {
+    "average->average": 73,
+    "average->invalid": 1,
+    "difference->difference": 76,
+    "ratio->invalid": 1,
+    "ratio->ratio": 73,
+    "sum->sum": 76
+  },
+  "operation_gold_counts": {
+    "sum": 76,
+    "average": 74,
+    "ratio": 74,
+    "difference": 76
+  },
+  "generated_at": "2026-12-23T22:20:13"
+}

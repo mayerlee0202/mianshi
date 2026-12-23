@@ -1,6 +1,6 @@
 # E10 loss compatibility report
 
-Tests: 13 ran; all pass: True; log: `v6/reports/unit_tests.txt`.
+Tests: 19 ran; all pass: True; log: `v6/reports/unit_tests.txt`.
 
 ## E10-A compatibility
 
@@ -21,7 +21,7 @@ Tests: 13 ran; all pass: True; log: `v6/reports/unit_tests.txt`.
 3. Keep evidence field mapping unchanged; plan tokens are not evidence fields and never enter E9 field weighting.
 4. Use `v6/scripts/loss_compat.py::segment_from_labels_with_plan` (or `e9_loss_with_plan_compat`) as a drop-in compatibility wrapper; v5 source remains untouched.
 
-Plan supervision evidence: E10-B has 1,948 plan-prefixed process samples and 11,688 supervised plan tokens (5,844 calculate + 5,844 lookup) versus 0 in E10-A; unit tests confirm plan tokens receive segment id 2 and finite loss. All 13 tests pass.
+Plan supervision evidence: E10-B has 1,948 plan-prefixed process samples and 11,688 supervised plan tokens (5,844 calculate + 5,844 lookup) versus 0 in E10-A; unit tests confirm plan tokens receive segment id 2 and finite loss. All 19 tests pass.
 
 ## Test coverage
 
@@ -32,3 +32,4 @@ Plan supervision evidence: E10-B has 1,948 plan-prefixed process samples and 11,
 - mixed padded batch with plan/lookup/natural
 - masked user/image prefix not supervised
 - E10 data construction checks
+- E10 loss wrappers vs E9 scalar equivalence; plan-token supervision; contribution accounting; training arg construction; evaluator helper checks
