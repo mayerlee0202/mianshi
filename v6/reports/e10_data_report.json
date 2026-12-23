@@ -1,0 +1,370 @@
+{
+  "schema": "v6_e10_data_build_v1",
+  "generated_at": "2026-12-23T21:45:22",
+  "seed": 42,
+  "scope": "E10 first-phase data construction; no training, no inference, no ChartQA Test/Holdout access",
+  "selection": {
+    "target_calc_operation_counts": {
+      "sum": 243,
+      "difference": 293,
+      "average": 244,
+      "ratio": 194
+    },
+    "target_chart_counts": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "actual_calc_operation_counts": {
+      "ratio": 194,
+      "sum": 243,
+      "difference": 293,
+      "average": 244
+    },
+    "actual_chart_counts": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "selected_parents": 974,
+    "excluded_parents": 11,
+    "excluded_parent_chart_types": {
+      "bar": 10,
+      "line": 1
+    },
+    "original_S_parents": 985,
+    "parent_coverage_ratio": 0.9888324873096447,
+    "per_parent_e10_process_samples": "1 calc + 1 lookup on each selected parent (2 per covered parent)",
+    "original_S_per_parent_distribution": {
+      "1": 22,
+      "2": 963
+    }
+  },
+  "lookups": {
+    "n": 974,
+    "unique_questions": 974,
+    "unique_parents": 974,
+    "same_parent_as_calc": true,
+    "template_family_counts": {
+      "lk_train_a": 325,
+      "lk_train_b": 325,
+      "lk_train_c": 324
+    },
+    "template_family_count": 3,
+    "templates": [
+      {
+        "family": "lk_train_a",
+        "id": "lk_a_01",
+        "text": "What is the value of {category} in the {series} series?"
+      },
+      {
+        "family": "lk_train_a",
+        "id": "lk_a_02",
+        "text": "What value is shown for {category} in the {series} column?"
+      },
+      {
+        "family": "lk_train_a",
+        "id": "lk_a_03",
+        "text": "In the {series} series, what is the value for {category}?"
+      },
+      {
+        "family": "lk_train_a",
+        "id": "lk_a_04",
+        "text": "What is the {series} value for {category}?"
+      },
+      {
+        "family": "lk_train_b",
+        "id": "lk_b_01",
+        "text": "For {category}, what value is reported under {series}?"
+      },
+      {
+        "family": "lk_train_b",
+        "id": "lk_b_02",
+        "text": "Report the value for {category} in the {series} series."
+      },
+      {
+        "family": "lk_train_b",
+        "id": "lk_b_03",
+        "text": "What number is shown for {category} in the {series} series?"
+      },
+      {
+        "family": "lk_train_b",
+        "id": "lk_b_04",
+        "text": "Under the {series} series, what value corresponds to {category}?"
+      },
+      {
+        "family": "lk_train_c",
+        "id": "lk_c_01",
+        "text": "What is the recorded value for {category} in the {series} series?"
+      },
+      {
+        "family": "lk_train_c",
+        "id": "lk_c_02",
+        "text": "Find the value of {category} in the {series} column."
+      },
+      {
+        "family": "lk_train_c",
+        "id": "lk_c_03",
+        "text": "What value does the chart show for {category} in {series}?"
+      },
+      {
+        "family": "lk_train_c",
+        "id": "lk_c_04",
+        "text": "For the {series} series, what value is listed for {category}?"
+      }
+    ],
+    "unit_distribution": {
+      "million": 233,
+      "%": 287,
+      "": 313,
+      "dollars": 23,
+      "billion": 102,
+      "thousand": 15,
+      "USD": 1
+    },
+    "chart_type_distribution": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "all_single_evidence": true,
+    "all_empty_expression": true,
+    "table_cell_validation": "all lookup items matched exactly one read_cells cell by (row=category, col=series, value); verified before write"
+  },
+  "h_lookup": {
+    "n": 150,
+    "parents": 150,
+    "unique_questions": 150,
+    "parent_set_equals_h_full": true,
+    "parent_overlap_with_e10_training": 0,
+    "template_family_counts": {
+      "h_lookup_eval_a": 75,
+      "h_lookup_eval_b": 75
+    },
+    "templates": [
+      {
+        "family": "h_lookup_eval_a",
+        "id": "hl_a_01",
+        "text": "Identify the value associated with {category} in the {series} series."
+      },
+      {
+        "family": "h_lookup_eval_a",
+        "id": "hl_a_02",
+        "text": "Which value is shown for {category} in the {series} column?"
+      },
+      {
+        "family": "h_lookup_eval_a",
+        "id": "hl_a_03",
+        "text": "From the chart, read the value for {category} in {series}."
+      },
+      {
+        "family": "h_lookup_eval_a",
+        "id": "hl_a_04",
+        "text": "What value is assigned to {category} under {series}?"
+      },
+      {
+        "family": "h_lookup_eval_b",
+        "id": "hl_b_01",
+        "text": "Look up {category} in the {series} series and state its value."
+      },
+      {
+        "family": "h_lookup_eval_b",
+        "id": "hl_b_02",
+        "text": "Locate the {series} entry for {category} and give its value."
+      },
+      {
+        "family": "h_lookup_eval_b",
+        "id": "hl_b_03",
+        "text": "State the value corresponding to {category} in {series}."
+      },
+      {
+        "family": "h_lookup_eval_b",
+        "id": "hl_b_04",
+        "text": "For the {series} series, state the value at {category}."
+      }
+    ],
+    "template_families_isolated_from_v3_and_hfull_and_e10_train": true,
+    "existing_v3_family_count": 16,
+    "h_full_family_count": 8,
+    "source_h_parent_pairing": "1 H-lookup row per H-full parent; h_full_pair_id and h_full_record_ids recorded",
+    "note": "No model prediction exists for H-lookup yet; no inference was run."
+  },
+  "data": {
+    "e10_a_n": 3448,
+    "e10_b_n": 3448,
+    "task_type_counts": {
+      "calculate": 974,
+      "lookup": 974,
+      "natural": 1500
+    },
+    "source_group_counts": {
+      "S": 1948,
+      "N": 1500
+    },
+    "has_process_counts": {
+      "True": 1948,
+      "False": 1500
+    },
+    "has_plan_A": {
+      "False": 3448
+    },
+    "has_plan_B": {
+      "True": 1948,
+      "False": 1500
+    },
+    "natural_exact_equal_to_e9": true,
+    "natural_n": 1500,
+    "E10_A_B_shared_fields_equal": true,
+    "plan_labels": {
+      "calculate": 974,
+      "lookup": 974
+    },
+    "calc_operation_counts": {
+      "ratio": 194,
+      "sum": 243,
+      "difference": 293,
+      "average": 244
+    },
+    "calc_chart_counts": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "lookup_chart_counts": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "max_input_tokens": 1342,
+    "all_input_le_4096": true,
+    "token_totals": {
+      "E9_full": {
+        "input_tokens": 1789017,
+        "supervised_tokens": 139864,
+        "evidence_tokens": 84670,
+        "expression_tokens": 14326,
+        "answer_tokens": 40868,
+        "plan_tokens": 0
+      },
+      "E9_selected_calc_records": {
+        "input_tokens": 544237,
+        "supervised_tokens": 61342,
+        "evidence_tokens": 42318,
+        "expression_tokens": 7162,
+        "answer_tokens": 11862,
+        "plan_tokens": 0
+      },
+      "E10_A": {
+        "input_tokens": 1762579,
+        "supervised_tokens": 117789,
+        "evidence_tokens": 65935,
+        "expression_tokens": 11058,
+        "answer_tokens": 40796,
+        "plan_tokens": 0
+      },
+      "E10_B": {
+        "input_tokens": 1774267,
+        "supervised_tokens": 129477,
+        "evidence_tokens": 65935,
+        "expression_tokens": 11058,
+        "answer_tokens": 40796,
+        "plan_tokens": 11688
+      }
+    },
+    "token_totals_by_task_E10_A": {
+      "calculate": {
+        "input_tokens": 544237,
+        "supervised_tokens": 61342,
+        "evidence_tokens": 42318,
+        "expression_tokens": 7162,
+        "answer_tokens": 11862,
+        "plan_tokens": 0
+      },
+      "lookup": {
+        "input_tokens": 517554,
+        "supervised_tokens": 39187,
+        "evidence_tokens": 23617,
+        "expression_tokens": 3896,
+        "answer_tokens": 11674,
+        "plan_tokens": 0
+      },
+      "natural": {
+        "input_tokens": 700788,
+        "supervised_tokens": 17260,
+        "evidence_tokens": 0,
+        "expression_tokens": 0,
+        "answer_tokens": 17260,
+        "plan_tokens": 0
+      }
+    },
+    "token_totals_by_task_E10_B": {
+      "calculate": {
+        "input_tokens": 550081,
+        "supervised_tokens": 67186,
+        "evidence_tokens": 42318,
+        "expression_tokens": 7162,
+        "answer_tokens": 11862,
+        "plan_tokens": 5844
+      },
+      "lookup": {
+        "input_tokens": 523398,
+        "supervised_tokens": 45031,
+        "evidence_tokens": 23617,
+        "expression_tokens": 3896,
+        "answer_tokens": 11674,
+        "plan_tokens": 5844
+      },
+      "natural": {
+        "input_tokens": 700788,
+        "supervised_tokens": 17260,
+        "evidence_tokens": 0,
+        "expression_tokens": 0,
+        "answer_tokens": 17260,
+        "plan_tokens": 0
+      }
+    },
+    "parent_counts": {
+      "E9_all": 1940,
+      "E9_S": 985,
+      "E10_calc": 974,
+      "E10_lookup": 974,
+      "E10_natural": 955,
+      "E10_all": 1929
+    }
+  },
+  "isolation": {
+    "h_lookup_vs_e10_train_parent_overlap": 0,
+    "e10_process_parents_vs_h_full_overlap": 0,
+    "e10_all_parents_vs_dev300": 0,
+    "e10_all_parents_vs_val_selection": 0,
+    "no_test_or_holdout_read": true
+  },
+  "blind_audit": {
+    "n": 100,
+    "chart_type_counts": {
+      "bar": 90,
+      "line": 8,
+      "pie": 2
+    },
+    "human_reviewed": 0,
+    "human_pass_claimed": false
+  },
+  "files": {
+    "e10_a": "v6/data/e10_a.jsonl",
+    "e10_b": "v6/data/e10_b.jsonl",
+    "e10_a_index": "v6/manifests/e10_a_index.jsonl",
+    "e10_b_index": "v6/manifests/e10_b_index.jsonl",
+    "h_lookup": "v6/manifests/h_lookup.jsonl",
+    "lookup_blind_audit_html": "v6/reports/lookup_blind_audit_100.html",
+    "lookup_blind_audit_csv": "v6/reports/lookup_blind_audit_100.csv"
+  },
+  "sha256": {
+    "e10_a": "608938fac3b36d72928a46a52f462f0b9fbfe31b7e8deba86be3ffdebf3e3418",
+    "e10_b": "aac0fddddc441390fafe3ab51bd6012d2869f07d368cd426dbf306a8f346d53b",
+    "e10_a_index": "275fe962b0586548b62b754755cb7c76d458d918d464c4839700cc9a31d4fc72",
+    "e10_b_index": "7c5df6c05126e854f9cf54b1b9e53125530d5d7c9caef97b9255db94e38b4032",
+    "h_lookup": "5f12e2ab257cb38cee54f4a74534bd8614f0bc5751c99c30ddf5a051e5f8266f",
+    "lookup_blind_audit_html": "782c2de0fccc9cf362a5144e36609fc3922c686c3bcc626fc7175e06655e9a84",
+    "lookup_blind_audit_csv": "95c0df93a958b328850eb391090ee0d25256dd82ea2228e56c8a035a648a2bf9"
+  }
+}

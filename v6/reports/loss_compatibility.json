@@ -1,0 +1,47 @@
+{
+  "schema": "v6_e10_loss_compatibility_v1",
+  "generated_at": "2026-12-23T21:51:14",
+  "e9_loss": {
+    "source": "v5/segment_loss.py + v5/field_loss.py",
+    "outer_segment_weights": {
+      "evidence": 0.3,
+      "expression": 0.2,
+      "answer": 0.5
+    },
+    "field_weights": {
+      "category": 1,
+      "series": 1,
+      "value": 1,
+      "unit": 4,
+      "value_separator": 3,
+      "separator": 1,
+      "variable": 1,
+      "evidence_tag": 1
+    },
+    "new_plan_loss_hyperparameter_introduced": false
+  },
+  "findings": {
+    "E10_A_lookup_empty_expression": "compatible with existing E9 loss; expression tags are present (empty content), sample retained, no division by zero/NaN",
+    "E10_A_single_operand_evidence": "compatible; field_from_labels maps all evidence tokens and field weights work; empty unit trailing separator supported",
+    "natural_answer_only": "compatible and unchanged; evidence/expression segments absent, answer segment only, normalized to answer weight 1",
+    "E10_B_plan": "INCOMPATIBLE with literal v5 segment_from_labels: leading <plan>...</plan> tokens are outside E/I/A segments and raise token outside segment"
+  },
+  "minimal_patch": {
+    "description": "Extend tag scanner to recognize optional <plan>...</plan> and map its tokens to the existing ANSWER segment (segment id 2), using the existing answer weight 0.50. No new loss hyperparameter.",
+    "alternative_mapping": "Reserved for later work if a separate plan loss is desired; not used in E10 first phase.",
+    "wrapper": "v6/scripts/loss_compat.py::segment_from_labels_with_plan / e9_loss_with_plan_compat",
+    "does_not_modify_v5": true
+  },
+  "plan_supervision_stats": {
+    "E10_B_plan_samples": 1948,
+    "E10_B_plan_tokens_total": 11688,
+    "E10_B_plan_tokens_calculate": 5844,
+    "E10_B_plan_tokens_lookup": 5844,
+    "E10_A_plan_tokens_total": 0
+  },
+  "unit_tests": {
+    "n": 13,
+    "all_pass": true,
+    "log": "v6/reports/unit_tests.txt"
+  }
+}

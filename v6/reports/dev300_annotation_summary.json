@@ -1,0 +1,94 @@
+{
+  "schema": "v6_dev300_task_type_annotation_v1",
+  "generated_at": "2026-12-23T21:47:05",
+  "n": 300,
+  "counts": {
+    "counting": 15,
+    "lookup": 66,
+    "arithmetic": 66,
+    "comparison": 21,
+    "other_or_uncertain": 93,
+    "extremum": 39
+  },
+  "counts_by_source": {
+    "augmented": {
+      "other_or_uncertain": 74,
+      "arithmetic": 26,
+      "lookup": 40,
+      "extremum": 9,
+      "comparison": 1
+    },
+    "human": {
+      "counting": 15,
+      "lookup": 26,
+      "arithmetic": 40,
+      "comparison": 20,
+      "other_or_uncertain": 19,
+      "extremum": 30
+    }
+  },
+  "all_unconfirmed": true,
+  "human_reviewed_count": 0,
+  "classification_rules": {
+    "priority": [
+      "counting",
+      "comparison",
+      "arithmetic",
+      "extremum",
+      "lookup_pattern",
+      "other_or_uncertain"
+    ],
+    "counting_pattern": "\\bhow many\\b.*\\b(bars?|points?|data points?|lines?|slices?|segments?|categories|category|columns?|rows?|colors?|series|legend|response options?|options?|items?|countries?|years?|drugs?)\\b",
+    "comparison_pattern": "\\b(difference|compare[ds]?|comparison|more than|less than|greater than|smaller than|higher than|lower than|than|versus|vs\\.?|same as|twice|half|multiple of|how many times|how much (more|less|greater|smaller|bigger)|how many (more|fewer))\\b",
+    "arithmetic_pattern": "\\b(sum|total|average|mean|ratio|product|combined|altogether|add(?:ed|ing|ition)?|plus|subtract(?:ed|ion)?|minus|multipl(?:y|ied|ication)|divide[ds]?|divided|percentage change|percent change|increase[ds]?|decrease[ds]?|change[ds]?|growth|grew|rate of change)\\b",
+    "extremum_pattern": "\\b(highest|lowest|largest|smallest|maximum|minimum|greatest|least|most|fewest|top|bottom|peak|max|min)\\b",
+    "lookup_patterns": [
+      "\\bwhat(?:'s| is| was| were) (?:the )?value\\b",
+      "\\bwhat value\\b",
+      "\\bwhat(?:'s| is| was| were) (?:the )?(?:number|share|percentage|amount|population|revenue|price|cost|rate|color|name|label)\\b",
+      "\\bwhat (?:is|was|were|are) .+ (?:in|for|of) (?:19|20)\\d\\d\\b",
+      "\\bwhat does .+ (?:represent|denote|mean|show|indicate)\\b",
+      "\\bwhat does (?:the )?value .+ represent\\b",
+      "\\bwhat (?:does|do) .+ (?:represent|denote|mean|show|indicate)\\b",
+      "\\bwhat represents\\b",
+      "\\bwhat denotes\\b",
+      "\\bwhich .+ (?:represent|represents|represented|indicated|indicates|corresponds|corresponding)\\b",
+      "\\bwhich (?:country|year|category|company|region|sector|group|place|bar|color|label|item|party|product|team|person|age|segment) (?:has|had|shows|showed|is|was)\\b",
+      "\\bwhat is (?:the )?color\\b"
+    ],
+    "caution": "No arithmetic keyword does NOT automatically imply lookup; unmatched questions are other_or_uncertain. All labels are rule prelabels and need human confirmation."
+  },
+  "files": {
+    "csv": "v6/reports/dev300_task_types.csv",
+    "jsonl": "v6/manifests/dev300_task_types.jsonl",
+    "html": "v6/reports/dev300_task_types_review.html"
+  },
+  "e9_baseline": {
+    "dev_300_predictions_available": false,
+    "dev_300_missing_reason": "No E9 dev_300 prediction manifest found under v5/predictions (only val_selection / nat37 / H-full E9 prediction files exist). No inference was run.",
+    "checked_existing_prediction_dirs": 101,
+    "matching_dirs": [],
+    "checked_existing": [
+      {
+        "dir": "e9eval_native_val_e9432",
+        "n": 300,
+        "dev300_id_overlap": 0
+      },
+      {
+        "dir": "e9eval_native_val_e9216",
+        "n": 300,
+        "dev300_id_overlap": 0
+      }
+    ],
+    "val_selection_native_reference": {
+      "n": 300,
+      "content_answer_accuracy": 0.7533333333333333,
+      "correct": 226,
+      "by_source": {
+        "human": 0.6466666666666666,
+        "augmented": 0.86
+      },
+      "note": "not dev_300; reference only"
+    }
+  }
+}

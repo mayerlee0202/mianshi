@@ -1,0 +1,20 @@
+/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+test_different_lengths_units_and_empty_unit (v6.tests.test_loss_compat.LossCompatibilityTests.test_different_lengths_units_and_empty_unit) ... ok
+test_empty_expression_tag_does_not_drop_or_nan (v6.tests.test_loss_compat.LossCompatibilityTests.test_empty_expression_tag_does_not_drop_or_nan) ... ok
+test_lookup_empty_expression_single_operand_supported (v6.tests.test_loss_compat.LossCompatibilityTests.test_lookup_empty_expression_single_operand_supported) ... ok
+test_masked_prefix_and_user_image_tokens_not_supervised (v6.tests.test_loss_compat.LossCompatibilityTests.test_masked_prefix_and_user_image_tokens_not_supervised) ... ok
+test_mixed_batch_with_plan_lookup_natural_and_padding (v6.tests.test_loss_compat.LossCompatibilityTests.test_mixed_batch_with_plan_lookup_natural_and_padding) ... ok
+test_natural_answer_only_loss_unchanged_behavior (v6.tests.test_loss_compat.LossCompatibilityTests.test_natural_answer_only_loss_unchanged_behavior) ... ok
+test_overall_e9_current_plan_token_failure (v6.tests.test_loss_compat.LossCompatibilityTests.test_overall_e9_current_plan_token_failure) ... ok
+test_plan_wrapper_supervises_plan_tokens (v6.tests.test_loss_compat.LossCompatibilityTests.test_plan_wrapper_supervises_plan_tokens) ... ok
+test_counts_and_order (v6.tests.test_e10_data.E10DataTests.test_counts_and_order) ... ok
+test_dev300_annotations_unconfirmed (v6.tests.test_e10_data.E10DataTests.test_dev300_annotations_unconfirmed) ... ok
+test_e10b_only_plan_diff (v6.tests.test_e10_data.E10DataTests.test_e10b_only_plan_diff) ... ok
+test_h_lookup_150_and_parent_pairing (v6.tests.test_e10_data.E10DataTests.test_h_lookup_150_and_parent_pairing) ... ok
+test_plan_counts_and_lookup_structure (v6.tests.test_e10_data.E10DataTests.test_plan_counts_and_lookup_structure) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.219s
+
+OK

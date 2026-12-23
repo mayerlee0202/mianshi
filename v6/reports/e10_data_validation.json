@@ -1,0 +1,99 @@
+{
+  "schema": "v6_e10_data_validation_v1",
+  "generated_at": "2026-12-23T21:49:08",
+  "checks": {
+    "counts_3448": true,
+    "unique_sample_ids": true,
+    "task_counts": true,
+    "process_1948_plan_B_1948": true,
+    "A_B_shared_metadata_same": true,
+    "A_B_images_same": true,
+    "A_B_user_messages_same": true,
+    "E10_B_plan_prefix_only_process": true,
+    "E10_A_no_plan_tags": true,
+    "natural_1500_exact_e9": true,
+    "E10_A_plan_count_zero": true,
+    "calc_targets_exact_e9": true,
+    "lookup_structure_all_974": true,
+    "calc_974_unique_parents": true,
+    "lookup_same_parents_as_calc": true,
+    "calc_operation_counts_exact": true,
+    "calc_chart_counts_exact": true,
+    "lookup_chart_counts_exact": true,
+    "lookup_template_families_3": true,
+    "h_lookup_150_structure": true,
+    "h_lookup_parents_exact_h_full": true,
+    "h_lookup_template_isolation": true,
+    "e10_train_no_hfull_parent_overlap": true,
+    "dev300_300_unconfirmed": true,
+    "dev300_all_6_categories_present": true,
+    "blind_100_unreviewed": true,
+    "blind_100_stratified_chart_types": true,
+    "blind_100_lookup_ids_exist": true,
+    "token_counts_present_le4096": true,
+    "plan_tokens_seen_only_B": true,
+    "all_pass": true
+  },
+  "all_pass": true,
+  "counts": {
+    "n": 3448,
+    "task_types": {
+      "calculate": 974,
+      "lookup": 974,
+      "natural": 1500
+    },
+    "calc_ops": {
+      "ratio": 194,
+      "sum": 243,
+      "difference": 293,
+      "average": 244
+    },
+    "calc_chart": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "lookup_chart": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "lookup_templates": {
+      "lk_train_a": 325,
+      "lk_train_b": 325,
+      "lk_train_c": 324
+    },
+    "h_lookup": 150,
+    "dev_annotations": {
+      "counting": 15,
+      "lookup": 66,
+      "arithmetic": 66,
+      "comparison": 21,
+      "other_or_uncertain": 93,
+      "extremum": 39
+    },
+    "blind": {
+      "bar": 90,
+      "line": 8,
+      "pie": 2
+    }
+  },
+  "tokens": {
+    "E10_A": {
+      "input_tokens": 1762579,
+      "supervised_tokens": 117789,
+      "evidence_tokens": 65935,
+      "expression_tokens": 11058,
+      "answer_tokens": 40796,
+      "plan_tokens": 0
+    },
+    "E10_B": {
+      "input_tokens": 1774267,
+      "supervised_tokens": 129477,
+      "evidence_tokens": 65935,
+      "expression_tokens": 11058,
+      "answer_tokens": 40796,
+      "plan_tokens": 11688
+    }
+  }
+}

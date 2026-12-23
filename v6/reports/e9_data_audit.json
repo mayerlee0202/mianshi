@@ -1,0 +1,199 @@
+{
+  "schema": "v6_e9_data_audit_v1",
+  "generated_at": "2026-12-23T21:38:03",
+  "sources": {
+    "mix": {
+      "path": "v5/manifests/mix.jsonl",
+      "sha256": "4b744335e68d4f4f7eedebaaaf08958735e595607fb67dc25729abfcd9909ca1"
+    },
+    "mix_index": {
+      "path": "v5/manifests/mix_index.jsonl",
+      "sha256": "0c1c923e1ef322d9b786310da2532797c6b152b12feda26a2ba7dabc65b7f90f"
+    },
+    "synthesis_source": {
+      "path": "v4/data/clean_final/synthesis_2000_clean_final.jsonl",
+      "sha256": "94b8cb536f4cc06adf31b53223a0bb76fed6ff364e16e08a00c51da7e9e7ce84"
+    },
+    "e9_config": "v5/configs/e9.yaml",
+    "e9_train_args": "v5/runs/full_e9_s42/args.json",
+    "field_loss": "v5/field_loss.py",
+    "segment_loss": "v5/segment_loss.py",
+    "generation_script": "v5/build_mix.py"
+  },
+  "data": {
+    "total": 3448,
+    "S_count": 1948,
+    "N_count": 1500,
+    "S_unique_ids": 1948,
+    "N_unique_ids": 1500,
+    "S_parents": {
+      "unique_parents": 985,
+      "distribution": {
+        "1": 22,
+        "2": 963
+      }
+    },
+    "N_parents": {
+      "unique_parents": 955,
+      "distribution": {
+        "1": 413,
+        "2": 540,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "all_training_parents": {
+      "unique_parents": 1940,
+      "distribution": {
+        "1": 435,
+        "2": 1503,
+        "3": 1,
+        "4": 1
+      }
+    },
+    "S_N_parent_overlap": 0,
+    "S_by_operation": {
+      "ratio": 387,
+      "sum": 486,
+      "difference": 587,
+      "average": 488
+    },
+    "S_by_chart_type": {
+      "bar": 1764,
+      "line": 154,
+      "pie": 30
+    },
+    "N_by_chart_type": {
+      "bar": 1152,
+      "line": 237,
+      "pie": 111
+    },
+    "all_by_chart_type": {
+      "bar": 2916,
+      "line": 391,
+      "pie": 141
+    },
+    "S_by_source": {
+      "synthetic": 1948
+    },
+    "N_by_source": {
+      "augmented": 750,
+      "human": 750
+    },
+    "S_evidence_unit_distribution": {
+      "million": 940,
+      "%": 1146,
+      "": 1250,
+      "dollars": 92,
+      "billion": 404,
+      "thousand": 60,
+      "USD": 4
+    },
+    "S_answer_unit_distribution": {
+      "": 882,
+      "%": 284,
+      "dollars": 41,
+      "pp": 179,
+      "million": 372,
+      "billion": 163,
+      "thousand": 25,
+      "USD": 2
+    },
+    "N_answer_unit_distribution": {
+      "null": 1214,
+      "non_numeric_or_text": 286
+    },
+    "S_source_question_matches_mix": 1948,
+    "S_parent_question_counts": {
+      "1": 22,
+      "2": 963
+    },
+    "N_parent_question_counts": {
+      "1": 413,
+      "2": 540,
+      "3": 1,
+      "4": 1
+    }
+  },
+  "training": {
+    "args_source": "v5/runs/full_e9_s42/args.json",
+    "summary_source": "v5/reports/e9/full/training_summary.json",
+    "integrity_source": "v5/reports/e9/full/training_integrity.json",
+    "epochs": 2.0,
+    "optimizer_steps": 432,
+    "steps_per_epoch": 216,
+    "microbatches": 3448,
+    "samples_total": 6896,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "learning_rate": 0.0001,
+    "optimizer": "adamw_torch",
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 42,
+    "data_seed": 42,
+    "max_length": 4096,
+    "packing": false,
+    "lora_rank": 16,
+    "lora_alpha": 32.0,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "all-linear"
+    ],
+    "freeze_vit": true,
+    "freeze_aligner": true,
+    "gradient_checkpointing": true,
+    "torch_dtype": "bfloat16",
+    "attn_impl": "sdpa",
+    "loss_type": "v5_e9",
+    "field_weights": {
+      "category": 1,
+      "series": 1,
+      "value": 1,
+      "unit": 4,
+      "value_separator": 3,
+      "separator": 1,
+      "variable": 1,
+      "evidence_tag": 1
+    },
+    "outer_weights": {
+      "evidence": 0.3,
+      "expression": 0.2,
+      "answer": 0.5
+    },
+    "train_loss": 0.15384076,
+    "peak_memory_gib": 9.26,
+    "training_integrity_overall_pass": true,
+    "loss_details": {
+      "field_weights": [
+        1.0,
+        1.0,
+        1.0,
+        4.0,
+        3.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "field_priority": [
+        "unit",
+        "value_separator",
+        "category",
+        "series",
+        "value",
+        "variable",
+        "separator",
+        "evidence_tag"
+      ],
+      "evidence_field_tokens": 84670,
+      "natural_answer_only": true
+    }
+  },
+  "reference_dev_predictions": {
+    "historical_dev_300_e9_predictions": null,
+    "note": "No E9 dev_300 prediction manifest found in v5/predictions; only val_selection (selection_300) native/P2-37 and H-full P2 exist. D6.5 uses val_selection references where applicable; no inference was run."
+  }
+}
