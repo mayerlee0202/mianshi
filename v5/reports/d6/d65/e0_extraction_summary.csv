@@ -1,0 +1,2 @@
+n,current_correct,current_accuracy,unparseable,unparseable_human,unparseable_augmented,gold_mentioned,gold_last_sentence,alt_last_non_year_last_sentence_accuracy,alt_last_non_year_any_accuracy,alt_last_num_any_accuracy,historical_relaxed,historical_current_scorer
+2471,1482,0.5997571833265885,725,509,216,615,531,0.7235936867664913,0.7154997976527722,0.7276406313233509,0.7867260218535006,0.7863213273978147

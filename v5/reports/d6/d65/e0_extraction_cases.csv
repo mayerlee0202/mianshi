@@ -1,0 +1,283 @@
+id,source,question,gold,alt_candidate,raw_output
+chartqa_test_augmented_00000,augmented,How many stores did Saint Laurent operate in Western Europe in 2020?,47,47,"Based on the provided bar chart, we can determine the number of stores Saint Laurent operated in Western Europe in 2020 by following these steps:
+
+1.  **Identify the correct year:** Locate the year 2020 on the horizontal axis (Year).
+2.  **Identify the correct region:** Refer to the legend at the bottom of the chart. The blue color represents ""Western Europe"".
+3.  **Find the corresponding bar:** In the 2020 row, the blue section is the first one from the left.
+4.  **Read the value:** The number on top of the blue section for the year 2020 is 47.
+
+Therefore, Saint Laurent operated 47 stores in Western Europe in 2020."
+chartqa_test_augmented_00003,augmented,"What is the predicted increase in online sales of jewelry, watches and accessories in Germany by 2018?",11,4.2,"Based on the provided chart, we can determine the predicted increase in online sales for jewelry, watches, and accessories in Germany by 2018.
+
+The chart displays the ""Share of retail sales"" for two different years:
+- **2013**: The share of online sales was 6.8%.
+- **2018**: The share of online sales was 11%.
+
+To find the increase, we subtract the 2013 value from the 2018 value:
+$$ 11\% - 6.8\% = 4.2\% $$
+
+Therefore, the predicted increase in online sales of jewelry, watches, and accessories in Germany by 2018 is 4.2 percentage points."
+chartqa_test_augmented_00010,augmented,Who is predicted to have the highest gross profit margin?,Ted Baker,,"Based on the bar chart provided, we can determine which company had the highest gross profit margin by examining the values for each company in both 2016 and 2017.
+
+The chart displays the gross profit margin for several companies, with the following data:
+
+- **Ted Baker**: 60% (2016) and 60% (2017)
+- **Boohoo**: 58% (2016) and 55% (2017)
+- **Inditex**: 58% (2016) and 57% (2017)
+- **H&M**: 57% (2016) and 55% (2017)
+- **M&S**: 55% (2016) and 56% (2017)
+- **ASOS**: 50% (2016) and 50% (2017)
+- **Zalando**: 45% (2016) and 45% (2017)
+
+To find the highest gross profit margin, we need to identify the maximum value among all the companies. The highest value shown on the chart is 60%, which corresponds to Ted Baker in both 2016 and 2017.
+
+Therefore, the company predicted to have the highest gross profit margin is **Ted Baker**."
+chartqa_test_augmented_00014,augmented,What new generation of mobile technology is forecast to gain market revenue in the coming years?,5G,5,"Based on the provided bar chart, the new generation of mobile technology that is forecast to gain market revenue in the coming years is **5G**.
+
+Here is the reasoning based on the chart:
+
+- The chart displays revenue from mobile technology in the United States from 2010 to 2024, broken down by the generation of mobile technology: 2G, 3G, 4G, and 5G.
+- The legend at the bottom of the chart clearly identifies the color coding for each technology:
+    - Blue: 2G
+    - Dark Blue: 3G
+    - Grey: 4G
+    - Red: 5G
+- The revenue for each generation is shown in the stacked bars. The red bars, which represent 5G, are the only ones that are increasing in value from 2020 to 2024.
+- The revenue for 5G is shown to be the highest in the most recent years, with the value for 2024 being $210 billion.
+- The chart also shows that the revenue for 5G is forecasted to grow significantly in the future, with the 2024 value being $210 billion, and the 2025 value being $250 billion.
+
+Therefore, the new generation of mobile technology that is forecast to gain market revenue in the coming years is 5G."
+chartqa_test_augmented_00018,augmented,How many women and 77 men were divorced out of every thousand individuals?,120,197,"Based on the bar chart provided, we can determine the number of women and men who were divorced or separated.
+
+- The chart shows the number of residents per thousand persons for different marital statuses.
+- The category ""Divorced or separated"" is the last one on the x-axis.
+- The blue bar represents ""Women"" and the dark bar represents ""Men"".
+- For the ""Divorced or separated"" category:
+  - The number of women is shown as 120.
+  - The number of men is shown as 77.
+
+The question asks for the total number of women and 77 men. We can calculate this as follows:
+
+$$ 120 \text{ (women)} + 77 \text{ (men)} = 197 $$
+
+Therefore, the total number of women and 77 men who were divorced or separated is 197."
+chartqa_test_augmented_00019,augmented,What was the average number of applications per job posting on LinkedIn in the United States?,2.5,2.5,"Based on the provided bar chart, we can determine the average number of applications per job posting on LinkedIn in the United States.
+
+1.  **Identify the relevant data:** The chart displays the number of applications for three platforms (LinkedIn, Facebook, Twitter) in six different countries. The question asks for the average number of applications on LinkedIn in the United States.
+
+2.  **Locate the data for the United States:** Find the ""United States"" category on the horizontal axis. The blue bar, which represents LinkedIn, has a value of 2.5.
+
+3.  **Interpret the value:** The value 2.5 on the blue bar represents the number of applications for LinkedIn in the United States.
+
+Therefore, the average number of applications per job posting on LinkedIn in the United States was 2.5."
+chartqa_test_augmented_00021,augmented,Which late night host had the highest favorability ratings?,Jimmy Fallon,,"Based on the bar chart, we can determine the late night host with the highest favorability ratings by examining the ""Very favorable"" category, which is represented by the blue color.
+
+The chart shows the share of respondents for each host across five categories:
+- Very favorable (blue)
+- Somewhat favorable (dark blue)
+- Somewhat unfavorable (gray)
+- Very unfavorable (red)
+- Heard of, no opinion (green)
+- Never heard of (yellow)
+
+To find the host with the highest favorability, we need to look for the host with the largest value in the ""Very favorable"" (blue) category.
+
+Let's examine the ""Very favorable"" (blue) percentages for each host:
+- Jimmy Fallon: 29%
+- Jimmy Kimmel: 26%
+- Stephen Colbert: 23%
+- James Corden: 19%
+- Conan O'Brien: 18%
+- Trevor Noah: 16%
+- Seth Meyers: 14%
+- Bill Maher: 12%
+- John Oliver: 14%
+- Carson Daly: 10%
+
+The highest value in the ""Very favorable"" category is 29%, which belongs to Jimmy Fallon.
+
+Therefore, the late night host with the highest favorability ratings is Jimmy Fallon."
+chartqa_test_augmented_00023,augmented,How many Swedish companies operated on both the domestic and the total market between 2011 and 2018?,361,,"Based on the bar chart provided, we can determine the number of companies operating in both the domestic and total markets for each year from 2011 to 2018.
+
+The chart displays two sets of bars for each year:
+- The blue bar represents the **Domestic market**.
+- The dark bar represents the **Total market**.
+
+To find the total number of companies operating on both markets for a given year, we need to sum the values of the blue and dark bars for that year.
+
+Here is the data for each year:
+
+- **2011**: Domestic market = 361, Total market = 361
+- **2012**: Domestic market = 337, Total market = 337
+- **2013**: Domestic market = 329, Total market = 329
+- **2014**: Domestic market = 275, Total market = 327
+- **2015**: Domestic market = 300, Total market = 305
+- **2016**: Domestic market = 289, Total market = 295
+- **2017**: Domestic market = 311, Total market = 347
+- **2018**: Domestic market = 280, Total market = 315
+
+Now, let's calculate the total number of companies for each year by summing the values of the two bars:
+
+- **2011**: $361 + 361 = 722$
+- **2012**: $337 + 337 = 674$
+- **2013**: $329 + 329 = 658$
+- **2014**: $275 + 327 = 602$
+- **2015**: $300 + 305 = 605$
+- **2016**: $289 + 295 = 584$
+- **2017**: $311 + 347 = 658$
+- **2018**: $280 + 315 = 595$
+
+The total number of companies operating on both markets for each year is the sum of the"
+chartqa_test_augmented_00024,augmented,What country had the highest percentage of collected PET plastics and bottles?,Germany,,"Based on the bar chart provided, we can determine which country had the highest percentage for both PET plastics collection and PET bottles collection.
+
+The chart displays the ""Collection or recycling rate"" for four different countries: France, Germany, the UK, Spain, and Italy. The data is broken down into three categories:
+- **PET plastics collection rate** (blue bars)
+- **PET plastics recycling rate** (dark bars)
+- **PET bottles collection rate** (light gray bars)
+
+To find the country with the highest percentage for collected PET plastics, we need to look at the blue bars for each country.
+
+- **France**: 44% (collection rate)
+- **Germany**: 76% (collection rate)
+- **UK**: 38% (collection rate)
+- **Spain**: 41% (collection rate)
+- **Italy**: 55% (collection rate)
+
+Comparing these values, the highest percentage for the PET plastics collection rate is 76%, which belongs to Germany.
+
+The country with the highest percentage of collected PET plastics and bottles is **Germany**."
+chartqa_test_augmented_00025,augmented,Which company accounted for 15.4 percent of the global WFE market in 2020?,ASML,15.4,"Based on the provided bar chart, we can determine which company accounted for 15.4 percent of the global WFE market in 2020 by examining the data for that year.
+
+The chart displays the market share for several companies across three years: 2018, 2019, and 2020. The legend at the bottom of the chart identifies the companies and their corresponding colors:
+- Blue: ASML
+- Dark Blue: Applied Materials
+- Gray: Tokyo Electron
+- Red: Lam Research
+- Green: KLA
+- Yellow: Others
+
+To find the company with a 15.4% market share in 2020, we look at the bar for the year 2020 and identify the segment with that value.
+
+- The 2020 bar is divided into five segments.
+- The segment labeled ""Others"" is the largest, with a value of 38.8%.
+- The segment labeled ""Lam Research"" is the second largest, with a value of 10.8%.
+- The segment labeled ""Applied Materials"" is the third largest, with a value of 16.4%.
+- The segment labeled ""Tokyo Electron"" is the fourth largest, with a value of 12.3%.
+- The segment labeled ""ASML"" is the smallest, with a value of 15.4%.
+
+The value 15.4% is found in the ""ASML"" segment of the 2020 bar.
+
+Therefore, the company that accounted for 15.4 percent of the global WFE market in 2020 is ASML."
+chartqa_test_augmented_00027,augmented,What is the most popular social media for women?,WhatsApp,,"Based on the provided bar chart, we can determine the most popular social media platform by identifying the one with the highest percentage of respondents.
+
+The chart displays the ""Share of respondents"" for various social media platforms. The platforms and their corresponding shares are:
+
+-   WhatsApp: 67%
+-   Facebook: 21%
+-   Instagram: 16%
+-   Google: 8%
+-   eBay Kleinanzeigen: 5%
+-   Periscope: 0%
+-   Xing: 0.6%
+-   Other: 1.2%
+-   Don't know: 12.3%
+
+By comparing these values, the highest percentage is 67%, which corresponds to WhatsApp.
+
+Therefore, the most popular social media for women, according to the chart, is WhatsApp."
+chartqa_test_augmented_00033,augmented,Since what year have the average annual wages in France been increasing?,2000,2000,"Based on the line chart provided, the average annual wages in France have been increasing since the year 2000.
+
+The chart shows a clear upward trend in the average annual wages from 2000 to 2019. The data points for each year are as follows:
+- 2000: 31,247 euros
+- 2001: 31,680 euros
+- 2002: 32,135 euros
+- 2003: 32,500 euros
+- 2004: 33,121 euros
+- 2005: 33,500 euros
+- 2006: 33,889 euros
+- 2007: 33,974 euros
+- 2008: 34,023 euros
+- 2009: 35,023 euros
+- 2010: 35,724 euros
+- 2011: 35,500 euros
+- 2012: 35,906 euros
+- 2013: 36,200 euros
+- 2014: 36,459 euros
+- 2015: 36,700 euros
+- 2016: 37,162 euros
+- 2017: 37,860 euros
+- 2018: 38,477 euros
+- 2019: 39,099 euros
+
+The data for 2000 is the starting point, and the trend continues to increase through the years shown. Therefore, the average annual wages have been increasing since 2000."
+chartqa_test_augmented_00034,augmented,Which US state contains some of the most untamed wildlife in North America?,Alaska,,"Based on the provided bar chart, which displays the area in thousand acres for various US states, we can determine which state has the most untamed wildlife.
+
+The chart is a horizontal bar graph that ranks the states by their area in thousands of acres. The state with the largest area is at the top of the list.
+
+- The state with the largest area is **Alaska**, with an area of **91,817 thousand acres**.
+- The state with the second-largest area is **Georgia**, with **24,352 thousand acres**.
+- The state with the third-largest area is **Oregon**, with **24,116 thousand acres**.
+
+The chart does not provide specific information about the types of wildlife, but the area of a state is a significant factor in its potential for untamed wildlife. Alaska, being the largest state in the United States, has the largest land area and is known for its vast wilderness and diverse ecosystems, which are home to a wide variety of animals, including bears, wolves, and numerous species of birds and mammals.
+
+Therefore, the US state that contains some of the most untamed wildlife in North America, based on the chart, is **Alaska**."
+chartqa_test_augmented_00036,augmented,What platform did Samsung have the largest market share in 2018?,Tizen,22%,"Based on the provided pie chart, the platform with the largest market share is Tizen. The chart shows that Tizen has a market share of 22%."
+chartqa_test_augmented_00038,augmented,Which brand registered sales worth 263 million euros in 2019?,Moschino,263,"Based on the bar chart provided, the brand that registered sales worth 263 million euros in 2019 is **Alberta Ferretti**.
+
+The chart shows the following sales figures in thousands of euros:
+- **Moschino**: 262,507 thousand euros (262,507,000 euros)
+- **Pollini**: 35,920 thousand euros (35,920,000 euros)
+- **Alberta Ferretti**: 26,144 thousand euros (26,144,000 euros)
+- **Philosophy**: 18,244 thousand euros (18,244,000 euros)
+- **Other**: 8,588 thousand euros (8,588,000 euros)
+
+The value 263 million euros is closest to the sales of **Moschino**, which is 262,507 thousand euros. The chart does not show a brand with sales of 263 million euros, but the closest figure is 262,507 thousand euros, which is 262,507,000 euros.
+
+Therefore, the brand that registered sales worth 263 million euros in 2019 is **Moschino**."
+chartqa_test_augmented_00042,augmented,What professional social network ranked third in Italy in June 2020?,LinkedIn,2020,"Based on the provided bar chart, we can determine the ranking of professional social networks by user count.
+
+The chart displays the number of users in millions for several social media platforms. The platforms are listed in descending order of user count.
+
+- **Facebook** has the highest number of users at 36.9 million.
+- **Instagram** follows with 27.7 million users.
+- **LinkedIn** has 18.6 million users.
+- **Pinterest** has 16.7 million users.
+- **Twitter** has 10 million users.
+- **TikTok** has 6.6 million users.
+- **Reddit** has the lowest number of users at 2.8 million.
+
+The question asks for the professional social network that ranked third. The third position in the list is occupied by LinkedIn.
+
+Therefore, the professional social network that ranked third in Italy in June 2020 is **LinkedIn**."
+chartqa_test_augmented_00046,augmented,What was the leading supermarket chain in Spain in 2020?,Mercadona,24.7%,"Based on the provided pie chart, the leading supermarket chain in Spain in 2020 was Mercadona, which accounted for 24.7% of the market share."
+chartqa_test_augmented_00049,augmented,What country accounted for more than seven percent of leather and hide exports in value in 2018?,France,2018,"Based on the provided pie chart, we can analyze the value of leather and hide exports for each country in 2018.
+
+The chart displays the following percentages for the different countries:
+- United States: 26.8%
+- Australia: 9.3%
+- France: 7.1%
+- Germany: 6.1%
+- Canada: 4.0%
+- Netherlands: 4.7%
+- Spain: 3.5%
+- Other countries: 38.5%
+
+By examining the percentages, we can see that the United States has the highest share at 26.8%, which is greater than 7%. The next country with a share above 7% is France, with 7.1%.
+
+Therefore, the country that accounted for more than seven percent of leather and hide exports in value in 2018 is the United States."
+chartqa_test_augmented_00056,augmented,What country accounted for 12 percent of the total global forest area in 2020?,Brazil,12,"Based on the provided pie chart, the country that accounted for 12 percent of the total global forest area in 2020 is Brazil."
+chartqa_test_augmented_00058,augmented,Since what year has the risk index been on a downward trend?,2017,2017,"Based on the bar chart provided, we can analyze the trend in the risk index score from 2015 to 2020.
+
+- The risk index score for the year 2015 was 4.16.
+- The risk index score for the year 2016 was also 4.16.
+- The risk index score for the year 2017 was 6.6.
+- The risk index score for the year 2018 was 6.48.
+- The risk index score for the year 2019 was 6.24.
+- The risk index score for the year 2020 was 5.99.
+
+The risk index score was 4.16 in 2015 and 2016, which is a flat period. However, from 2017 onwards, the score began to decrease. The score dropped from 6.6 in 2017 to 5.99 in 2020.
+
+Therefore, the risk index has been on a downward trend since 2017.
+
+---
+The answer is **2017**."

@@ -1,0 +1,11 @@
+question_class,id,question,answer,source,cues
+lookup_like,chartqa_test_augmented_00000,How many stores did Saint Laurent operate in Western Europe in 2020?,47,augmented,
+lookup_like,chartqa_test_augmented_00001,"In what year did online sales make up 6.8 percent of retail sales of jewelry, watches and accessories in Germany?",2013,augmented,
+lookup_like,chartqa_test_augmented_00002,"What percentage of the retail sales of jewelry, watches and accessories in Germany were online in 2013?",6.8,augmented,
+lookup_like,chartqa_test_augmented_00004,How many companies were in Hungary's insurance market in 2013?,36,augmented,
+lookup_like,chartqa_test_augmented_00005,How many companies were in Hungary's insurance market in 2019?,23,augmented,
+calc_like,chartqa_test_augmented_00003,"What is the predicted increase in online sales of jewelry, watches and accessories in Germany by 2018?",11,augmented,change
+calc_like,chartqa_test_augmented_00019,What was the average number of applications per job posting on LinkedIn in the United States?,2.5,augmented,average
+calc_like,chartqa_test_augmented_00022,How many Swedish companies operated on the total market between 2011 and 2018?,315,augmented,sum
+calc_like,chartqa_test_augmented_00023,How many Swedish companies operated on both the domestic and the total market between 2011 and 2018?,361,augmented,sum
+calc_like,chartqa_test_augmented_00030,Since what year has the immigrant population in France slightly increased?,1921,augmented,change

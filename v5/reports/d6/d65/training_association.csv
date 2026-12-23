@@ -1,0 +1,4 @@
+dataset,group,n,p2_prompt_marker,native_prompt,process_assistant,expression_with_operator,calc_like,lookup_like,source_synthetic,source_natural
+v5_mix,S,1948,0,1948,1948,1948,1948,0,1948,0
+v5_mix,N,1500,0,1500,0,0,379,1121,0,1500
+v4_E7_ordinary_lora,S,1948,0,1948,1948,1948,1948,0,,
