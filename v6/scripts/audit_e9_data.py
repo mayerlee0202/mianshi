@@ -183,7 +183,7 @@ def main():
     ] + [{"split": "S_answer", "unit": k, "count": v} for k, v in sorted(answer_unit.items())]
       + [{"split": "N_answer_parsed", "unit": str(k), "count": v} for k, v in sorted(n_units.items(), key=lambda x: str(x[0]))])
     md = ["# E9 training data and training audit", "",
-          f"Generated: {report['generated_at']}  ",
+          f"Generated: {report['generated_at']}",
           "Sources: `v5/manifests/mix.jsonl`, `mix_index.jsonl`, `v5/configs/{d2,e9}.yaml`, `v5/build_mix.py`, `v5/segment_loss.py`, `v5/field_loss.py`, and E9 full training logs. No ChartQA Test or ChartQAPro Holdout data was read.", "",
           "## Frozen E9 data", "",
           "| item | value |", "|---|---:|",

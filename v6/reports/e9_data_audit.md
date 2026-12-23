@@ -1,6 +1,6 @@
 # E9 training data and training audit
 
-Generated: 2026-12-23T21:38:03  
+Generated: 2026-12-23T21:53:18
 Sources: `v5/manifests/mix.jsonl`, `mix_index.jsonl`, `v5/configs/{d2,e9}.yaml`, `v5/build_mix.py`, `v5/segment_loss.py`, `v5/field_loss.py`, and E9 full training logs. No ChartQA Test or ChartQAPro Holdout data was read.
 
 ## Frozen E9 data

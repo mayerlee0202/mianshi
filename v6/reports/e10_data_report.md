@@ -1,6 +1,6 @@
 # E10 first-phase data construction report
 
-Generated: 2026-12-23T21:45:22  
+Generated: 2026-12-23T21:45:22
 Scope: data audit, E10-A/E10-B construction, H-lookup design, dev_300 annotation, loss compatibility and unit tests only. No training, no inference, no test/holdout access.
 
 ## E10-A / E10-B datasets

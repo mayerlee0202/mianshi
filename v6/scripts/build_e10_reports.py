@@ -24,7 +24,7 @@ def main():
     d = ed["data"]; s = ed["selection"]; lk = ed["lookups"]
     lines = [
         "# E10 first-phase data construction report", "",
-        f"Generated: {ed['generated_at']}  ",
+        f"Generated: {ed['generated_at']}",
         "Scope: data audit, E10-A/E10-B construction, H-lookup design, dev_300 annotation, loss compatibility and unit tests only. No training, no inference, no test/holdout access.", "",
         "## E10-A / E10-B datasets", "",
         "| item | value |", "|---|---:|",
