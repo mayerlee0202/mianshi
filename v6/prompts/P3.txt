@@ -1,0 +1,4 @@
+{question}
+First decide whether the question needs only a value lookup or an arithmetic calculation. Respond using exactly these four tags in this order:
+<plan>lookup or calculate</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>
+Inside <plan> write exactly one word: lookup or calculate. Replace every other placeholder with actual chart labels, numbers, or the final answer. Do not write the words "category", "series", "value", or "unit" literally. Use as many evidence entries as needed. If no calculation is needed, use <plan>lookup</plan> and leave the expression empty: <expression></expression>. If a calculation is needed, use <plan>calculate</plan> and write a short arithmetic expression using the evidence variable names. Always include all four tags in the order shown.

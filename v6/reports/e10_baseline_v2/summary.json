@@ -1,0 +1,1958 @@
+{
+  "schema": "v6_e10_baseline_v2_summary_v1",
+  "scoring_version": "v6_e10_eval_v2",
+  "historical_scoring_version": "v6_e10_eval_v1",
+  "model": "E9-432 existing predictions (v6/predictions/e9_{dev300,hlookup}_p2 and v5/predictions/e9eval_hfull_p2_e9432); no new inference",
+  "preserved_historical_results": {
+    "dev300_p2": "v6/reports/e10_baseline/e9_432_dev300_p2.json",
+    "h_lookup_p2": "v6/reports/e10_baseline/e9_432_h_lookup_p2.json",
+    "h_full_p2": "v6/reports/e10_baseline/e9_432_h_full_p2.json",
+    "dev300_direct": "v6/reports/e10_baseline/e9_432_dev300_direct.json",
+    "h_lookup_direct": "v6/reports/e10_baseline/e9_432_h_lookup_direct.json"
+  },
+  "corrected_results": {
+    "dev300_p2": "v6/reports/e10_baseline_v2/e9_432_dev300_p2.json",
+    "h_lookup_p2": "v6/reports/e10_baseline_v2/e9_432_h_lookup_p2.json",
+    "h_full_p2": "v6/reports/e10_baseline_v2/e9_432_h_full_p2.json"
+  },
+  "direct_historical_results": {
+    "dev300_direct": {
+      "schema": "v6_e10_eval_v1",
+      "dataset": "dev300",
+      "protocol": "direct",
+      "model_name": "E9-432",
+      "predictions": "v6/predictions/e9_dev300_direct/predictions.jsonl",
+      "n": 300,
+      "metrics": {
+        "structured_answer_accuracy": {
+          "numerator": 228,
+          "denominator": 300,
+          "rate": 0.76
+        }
+      },
+      "by_source": {
+        "human": {
+          "numerator": 99,
+          "denominator": 150,
+          "rate": 0.66
+        },
+        "augmented": {
+          "numerator": 129,
+          "denominator": 150,
+          "rate": 0.86
+        }
+      },
+      "generated_at": "2026-12-23T22:25:51"
+    },
+    "h_lookup_direct": {
+      "schema": "v6_e10_eval_v1",
+      "dataset": "h_lookup",
+      "protocol": "direct",
+      "model_name": "E9-432",
+      "predictions": "v6/predictions/e9_hlookup_direct/predictions.jsonl",
+      "n": 150,
+      "metrics": {
+        "structured_answer_accuracy": {
+          "numerator": 145,
+          "denominator": 150,
+          "rate": 0.9666666666666667
+        }
+      },
+      "by_source": {
+        "synthetic_h_lookup": {
+          "numerator": 145,
+          "denominator": 150,
+          "rate": 0.9666666666666667
+        }
+      },
+      "generated_at": "2026-12-23T22:25:51"
+    }
+  },
+  "p3_protocol": {
+    "status": "frozen development-only diagnostic; no P3 predictions generated",
+    "prompt_path": "v6/prompts/P3.txt",
+    "prompt_sha256": "c21831b533df03be7c4001bf5348925d64c175e9419f10ac1fa1bfb25493ef31",
+    "eval_inputs": {
+      "dev300": {
+        "path": "v6/manifests/eval_inputs/dev300_p3.jsonl",
+        "n": 300,
+        "sha256": "c76547814d0c6a9e24f3a5b0250facc89c7f0cbe9d2903e4667270debcab0e13"
+      },
+      "h_lookup": {
+        "path": "v6/manifests/eval_inputs/h_lookup_p3.jsonl",
+        "n": 150,
+        "sha256": "d11461ca5373b8282be841cd2abfd31679287f6f298f24c2744e78278a0386a4"
+      },
+      "h_full": {
+        "path": "v6/manifests/eval_inputs/h_full_p3.jsonl",
+        "n": 300,
+        "sha256": "eea4805153c58cc3d1651328dc7e55750bf66664b1015069841fc3eb8493e004"
+      }
+    }
+  },
+  "corrected_baselines": {
+    "dev300_p2": {
+      "schema": "v6_e10_eval_v2",
+      "dataset": "dev300",
+      "protocol": "p2",
+      "model_name": "E9-432",
+      "predictions": "v6/predictions/e9_dev300_p2/predictions.jsonl",
+      "n": 300,
+      "task_labels_confirmed": false,
+      "task_label_source": "dev300 rule prelabel (unconfirmed); primary Plan metrics use lookup/arithmetic only; comparison/counting/extremum/other_or_uncertain reported separately",
+      "primary_plan_scope": {
+        "source": "dev300 binary prelabels",
+        "included_prelabels": [
+          "lookup",
+          "arithmetic"
+        ],
+        "excluded_and_reported_separately": [
+          "comparison",
+          "counting",
+          "extremum",
+          "other_or_uncertain"
+        ],
+        "included_labels": [
+          "lookup",
+          "calculate"
+        ],
+        "plan_evaluable_n": 132
+      },
+      "plan_metric_definitions": {
+        "scope": "primary plan metrics use only plan_evaluable rows: dev300 lookup+arithmetic (132), H-lookup all 150 lookup, H-full all 300 calculate",
+        "plan_present_rate": "plan_present / plan_evaluable_n (present includes valid + invalid tags)",
+        "plan_valid_rate": "plan_valid / plan_evaluable_n",
+        "invalid_plan_rate": "invalid_plan / plan_evaluable_n",
+        "plan_accuracy_full": "valid explicit plan AND equals true task / plan_evaluable_n; missing/invalid/wrong plans are incorrect",
+        "plan_accuracy_given_valid": "valid explicit plan correct / plan_valid_n",
+        "plan_expression_consistency": "valid explicit plan + valid expression decision (valid_empty/valid_arithmetic) + matching labels / plan_valid_n; missing/invalid/single-variable expression counts as inconsistent",
+        "expression_decision_accuracy": "expression-derived valid decision (empty=lookup, valid arithmetic=calculate; missing/invalid/single-variable=invalid) correct / plan_evaluable_n",
+        "plan_missing_expression_decision_accuracy": "explicit plan missing rows whose expression-derived valid decision is correct / explicit plan missing rows; diagnostic only, never added to explicit plan correctness",
+        "combined_plan_decision_accuracy": "valid explicit plan else expression decision correct / plan_evaluable_n; diagnostic only",
+        "expression_state": "valid_empty=lookup; valid_arithmetic=calculate; valid_single_variable separately recorded; missing and invalid both yield expression decision invalid"
+      },
+      "protocol_metadata": {
+        "protocol": "p2",
+        "legacy_scoring_version": "v6_e10_eval_v1",
+        "scoring_version": "v2",
+        "prompt_path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P2.txt",
+        "prompt_sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23"
+      },
+      "metrics": {
+        "structured_answer_accuracy": {
+          "numerator": 48,
+          "denominator": 300,
+          "rate": 0.16
+        },
+        "execution_plus_fallback_accuracy": {
+          "numerator": 47,
+          "denominator": 300,
+          "rate": 0.15666666666666668
+        },
+        "format_validity": {
+          "numerator": 266,
+          "denominator": 300,
+          "rate": 0.8866666666666667
+        },
+        "evidence_f1": {
+          "mean": null,
+          "n": 0
+        },
+        "plan_present_rate": {
+          "numerator": 0,
+          "denominator": 132,
+          "rate": 0.0
+        },
+        "plan_valid_rate": {
+          "numerator": 0,
+          "denominator": 132,
+          "rate": 0.0
+        },
+        "invalid_plan_rate": {
+          "numerator": 0,
+          "denominator": 132,
+          "rate": 0.0
+        },
+        "plan_missing_rate": {
+          "numerator": 132,
+          "denominator": 132,
+          "rate": 1.0
+        },
+        "plan_valid_rate_given_present": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "invalid_plan_rate_given_present": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_accuracy_full": {
+          "numerator": 0,
+          "denominator": 132,
+          "rate": 0.0
+        },
+        "plan_accuracy_given_valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_expression_consistency": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_expression_consistency_given_both_valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "expression_decision_accuracy": {
+          "numerator": 60,
+          "denominator": 132,
+          "rate": 0.45454545454545453
+        },
+        "expression_decision_accuracy_given_valid_expression": {
+          "numerator": 60,
+          "denominator": 121,
+          "rate": 0.49586776859504134
+        },
+        "plan_missing_expression_decision_accuracy": {
+          "numerator": 60,
+          "denominator": 132,
+          "rate": 0.45454545454545453
+        },
+        "combined_plan_decision_accuracy": {
+          "numerator": 60,
+          "denominator": 132,
+          "rate": 0.45454545454545453
+        },
+        "combined_plan_correct_but_execution_error": {
+          "numerator": 46,
+          "denominator": 132,
+          "rate": 0.3484848484848485
+        },
+        "combined_plan_wrong_but_structured_answer_correct": {
+          "numerator": 8,
+          "denominator": 132,
+          "rate": 0.06060606060606061
+        },
+        "combined_plan_wrong_but_execution_correct": {
+          "numerator": 8,
+          "denominator": 132,
+          "rate": 0.06060606060606061
+        },
+        "lookup_unnecessary_computation_rate": {
+          "numerator": 61,
+          "denominator": 66,
+          "rate": 0.9242424242424242
+        },
+        "arithmetic_operation_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "single_evidence_accuracy": null,
+        "empty_expression_validity": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "expression_state_distribution": {
+          "valid_empty": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "valid_arithmetic": {
+            "numerator": 256,
+            "denominator": 300,
+            "rate": 0.8533333333333334
+          },
+          "valid_single_variable": {
+            "numerator": 24,
+            "denominator": 300,
+            "rate": 0.08
+          },
+          "valid_other": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "missing": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "invalid": {
+            "numerator": 20,
+            "denominator": 300,
+            "rate": 0.06666666666666667
+          }
+        },
+        "single_variable_expression_rate": {
+          "numerator": 24,
+          "denominator": 300,
+          "rate": 0.08
+        }
+      },
+      "counts": {
+        "n": 300,
+        "format_valid": 266,
+        "structured_answer_correct": 48,
+        "execution_plus_fallback_correct": 47,
+        "plan_evaluable_n": 132,
+        "plan_present": 0,
+        "plan_valid": 0,
+        "invalid_plan": 0,
+        "plan_missing": 132,
+        "plan_missing_expression_decision_correct": 60,
+        "plan_missing_expression_valid": 121,
+        "valid_expression_decision_n": 121,
+        "valid_expression_decision_correct": 60,
+        "expression_decision_correct": 60,
+        "combined_plan_correct_exec_error": 46,
+        "combined_plan_wrong_answer_correct": 8,
+        "combined_plan_wrong_exec_correct": 8,
+        "lookup_n": 66,
+        "lookup_unnecessary_operator": 61,
+        "lookup_empty_expr_valid": 0,
+        "combined_decision_correct": 60,
+        "calc_n": 66,
+        "expression_state_counts_all": {
+          "valid_empty": 0,
+          "valid_arithmetic": 256,
+          "valid_single_variable": 24,
+          "valid_other": 0,
+          "missing": 0,
+          "invalid": 20
+        },
+        "plan_state_counts_all": {
+          "missing": 300,
+          "valid": 0,
+          "invalid": 0
+        }
+      },
+      "task_slices": {
+        "arithmetic": {
+          "n": 66,
+          "plan_evaluable_n": 66,
+          "structured_answer_accuracy": {
+            "numerator": 18,
+            "denominator": 66,
+            "rate": 0.2727272727272727
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 18,
+            "denominator": 66,
+            "rate": 0.2727272727272727
+          },
+          "format_validity": {
+            "numerator": 57,
+            "denominator": 66,
+            "rate": 0.8636363636363636
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 66,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 60,
+            "valid_single_variable": 2,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 4
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 60,
+              "denominator": 66,
+              "rate": 0.9090909090909091
+            },
+            "valid_single_variable": {
+              "numerator": 2,
+              "denominator": 66,
+              "rate": 0.030303030303030304
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 4,
+              "denominator": 66,
+              "rate": 0.06060606060606061
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 2,
+            "denominator": 66,
+            "rate": 0.030303030303030304
+          },
+          "plan_accuracy_full": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          },
+          "plan_valid_rate": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          },
+          "invalid_plan_rate": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          },
+          "expression_decision_accuracy": {
+            "numerator": 60,
+            "denominator": 66,
+            "rate": 0.9090909090909091
+          }
+        },
+        "comparison": {
+          "n": 21,
+          "plan_evaluable_n": 0,
+          "structured_answer_accuracy": {
+            "numerator": 6,
+            "denominator": 21,
+            "rate": 0.2857142857142857
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 7,
+            "denominator": 21,
+            "rate": 0.3333333333333333
+          },
+          "format_validity": {
+            "numerator": 18,
+            "denominator": 21,
+            "rate": 0.8571428571428571
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 0,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 18,
+            "valid_single_variable": 0,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 3
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 21,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 18,
+              "denominator": 21,
+              "rate": 0.8571428571428571
+            },
+            "valid_single_variable": {
+              "numerator": 0,
+              "denominator": 21,
+              "rate": 0.0
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 21,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 21,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 3,
+              "denominator": 21,
+              "rate": 0.14285714285714285
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 0,
+            "denominator": 21,
+            "rate": 0.0
+          }
+        },
+        "counting": {
+          "n": 15,
+          "plan_evaluable_n": 0,
+          "structured_answer_accuracy": {
+            "numerator": 1,
+            "denominator": 15,
+            "rate": 0.06666666666666667
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 1,
+            "denominator": 15,
+            "rate": 0.06666666666666667
+          },
+          "format_validity": {
+            "numerator": 10,
+            "denominator": 15,
+            "rate": 0.6666666666666666
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 0,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 11,
+            "valid_single_variable": 0,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 4
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 15,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 11,
+              "denominator": 15,
+              "rate": 0.7333333333333333
+            },
+            "valid_single_variable": {
+              "numerator": 0,
+              "denominator": 15,
+              "rate": 0.0
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 15,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 15,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 4,
+              "denominator": 15,
+              "rate": 0.26666666666666666
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 0,
+            "denominator": 15,
+            "rate": 0.0
+          }
+        },
+        "extremum": {
+          "n": 39,
+          "plan_evaluable_n": 0,
+          "structured_answer_accuracy": {
+            "numerator": 7,
+            "denominator": 39,
+            "rate": 0.1794871794871795
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 5,
+            "denominator": 39,
+            "rate": 0.1282051282051282
+          },
+          "format_validity": {
+            "numerator": 31,
+            "denominator": 39,
+            "rate": 0.7948717948717948
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 0,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 23,
+            "valid_single_variable": 8,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 8
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 23,
+              "denominator": 39,
+              "rate": 0.5897435897435898
+            },
+            "valid_single_variable": {
+              "numerator": 8,
+              "denominator": 39,
+              "rate": 0.20512820512820512
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 39,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 8,
+              "denominator": 39,
+              "rate": 0.20512820512820512
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 8,
+            "denominator": 39,
+            "rate": 0.20512820512820512
+          }
+        },
+        "lookup": {
+          "n": 66,
+          "plan_evaluable_n": 66,
+          "structured_answer_accuracy": {
+            "numerator": 4,
+            "denominator": 66,
+            "rate": 0.06060606060606061
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 4,
+            "denominator": 66,
+            "rate": 0.06060606060606061
+          },
+          "format_validity": {
+            "numerator": 62,
+            "denominator": 66,
+            "rate": 0.9393939393939394
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 66,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 61,
+            "valid_single_variable": 5,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 0
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 61,
+              "denominator": 66,
+              "rate": 0.9242424242424242
+            },
+            "valid_single_variable": {
+              "numerator": 5,
+              "denominator": 66,
+              "rate": 0.07575757575757576
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 0,
+              "denominator": 66,
+              "rate": 0.0
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 5,
+            "denominator": 66,
+            "rate": 0.07575757575757576
+          },
+          "plan_accuracy_full": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          },
+          "plan_valid_rate": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          },
+          "invalid_plan_rate": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          },
+          "expression_decision_accuracy": {
+            "numerator": 0,
+            "denominator": 66,
+            "rate": 0.0
+          }
+        },
+        "other_or_uncertain": {
+          "n": 93,
+          "plan_evaluable_n": 0,
+          "structured_answer_accuracy": {
+            "numerator": 12,
+            "denominator": 93,
+            "rate": 0.12903225806451613
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 12,
+            "denominator": 93,
+            "rate": 0.12903225806451613
+          },
+          "format_validity": {
+            "numerator": 88,
+            "denominator": 93,
+            "rate": 0.946236559139785
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 0,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 83,
+            "valid_single_variable": 9,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 1
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 93,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 83,
+              "denominator": 93,
+              "rate": 0.8924731182795699
+            },
+            "valid_single_variable": {
+              "numerator": 9,
+              "denominator": 93,
+              "rate": 0.0967741935483871
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 93,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 93,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 1,
+              "denominator": 93,
+              "rate": 0.010752688172043012
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 9,
+            "denominator": 93,
+            "rate": 0.0967741935483871
+          }
+        }
+      },
+      "operation_confusion": {},
+      "operation_gold_counts": {},
+      "generated_at": "2026-12-23T23:16:45"
+    },
+    "h_lookup_p2": {
+      "schema": "v6_e10_eval_v2",
+      "dataset": "h_lookup",
+      "protocol": "p2",
+      "model_name": "E9-432",
+      "predictions": "v6/predictions/e9_hlookup_p2/predictions.jsonl",
+      "n": 150,
+      "task_labels_confirmed": true,
+      "task_label_source": "H-lookup gold task_type",
+      "primary_plan_scope": {
+        "source": "gold task type",
+        "included_labels": [
+          "lookup"
+        ],
+        "plan_evaluable_n": 150
+      },
+      "plan_metric_definitions": {
+        "scope": "primary plan metrics use only plan_evaluable rows: dev300 lookup+arithmetic (132), H-lookup all 150 lookup, H-full all 300 calculate",
+        "plan_present_rate": "plan_present / plan_evaluable_n (present includes valid + invalid tags)",
+        "plan_valid_rate": "plan_valid / plan_evaluable_n",
+        "invalid_plan_rate": "invalid_plan / plan_evaluable_n",
+        "plan_accuracy_full": "valid explicit plan AND equals true task / plan_evaluable_n; missing/invalid/wrong plans are incorrect",
+        "plan_accuracy_given_valid": "valid explicit plan correct / plan_valid_n",
+        "plan_expression_consistency": "valid explicit plan + valid expression decision (valid_empty/valid_arithmetic) + matching labels / plan_valid_n; missing/invalid/single-variable expression counts as inconsistent",
+        "expression_decision_accuracy": "expression-derived valid decision (empty=lookup, valid arithmetic=calculate; missing/invalid/single-variable=invalid) correct / plan_evaluable_n",
+        "plan_missing_expression_decision_accuracy": "explicit plan missing rows whose expression-derived valid decision is correct / explicit plan missing rows; diagnostic only, never added to explicit plan correctness",
+        "combined_plan_decision_accuracy": "valid explicit plan else expression decision correct / plan_evaluable_n; diagnostic only",
+        "expression_state": "valid_empty=lookup; valid_arithmetic=calculate; valid_single_variable separately recorded; missing and invalid both yield expression decision invalid"
+      },
+      "protocol_metadata": {
+        "protocol": "p2",
+        "legacy_scoring_version": "v6_e10_eval_v1",
+        "scoring_version": "v2",
+        "prompt_path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P2.txt",
+        "prompt_sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23"
+      },
+      "metrics": {
+        "structured_answer_accuracy": {
+          "numerator": 28,
+          "denominator": 150,
+          "rate": 0.18666666666666668
+        },
+        "execution_plus_fallback_accuracy": {
+          "numerator": 28,
+          "denominator": 150,
+          "rate": 0.18666666666666668
+        },
+        "format_validity": {
+          "numerator": 149,
+          "denominator": 150,
+          "rate": 0.9933333333333333
+        },
+        "evidence_f1": {
+          "mean": 0.5377777777777779,
+          "n": 150
+        },
+        "plan_present_rate": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "plan_valid_rate": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "invalid_plan_rate": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "plan_missing_rate": {
+          "numerator": 150,
+          "denominator": 150,
+          "rate": 1.0
+        },
+        "plan_valid_rate_given_present": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "invalid_plan_rate_given_present": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_accuracy_full": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "plan_accuracy_given_valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_expression_consistency": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_expression_consistency_given_both_valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "expression_decision_accuracy": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "expression_decision_accuracy_given_valid_expression": {
+          "numerator": 0,
+          "denominator": 121,
+          "rate": 0.0
+        },
+        "plan_missing_expression_decision_accuracy": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "combined_plan_decision_accuracy": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "combined_plan_correct_but_execution_error": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "combined_plan_wrong_but_structured_answer_correct": {
+          "numerator": 28,
+          "denominator": 150,
+          "rate": 0.18666666666666668
+        },
+        "combined_plan_wrong_but_execution_correct": {
+          "numerator": 28,
+          "denominator": 150,
+          "rate": 0.18666666666666668
+        },
+        "lookup_unnecessary_computation_rate": {
+          "numerator": 121,
+          "denominator": 150,
+          "rate": 0.8066666666666666
+        },
+        "arithmetic_operation_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "single_evidence_accuracy": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "empty_expression_validity": {
+          "numerator": 0,
+          "denominator": 150,
+          "rate": 0.0
+        },
+        "expression_state_distribution": {
+          "valid_empty": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          },
+          "valid_arithmetic": {
+            "numerator": 121,
+            "denominator": 150,
+            "rate": 0.8066666666666666
+          },
+          "valid_single_variable": {
+            "numerator": 28,
+            "denominator": 150,
+            "rate": 0.18666666666666668
+          },
+          "valid_other": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          },
+          "missing": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          },
+          "invalid": {
+            "numerator": 1,
+            "denominator": 150,
+            "rate": 0.006666666666666667
+          }
+        },
+        "single_variable_expression_rate": {
+          "numerator": 28,
+          "denominator": 150,
+          "rate": 0.18666666666666668
+        }
+      },
+      "counts": {
+        "n": 150,
+        "format_valid": 149,
+        "structured_answer_correct": 28,
+        "execution_plus_fallback_correct": 28,
+        "f1_sum": 80.66666666666669,
+        "f1_n": 150,
+        "single_ev_num": 0,
+        "single_ev_n": 150,
+        "plan_evaluable_n": 150,
+        "plan_present": 0,
+        "plan_valid": 0,
+        "invalid_plan": 0,
+        "plan_missing": 150,
+        "plan_missing_expression_decision_correct": 0,
+        "plan_missing_expression_valid": 121,
+        "valid_expression_decision_n": 121,
+        "valid_expression_decision_correct": 0,
+        "expression_decision_correct": 0,
+        "combined_plan_correct_exec_error": 0,
+        "combined_plan_wrong_answer_correct": 28,
+        "combined_plan_wrong_exec_correct": 28,
+        "lookup_n": 150,
+        "lookup_unnecessary_operator": 121,
+        "lookup_empty_expr_valid": 0,
+        "expression_state_counts_all": {
+          "valid_empty": 0,
+          "valid_arithmetic": 121,
+          "valid_single_variable": 28,
+          "valid_other": 0,
+          "missing": 0,
+          "invalid": 1
+        },
+        "plan_state_counts_all": {
+          "missing": 150,
+          "valid": 0,
+          "invalid": 0
+        }
+      },
+      "task_slices": {
+        "lookup": {
+          "n": 150,
+          "plan_evaluable_n": 150,
+          "structured_answer_accuracy": {
+            "numerator": 28,
+            "denominator": 150,
+            "rate": 0.18666666666666668
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 28,
+            "denominator": 150,
+            "rate": 0.18666666666666668
+          },
+          "format_validity": {
+            "numerator": 149,
+            "denominator": 150,
+            "rate": 0.9933333333333333
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 150,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 121,
+            "valid_single_variable": 28,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 1
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 150,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 121,
+              "denominator": 150,
+              "rate": 0.8066666666666666
+            },
+            "valid_single_variable": {
+              "numerator": 28,
+              "denominator": 150,
+              "rate": 0.18666666666666668
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 150,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 150,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 1,
+              "denominator": 150,
+              "rate": 0.006666666666666667
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 28,
+            "denominator": 150,
+            "rate": 0.18666666666666668
+          },
+          "plan_accuracy_full": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          },
+          "plan_valid_rate": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          },
+          "invalid_plan_rate": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          },
+          "expression_decision_accuracy": {
+            "numerator": 0,
+            "denominator": 150,
+            "rate": 0.0
+          }
+        }
+      },
+      "operation_confusion": {},
+      "operation_gold_counts": {},
+      "generated_at": "2026-12-23T23:16:45"
+    },
+    "h_full_p2": {
+      "schema": "v6_e10_eval_v2",
+      "dataset": "h_full",
+      "protocol": "p2",
+      "model_name": "E9-432",
+      "predictions": "v5/predictions/e9eval_hfull_p2_e9432/predictions.jsonl",
+      "n": 300,
+      "task_labels_confirmed": true,
+      "task_label_source": "H-full synthetic arithmetic",
+      "primary_plan_scope": {
+        "source": "gold task type",
+        "included_labels": [
+          "calculate"
+        ],
+        "plan_evaluable_n": 300
+      },
+      "plan_metric_definitions": {
+        "scope": "primary plan metrics use only plan_evaluable rows: dev300 lookup+arithmetic (132), H-lookup all 150 lookup, H-full all 300 calculate",
+        "plan_present_rate": "plan_present / plan_evaluable_n (present includes valid + invalid tags)",
+        "plan_valid_rate": "plan_valid / plan_evaluable_n",
+        "invalid_plan_rate": "invalid_plan / plan_evaluable_n",
+        "plan_accuracy_full": "valid explicit plan AND equals true task / plan_evaluable_n; missing/invalid/wrong plans are incorrect",
+        "plan_accuracy_given_valid": "valid explicit plan correct / plan_valid_n",
+        "plan_expression_consistency": "valid explicit plan + valid expression decision (valid_empty/valid_arithmetic) + matching labels / plan_valid_n; missing/invalid/single-variable expression counts as inconsistent",
+        "expression_decision_accuracy": "expression-derived valid decision (empty=lookup, valid arithmetic=calculate; missing/invalid/single-variable=invalid) correct / plan_evaluable_n",
+        "plan_missing_expression_decision_accuracy": "explicit plan missing rows whose expression-derived valid decision is correct / explicit plan missing rows; diagnostic only, never added to explicit plan correctness",
+        "combined_plan_decision_accuracy": "valid explicit plan else expression decision correct / plan_evaluable_n; diagnostic only",
+        "expression_state": "valid_empty=lookup; valid_arithmetic=calculate; valid_single_variable separately recorded; missing and invalid both yield expression decision invalid"
+      },
+      "protocol_metadata": {
+        "protocol": "p2",
+        "legacy_scoring_version": "v6_e10_eval_v1",
+        "scoring_version": "v2",
+        "prompt_path": "/mnt/hdd/lhy/mianshi/v4/prompts/v3/P2.txt",
+        "prompt_sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23"
+      },
+      "metrics": {
+        "structured_answer_accuracy": {
+          "numerator": 276,
+          "denominator": 300,
+          "rate": 0.92
+        },
+        "execution_plus_fallback_accuracy": {
+          "numerator": 275,
+          "denominator": 300,
+          "rate": 0.9166666666666666
+        },
+        "format_validity": {
+          "numerator": 288,
+          "denominator": 300,
+          "rate": 0.96
+        },
+        "evidence_f1": {
+          "mean": 0.7833333333333333,
+          "n": 300
+        },
+        "plan_present_rate": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        },
+        "plan_valid_rate": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        },
+        "invalid_plan_rate": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        },
+        "plan_missing_rate": {
+          "numerator": 300,
+          "denominator": 300,
+          "rate": 1.0
+        },
+        "plan_valid_rate_given_present": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "invalid_plan_rate_given_present": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_accuracy_full": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        },
+        "plan_accuracy_given_valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_expression_consistency": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "plan_expression_consistency_given_both_valid": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "expression_decision_accuracy": {
+          "numerator": 298,
+          "denominator": 300,
+          "rate": 0.9933333333333333
+        },
+        "expression_decision_accuracy_given_valid_expression": {
+          "numerator": 298,
+          "denominator": 298,
+          "rate": 1.0
+        },
+        "plan_missing_expression_decision_accuracy": {
+          "numerator": 298,
+          "denominator": 300,
+          "rate": 0.9933333333333333
+        },
+        "combined_plan_decision_accuracy": {
+          "numerator": 298,
+          "denominator": 300,
+          "rate": 0.9933333333333333
+        },
+        "combined_plan_correct_but_execution_error": {
+          "numerator": 23,
+          "denominator": 300,
+          "rate": 0.07666666666666666
+        },
+        "combined_plan_wrong_but_structured_answer_correct": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        },
+        "combined_plan_wrong_but_execution_correct": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        },
+        "lookup_unnecessary_computation_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "arithmetic_operation_recall": {
+          "numerator": 298,
+          "denominator": 300,
+          "rate": 0.9933333333333333
+        },
+        "single_evidence_accuracy": null,
+        "empty_expression_validity": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "expression_state_distribution": {
+          "valid_empty": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "valid_arithmetic": {
+            "numerator": 298,
+            "denominator": 300,
+            "rate": 0.9933333333333333
+          },
+          "valid_single_variable": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "valid_other": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "missing": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "invalid": {
+            "numerator": 2,
+            "denominator": 300,
+            "rate": 0.006666666666666667
+          }
+        },
+        "single_variable_expression_rate": {
+          "numerator": 0,
+          "denominator": 300,
+          "rate": 0.0
+        }
+      },
+      "counts": {
+        "n": 300,
+        "format_valid": 288,
+        "structured_answer_correct": 276,
+        "execution_plus_fallback_correct": 275,
+        "f1_sum": 235.0,
+        "f1_n": 300,
+        "plan_evaluable_n": 300,
+        "plan_present": 0,
+        "plan_valid": 0,
+        "invalid_plan": 0,
+        "plan_missing": 300,
+        "plan_missing_expression_decision_correct": 298,
+        "plan_missing_expression_valid": 298,
+        "valid_expression_decision_n": 298,
+        "valid_expression_decision_correct": 298,
+        "expression_decision_correct": 298,
+        "combined_decision_correct": 298,
+        "combined_plan_correct_exec_error": 23,
+        "combined_plan_wrong_answer_correct": 0,
+        "combined_plan_wrong_exec_correct": 0,
+        "calc_n": 300,
+        "arithmetic_op_den": 300,
+        "arithmetic_op_num": 298,
+        "expression_state_counts_all": {
+          "valid_empty": 0,
+          "valid_arithmetic": 298,
+          "valid_single_variable": 0,
+          "valid_other": 0,
+          "missing": 0,
+          "invalid": 2
+        },
+        "plan_state_counts_all": {
+          "missing": 300,
+          "valid": 0,
+          "invalid": 0
+        }
+      },
+      "task_slices": {
+        "calculate": {
+          "n": 300,
+          "plan_evaluable_n": 300,
+          "structured_answer_accuracy": {
+            "numerator": 276,
+            "denominator": 300,
+            "rate": 0.92
+          },
+          "execution_plus_fallback_accuracy": {
+            "numerator": 275,
+            "denominator": 300,
+            "rate": 0.9166666666666666
+          },
+          "format_validity": {
+            "numerator": 288,
+            "denominator": 300,
+            "rate": 0.96
+          },
+          "plan_present": 0,
+          "plan_valid": 0,
+          "invalid_plan": 0,
+          "plan_missing": 300,
+          "plan_correct": 0,
+          "expression_state_counts": {
+            "valid_empty": 0,
+            "valid_arithmetic": 298,
+            "valid_single_variable": 0,
+            "valid_other": 0,
+            "missing": 0,
+            "invalid": 2
+          },
+          "expression_state_distribution": {
+            "valid_empty": {
+              "numerator": 0,
+              "denominator": 300,
+              "rate": 0.0
+            },
+            "valid_arithmetic": {
+              "numerator": 298,
+              "denominator": 300,
+              "rate": 0.9933333333333333
+            },
+            "valid_single_variable": {
+              "numerator": 0,
+              "denominator": 300,
+              "rate": 0.0
+            },
+            "valid_other": {
+              "numerator": 0,
+              "denominator": 300,
+              "rate": 0.0
+            },
+            "missing": {
+              "numerator": 0,
+              "denominator": 300,
+              "rate": 0.0
+            },
+            "invalid": {
+              "numerator": 2,
+              "denominator": 300,
+              "rate": 0.006666666666666667
+            }
+          },
+          "single_variable_expression_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "plan_accuracy_full": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "plan_valid_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "invalid_plan_rate": {
+            "numerator": 0,
+            "denominator": 300,
+            "rate": 0.0
+          },
+          "expression_decision_accuracy": {
+            "numerator": 298,
+            "denominator": 300,
+            "rate": 0.9933333333333333
+          }
+        }
+      },
+      "operation_confusion": {
+        "average->average": 73,
+        "average->none": 1,
+        "difference->difference": 76,
+        "ratio->none": 1,
+        "ratio->ratio": 73,
+        "sum->sum": 76
+      },
+      "operation_gold_counts": {
+        "sum": 76,
+        "average": 74,
+        "ratio": 74,
+        "difference": 76
+      },
+      "generated_at": "2026-12-23T23:16:45"
+    }
+  },
+  "dev300_task_slices": {
+    "arithmetic": {
+      "n": 66,
+      "plan_evaluable_n": 66,
+      "structured_answer_accuracy": {
+        "numerator": 18,
+        "denominator": 66,
+        "rate": 0.2727272727272727
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 18,
+        "denominator": 66,
+        "rate": 0.2727272727272727
+      },
+      "format_validity": {
+        "numerator": 57,
+        "denominator": 66,
+        "rate": 0.8636363636363636
+      },
+      "plan_present": 0,
+      "plan_valid": 0,
+      "invalid_plan": 0,
+      "plan_missing": 66,
+      "plan_correct": 0,
+      "expression_state_counts": {
+        "valid_empty": 0,
+        "valid_arithmetic": 60,
+        "valid_single_variable": 2,
+        "valid_other": 0,
+        "missing": 0,
+        "invalid": 4
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 60,
+          "denominator": 66,
+          "rate": 0.9090909090909091
+        },
+        "valid_single_variable": {
+          "numerator": 2,
+          "denominator": 66,
+          "rate": 0.030303030303030304
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 4,
+          "denominator": 66,
+          "rate": 0.06060606060606061
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 2,
+        "denominator": 66,
+        "rate": 0.030303030303030304
+      },
+      "plan_accuracy_full": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      },
+      "plan_valid_rate": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      },
+      "invalid_plan_rate": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      },
+      "expression_decision_accuracy": {
+        "numerator": 60,
+        "denominator": 66,
+        "rate": 0.9090909090909091
+      }
+    },
+    "comparison": {
+      "n": 21,
+      "plan_evaluable_n": 0,
+      "structured_answer_accuracy": {
+        "numerator": 6,
+        "denominator": 21,
+        "rate": 0.2857142857142857
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 7,
+        "denominator": 21,
+        "rate": 0.3333333333333333
+      },
+      "format_validity": {
+        "numerator": 18,
+        "denominator": 21,
+        "rate": 0.8571428571428571
+      },
+      "plan_present": 0,
+      "plan_valid": 0,
+      "invalid_plan": 0,
+      "plan_missing": 0,
+      "plan_correct": 0,
+      "expression_state_counts": {
+        "valid_empty": 0,
+        "valid_arithmetic": 18,
+        "valid_single_variable": 0,
+        "valid_other": 0,
+        "missing": 0,
+        "invalid": 3
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 21,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 18,
+          "denominator": 21,
+          "rate": 0.8571428571428571
+        },
+        "valid_single_variable": {
+          "numerator": 0,
+          "denominator": 21,
+          "rate": 0.0
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 21,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 21,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 3,
+          "denominator": 21,
+          "rate": 0.14285714285714285
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 0,
+        "denominator": 21,
+        "rate": 0.0
+      }
+    },
+    "counting": {
+      "n": 15,
+      "plan_evaluable_n": 0,
+      "structured_answer_accuracy": {
+        "numerator": 1,
+        "denominator": 15,
+        "rate": 0.06666666666666667
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 1,
+        "denominator": 15,
+        "rate": 0.06666666666666667
+      },
+      "format_validity": {
+        "numerator": 10,
+        "denominator": 15,
+        "rate": 0.6666666666666666
+      },
+      "plan_present": 0,
+      "plan_valid": 0,
+      "invalid_plan": 0,
+      "plan_missing": 0,
+      "plan_correct": 0,
+      "expression_state_counts": {
+        "valid_empty": 0,
+        "valid_arithmetic": 11,
+        "valid_single_variable": 0,
+        "valid_other": 0,
+        "missing": 0,
+        "invalid": 4
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 15,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 11,
+          "denominator": 15,
+          "rate": 0.7333333333333333
+        },
+        "valid_single_variable": {
+          "numerator": 0,
+          "denominator": 15,
+          "rate": 0.0
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 15,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 15,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 4,
+          "denominator": 15,
+          "rate": 0.26666666666666666
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 0,
+        "denominator": 15,
+        "rate": 0.0
+      }
+    },
+    "extremum": {
+      "n": 39,
+      "plan_evaluable_n": 0,
+      "structured_answer_accuracy": {
+        "numerator": 7,
+        "denominator": 39,
+        "rate": 0.1794871794871795
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 5,
+        "denominator": 39,
+        "rate": 0.1282051282051282
+      },
+      "format_validity": {
+        "numerator": 31,
+        "denominator": 39,
+        "rate": 0.7948717948717948
+      },
+      "plan_present": 0,
+      "plan_valid": 0,
+      "invalid_plan": 0,
+      "plan_missing": 0,
+      "plan_correct": 0,
+      "expression_state_counts": {
+        "valid_empty": 0,
+        "valid_arithmetic": 23,
+        "valid_single_variable": 8,
+        "valid_other": 0,
+        "missing": 0,
+        "invalid": 8
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 23,
+          "denominator": 39,
+          "rate": 0.5897435897435898
+        },
+        "valid_single_variable": {
+          "numerator": 8,
+          "denominator": 39,
+          "rate": 0.20512820512820512
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 39,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 8,
+          "denominator": 39,
+          "rate": 0.20512820512820512
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 8,
+        "denominator": 39,
+        "rate": 0.20512820512820512
+      }
+    },
+    "lookup": {
+      "n": 66,
+      "plan_evaluable_n": 66,
+      "structured_answer_accuracy": {
+        "numerator": 4,
+        "denominator": 66,
+        "rate": 0.06060606060606061
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 4,
+        "denominator": 66,
+        "rate": 0.06060606060606061
+      },
+      "format_validity": {
+        "numerator": 62,
+        "denominator": 66,
+        "rate": 0.9393939393939394
+      },
+      "plan_present": 0,
+      "plan_valid": 0,
+      "invalid_plan": 0,
+      "plan_missing": 66,
+      "plan_correct": 0,
+      "expression_state_counts": {
+        "valid_empty": 0,
+        "valid_arithmetic": 61,
+        "valid_single_variable": 5,
+        "valid_other": 0,
+        "missing": 0,
+        "invalid": 0
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 61,
+          "denominator": 66,
+          "rate": 0.9242424242424242
+        },
+        "valid_single_variable": {
+          "numerator": 5,
+          "denominator": 66,
+          "rate": 0.07575757575757576
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 0,
+          "denominator": 66,
+          "rate": 0.0
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 5,
+        "denominator": 66,
+        "rate": 0.07575757575757576
+      },
+      "plan_accuracy_full": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      },
+      "plan_valid_rate": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      },
+      "invalid_plan_rate": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      },
+      "expression_decision_accuracy": {
+        "numerator": 0,
+        "denominator": 66,
+        "rate": 0.0
+      }
+    },
+    "other_or_uncertain": {
+      "n": 93,
+      "plan_evaluable_n": 0,
+      "structured_answer_accuracy": {
+        "numerator": 12,
+        "denominator": 93,
+        "rate": 0.12903225806451613
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 12,
+        "denominator": 93,
+        "rate": 0.12903225806451613
+      },
+      "format_validity": {
+        "numerator": 88,
+        "denominator": 93,
+        "rate": 0.946236559139785
+      },
+      "plan_present": 0,
+      "plan_valid": 0,
+      "invalid_plan": 0,
+      "plan_missing": 0,
+      "plan_correct": 0,
+      "expression_state_counts": {
+        "valid_empty": 0,
+        "valid_arithmetic": 83,
+        "valid_single_variable": 9,
+        "valid_other": 0,
+        "missing": 0,
+        "invalid": 1
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 93,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 83,
+          "denominator": 93,
+          "rate": 0.8924731182795699
+        },
+        "valid_single_variable": {
+          "numerator": 9,
+          "denominator": 93,
+          "rate": 0.0967741935483871
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 93,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 93,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 1,
+          "denominator": 93,
+          "rate": 0.010752688172043012
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 9,
+        "denominator": 93,
+        "rate": 0.0967741935483871
+      }
+    }
+  },
+  "primary_plan_scope": {
+    "source": "dev300 binary prelabels",
+    "included_prelabels": [
+      "lookup",
+      "arithmetic"
+    ],
+    "excluded_and_reported_separately": [
+      "comparison",
+      "counting",
+      "extremum",
+      "other_or_uncertain"
+    ],
+    "included_labels": [
+      "lookup",
+      "calculate"
+    ],
+    "plan_evaluable_n": 132
+  },
+  "definition_notes": {
+    "scope": "primary plan metrics use only plan_evaluable rows: dev300 lookup+arithmetic (132), H-lookup all 150 lookup, H-full all 300 calculate",
+    "plan_present_rate": "plan_present / plan_evaluable_n (present includes valid + invalid tags)",
+    "plan_valid_rate": "plan_valid / plan_evaluable_n",
+    "invalid_plan_rate": "invalid_plan / plan_evaluable_n",
+    "plan_accuracy_full": "valid explicit plan AND equals true task / plan_evaluable_n; missing/invalid/wrong plans are incorrect",
+    "plan_accuracy_given_valid": "valid explicit plan correct / plan_valid_n",
+    "plan_expression_consistency": "valid explicit plan + valid expression decision (valid_empty/valid_arithmetic) + matching labels / plan_valid_n; missing/invalid/single-variable expression counts as inconsistent",
+    "expression_decision_accuracy": "expression-derived valid decision (empty=lookup, valid arithmetic=calculate; missing/invalid/single-variable=invalid) correct / plan_evaluable_n",
+    "plan_missing_expression_decision_accuracy": "explicit plan missing rows whose expression-derived valid decision is correct / explicit plan missing rows; diagnostic only, never added to explicit plan correctness",
+    "combined_plan_decision_accuracy": "valid explicit plan else expression decision correct / plan_evaluable_n; diagnostic only",
+    "expression_state": "valid_empty=lookup; valid_arithmetic=calculate; valid_single_variable separately recorded; missing and invalid both yield expression decision invalid"
+  }
+}

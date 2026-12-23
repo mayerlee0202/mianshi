@@ -1,0 +1,65 @@
+{
+  "schema": "v6_e10_eval_protocol_frozen_v2",
+  "frozen_at": "2026-12-23T23:14:29",
+  "scope": "Direct and original P2 remain primary comparison protocols; P3 is a development-only supplementary planning diagnostic; no final test/holdout access.",
+  "main_protocols": {
+    "direct": {
+      "status": "primary comparison",
+      "builder": "v6/scripts/e10_prompts.py::build_direct_prompt",
+      "suffix": "Answer the question using the chart.",
+      "prompt_for_model": "same for E9, E10-A, E10-B"
+    },
+    "p2": {
+      "status": "primary structured comparison (original P2 preserved unchanged)",
+      "path": "v4/prompts/v3/P2.txt",
+      "sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23",
+      "builder": "v6/scripts/e10_prompts.py::build_p2_prompt",
+      "prompt_for_model": "same for E9, E10-A, E10-B"
+    }
+  },
+  "diagnostic_protocol": {
+    "p3": {
+      "status": "development-only supplementary planning diagnostic",
+      "path": "v6/prompts/P3.txt",
+      "sha256": "c21831b533df03be7c4001bf5348925d64c175e9419f10ac1fa1bfb25493ef31",
+      "builder": "v6/scripts/e10_prompts.py::build_p3_prompt",
+      "same_prompt_for_models": [
+        "E9-432",
+        "E10-A",
+        "E10-B"
+      ],
+      "required_tags_in_order": [
+        "plan",
+        "evidence",
+        "expression",
+        "answer"
+      ],
+      "allowed_plan_labels": [
+        "lookup",
+        "calculate"
+      ],
+      "no_calculation_rule": "use <plan>lookup</plan> and empty <expression></expression>",
+      "calculation_rule": "use <plan>calculate</plan> and an arithmetic expression using evidence variable names",
+      "prompt_text": "{question}\nFirst decide whether the question needs only a value lookup or an arithmetic calculation. Respond using exactly these four tags in this order:\n<plan>lookup or calculate</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nInside <plan> write exactly one word: lookup or calculate. Replace every other placeholder with actual chart labels, numbers, or the final answer. Do not write the words \"category\", \"series\", \"value\", or \"unit\" literally. Use as many evidence entries as needed. If no calculation is needed, use <plan>lookup</plan> and leave the expression empty: <expression></expression>. If a calculation is needed, use <plan>calculate</plan> and write a short arithmetic expression using the evidence variable names. Always include all four tags in the order shown.\n",
+      "predictions_generated_in_this_fix": false
+    }
+  },
+  "p3_eval_inputs": {
+    "dev300": {
+      "path": "v6/manifests/eval_inputs/dev300_p3.jsonl",
+      "n": 300,
+      "sha256": "c76547814d0c6a9e24f3a5b0250facc89c7f0cbe9d2903e4667270debcab0e13"
+    },
+    "h_lookup": {
+      "path": "v6/manifests/eval_inputs/h_lookup_p3.jsonl",
+      "n": 150,
+      "sha256": "d11461ca5373b8282be841cd2abfd31679287f6f298f24c2744e78278a0386a4"
+    },
+    "h_full": {
+      "path": "v6/manifests/eval_inputs/h_full_p3.jsonl",
+      "n": 300,
+      "sha256": "eea4805153c58cc3d1651328dc7e55750bf66664b1015069841fc3eb8493e004"
+    }
+  },
+  "note": "P3 prompt is frozen verbatim; prompt SHA256 is over exact file bytes. P3 manifests are frozen for future E9/E10-A/E10-B development evaluation; existing historical Direct/P2 predictions and scores remain untouched."
+}
