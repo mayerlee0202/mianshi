@@ -191,6 +191,80 @@ class PlanMetricTests(unittest.TestCase):
         self.assertEqual(res["task_slices"]["comparison"]["plan_evaluable_n"], 0)
 
 
+class StrictFormatTests(unittest.TestCase):
+    def test_valid_p2_and_p3_strict(self):
+        p2 = raw(evidence=EV_AB, expression="a-b", answer="1.0 million")
+        ok, reasons = ev.strict_format_check(p2, "p2")
+        self.assertTrue(ok, reasons)
+        p3 = raw(plan="calculate", evidence=EV_AB, expression="a-b", answer="1.0 million")
+        ok, reasons = ev.strict_format_check(p3, "p3")
+        self.assertTrue(ok, reasons)
+        # optional unique valid plan before evidence is allowed for P2
+        p2_plan = raw(plan="calculate", evidence=EV_AB, expression="a-b", answer="1.0 million")
+        ok, reasons = ev.strict_format_check(p2_plan, "p2")
+        self.assertTrue(ok, reasons)
+
+    def test_duplicate_and_out_of_order_tags_fail(self):
+        valid = raw(evidence=EV_AB, expression="a-b", answer="1.0 million")
+        dup = valid.replace("<answer>1.0 million</answer>", "<answer>1.0 million</answer><answer>1.0</answer>")
+        ok, reasons = ev.strict_format_check(dup, "p2")
+        self.assertFalse(ok); self.assertTrue(any("duplicate_tag" in r for r in reasons))
+        swapped = "<expression>a-b</expression>" + EV_AB + "<answer>1.0 million</answer>"
+        ok, reasons = ev.strict_format_check(swapped, "p2")
+        self.assertFalse(ok); self.assertIn("tag_order_or_pairing_invalid", reasons)
+        # extra text outside tags fails strict
+        ok, reasons = ev.strict_format_check("note: " + valid, "p2")
+        self.assertFalse(ok); self.assertIn("text_outside_tags", reasons)
+
+    def test_evidence_must_be_nonempty(self):
+        x = "<evidence></evidence><expression></expression><answer>2</answer>"
+        ok, reasons = ev.strict_format_check(x, "p2")
+        self.assertFalse(ok); self.assertIn("evidence_empty_or_missing", reasons)
+        ok, reasons = ev.strict_format_check("<evidence>not an item</evidence><expression></expression><answer>2</answer>", "p2")
+        self.assertFalse(ok); self.assertIn("evidence_invalid", reasons)
+
+    def test_expression_must_be_legal(self):
+        for expr in ["a+", "missingvar+1"]:
+            x = raw(evidence=EV_A, expression=expr, answer="2.5 million")
+            ok, reasons = ev.strict_format_check(x, "p2")
+            self.assertFalse(ok); self.assertIn("expression_invalid", reasons)
+        x = raw(evidence=EV_A, expression="", answer="2.5 million", include_expression=False)
+        ok, reasons = ev.strict_format_check(x, "p2")
+        self.assertFalse(ok)
+
+    def test_arithmetic_expression_must_reference_evidence_variable(self):
+        # 2+2 is syntactically legal arithmetic but references no evidence variable
+        x = raw(evidence=EV_A, expression="2+2", answer="4")
+        ok, reasons = ev.strict_format_check(x, "p2")
+        self.assertFalse(ok); self.assertIn("arithmetic_expression_no_evidence_variable", reasons)
+        # valid arithmetic using evidence variable passes
+        good = raw(evidence=EV_AB, expression="a-b", answer="1.0 million")
+        ok, reasons = ev.strict_format_check(good, "p2")
+        self.assertTrue(ok, reasons)
+
+    def test_p3_requires_valid_plan(self):
+        no_plan = raw(evidence=EV_A, expression="", answer="2.5 million")
+        ok, reasons = ev.strict_format_check(no_plan, "p3")
+        self.assertFalse(ok); self.assertIn("p3_plan_invalid_or_missing", reasons)
+        bad_plan = raw(plan="sum", evidence=EV_A, expression="", answer="2.5 million")
+        ok, reasons = ev.strict_format_check(bad_plan, "p3")
+        self.assertFalse(ok); self.assertIn("p3_plan_invalid_or_missing", reasons)
+        wrong_order = "<evidence>a=2019|Revenue|2.5|million</evidence><plan>lookup</plan><expression></expression><answer>2.5 million</answer>"
+        ok, reasons = ev.strict_format_check(wrong_order, "p3")
+        self.assertFalse(ok); self.assertIn("tag_order_or_pairing_invalid", reasons)
+
+    def test_metric_added_without_removing_old_metrics(self):
+        recs = [rec(1, "lookup", answer="2.5 million"), rec(2, "calculate", answer="1.0 million")]
+        raws = [raw(plan="lookup", evidence=EV_A, expression="", answer="2.5 million"),
+                raw(plan="calculate", evidence=EV_AB, expression="a-b", answer="1.0 million")]
+        res = evaluate(recs, raws, protocol="p2")
+        self.assertIn("strict_format_validity", res["metrics"])
+        self.assertIn("format_validity", res["metrics"])
+        self.assertIn("expression_state_distribution", res["metrics"])
+        self.assertEqual(res["metrics"]["strict_format_validity"]["numerator"], 2)
+        self.assertEqual(res["metrics"]["strict_format_validity"]["denominator"], 2)
+
+
 class P3ProtocolTests(unittest.TestCase):
     def test_p3_prompt_frozen_and_explicit(self):
         meta = e10_prompts.prompt_metadata()["p3"]

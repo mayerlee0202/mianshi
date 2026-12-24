@@ -1,0 +1,272 @@
+{
+  "schema": "v6_dev300_ai_review_v1",
+  "generated_at": "2026-12-24T22:01:24",
+  "source_ai": "v6/reports/ai_review/dev300_ai.csv",
+  "source_ai_sha256": "ac2d2c6e248b1cac1c0b95e64cab453af600a52187a86d1a2ae913c771170edd",
+  "original_rule_manifest_sha256": "a6dadeda45597b2d93dbfde339239d0463dffc725ca7557bb0c2c64f81526bd0",
+  "original_rule_labels_preserved": true,
+  "human_confirmed_filled": false,
+  "human_fields_all_blank": true,
+  "counts": {
+    "total": 300,
+    "ai_binary_slice": 198,
+    "ai_binary_lookup": 157,
+    "ai_binary_calculate": 41,
+    "priority_check_pending": 37,
+    "nonbinary_other": 102
+  },
+  "ai_task_type_counts_all": {
+    "counting": 21,
+    "lookup": 161,
+    "comparison": 9,
+    "arithmetic": 44,
+    "extremum": 49,
+    "other_or_uncertain": 16
+  },
+  "ai_task_type_counts_binary_slice": {
+    "lookup": 157,
+    "arithmetic": 41
+  },
+  "ai_task_type_counts_priority_pending": {
+    "comparison": 5,
+    "other_or_uncertain": 14,
+    "extremum": 11,
+    "arithmetic": 3,
+    "lookup": 4
+  },
+  "ai_task_type_counts_nonbinary_other": {
+    "counting": 21,
+    "comparison": 9,
+    "extremum": 49,
+    "other_or_uncertain": 16,
+    "arithmetic": 3,
+    "lookup": 4
+  },
+  "rule_label_to_ai_binary_crosstab": {
+    "arithmetic->calculate": 27,
+    "arithmetic->exclude": 14,
+    "arithmetic->lookup": 25,
+    "comparison->calculate": 12,
+    "comparison->exclude": 9,
+    "counting->exclude": 15,
+    "extremum->exclude": 38,
+    "extremum->lookup": 1,
+    "lookup->exclude": 4,
+    "lookup->lookup": 62,
+    "other_or_uncertain->calculate": 2,
+    "other_or_uncertain->exclude": 22,
+    "other_or_uncertain->lookup": 69
+  },
+  "manifest_files": {
+    "binary_slice": {
+      "path": "v6/manifests/dev300_ai_binary_slice.jsonl",
+      "n": 198,
+      "sha256": "00ae261b12d4ae08a5f8a8a4520d2c4fd7fd978c82a1fcc32d40b558a3257499"
+    },
+    "priority_pending": {
+      "path": "v6/manifests/dev300_ai_priority_check_pending.jsonl",
+      "n": 37,
+      "sha256": "3579b0ec2dab2f0553a91fdf3c4df38daa30959df624d06cec6fd59655636924"
+    },
+    "nonbinary_other": {
+      "path": "v6/manifests/dev300_ai_nonbinary_other.jsonl",
+      "n": 102,
+      "sha256": "26b4ad1434dfdcbd5eea7a1194e42b2ff0cc73aca89c6769333e585d034f874e"
+    },
+    "all_ai_enriched": {
+      "path": "v6/manifests/dev300_ai_all_300.jsonl",
+      "n": 300,
+      "sha256": "523d7172947d5de76e0f15ea3c250ddbe161a65bb399458314546f5072646450"
+    }
+  },
+  "e9_baselines": {
+    "p2": "v6/reports/dev300_ai_binary_baseline/e9_432_dev300_ai_binary_p2.json",
+    "direct": "v6/reports/dev300_ai_binary_baseline/e9_432_dev300_ai_binary_direct.json",
+    "p2_metrics": {
+      "structured_answer_accuracy": {
+        "numerator": 37,
+        "denominator": 198,
+        "rate": 0.18686868686868688
+      },
+      "execution_plus_fallback_accuracy": {
+        "numerator": 38,
+        "denominator": 198,
+        "rate": 0.1919191919191919
+      },
+      "format_validity": {
+        "numerator": 185,
+        "denominator": 198,
+        "rate": 0.9343434343434344
+      },
+      "strict_format_validity": {
+        "numerator": 185,
+        "denominator": 198,
+        "rate": 0.9343434343434344
+      },
+      "strict_format_failure_reasons": {
+        "arithmetic_expression_unknown_evidence_variable": 10,
+        "evidence_invalid": 11,
+        "expression_invalid": 3
+      },
+      "evidence_f1": {
+        "mean": null,
+        "n": 0
+      },
+      "plan_present_rate": {
+        "numerator": 0,
+        "denominator": 198,
+        "rate": 0.0
+      },
+      "plan_valid_rate": {
+        "numerator": 0,
+        "denominator": 198,
+        "rate": 0.0
+      },
+      "invalid_plan_rate": {
+        "numerator": 0,
+        "denominator": 198,
+        "rate": 0.0
+      },
+      "plan_missing_rate": {
+        "numerator": 198,
+        "denominator": 198,
+        "rate": 1.0
+      },
+      "plan_valid_rate_given_present": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "invalid_plan_rate_given_present": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "plan_accuracy_full": {
+        "numerator": 0,
+        "denominator": 198,
+        "rate": 0.0
+      },
+      "plan_accuracy_given_valid": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "plan_expression_consistency": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "plan_expression_consistency_given_both_valid": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "expression_decision_accuracy": {
+        "numerator": 38,
+        "denominator": 198,
+        "rate": 0.1919191919191919
+      },
+      "expression_decision_accuracy_given_valid_expression": {
+        "numerator": 38,
+        "denominator": 182,
+        "rate": 0.2087912087912088
+      },
+      "plan_missing_expression_decision_accuracy": {
+        "numerator": 38,
+        "denominator": 198,
+        "rate": 0.1919191919191919
+      },
+      "combined_plan_decision_accuracy": {
+        "numerator": 38,
+        "denominator": 198,
+        "rate": 0.1919191919191919
+      },
+      "combined_plan_correct_but_execution_error": {
+        "numerator": 18,
+        "denominator": 198,
+        "rate": 0.09090909090909091
+      },
+      "combined_plan_wrong_but_structured_answer_correct": {
+        "numerator": 18,
+        "denominator": 198,
+        "rate": 0.09090909090909091
+      },
+      "combined_plan_wrong_but_execution_correct": {
+        "numerator": 18,
+        "denominator": 198,
+        "rate": 0.09090909090909091
+      },
+      "lookup_unnecessary_computation_rate": {
+        "numerator": 144,
+        "denominator": 157,
+        "rate": 0.9171974522292994
+      },
+      "arithmetic_operation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "single_evidence_accuracy": null,
+      "empty_expression_validity": {
+        "numerator": 0,
+        "denominator": 157,
+        "rate": 0.0
+      },
+      "expression_state_distribution": {
+        "valid_empty": {
+          "numerator": 0,
+          "denominator": 198,
+          "rate": 0.0
+        },
+        "valid_arithmetic": {
+          "numerator": 182,
+          "denominator": 198,
+          "rate": 0.9191919191919192
+        },
+        "valid_single_variable": {
+          "numerator": 13,
+          "denominator": 198,
+          "rate": 0.06565656565656566
+        },
+        "valid_other": {
+          "numerator": 0,
+          "denominator": 198,
+          "rate": 0.0
+        },
+        "missing": {
+          "numerator": 0,
+          "denominator": 198,
+          "rate": 0.0
+        },
+        "invalid": {
+          "numerator": 3,
+          "denominator": 198,
+          "rate": 0.015151515151515152
+        }
+      },
+      "single_variable_expression_rate": {
+        "numerator": 13,
+        "denominator": 198,
+        "rate": 0.06565656565656566
+      }
+    },
+    "direct_metrics": {
+      "structured_answer_accuracy": {
+        "numerator": 159,
+        "denominator": 198,
+        "rate": 0.803030303030303
+      }
+    },
+    "predictions_source_existing": {
+      "p2": "/mnt/hdd/lhy/mianshi/v6/predictions/e9_dev300_p2/predictions.jsonl",
+      "direct": "/mnt/hdd/lhy/mianshi/v6/predictions/e9_dev300_direct/predictions.jsonl"
+    },
+    "no_new_inference": true
+  },
+  "notes": [
+    "AI binary slices are exploratory, AI-reviewed only; human fields remain blank/unconfirmed.",
+    "Original rule label manifest v6/manifests/dev300_task_types.jsonl and review HTML/CSV are unchanged.",
+    "37 priority=check rows are all outside the binary slice and kept pending unconfirmed."
+  ]
+}

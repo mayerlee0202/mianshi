@@ -1,6 +1,6 @@
 {
   "schema": "v6_e10_data_validation_v1",
-  "generated_at": "2026-12-23T22:31:16",
+  "generated_at": "2026-12-24T21:59:48",
   "checks": {
     "counts_3448": true,
     "shuffled_line_numbers_1_to_3448": true,
@@ -82,19 +82,19 @@
   },
   "tokens": {
     "E10_A": {
-      "input_tokens": 1762579,
-      "supervised_tokens": 117789,
-      "evidence_tokens": 65935,
+      "input_tokens": 1764167,
+      "supervised_tokens": 117937,
+      "evidence_tokens": 66044,
       "expression_tokens": 11058,
-      "answer_tokens": 40796,
+      "answer_tokens": 40835,
       "plan_tokens": 0
     },
     "E10_B": {
-      "input_tokens": 1774267,
-      "supervised_tokens": 129477,
-      "evidence_tokens": 65935,
+      "input_tokens": 1775855,
+      "supervised_tokens": 129625,
+      "evidence_tokens": 66044,
       "expression_tokens": 11058,
-      "answer_tokens": 40796,
+      "answer_tokens": 40835,
       "plan_tokens": 11688
     }
   }

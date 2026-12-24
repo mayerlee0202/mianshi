@@ -74,6 +74,14 @@ def load_dataset(dataset):
             )
             r["_confirmed"] = False
         return rows
+    if dataset == "dev300_ai_binary":
+        rows = load_jsonl(V6 / "manifests/dev300_ai_binary_slice.jsonl")
+        for r in rows:
+            r["_task_prelabel"] = r.get("ai_binary_candidate", "")
+            r["_task_label"] = {"lookup": "lookup", "calculate": "calculate"}.get(r.get("ai_binary_candidate"))
+            r["_task_label_source"] = "AI-reviewed exploratory binary slice from dev300_ai.csv; human_confirmed=false; original rule labels preserved separately"
+            r["_confirmed"] = False
+        return rows
     raise ValueError(dataset)
 
 
@@ -217,6 +225,92 @@ def _ratio(num, den):
     return {"numerator": int(num), "denominator": int(den), "rate": (num / den if den else None)}
 
 
+def _expression_variable_names(raw):
+    expr = get_tag(raw or "", "expression")
+    if expr is None or not str(expr).strip():
+        return set()
+    try:
+        tree = parse_expression(str(expr), allowed_vars=None)
+    except Exception:
+        return set()
+    function_names = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and id(n) not in function_names}
+
+
+def strict_format_check(raw, protocol="p2"):
+    """Strict structural validity:
+    - required tags unique and in protocol order (P2: evidence,expression,answer; P3: plan,evidence,expression,answer)
+    - no non-whitespace text outside tags; no unknown/duplicate/malformed tags
+    - Evidence non-empty and parseable
+    - Expression legal; arithmetic expressions must reference >=1 evidence variable
+    - P3 requires a valid plan tag; optional plan in P2 must be unique/valid and precede Evidence
+    Returns (ok, reasons).
+    """
+    raw = raw or ""
+    reasons = []
+    mandatory = ["evidence", "expression", "answer"] if protocol == "p2" else ["plan", "evidence", "expression", "answer"]
+    known = ["plan", "evidence", "expression", "answer"]
+    opens = [(m.start(), m.group(1).lower()) for m in re.finditer(r"<([a-zA-Z_]+)(?:\s[^>]*)?>", raw)]
+    closes = [(m.start(), m.group(1).lower()) for m in re.finditer(r"</([a-zA-Z_]+)>", raw)]
+    op_names = [n for _, n in opens]; cl_names = [n for _, n in closes]
+    if any(n not in known for n in op_names + cl_names):
+        reasons.append("unknown_tag")
+    for t in known:
+        if op_names.count(t) > 1 or cl_names.count(t) > 1:
+            reasons.append(f"duplicate_tag:{t}")
+    for t in mandatory:
+        if op_names.count(t) != 1 or cl_names.count(t) != 1:
+            reasons.append(f"missing_or_malformed_tag:{t}")
+    plan_info = parse_plan_state(raw)
+    if protocol == "p2" and plan_info["tag_present"] and plan_info["state"] != "valid":
+        reasons.append("invalid_optional_plan")
+    # Complete tag pairs + order; detect overlaps/unmatched.
+    pair_re = re.compile(r"<(plan|evidence|expression|answer)>(.*?)</\1>", flags=re.S | re.I)
+    pairs = [(m.start(), m.end(), m.group(1).lower(), m.group(2)) for m in pair_re.finditer(raw)]
+    expected = ["plan", "evidence", "expression", "answer"] if protocol == "p3" else (["plan"] if plan_info["tag_present"] else []) + ["evidence", "expression", "answer"]
+    if [x[2] for x in pairs] != expected:
+        reasons.append("tag_order_or_pairing_invalid")
+    if protocol == "p3" and plan_info["state"] != "valid":
+        reasons.append("p3_plan_invalid_or_missing")
+    if protocol == "p2" and plan_info["tag_present"] and plan_info["state"] != "valid":
+        reasons.append("p2_plan_invalid")
+    # Outside-tag text must be whitespace only and pairs must be non-overlapping and cover all tag tokens.
+    outside = raw
+    for st, en, _, _ in sorted(pairs, key=lambda x: x[0], reverse=True):
+        outside = outside[:st] + outside[en:]
+    outside = re.sub(r"</?(?:plan|evidence|expression|answer)(?:\s[^>]*)?>", "", outside, flags=re.I)
+    if outside.strip():
+        reasons.append("text_outside_tags")
+    # Evidence non-empty and parseable
+    ev = get_tag(raw, "evidence")
+    ev_items = None
+    if ev is None or not str(ev).strip():
+        reasons.append("evidence_empty_or_missing")
+    else:
+        try:
+            ev_items = parse_evidence(ev, allow_empty=False)
+            if not ev_items:
+                reasons.append("evidence_empty_or_missing")
+        except Exception:
+            reasons.append("evidence_invalid")
+    # Expression legal
+    expr = parse_expression_state(raw)
+    if expr["state"] in ("missing", "invalid"):
+        reasons.append("expression_invalid")
+    # Arithmetic expressions must reference evidence variables
+    if expr["state"] == "valid_arithmetic":
+        vars_used = _expression_variable_names(raw)
+        ev_vars = {e["var"] for e in (ev_items or [])}
+        if not vars_used:
+            reasons.append("arithmetic_expression_no_evidence_variable")
+        elif not vars_used.issubset(ev_vars):
+            reasons.append("arithmetic_expression_unknown_evidence_variable")
+    if protocol == "p3" and plan_info["state"] != "valid":
+        if "p3_plan_invalid_or_missing" not in reasons:
+            reasons.append("p3_plan_invalid_or_missing")
+    return (len(set(reasons)) == 0), sorted(set(reasons))
+
+
 def _plan_expr_consistent(plan_info, expr_info):
     return bool(
         plan_info["state"] == "valid"
@@ -283,6 +377,7 @@ def evaluate_structured_records(recs, preds, dataset, model_name, protocol="p2",
         ex_text = pol.get("answer", "") if pol.get("mode") != "no_answer" else ""
         ex_ok = bool(ex_text and evaluate(f"<answer>{ex_text}</answer>", rec, prompt="P0")["content_answer_accuracy"])
         fmt_ok = struct_format_ok(raw, protocol=protocol)
+        strict_ok, strict_reasons = strict_format_check(raw, protocol=protocol)
         gold_ev = rec.get("evidence") or []
         f1 = None
         if gold_ev:
@@ -296,6 +391,9 @@ def evaluate_structured_records(recs, preds, dataset, model_name, protocol="p2",
         # All-item counters
         counts["n"] += 1
         counts["format_valid"] += int(fmt_ok)
+        counts["strict_format_valid"] += int(strict_ok)
+        for rsn in strict_reasons:
+            counts[f"strict_fail_{rsn}"] += 1
         counts["structured_answer_correct"] += int(sa_ok)
         counts["execution_plus_fallback_correct"] += int(ex_ok)
         if f1 is not None:
@@ -372,6 +470,8 @@ def evaluate_structured_records(recs, preds, dataset, model_name, protocol="p2",
         "structured_answer_accuracy": _ratio(counts["structured_answer_correct"], n),
         "execution_plus_fallback_accuracy": _ratio(counts["execution_plus_fallback_correct"], n),
         "format_validity": _ratio(counts["format_valid"], n),
+        "strict_format_validity": _ratio(counts["strict_format_valid"], n),
+        "strict_format_failure_reasons": {k.replace("strict_fail_", ""): int(v) for k, v in sorted(counts.items()) if k.startswith("strict_fail_")},
         "evidence_f1": {"mean": (counts["f1_sum"] / counts["f1_n"]) if counts["f1_n"] else None, "n": counts["f1_n"]},
         # Explicit plan metrics: numerator/denominator scopes explicitly shown in each ratio.
         "plan_present_rate": _ratio(counts["plan_present"], P),
@@ -421,6 +521,10 @@ def evaluate_structured_records(recs, preds, dataset, model_name, protocol="p2",
              "excluded_and_reported_separately": ["comparison", "counting", "extremum", "other_or_uncertain"],
              "included_labels": ["lookup", "calculate"], "plan_evaluable_n": P}
             if dataset == "dev300" else
+            {"source": "AI-reviewed exploratory dev300 binary slice (unconfirmed)", "included_prelabels": ["lookup", "calculate"],
+             "excluded_and_reported_separately": ["nonbinary_other", "priority_check_37_pending"],
+             "included_labels": ["lookup", "calculate"], "plan_evaluable_n": P}
+            if dataset == "dev300_ai_binary" else
             {"source": "gold task type", "included_labels": ["lookup"] if dataset == "h_lookup" else ["calculate"], "plan_evaluable_n": P}
         ),
         "plan_metric_definitions": {
@@ -437,6 +541,7 @@ def evaluate_structured_records(recs, preds, dataset, model_name, protocol="p2",
             "expression_state": "valid_empty=lookup; valid_arithmetic=calculate; valid_single_variable separately recorded; missing and invalid both yield expression decision invalid",
         },
         "protocol_metadata": prompt_meta,
+        "strict_format_rules": "required tags unique and in protocol order; no stray/unknown/duplicate tags; Evidence non-empty and parseable; Expression legal; arithmetic Expression must reference >=1 evidence variable; P3 requires valid <plan>lookup|calculate</plan>; P2 optional Plan if present must be unique/valid before Evidence",
         "metrics": metrics,
         "counts": {
             **{k: (int(v) if isinstance(v, int) else float(v)) for k, v in counts.items()},
@@ -481,7 +586,7 @@ def eval_direct(dataset, pred_path, model_name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", required=True, choices=["dev300", "h_lookup", "h_full"])
+    ap.add_argument("--dataset", required=True, choices=["dev300", "dev300_ai_binary", "h_lookup", "h_full"])
     ap.add_argument("--protocol", required=True, choices=["direct", "p2", "p3"])
     ap.add_argument("--predictions", required=True)
     ap.add_argument("--model-name", default="model")

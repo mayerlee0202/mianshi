@@ -1,0 +1,31 @@
+{
+  "schema": "v6_e10_eval_v2",
+  "scoring_version": "v2",
+  "dataset": "dev300_ai_binary",
+  "protocol": "direct",
+  "model_name": "E9-432",
+  "predictions_source_existing": "/mnt/hdd/lhy/mianshi/v6/predictions/e9_dev300_direct/predictions.jsonl",
+  "n": 198,
+  "ai_exploratory_unconfirmed": true,
+  "human_confirmed": false,
+  "metrics": {
+    "structured_answer_accuracy": {
+      "numerator": 159,
+      "denominator": 198,
+      "rate": 0.803030303030303
+    }
+  },
+  "by_ai_binary_label": {
+    "lookup": {
+      "numerator": 138,
+      "denominator": 157,
+      "rate": 0.8789808917197452
+    },
+    "calculate": {
+      "numerator": 21,
+      "denominator": 41,
+      "rate": 0.5121951219512195
+    }
+  },
+  "note": "Filtered existing E9 Direct predictions only; no new inference; AI labels are exploratory and unconfirmed."
+}
