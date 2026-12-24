@@ -1,22 +1,22 @@
 {
   "schema": "v6_e10_final_training_config_v1",
-  "generated_at": "2026-12-24T22:03:29",
+  "generated_at": "2026-12-24T22:38:58",
   "status": "ready_to_launch_NOT_STARTED",
   "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
   "training_script": "v6/scripts/train_e10.py",
   "datasets": {
     "E10_A": {
       "path": "v6/data/e10_a.jsonl",
-      "sha256": "31b832b693788fbf6dbd1933071de98f26327151371b03c6656ae26d5fb2aa39",
+      "sha256": "1cd177949a533900642b2768e2d3250c689cfcd5ccabe7932737499b4ecf9839",
       "index": "v6/manifests/e10_a_index.jsonl",
-      "index_sha256": "1fd4b860f7e262ec9e0978bd0b5873ed1a52f1b8948cc27d3369954cce405ddc",
+      "index_sha256": "e1934170f7fa101eea815615203581af011011376f05e50306c6f237bd6d1fd8",
       "loss_type": "v10_e10_a"
     },
     "E10_B": {
       "path": "v6/data/e10_b.jsonl",
-      "sha256": "3746c98f4fde965ad3c8bfd0b395be659afae031768b6a4c40d379d8bacc12f9",
+      "sha256": "84674d597cf26dcd1c52b88e835cecbece99d69a97cbb473862f0f188853ab91",
       "index": "v6/manifests/e10_b_index.jsonl",
-      "index_sha256": "f1376d7d289f6950fa8eba4e84300a408ef011c58f8805ffb91ceca8d7be9a6a",
+      "index_sha256": "dc369f9486d17474a274cd53fc60676fce7d3a262feeb92cccd90d95347bf9aa",
       "loss_type": "v10_e10_b"
     }
   },
@@ -81,5 +81,31 @@
     "diagnostic": "frozen P3 (v6/prompts/P3.txt SHA256 c21831b533df03be7c4001bf5348925d64c175e9419f10ac1fa1bfb25493ef31)",
     "strict_format_validity": "added to evaluate_e10.py v2; original metrics retained"
   },
-  "not_started_warning": "Formal training was NOT started. Do not access final Clean/Official Test or ChartQAPro Holdout for tuning."
+  "not_started_warning": "Formal training was NOT started. Do not access final Clean/Official Test or ChartQAPro Holdout for tuning.",
+  "token_totals": {
+    "E10_A": {
+      "input_tokens": 1764184,
+      "supervised_tokens": 117954,
+      "evidence_tokens": 66056,
+      "expression_tokens": 11058,
+      "answer_tokens": 40840,
+      "plan_tokens": 0
+    },
+    "E10_B": {
+      "input_tokens": 1775872,
+      "supervised_tokens": 129642,
+      "evidence_tokens": 66056,
+      "expression_tokens": 11058,
+      "answer_tokens": 40840,
+      "plan_tokens": 11688
+    }
+  },
+  "paired_unit_patch": {
+    "n_pairs": 11,
+    "changed_rows": 11,
+    "manifest": "v6/manifests/e10_unit_pair_patch_manifest.json",
+    "same_cell_checks_all": 967,
+    "same_cell_mismatches": []
+  },
+  "validation_all_pass": true
 }

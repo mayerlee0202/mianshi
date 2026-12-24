@@ -1,0 +1,304 @@
+{
+  "schema": "v6_e10_unit_pair_patch_summary_v1",
+  "generated_at": "2026-12-24T22:37:38",
+  "n_pairs": 11,
+  "changed_rows": 11,
+  "same_cell_checks_all": 967,
+  "same_cell_mismatches": [],
+  "before_sha256": {
+    "e10_a": "31b832b693788fbf6dbd1933071de98f26327151371b03c6656ae26d5fb2aa39",
+    "e10_b": "3746c98f4fde965ad3c8bfd0b395be659afae031768b6a4c40d379d8bacc12f9",
+    "e10_a_index": "1fd4b860f7e262ec9e0978bd0b5873ed1a52f1b8948cc27d3369954cce405ddc",
+    "e10_b_index": "f1376d7d289f6950fa8eba4e84300a408ef011c58f8805ffb91ceca8d7be9a6a"
+  },
+  "after_sha256": {
+    "e10_a": "1cd177949a533900642b2768e2d3250c689cfcd5ccabe7932737499b4ecf9839",
+    "e10_b": "84674d597cf26dcd1c52b88e835cecbece99d69a97cbb473862f0f188853ab91",
+    "e10_a_index": "e1934170f7fa101eea815615203581af011011376f05e50306c6f237bd6d1fd8",
+    "e10_b_index": "dc369f9486d17474a274cd53fc60676fce7d3a262feeb92cccd90d95347bf9aa"
+  },
+  "token_totals": {
+    "E10_A": {
+      "input_tokens": 1764184,
+      "supervised_tokens": 117954,
+      "evidence_tokens": 66056,
+      "expression_tokens": 11058,
+      "answer_tokens": 40840,
+      "plan_tokens": 0
+    },
+    "E10_B": {
+      "input_tokens": 1775872,
+      "supervised_tokens": 129642,
+      "evidence_tokens": 66056,
+      "expression_tokens": 11058,
+      "answer_tokens": 40840,
+      "plan_tokens": 11688
+    }
+  },
+  "rows": [
+    {
+      "lookup_sample_id": "e10_lookup_0333",
+      "calc_sample_id": "v3_syn_0106",
+      "parent_chart_id": "dd4ef3c0a51523358394aefca2d2d2af0e6d8592ce9f9983fca58256af5de4aa",
+      "operation": "average",
+      "lookup_evidence_unit": "billion",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "billion",
+        "billion"
+      ],
+      "old_target": "<evidence>a=Hulu|2013|1|; b=Hulu|2014|1|</evidence><expression>(a+b)/2</expression><answer>1</answer>",
+      "new_target": "<evidence>a=Hulu|2013|1|billion; b=Hulu|2014|1|billion</evidence><expression>(a+b)/2</expression><answer>1 billion</answer>",
+      "old_question": "What is the average of 2013 and 2014 in Hulu?",
+      "new_question": "What is the average of 2013 and 2014 in Hulu?",
+      "old_answer": "1",
+      "new_answer": "1 billion",
+      "old_answer_unit": "",
+      "new_answer_unit": "billion",
+      "rule": "average preserves original unit billion"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0797",
+      "calc_sample_id": "v3_syn_0023",
+      "parent_chart_id": "2bed9a8cdec4f79c4f3d6336968ba243d3de52862d99721421f8c42d360d7a24",
+      "operation": "difference",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=Lower secondary|Share of schools with access to the internet for pedagogical purposes,World, 2016|68.69|; b=Primary school|Share of schools with access to the internet for pedagogical purposes,World, 2016|46.17|</evidence><expression>abs(a-b)</expression><answer>22.52</answer>",
+      "new_target": "<evidence>a=Lower secondary|Share of schools with access to the internet for pedagogical purposes,World, 2016|68.69|%; b=Primary school|Share of schools with access to the internet for pedagogical purposes,World, 2016|46.17|%</evidence><expression>abs(a-b)</expression><answer>22.52pp</answer>",
+      "old_question": "What is the difference between Lower secondary and Primary school in the Share of schools with access to the internet for pedagogical purposes,World, 2016 column?",
+      "new_question": "What is the difference between Lower secondary and Primary school in the Share of schools with access to the internet for pedagogical purposes,World, 2016 column?",
+      "old_answer": "22.52",
+      "new_answer": "22.52pp",
+      "old_answer_unit": "",
+      "new_answer_unit": "pp",
+      "rule": "percent difference -> pp; operands retain %"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0533",
+      "calc_sample_id": "v3_syn_0016",
+      "parent_chart_id": "4c9bdc641bbf26d3cc7af383574340bad0385487cfb8f9c48c27694243dc65dd",
+      "operation": "sum",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=Colombia|Small-scale industries as a share of total industry value added, 2012|4.85|; b=Ecuador|Small-scale industries as a share of total industry value added, 2012|0.58|</evidence><expression>a+b</expression><answer>5.43</answer>",
+      "new_target": "<evidence>a=Colombia|Small-scale industries as a share of total industry value added, 2012|4.85|%; b=Ecuador|Small-scale industries as a share of total industry value added, 2012|0.58|%</evidence><expression>a+b</expression><answer>5.43%</answer>",
+      "old_question": "What do Colombia and Ecuador add up to in the Small-scale industries as a share of total industry value added, 2012 column?",
+      "new_question": "What do Colombia and Ecuador add up to in the Small-scale industries as a share of total industry value added, 2012 column?",
+      "old_answer": "5.43",
+      "new_answer": "5.43%",
+      "old_answer_unit": "",
+      "new_answer_unit": "%",
+      "rule": "sum preserves original unit %"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0384",
+      "calc_sample_id": "v3_syn_1741",
+      "parent_chart_id": "e971544604ff8d8036a4747fa61d842f686f0d9e02e200fc8e0c15a8d6893ee2",
+      "operation": "average",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=News about 2016 candidates|Values|16|; b=Reports on condition of US the economy|Values|20|</evidence><expression>(a+b)/2</expression><answer>18</answer>",
+      "new_target": "<evidence>a=News about 2016 candidates|Values|16|%; b=Reports on condition of US the economy|Values|20|%</evidence><expression>(a+b)/2</expression><answer>18%</answer>",
+      "old_question": "What is the average of News about 2016 candidates and Reports on condition of US the economy in the Values column?",
+      "new_question": "What is the average of News about 2016 candidates and Reports on condition of US the economy in the Values column?",
+      "old_answer": "18",
+      "new_answer": "18%",
+      "old_answer_unit": "",
+      "new_answer_unit": "%",
+      "rule": "average preserves original unit %"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0907",
+      "calc_sample_id": "v3_syn_0976",
+      "parent_chart_id": "492a3e2795421e57b7233aab222b50725c1fb76ee96d3a7f7a2c3d8acbde4433",
+      "operation": "sum",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=UN IGME (2018)|Child mortality by source, Ghana, 1985|15.4|; b=UN Population Division (2019)|Child mortality by source, Ghana, 1985|14.22|</evidence><expression>a+b</expression><answer>29.62</answer>",
+      "new_target": "<evidence>a=UN IGME (2018)|Child mortality by source, Ghana, 1985|15.4|%; b=UN Population Division (2019)|Child mortality by source, Ghana, 1985|14.22|%</evidence><expression>a+b</expression><answer>29.62%</answer>",
+      "old_question": "What is the sum of UN IGME (2018) and UN Population Division (2019) in the Child mortality by source, Ghana, 1985 column?",
+      "new_question": "What is the sum of UN IGME (2018) and UN Population Division (2019) in the Child mortality by source, Ghana, 1985 column?",
+      "old_answer": "29.62",
+      "new_answer": "29.62%",
+      "old_answer_unit": "",
+      "new_answer_unit": "%",
+      "rule": "sum preserves original unit %"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0644",
+      "calc_sample_id": "v3_syn_1640",
+      "parent_chart_id": "addeb3720474bdb6ac5c527be8545ca16e61b2977448a91a94bd1f06c791d812",
+      "operation": "sum",
+      "lookup_evidence_unit": "billion",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "billion",
+        "billion"
+      ],
+      "old_target": "<evidence>a=2020|Pharmaceutical|1.75|; b=2020|Medical|0.66|</evidence><expression>a+b</expression><answer>2.41</answer>",
+      "new_target": "<evidence>a=2020|Pharmaceutical|1.75|billion; b=2020|Medical|0.66|billion</evidence><expression>a+b</expression><answer>2.41 billion</answer>",
+      "old_question": "What is the sum of Medical and Pharmaceutical in 2020?",
+      "new_question": "What is the sum of Medical and Pharmaceutical in 2020?",
+      "old_answer": "2.41",
+      "new_answer": "2.41 billion",
+      "old_answer_unit": "",
+      "new_answer_unit": "billion",
+      "rule": "sum preserves original unit billion"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0066",
+      "calc_sample_id": "v3_syn_0458",
+      "parent_chart_id": "a510e5e31c3a94d7b807c4fba55afb1abc3bc9835ae7a799302f1ad4a1c1cc63",
+      "operation": "difference",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=Timor|Consumption shares in non-essential products, 2010|4.22|; b=Bangladesh|Consumption shares in non-essential products, 2010|1.26|</evidence><expression>abs(a-b)</expression><answer>2.96</answer>",
+      "new_target": "<evidence>a=Timor|Consumption shares in non-essential products, 2010|4.22|%; b=Bangladesh|Consumption shares in non-essential products, 2010|1.26|%</evidence><expression>abs(a-b)</expression><answer>2.96pp</answer>",
+      "old_question": "What is the difference between Timor and Bangladesh in the Consumption shares in non-essential products, 2010 column?",
+      "new_question": "What is the difference between Timor and Bangladesh in the Consumption shares in non-essential products, 2010 column?",
+      "old_answer": "2.96",
+      "new_answer": "2.96pp",
+      "old_answer_unit": "",
+      "new_answer_unit": "pp",
+      "rule": "percent difference -> pp; operands retain %"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0299",
+      "calc_sample_id": "v3_syn_0735",
+      "parent_chart_id": "be3b565d83f9de47b946b98f50a0a9f68fe61da12a34b9f413a9bbca6c54d33b",
+      "operation": "ratio",
+      "lookup_evidence_unit": "million",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "million",
+        "million"
+      ],
+      "old_target": "<evidence>a=2014|Retail|192.9|; b=2014|Other|7.2|</evidence><expression>b/a</expression><answer>0.04</answer>",
+      "new_target": "<evidence>a=2014|Retail|192.9|million; b=2014|Other|7.2|million</evidence><expression>b/a</expression><answer>0.04</answer>",
+      "old_question": "How many times is Other compared with Retail in 2014?",
+      "new_question": "How many times is Other compared with Retail in 2014?",
+      "old_answer": "0.04",
+      "new_answer": "0.04",
+      "old_answer_unit": "",
+      "new_answer_unit": "",
+      "rule": "ratio answer dimensionless; operands retain original unit"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0478",
+      "calc_sample_id": "v3_syn_1487",
+      "parent_chart_id": "dbbba23f3fc0f35815dd28bb676b8d806647ce264299bf73f0eff0fa220dd6aa",
+      "operation": "ratio",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=DK|Value|5|; b=President Obama|Value|40|</evidence><expression>a/b</expression><answer>0.12</answer>",
+      "new_target": "<evidence>a=DK|Value|5|%; b=President Obama|Value|40|%</evidence><expression>a/b</expression><answer>0.12</answer>",
+      "old_question": "What is the ratio of DK to President Obama in the Value column?",
+      "new_question": "What is the ratio of DK to President Obama in the Value column?",
+      "old_answer": "0.12",
+      "new_answer": "0.12",
+      "old_answer_unit": "",
+      "new_answer_unit": "",
+      "rule": "ratio answer dimensionless; operands retain original unit"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0577",
+      "calc_sample_id": "v3_syn_1828",
+      "parent_chart_id": "70f6255287e8a665dea23cdeb091a3292d82a57224c4946dffe1e0504d547e33",
+      "operation": "sum",
+      "lookup_evidence_unit": "million",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "million",
+        "million"
+      ],
+      "old_target": "<evidence>a=2010|Espresso|1.4|; b=2010|Automatic Drip|18.5|</evidence><expression>a+b</expression><answer>19.9</answer>",
+      "new_target": "<evidence>a=2010|Espresso|1.4|million; b=2010|Automatic Drip|18.5|million</evidence><expression>a+b</expression><answer>19.9 million</answer>",
+      "old_question": "What do Automatic Drip and Espresso add up to in 2010?",
+      "new_question": "What do Automatic Drip and Espresso add up to in 2010?",
+      "old_answer": "19.9",
+      "new_answer": "19.9 million",
+      "old_answer_unit": "",
+      "new_answer_unit": "million",
+      "rule": "sum preserves original unit million"
+    },
+    {
+      "lookup_sample_id": "e10_lookup_0900",
+      "calc_sample_id": "v3_syn_0807",
+      "parent_chart_id": "244c7f69b009e76c203f227fa016ff09c0d2b8ad24fdd42143f7b400fa663f04",
+      "operation": "ratio",
+      "lookup_evidence_unit": "%",
+      "calc_evidence_unit_before": [
+        "",
+        ""
+      ],
+      "calc_evidence_unit_after": [
+        "%",
+        "%"
+      ],
+      "old_target": "<evidence>a=2014 2015|Almost constantly|24|; b=2014 2015|Less often|20|</evidence><expression>a/b</expression><answer>1.2</answer>",
+      "new_target": "<evidence>a=2014-2015|Almost constantly|24|%; b=2014-2015|Less often|20|%</evidence><expression>a/b</expression><answer>1.2</answer>",
+      "old_question": "How many times is Almost constantly compared with Less often in 2014 2015?",
+      "new_question": "How many times is Almost constantly compared with Less often in 2014-2015?",
+      "old_answer": "1.2",
+      "new_answer": "1.2",
+      "old_answer_unit": "",
+      "new_answer_unit": "",
+      "rule": "ratio answer dimensionless; operands retain original unit"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "v6_e10_data_validation_v1",
-  "generated_at": "2026-12-24T21:59:48",
+  "generated_at": "2026-12-24T22:38:10",
   "checks": {
     "counts_3448": true,
     "shuffled_line_numbers_1_to_3448": true,
@@ -15,7 +15,11 @@
     "E10_A_no_plan_tags": true,
     "natural_1500_exact_e9": true,
     "E10_A_plan_count_zero": true,
-    "calc_targets_exact_e9": true,
+    "calc_targets_exact_e9_except_approved_11_unit_patches": true,
+    "approved_unit_patch_pair_count_11": true,
+    "paired_evidence_units_consistent_all_974": true,
+    "calc_operand_units_uniform_all_974": true,
+    "calc_answer_unit_rules_all_974": true,
     "lookup_structure_all_974": true,
     "calc_974_unique_parents": true,
     "lookup_same_parents_as_calc": true,
@@ -82,20 +86,39 @@
   },
   "tokens": {
     "E10_A": {
-      "input_tokens": 1764167,
-      "supervised_tokens": 117937,
-      "evidence_tokens": 66044,
+      "input_tokens": 1764184,
+      "supervised_tokens": 117954,
+      "evidence_tokens": 66056,
       "expression_tokens": 11058,
-      "answer_tokens": 40835,
+      "answer_tokens": 40840,
       "plan_tokens": 0
     },
     "E10_B": {
-      "input_tokens": 1775855,
-      "supervised_tokens": 129625,
-      "evidence_tokens": 66044,
+      "input_tokens": 1775872,
+      "supervised_tokens": 129642,
+      "evidence_tokens": 66056,
       "expression_tokens": 11058,
-      "answer_tokens": 40835,
+      "answer_tokens": 40840,
       "plan_tokens": 11688
     }
+  },
+  "paired_unit_audit": {
+    "same_cell_matches": 967,
+    "same_cell_unit_mismatches": [],
+    "calc_operand_mixed_units": [],
+    "calc_answer_unit_issues": [],
+    "approved_unit_patch_calc_ids": [
+      "v3_syn_0016",
+      "v3_syn_0023",
+      "v3_syn_0106",
+      "v3_syn_0458",
+      "v3_syn_0735",
+      "v3_syn_0807",
+      "v3_syn_0976",
+      "v3_syn_1487",
+      "v3_syn_1640",
+      "v3_syn_1741",
+      "v3_syn_1828"
+    ]
   }
 }

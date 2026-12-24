@@ -42,6 +42,6 @@ test_overall_e9_current_plan_token_failure (test_loss_compat.LossCompatibilityTe
 test_plan_wrapper_supervises_plan_tokens (test_loss_compat.LossCompatibilityTests.test_plan_wrapper_supervises_plan_tokens) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 0.431s
+Ran 39 tests in 0.446s
 
 OK

@@ -14,7 +14,7 @@ ROOT = Path("/mnt/hdd/lhy/mianshi")
 V6 = ROOT / "v6"
 REPORT = V6 / "reports"
 sys.path.insert(0, str(ROOT / "scripts"))
-from chart_eval import get_tag, parse_evidence, parse_value, norm_unit  # noqa: E402
+from chart_eval import get_tag, parse_evidence, parse_value, norm_unit, norm_text  # noqa: E402
 
 
 def sha(path):
@@ -80,8 +80,68 @@ def main():
     checks["E10_A_no_plan_tags"] = bool(no_plan_a)
     checks["natural_1500_exact_e9"] = bool(natural_ok)
     checks["E10_A_plan_count_zero"] = all(x["plan_label"] == "" for x in idx_a)
-    # Calc target equality with E9 S
-    checks["calc_targets_exact_e9"] = all(rec_a[j]["messages"][1]["content"] == e9_target[ia["sample_id"]] for j, ia in enumerate(idx_a) if ia["task_type"] == "calculate")
+    # Calc targets: exact E9 S except the approved 11 paired-unit consistency patches.
+    patch_path = V6 / "manifests/e10_unit_pair_patch_manifest.json"
+    patch = json.loads(patch_path.read_text()) if patch_path.exists() else {"pairs": []}
+    patch_by_calc = {p["calc_sample_id"]: p for p in patch.get("pairs", [])}
+    calc_exact = True; calc_patched = True
+    for j, ia in enumerate(idx_a):
+        if ia["task_type"] != "calculate": continue
+        sid = ia["sample_id"]
+        target = rec_a[j]["messages"][1]["content"]
+        if sid in patch_by_calc:
+            pp = patch_by_calc[sid]
+            calc_patched &= (pp["before_target"] == e9_target[sid] and target == pp["after_target"])
+        else:
+            calc_exact &= (target == e9_target[sid])
+    checks["calc_targets_exact_e9_except_approved_11_unit_patches"] = bool(calc_exact and calc_patched)
+    checks["approved_unit_patch_pair_count_11"] = len(patch_by_calc) == 11
+    # Paired evidence-unit consistency across all 974 lookup/calculate pairs
+    from collections import defaultdict as _dd
+    def _norm_cat(x):
+        return re.sub(r"\s+", " ", str(x or "").strip().lower()).replace("-", " ")
+    _par = _dd(list)
+    for i, r in enumerate(idx_a):
+        if r["task_type"] in ("calculate", "lookup"):
+            _par[r["parent_chart_id"]].append(i)
+    same_matches = 0; unit_mismatches = []; operand_mixed = []; answer_bad = []
+    for p, js in _par.items():
+        lk = [j for j in js if idx_a[j]["task_type"] == "lookup"][0]
+        ca = [j for j in js if idx_a[j]["task_type"] == "calculate"][0]
+        le = parse_evidence(tag(rec_a[lk]["messages"][1]["content"], "evidence"), allow_empty=False)[0]
+        ce = parse_evidence(tag(rec_a[ca]["messages"][1]["content"], "evidence"), allow_empty=False)
+        for e in ce:
+            if _norm_cat(e["category"]) == _norm_cat(le["category"]) and norm_text(e["series"]) == norm_text(le["series"]):
+                same_matches += 1
+                if e["unit"] != le["unit"]:
+                    unit_mismatches.append((idx_a[lk]["sample_id"], idx_a[ca]["sample_id"], e["unit"], le["unit"]))
+        units = {e["unit"] for e in ce}
+        if len(units) != 1:
+            operand_mixed.append((idx_a[ca]["sample_id"], sorted(units)))
+        unit0 = ce[0]["unit"]
+        op = idx_a[ca]["operation"]; au = norm_unit(idx_a[ca].get("unit", ""))
+        if op == "ratio":
+            exp = ""
+        elif op == "difference" and norm_unit(unit0) == "percent":
+            exp = "pp"
+        else:
+            exp = unit0
+        if norm_unit(exp) != au:
+            answer_bad.append((idx_a[ca]["sample_id"], op, unit0, exp, idx_a[ca].get("unit", "")))
+        ans = str(rec_a[ca]["messages"][1]["content"])
+        ans_text = tag(ans, "answer")
+        if au not in ("",):
+            if au == "percent" and "%" not in ans_text:
+                answer_bad.append((idx_a[ca]["sample_id"], "answer_missing_percent", ans_text))
+            elif au == "pp" and "pp" not in ans_text.lower():
+                answer_bad.append((idx_a[ca]["sample_id"], "answer_missing_pp", ans_text))
+            elif au not in ("percent", "pp", "usd") and au not in ans_text.lower():
+                answer_bad.append((idx_a[ca]["sample_id"], "answer_missing_unit", au, ans_text))
+            elif au == "usd" and "dollar" not in ans_text.lower() and "usd" not in ans_text.lower():
+                answer_bad.append((idx_a[ca]["sample_id"], "answer_missing_usd", ans_text))
+    checks["paired_evidence_units_consistent_all_974"] = (same_matches == 967 and not unit_mismatches)
+    checks["calc_operand_units_uniform_all_974"] = not operand_mixed
+    checks["calc_answer_unit_rules_all_974"] = not answer_bad
     # Lookup structure / validation
     lookup_idx = [x for x in idx_a if x["task_type"] == "lookup"]
     lookup_ok = True; lookup_questions = []
@@ -151,6 +211,11 @@ def main():
         "tokens": {
             "E10_A": {k: sum(x.get(k) or 0 for x in idx_a) for k in ["input_tokens", "supervised_tokens", "evidence_tokens", "expression_tokens", "answer_tokens", "plan_tokens"]},
             "E10_B": {k: sum(x.get(k) or 0 for x in idx_b) for k in ["input_tokens", "supervised_tokens", "evidence_tokens", "expression_tokens", "answer_tokens", "plan_tokens"]},
+        },
+        "paired_unit_audit": {
+            "same_cell_matches": same_matches, "same_cell_unit_mismatches": unit_mismatches,
+            "calc_operand_mixed_units": operand_mixed, "calc_answer_unit_issues": answer_bad,
+            "approved_unit_patch_calc_ids": sorted(patch_by_calc),
         },
     }
     (REPORT / "e10_data_validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
