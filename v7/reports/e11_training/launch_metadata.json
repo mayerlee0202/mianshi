@@ -1,0 +1,12 @@
+{
+  "launched_at": "2026-12-27T04:32:14",
+  "commit": "225fcde05379ec2413649d778e646277a581ddfd",
+  "config": "v7/configs/e11_s42.json",
+  "config_sha256": "2897abd1f6e3e7f55b098ef972f8832fa5d1681146f2b432e0b7ef6bcfbead46",
+  "script": "v7/scripts/train_e11.py",
+  "dataset": "v7/data/e11/e11_train.jsonl",
+  "dataset_sha256": "29a47b1814264cce4806b95bc72f2a6dacf582d1ef09034431c59de598339e20",
+  "output_dir": "/mnt/hdd/lhy/mianshi/v7/runs/full_e11_a_s42",
+  "gpu": "2",
+  "command": "CUDA_VISIBLE_DEVICES=2 PYTHONPATH=/mnt/hdd/lhy/mianshi /mnt/hdd/lhy/env/chart_focus/bin/python v7/scripts/train_e11.py --phase full --output-dir /mnt/hdd/lhy/mianshi/v7/runs/full_e11_a_s42"
+}

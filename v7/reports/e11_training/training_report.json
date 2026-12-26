@@ -1,0 +1,141 @@
+{
+  "schema": "v7_e11_training_report_v1",
+  "generated_at": "2026-12-27T04:59:15",
+  "status": "E11_TRAINING_COMPLETE",
+  "all_pass": true,
+  "n_checks": 13,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "completed_432_steps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "fresh_lora_config",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "loss_type_e10a",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "dataset_e11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "only_dataset_output_diff_from_e10a",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "checkpoints_54_to_432_complete",
+      "pass": true,
+      "detail": {
+        "n_checkpoints": 8
+      }
+    },
+    {
+      "name": "loss_rows_3448_calls_1_to_3448",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "loss_no_nonfinite",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "tail_denominator_8_normal_4_tail",
+      "pass": true,
+      "detail": {
+        "denom_counts": {
+          "8": 3440,
+          "4": 8
+        }
+      }
+    },
+    {
+      "name": "loss_logging_types_e10a",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "logging_432_steps_finite",
+      "pass": true,
+      "detail": {
+        "n": 432
+      }
+    },
+    {
+      "name": "runtime_recorded",
+      "pass": true,
+      "detail": {
+        "train_runtime": 1473.0965,
+        "train_samples_per_second": 4.681,
+        "train_steps_per_second": 0.293,
+        "total_flos": 4.327195475607552e+16,
+        "train_loss": 0.16388909720289693,
+        "epoch": 2.0,
+        "step": 432
+      }
+    },
+    {
+      "name": "checkpoint432_state_epoch_2",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "model": "E11-A (E11)",
+  "seed": 42,
+  "checkpoint_step": 432,
+  "checkpoint_path": "v7/runs/full_e11_a_s42/checkpoint-432",
+  "weights_committed_or_uploaded": false,
+  "run_dir_ignored": true,
+  "data": {
+    "path": "v7/data/e11/e11_train.jsonl",
+    "sha256": "29a47b1814264cce4806b95bc72f2a6dacf582d1ef09034431c59de598339e20",
+    "rows": 3448
+  },
+  "training": {
+    "optimizer_steps": 432,
+    "epochs": 2,
+    "train_runtime_s": 1473.0965,
+    "train_loss": 0.16388909720289693,
+    "final_step_loss": 0.007952721789479256,
+    "token_acc_final": 0.9973753280839895,
+    "memory_gib_final": 19.26,
+    "n_loss_rows": 3448,
+    "nonfinite_loss_rows": 0,
+    "tail_denominators": {
+      "normal": 8,
+      "tail": 4,
+      "tail_calls": [
+        1721,
+        1722,
+        1723,
+        1724,
+        3445,
+        3446,
+        3447,
+        3448
+      ]
+    }
+  },
+  "reference_e10a": {
+    "train_runtime_s": 1486.5312,
+    "train_loss": 0.16425119,
+    "final_step_loss": 0.00771718,
+    "token_acc_final": 0.99737533
+  },
+  "artifacts": {
+    "checkpoint_integrity": "v7/reports/e11_training/checkpoint_integrity.csv",
+    "training_curve": "v7/reports/e11_training/training_curve.csv",
+    "stdout_log": "v7/reports/e11_training/logs/e11_a_train_stdout.txt",
+    "args": "v7/runs/full_e11_a_s42/args.json",
+    "loss_stats": "v7/runs/full_e11_a_s42/loss_stats.jsonl"
+  }
+}
