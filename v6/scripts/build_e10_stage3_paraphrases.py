@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT=Path('/mnt/hdd/lhy/mianshi'); DATA=ROOT/'v6/data/e10_stage3'; AUD=ROOT/'v6/reports/e10_stage3/paraphrase_audit'
 sys.path.insert(0,str(ROOT/'v6/scripts'))
 from e10_stage3_paraphrases import PARAPHRASES
+from e10_stage3_review_utils import pair_id_to_seq
 
 UNIT_WORDS={'%':r'%','percent':r'percent(?:age)?','million':r'million','billion':r'billion','thousand':r'thousand',
             'dollars':r'dollars?|usd','gbp':r'gbp','chf':r'chf','euro':r'euros?','yuan':r'yuan','ringgit':r'ringgit',
@@ -106,7 +107,7 @@ def main():
         if flags: risks.append({'pair_id':r['pair_id'],'task_type':r['task_type'],'operation':r['operation'],
                                 'original_question':r['original_question'],'paraphrase_question':pr,
                                 'risk_flags':'|'.join(flags),'jaccard_tokens':round(j,4)})
-        review_rows.append({'seq':int(r['pair_id'][4:]),'pair_id':r['pair_id'],'original_id':r['original_id'],'parent_chart_id':r['parent_chart_id'],
+        review_rows.append({'seq':pair_id_to_seq(r['pair_id']),'pair_id':r['pair_id'],'original_id':r['original_id'],'parent_chart_id':r['parent_chart_id'],
                             'dataset':r['dataset'],'task_type':r['task_type'],'operation':r['operation'],'chart_type':r['chart_type'],
                             'image':r['image'],'original_question':r['original_question'],'paraphrase_question':pr,
                             'gold_answer':r['gold_answer'],'gold_evidence':json.dumps(r['gold_evidence'],ensure_ascii=False),

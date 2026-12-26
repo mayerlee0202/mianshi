@@ -1,0 +1,9 @@
+dimension,value,count
+review_status,accept,132
+review_status,revise,16
+review_status,uncertain,2
+selected_version,custom_naturalization,16
+selected_version,edited_question,18
+selected_version,suggested,116
+task_type,calculate,75
+task_type,lookup,75

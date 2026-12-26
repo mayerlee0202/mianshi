@@ -1,0 +1,16 @@
+version,operation,n,unique_opening3,top_opening3,top_opening3_share,unique_skeletons,top_skeleton,top_skeleton_share
+original,lookup,75,31,identify the value,0.5467,4,identify the value associated with entity in the entity series,0.5467
+original,difference,19,1,what is the,1.0,4,what is the difference between entity and entity in the entity column,0.6842
+original,sum,19,12,if you add,0.3684,4,what do entity and entity add up to in the entity column,0.5263
+original,average,19,2,what value lies,0.6842,3,what value lies halfway between entity and entity in the entity column,0.6842
+original,ratio,18,2,how many times,0.7222,2,how many times is entity compared with entity in the entity column,0.7222
+initial,lookup,75,47,what number of,0.12,47,what entity is recorded for entity,0.1067
+initial,difference,19,3,how much larger,0.4737,4,how much higher is entity than entity in entity,0.4737
+initial,sum,19,5,what is the,0.5789,13,what total do entity and entity make in entity,0.1579
+initial,average,19,1,what is the,1.0,7,what is the average of entity and entity in entity,0.3158
+initial,ratio,18,4,what is the,0.5556,4,how many times as large is entity as entity in entity,0.3333
+final,lookup,75,53,what value is,0.08,71,for entity what figure is shown for entity,0.04
+final,difference,19,5,by how many,0.4737,19,how many more nobel prizes in economics did entity receive than entity,0.0526
+final,sum,19,12,what is the,0.2105,18,what is the combined total for entity and entity in entity,0.1053
+final,average,19,17,what was the,0.1579,18,what was the average entity for entity and entity,0.1053
+final,ratio,18,6,what is the,0.3889,18,what is the ratio of entity revenue to entity revenue using the figures in million u s dollars,0.0556

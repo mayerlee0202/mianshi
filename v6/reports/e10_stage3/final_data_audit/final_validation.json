@@ -1,0 +1,83 @@
+{
+  "schema": "v6_e10_stage3_final_validation_v1",
+  "generated_at": "2026-12-27T01:04:09",
+  "all_pass": true,
+  "checks": {
+    "review_files_exist": true,
+    "ai_encoding_utf8_sig": true,
+    "wo_encoding_utf8_sig": true,
+    "ai_150_rows": true,
+    "wo_150_rows": true,
+    "unique_pair_id_150": true,
+    "decisions_expected": true,
+    "pair_id_key_only": true,
+    "seq_001_099_100_101_150": true,
+    "seq_1_to_150_complete": true,
+    "final_150_pairs": true,
+    "final_unique_parent_150": true,
+    "lookup_75": true,
+    "calculate_75": true,
+    "ops_expected": true,
+    "original_question_preserved": true,
+    "original_id_preserved": true,
+    "parent_chart_id_preserved": true,
+    "image_preserved": true,
+    "gold_answer_preserved": true,
+    "gold_evidence_preserved": true,
+    "gold_expression_preserved": true,
+    "initial_preserved": true,
+    "suggested_preserved": true,
+    "same_image_for_two_versions": true,
+    "no_duplicate_final_question": true,
+    "no_empty_final_question": true,
+    "final_differs_from_initial_some": true,
+    "uncertain_011_flagged": true,
+    "uncertain_080_flagged": true,
+    "uncertain_not_auto_accepted": true,
+    "148_sensitivity": true,
+    "148_strict_subset": true,
+    "148_excludes_only_uncertain": true,
+    "review_source_ai_assisted": true,
+    "all_final_have_required_fields": true
+  },
+  "review_decisions": {
+    "accept": 132,
+    "revise": 16,
+    "uncertain": 2,
+    "reject": 0
+  },
+  "selected_version_counts": {
+    "suggested": 116,
+    "custom_naturalization": 16,
+    "edited_question": 18
+  },
+  "risk_flag_counts": {
+    "visual_precision_risk": 1,
+    "source_field_risk": 1
+  },
+  "file_sha256": {
+    "paired_eval_150.jsonl": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+    "paired_eval_148_sensitivity.jsonl": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+    "final_index.csv": "fd604c2bedab871b66efa812b7dbe6f46d83bdd6c087f69cb35a9f99ba309b0d",
+    "review_decisions.csv": "f0af25cffeb9c25577ccbbb9c0885d2864cf03f54d3bb9014d0cb3c83e12082e",
+    "frozen_manifest.json": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea"
+  },
+  "uncertain_handling": {
+    "S3P011": {
+      "review_status": "uncertain",
+      "risk_flags": [
+        "visual_precision_risk"
+      ],
+      "sensitivity_eligible": false
+    },
+    "S3P080": {
+      "review_status": "uncertain",
+      "risk_flags": [
+        "source_field_risk"
+      ],
+      "sensitivity_eligible": false
+    }
+  },
+  "n_150": 150,
+  "n_148": 148
+}

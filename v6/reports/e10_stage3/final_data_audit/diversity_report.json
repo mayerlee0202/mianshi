@@ -1,0 +1,445 @@
+{
+  "schema": "v6_e10_stage3_final_diversity_v1",
+  "generated_at": "2026-12-27T01:04:09",
+  "note": "Diversity/lexical diagnostics only; no mechanical first-word quota was imposed and semantic accuracy was prioritized. Entity/numeric placeholders define delexicalized skeletons.",
+  "summaries": {
+    "original": {
+      "label": "original",
+      "n": 150,
+      "mean_words": 15.2733,
+      "mean_chars": 84.96,
+      "first_word_counts": {
+        "how": 13,
+        "identify": 41,
+        "if": 7,
+        "look": 33,
+        "what": 55,
+        "which": 1
+      },
+      "first_word_top5": [
+        [
+          "what",
+          55,
+          0.3667
+        ],
+        [
+          "identify",
+          41,
+          0.2733
+        ],
+        [
+          "look",
+          33,
+          0.22
+        ],
+        [
+          "how",
+          13,
+          0.0867
+        ],
+        [
+          "if",
+          7,
+          0.0467
+        ]
+      ],
+      "first_two_words_top5": [
+        [
+          "identify the",
+          41,
+          0.2733
+        ],
+        [
+          "look up",
+          33,
+          0.22
+        ],
+        [
+          "what is",
+          30,
+          0.2
+        ],
+        [
+          "what value",
+          13,
+          0.0867
+        ],
+        [
+          "how many",
+          13,
+          0.0867
+        ]
+      ],
+      "first_three_words_top5": [
+        [
+          "identify the value",
+          41,
+          0.2733
+        ],
+        [
+          "what is the",
+          30,
+          0.2
+        ],
+        [
+          "what value lies",
+          13,
+          0.0867
+        ],
+        [
+          "how many times",
+          13,
+          0.0867
+        ],
+        [
+          "if you add",
+          7,
+          0.0467
+        ]
+      ],
+      "top_opening3": "identify the value",
+      "top_opening3_share": 0.2733,
+      "top5_opening3_cumulative_share": 0.6933,
+      "unique_opening3": 46,
+      "unique_skeletons": 17,
+      "top_skeleton": "identify the value associated with entity in the entity series",
+      "top_skeleton_share": 0.2733,
+      "skeleton_entropy_bits": 3.2188,
+      "jaccard_vs_original": {
+        "n": 150,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "char_edit_similarity_vs_original": {
+        "n": 150,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "token_edit_similarity_vs_original": {
+        "n": 150,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "word_length_delta_vs_original": {
+        "n": 150,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "char_length_delta_vs_original": {
+        "n": 150,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "initial": {
+      "label": "initial",
+      "n": 150,
+      "mean_words": 12.36,
+      "mean_chars": 67.6533,
+      "first_word_counts": {
+        "for": 2,
+        "how": 25,
+        "in": 2,
+        "what": 121
+      },
+      "first_word_top5": [
+        [
+          "what",
+          121,
+          0.8067
+        ],
+        [
+          "how",
+          25,
+          0.1667
+        ],
+        [
+          "in",
+          2,
+          0.0133
+        ],
+        [
+          "for",
+          2,
+          0.0133
+        ]
+      ],
+      "first_two_words_top5": [
+        [
+          "what is",
+          46,
+          0.3067
+        ],
+        [
+          "how much",
+          19,
+          0.1267
+        ],
+        [
+          "what value",
+          12,
+          0.08
+        ],
+        [
+          "what number",
+          9,
+          0.06
+        ],
+        [
+          "how many",
+          6,
+          0.04
+        ]
+      ],
+      "first_three_words_top5": [
+        [
+          "what is the",
+          44,
+          0.2933
+        ],
+        [
+          "how much larger",
+          9,
+          0.06
+        ],
+        [
+          "how much higher",
+          9,
+          0.06
+        ],
+        [
+          "what number of",
+          9,
+          0.06
+        ],
+        [
+          "what value does",
+          6,
+          0.04
+        ]
+      ],
+      "top_opening3": "what is the",
+      "top_opening3_share": 0.2933,
+      "top5_opening3_cumulative_share": 0.5133,
+      "unique_opening3": 57,
+      "unique_skeletons": 75,
+      "top_skeleton": "how much higher is entity than entity in entity",
+      "top_skeleton_share": 0.06,
+      "skeleton_entropy_bits": 5.7764,
+      "jaccard_vs_original": {
+        "n": 150,
+        "mean": 0.4813,
+        "median": 0.4706,
+        "min": 0.1429,
+        "max": 0.9474
+      },
+      "char_edit_similarity_vs_original": {
+        "n": 150,
+        "mean": 0.4913,
+        "median": 0.5,
+        "min": 0.1711,
+        "max": 0.9337
+      },
+      "token_edit_similarity_vs_original": {
+        "n": 150,
+        "mean": 0.3784,
+        "median": 0.375,
+        "min": 0.0,
+        "max": 0.9286
+      },
+      "word_length_delta_vs_original": {
+        "n": 150,
+        "mean": -2.9133,
+        "median": -3.0,
+        "min": -6.0,
+        "max": 2.0
+      },
+      "char_length_delta_vs_original": {
+        "n": 150,
+        "mean": -17.3067,
+        "median": -19.0,
+        "min": -37.0,
+        "max": 13.0
+      }
+    },
+    "final": {
+      "label": "final",
+      "n": 150,
+      "mean_words": 13.0133,
+      "mean_chars": 71.18,
+      "first_word_counts": {
+        "across": 3,
+        "adding": 3,
+        "among": 1,
+        "by": 9,
+        "for": 19,
+        "how": 45,
+        "if": 2,
+        "in": 17,
+        "on": 3,
+        "taking": 5,
+        "together": 2,
+        "what": 41
+      },
+      "first_word_top5": [
+        [
+          "how",
+          45,
+          0.3
+        ],
+        [
+          "what",
+          41,
+          0.2733
+        ],
+        [
+          "for",
+          19,
+          0.1267
+        ],
+        [
+          "in",
+          17,
+          0.1133
+        ],
+        [
+          "by",
+          9,
+          0.06
+        ]
+      ],
+      "first_two_words_top5": [
+        [
+          "how many",
+          32,
+          0.2133
+        ],
+        [
+          "how much",
+          13,
+          0.0867
+        ],
+        [
+          "what is",
+          12,
+          0.08
+        ],
+        [
+          "what value",
+          10,
+          0.0667
+        ],
+        [
+          "by how",
+          9,
+          0.06
+        ]
+      ],
+      "first_three_words_top5": [
+        [
+          "what is the",
+          12,
+          0.08
+        ],
+        [
+          "by how many",
+          9,
+          0.06
+        ],
+        [
+          "how many more",
+          7,
+          0.0467
+        ],
+        [
+          "how many times",
+          7,
+          0.0467
+        ],
+        [
+          "what value is",
+          6,
+          0.04
+        ]
+      ],
+      "top_opening3": "what is the",
+      "top_opening3_share": 0.08,
+      "top5_opening3_cumulative_share": 0.2733,
+      "unique_opening3": 87,
+      "unique_skeletons": 144,
+      "top_skeleton": "for entity what figure is shown for entity",
+      "top_skeleton_share": 0.02,
+      "skeleton_entropy_bits": 7.1438,
+      "jaccard_vs_original": {
+        "n": 150,
+        "mean": 0.3982,
+        "median": 0.3913,
+        "min": 0.125,
+        "max": 0.8095
+      },
+      "char_edit_similarity_vs_original": {
+        "n": 150,
+        "mean": 0.3763,
+        "median": 0.3696,
+        "min": 0.1558,
+        "max": 0.7284
+      },
+      "token_edit_similarity_vs_original": {
+        "n": 150,
+        "mean": 0.2388,
+        "median": 0.2308,
+        "min": 0.0,
+        "max": 0.6667
+      },
+      "word_length_delta_vs_original": {
+        "n": 150,
+        "mean": -2.26,
+        "median": -3.0,
+        "min": -9.0,
+        "max": 5.0
+      },
+      "char_length_delta_vs_original": {
+        "n": 150,
+        "mean": -13.78,
+        "median": -15.0,
+        "min": -43.0,
+        "max": 33.0
+      }
+    },
+    "final_vs_initial": {
+      "changed_count": 130,
+      "changed_share": 0.8667,
+      "jaccard": {
+        "n": 150,
+        "mean": 0.5601,
+        "median": 0.5294,
+        "min": 0.1429,
+        "max": 1.0
+      },
+      "token_edit_similarity": {
+        "n": 150,
+        "mean": 0.3768,
+        "median": 0.2941,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "word_length_delta": {
+        "n": 150,
+        "mean": 0.6533,
+        "median": 0.0,
+        "min": -7.0,
+        "max": 8.0
+      }
+    }
+  }
+}

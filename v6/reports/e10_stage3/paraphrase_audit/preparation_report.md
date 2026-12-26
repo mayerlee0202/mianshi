@@ -1,6 +1,6 @@
 # E10 Stage-3 Phase B paraphrase preparation report
 
-Generated: 2026-12-27T00:44:22
+Generated: 2026-12-27T01:04:21
 Scope: frozen 150-pair synthetic naturalization set from H-full/H-lookup only. **This is a naturalized rewrite of synthetic questions, NOT a human-authored real-user test set.** No model predictions/performance were read for sampling; no inference/training was run in Phase B.
 
 ## Sampling

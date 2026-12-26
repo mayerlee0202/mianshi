@@ -1,0 +1,151 @@
+pair_id,task_type,operation,orig_words,initial_words,final_words,orig_chars,initial_chars,final_chars,initial_jaccard,final_jaccard,initial_char_edit_sim,final_char_edit_sim,initial_token_edit_sim,final_token_edit_sim,final_equals_initial,final_skeleton
+S3P001,lookup,lookup,15,11,11,97,64,60,0.5333,0.3529,0.5361,0.4433,0.4,0.3333,False,in entity how much was spent on innovation in billion euros
+S3P002,lookup,lookup,14,13,13,73,69,69,0.5,0.5,0.4384,0.4384,0.3571,0.3571,True,what value is shown for entity in the entity series
+S3P003,calculate,average,17,15,14,92,73,71,0.5556,0.5882,0.6413,0.413,0.5882,0.2353,False,what was the average entity for entity and entity
+S3P004,lookup,lookup,17,16,16,90,90,90,0.55,0.55,0.3111,0.3111,0.3529,0.3529,True,in the entity series what value is reported for entity
+S3P005,calculate,sum,17,16,18,79,81,88,0.55,0.5238,0.4938,0.2273,0.4118,0.0556,False,if you add the national debt figures relative to gdp for entity and entity what do you get
+S3P006,calculate,difference,18,15,12,109,87,72,0.5238,0.2609,0.6606,0.2202,0.5556,0.0556,False,how many more nobel prizes in economics did entity receive than entity
+S3P007,lookup,lookup,13,13,13,81,72,72,0.5625,0.5625,0.7284,0.7284,0.6154,0.6154,True,what value is attached to entity in the entity series
+S3P008,calculate,sum,14,13,13,64,65,65,0.6667,0.6667,0.3231,0.3231,0.2857,0.2857,True,what is the combined total for entity and entity in entity
+S3P009,calculate,ratio,17,16,18,88,80,93,0.4762,0.4545,0.5682,0.4409,0.4706,0.3889,False,what is the ratio of entity revenue to entity revenue using the figures in million u s dollars
+S3P010,lookup,lookup,12,9,9,60,51,51,0.2353,0.2353,0.25,0.25,0.0,0.0,True,what value is recorded for entity under entity
+S3P011,calculate,difference,11,10,12,58,47,65,0.4,0.2778,0.569,0.3077,0.4545,0.0833,False,in entity by how many percentage points did entity exceed entity
+S3P012,calculate,average,17,15,15,92,79,80,0.6316,0.55,0.6848,0.4565,0.6471,0.4706,False,taking just entity and entity what was the average entity
+S3P013,lookup,lookup,12,14,7,73,73,37,0.5,0.2,0.589,0.2055,0.5714,0.0833,False,how many families were there in entity
+S3P014,lookup,lookup,11,11,8,54,57,42,0.4,0.125,0.2281,0.3333,0.0909,0.0909,False,for entity what figure is shown for entity
+S3P015,lookup,lookup,13,9,9,81,48,48,0.4,0.4,0.4444,0.4444,0.3077,0.3077,True,what is the entity for entity
+S3P016,lookup,lookup,15,15,15,81,84,84,0.4211,0.4211,0.4167,0.4167,0.3333,0.3333,True,what sales figure is given for entity in the entity series
+S3P017,calculate,sum,12,13,10,55,68,58,0.3529,0.4286,0.3824,0.3448,0.1538,0.25,False,what did entity total across entity and entity
+S3P018,calculate,sum,18,16,19,85,75,101,0.6,0.5217,0.6353,0.5446,0.5,0.4211,False,adding only the figures for entity and entity what was the total entity
+S3P019,lookup,lookup,10,9,9,60,48,48,0.3846,0.3846,0.25,0.25,0.1,0.1,True,what value does the entity series assign to entity
+S3P020,calculate,average,16,14,14,85,65,73,0.5556,0.5263,0.6353,0.4235,0.625,0.4375,False,taking only entity and entity what was the average entity
+S3P021,calculate,average,13,11,11,76,57,62,0.5,0.4118,0.5658,0.3684,0.5385,0.2308,False,for entity and entity alone what was the average entity
+S3P022,calculate,average,17,15,19,92,79,104,0.7222,0.5,0.8043,0.4423,0.7647,0.2632,False,across entity and entity what was the mean of the two annual inflation rates compared to the previous year
+S3P023,lookup,lookup,18,17,17,111,99,99,0.6842,0.6842,0.3063,0.3063,0.0556,0.0556,True,in the entity series what value belongs to entity
+S3P024,calculate,difference,15,12,13,85,61,71,0.4118,0.3333,0.5647,0.2706,0.4667,0.1333,False,by how many million euros did turnover in entity exceed turnover in entity
+S3P025,calculate,sum,17,14,13,86,75,73,0.6667,0.3182,0.3721,0.2791,0.2941,0.1765,False,how many entity did entity and entity have between them
+S3P026,calculate,average,15,13,14,85,66,75,0.5,0.4737,0.6118,0.4118,0.5333,0.2667,False,for entity and entity what was the average amount of entity
+S3P027,lookup,lookup,15,12,13,98,72,72,0.4444,0.4444,0.4796,0.5204,0.3333,0.3333,False,in entity how much did the population grow compared to the previous year
+S3P028,lookup,lookup,17,12,13,87,62,63,0.4737,0.2727,0.5517,0.3793,0.4706,0.2353,False,how much was spent on players in entity in million u s dollars
+S3P029,calculate,ratio,15,13,15,83,64,74,0.5,0.7059,0.5301,0.6747,0.4,0.6667,False,how many times as large is entity as entity in the entity
+S3P030,lookup,lookup,17,12,11,85,59,57,0.4737,0.3,0.5412,0.3765,0.4118,0.2353,False,in entity how many active users were there in millions
+S3P031,calculate,sum,14,11,13,73,63,75,0.5625,0.5,0.6438,0.4133,0.5714,0.2857,False,what is the combined total for entity and entity in entity
+S3P032,calculate,ratio,14,13,15,82,74,75,0.4211,0.4211,0.5366,0.3415,0.3571,0.0667,False,what is the ratio of the entity in entity to that in entity
+S3P033,lookup,lookup,16,12,13,92,66,66,0.4444,0.4444,0.3152,0.4457,0.25,0.375,False,in entity how much did gate receipts total in million u s dollars
+S3P034,lookup,lookup,15,10,10,81,65,54,0.4118,0.2778,0.4938,0.3333,0.3333,0.2667,False,how much was produced in entity in million metric tons
+S3P035,lookup,lookup,15,12,10,85,63,52,0.5294,0.3333,0.4824,0.2235,0.4,0.0667,False,how many same sex marriages were recorded in entity
+S3P036,lookup,lookup,15,11,8,79,62,44,0.3684,0.2105,0.2785,0.2658,0.2,0.1333,False,how many home runs did entity hit
+S3P037,calculate,average,14,12,15,74,60,84,0.7857,0.4737,0.7838,0.3929,0.7857,0.2,False,taking the two entity figures for entity and entity what is their mean
+S3P038,calculate,ratio,22,18,26,118,94,131,0.5833,0.5172,0.7288,0.4122,0.6818,0.2308,False,what is the ratio of the value of works sold by entity to that for entity using the figures in million u s dollars
+S3P039,lookup,lookup,15,10,11,92,58,60,0.4667,0.4375,0.2935,0.4783,0.1333,0.4,False,how much was the entity brand worth in million chf
+S3P040,calculate,sum,16,13,13,85,74,74,0.5882,0.5882,0.3647,0.3647,0.25,0.25,True,what is the combined share of entity and entity in entity
+S3P041,lookup,lookup,16,13,12,105,81,74,0.5,0.5294,0.2571,0.4095,0.125,0.25,False,what was the number of consumers for entity in thousands
+S3P042,calculate,ratio,16,15,17,108,95,105,0.6667,0.55,0.7037,0.3611,0.625,0.1765,False,how many times as large was the entity for entity as for entity
+S3P043,calculate,difference,18,15,16,93,71,76,0.5,0.4091,0.6129,0.2796,0.5556,0.1667,False,by how many million u s dollars did net sales in entity exceed those in entity
+S3P044,lookup,lookup,16,12,12,83,67,67,0.35,0.3684,0.4217,0.4217,0.375,0.375,False,how much did entity generate in sales in million u s dollars
+S3P045,calculate,average,15,13,12,76,71,67,0.6667,0.6667,0.6579,0.4342,0.7333,0.2667,False,what was the average entity across entity and entity
+S3P046,calculate,ratio,15,13,12,77,62,60,0.6667,0.5625,0.7403,0.6753,0.7333,0.6,False,what was the ratio of entity to entity entity
+S3P047,lookup,lookup,12,10,10,73,52,52,0.25,0.25,0.2192,0.2192,0.0833,0.0833,True,what number of entity is shown for entity
+S3P048,calculate,average,28,26,27,166,155,166,0.9474,0.625,0.9337,0.6928,0.9286,0.6071,False,for entity and entity what is the mean of their two e commerce sales shares
+S3P049,lookup,lookup,14,9,10,88,54,57,0.4,0.375,0.25,0.3977,0.0714,0.2857,False,how many monthly users did entity have in millions
+S3P050,calculate,difference,18,15,16,91,75,80,0.4762,0.3913,0.6264,0.3187,0.5,0.1111,False,by how many billion u s dollars were online sales higher in entity than in entity
+S3P051,calculate,average,18,16,15,107,84,90,0.5789,0.5789,0.7009,0.5047,0.6667,0.5,False,across entity and entity what was the average entity
+S3P052,calculate,difference,18,15,17,98,76,88,0.5,0.4091,0.6327,0.4184,0.5556,0.2778,False,how much more market revenue was recorded in entity than in entity in billion u s dollars
+S3P053,calculate,sum,15,13,16,79,81,85,0.5294,0.381,0.5802,0.3412,0.5333,0.0,False,if you add the ping speeds for entity and entity how many milliseconds do you get
+S3P054,calculate,average,25,23,28,123,109,135,0.76,0.4688,0.7805,0.4889,0.8,0.5,False,for the age groups entity and entity what is the unweighted mean of the two case rates per <NUM> <NUM> patients attended
+S3P055,lookup,lookup,12,9,7,74,52,38,0.3333,0.2,0.2027,0.2027,0.0,0.0833,False,how many hospitals were there in entity
+S3P056,calculate,difference,16,13,13,86,70,73,0.4211,0.2381,0.6047,0.3023,0.4375,0.125,False,how many more shipments were recorded in entity than in entity in thousands
+S3P057,calculate,sum,24,21,15,141,130,105,0.6842,0.4091,0.617,0.4539,0.5,0.3333,False,together what share do entity and entity account for
+S3P058,lookup,lookup,13,12,9,71,69,55,0.4375,0.2353,0.3662,0.3944,0.2308,0.1538,False,for entity what figure is shown entity
+S3P059,lookup,lookup,16,12,12,89,63,57,0.4444,0.4706,0.2921,0.4831,0.25,0.4375,False,in entity how much was entity
+S3P060,lookup,lookup,11,9,9,59,55,55,0.3333,0.3333,0.4746,0.4746,0.2727,0.2727,True,what value does the entity series report for entity
+S3P061,calculate,sum,20,16,20,91,71,98,0.7368,0.5833,0.4945,0.2551,0.45,0.15,False,adding only the real gdp figures for entity and entity what total do you get in billion u s dollars
+S3P062,lookup,lookup,17,11,10,88,61,54,0.4,0.2857,0.4659,0.3636,0.2941,0.1765,False,how many daily active users did entity have
+S3P063,lookup,lookup,14,9,10,92,55,59,0.4286,0.4,0.4674,0.3152,0.2857,0.2143,False,how many passenger cars were produced in entity in millions
+S3P064,calculate,average,16,14,13,92,72,71,0.5882,0.5882,0.663,0.3478,0.625,0.1875,False,what was the average entity for entity and entity
+S3P065,calculate,ratio,20,18,19,112,93,107,0.5652,0.8095,0.6518,0.625,0.55,0.5,False,how many times was the gdp loss for entity compared with entity in billion yuan
+S3P066,lookup,lookup,13,8,9,65,46,47,0.3333,0.25,0.4,0.2615,0.2308,0.0769,False,how many homes were there in entity in millions
+S3P067,lookup,lookup,12,8,7,76,48,41,0.2667,0.3846,0.2368,0.2763,0.0,0.1667,False,in entity what was the turnout percentage
+S3P068,lookup,lookup,13,9,8,69,51,45,0.2941,0.2353,0.4348,0.4348,0.2308,0.2308,False,what entity is shown for entity
+S3P069,calculate,ratio,16,12,20,92,68,104,0.4444,0.4286,0.6522,0.2692,0.5625,0.1,False,what is the ratio of the number of subscriptions in entity to that in entity using the figures in millions
+S3P070,lookup,lookup,15,10,10,75,52,52,0.2778,0.2778,0.4933,0.4933,0.3333,0.3333,True,what entity is listed for entity
+S3P071,calculate,ratio,13,12,18,69,56,88,0.6,0.5294,0.6087,0.3409,0.5385,0.2222,False,for entity how many times as large is the figure for entity as the figure for entity
+S3P072,calculate,difference,14,11,16,80,58,87,0.4118,0.3333,0.55,0.2644,0.4286,0.0625,False,by how many percentage points was the entity higher in entity than in entity
+S3P073,lookup,lookup,13,9,8,81,56,46,0.5,0.1765,0.2222,0.2346,0.0769,0.0,False,how many registered names were there for entity
+S3P074,calculate,average,18,16,16,101,81,86,0.619,0.5455,0.6931,0.5149,0.6667,0.5,False,across entity and entity what was the mean entity rate
+S3P075,calculate,ratio,17,16,19,85,72,86,0.6842,0.4348,0.6588,0.2907,0.6471,0.0526,False,for entity what is the ratio of the entity rate to the entity rate
+S3P076,lookup,lookup,16,12,11,84,66,56,0.4211,0.3158,0.5357,0.3571,0.375,0.3125,False,how much was consumed in entity in billion u s dollars
+S3P077,lookup,lookup,16,12,12,96,70,70,0.4444,0.4444,0.3438,0.3438,0.25,0.25,True,what entity were recorded for entity
+S3P078,calculate,average,20,18,18,110,96,112,0.8421,0.7143,0.8545,0.5357,0.85,0.45,False,taking entity and entity together what is their average entity
+S3P079,lookup,lookup,16,11,13,99,67,72,0.4706,0.4211,0.2323,0.5051,0.1875,0.375,False,how much revenue is shown for entity in million u s dollars
+S3P080,calculate,sum,13,11,13,64,54,60,0.5,0.5294,0.5,0.2344,0.3077,0.2308,False,what do the two values plotted for entity and entity add up to
+S3P081,lookup,lookup,15,12,12,73,58,58,0.5,0.4211,0.6164,0.4521,0.5333,0.3333,False,in entity how many deaths were there per <NUM> <NUM> live births
+S3P082,calculate,difference,16,13,13,88,66,69,0.4444,0.25,0.5795,0.3523,0.5,0.1875,False,how many more nights were recorded in entity than in entity in millions
+S3P083,lookup,lookup,15,11,10,94,63,62,0.4118,0.2941,0.3723,0.2979,0.2,0.2,False,in entity how many tipping instances were recorded in millions
+S3P084,lookup,lookup,14,10,9,80,64,56,0.3333,0.2778,0.3,0.3375,0.1429,0.2143,False,what entity is shown for entity
+S3P085,calculate,difference,18,15,13,101,79,76,0.5,0.2609,0.6436,0.3861,0.5556,0.1667,False,by how many u s dollars did entity s average retail price exceed entity s
+S3P086,lookup,lookup,12,10,10,57,51,51,0.375,0.375,0.4561,0.4561,0.3333,0.3333,True,what value does the entity series give for entity
+S3P087,lookup,lookup,12,9,11,71,46,56,0.3333,0.3125,0.3239,0.3239,0.0833,0.25,False,for the entity what figure is given for entity
+S3P088,lookup,lookup,11,9,10,59,54,60,0.3846,0.3571,0.3729,0.2333,0.1818,0.1818,False,what entity is recorded for entity in the entity series
+S3P089,lookup,lookup,16,12,13,89,66,67,0.5294,0.4211,0.2247,0.4719,0.125,0.375,False,how much revenue was reported for entity in million u s dollars
+S3P090,lookup,lookup,11,7,8,56,41,44,0.2,0.125,0.2679,0.25,0.0909,0.0909,False,for entity what figure is shown for entity
+S3P091,lookup,lookup,12,8,8,78,50,50,0.2667,0.2667,0.2308,0.2308,0.0,0.0,True,what entity is recorded for entity
+S3P092,calculate,difference,14,11,11,85,63,68,0.4118,0.15,0.5647,0.2824,0.4286,0.0,False,how many more ships are listed under entity than under entity
+S3P093,calculate,sum,17,14,14,76,69,69,0.5789,0.5789,0.4211,0.4211,0.2353,0.2353,True,what is the combined entity for entity and entity
+S3P094,lookup,lookup,15,10,9,81,60,52,0.3158,0.2,0.3827,0.2716,0.2667,0.1333,False,how many doping cases are shown for entity
+S3P095,calculate,ratio,17,15,19,84,65,90,0.55,0.4545,0.5357,0.2778,0.4706,0.1579,False,among coaches what is the ratio of the share aged entity to the share aged entity
+S3P096,lookup,lookup,15,10,10,82,66,59,0.4118,0.3333,0.4634,0.4634,0.3333,0.2667,False,for entity how much did the average basket size increase
+S3P097,lookup,lookup,14,11,10,105,81,76,0.3333,0.15,0.2286,0.4476,0.0,0.1429,False,for entity how much did website visitor numbers grow
+S3P098,lookup,lookup,15,11,9,83,66,51,0.3889,0.2778,0.506,0.4096,0.3333,0.2667,False,how much did entity produce in million metric tons
+S3P099,calculate,difference,13,10,13,77,55,75,0.375,0.2,0.5325,0.1558,0.3846,0.0769,False,by how many percentage points was unemployment higher in entity than in entity
+S3P100,calculate,sum,19,14,13,92,70,68,0.6,0.2917,0.5326,0.3696,0.4737,0.1579,False,how many home runs did entity and entity hit between them
+S3P101,lookup,lookup,15,11,11,94,66,62,0.3889,0.3158,0.3191,0.3085,0.2,0.0667,False,on average how many students were there per class in entity
+S3P102,lookup,lookup,19,14,15,100,80,84,0.5238,0.4348,0.35,0.46,0.3158,0.4211,False,for entity how much prize money was awarded in million u s dollars
+S3P103,calculate,difference,18,15,21,97,75,120,0.5,0.375,0.6289,0.3333,0.5556,0.1429,False,by how many percentage points did the entity choosing entity exceed the share for entity
+S3P104,calculate,sum,13,13,16,65,75,82,0.6,0.8,0.68,0.5244,0.6154,0.4375,False,in entity what do the figures for entity and entity add up to
+S3P105,calculate,average,13,11,16,79,59,85,0.5,0.3684,0.6076,0.2941,0.5385,0.0625,False,for the entity series what is the mean of the figures for entity and entity
+S3P106,lookup,lookup,13,8,8,77,53,57,0.2353,0.2353,0.2987,0.4935,0.1538,0.2308,False,for entity what growth percentage is reported
+S3P107,lookup,lookup,12,9,6,73,48,40,0.3333,0.3077,0.2603,0.2877,0.0,0.1667,False,what entity answered entity
+S3P108,lookup,lookup,17,12,11,89,68,62,0.4211,0.3,0.573,0.4719,0.4118,0.3529,False,how much was entity s production worth in thousand u s dollars
+S3P109,lookup,lookup,14,10,10,84,55,55,0.4,0.4,0.25,0.25,0.0714,0.0714,True,what entity is assigned to entity
+S3P110,calculate,ratio,15,14,17,77,73,80,0.7333,0.6667,0.7403,0.4,0.7333,0.2941,False,what is the ratio of the entity in entity to the number in entity
+S3P111,calculate,difference,16,13,13,93,71,70,0.4444,0.25,0.6022,0.3226,0.5,0.0625,False,how many more followers were there in entity than in entity
+S3P112,calculate,sum,16,14,13,79,81,78,0.5789,0.45,0.5802,0.1772,0.5625,0.0,False,together what entity did entity and entity account for
+S3P113,lookup,lookup,14,9,11,89,55,64,0.4,0.3529,0.2921,0.3371,0.2143,0.1429,False,how many messages per month are shown for entity in millions
+S3P114,lookup,lookup,14,10,8,76,58,47,0.3529,0.2353,0.4868,0.3816,0.2857,0.1429,False,how many terawatt hours were generated in entity
+S3P115,lookup,lookup,13,9,10,85,57,58,0.3125,0.4667,0.2941,0.4118,0.0769,0.2308,False,in entity what percentage of the total population is shown
+S3P116,calculate,average,17,15,16,97,83,90,0.6842,0.375,0.7216,0.3918,0.7059,0.2941,False,taking entity and entity what is the mean of their two respondent shares
+S3P117,calculate,ratio,20,19,21,108,95,110,0.7143,0.56,0.7037,0.7091,0.7,0.619,False,how many times as much did entity spend as entity using the total amounts spent in u s dollars
+S3P118,calculate,difference,10,9,9,53,50,48,0.2667,0.1875,0.6226,0.3208,0.4,0.1,False,in entity by how much did entity exceed entity
+S3P119,lookup,lookup,12,8,7,76,53,40,0.3571,0.2,0.1711,0.2105,0.0,0.0833,False,how many enterprises were there in entity
+S3P120,lookup,lookup,12,7,9,61,44,49,0.2667,0.1765,0.3934,0.2131,0.1667,0.0,False,for entity what figure is shown for entity
+S3P121,calculate,ratio,17,16,19,97,93,107,0.7647,0.375,0.7938,0.5327,0.7647,0.3684,False,how many times as much did entity produce as the entity based on entity
+S3P122,calculate,difference,13,10,13,81,59,84,0.375,0.2,0.5556,0.2143,0.3846,0.0769,False,by how many percentage points did entity s entity exceed the entity rate
+S3P123,calculate,sum,17,14,12,96,86,83,0.6111,0.2273,0.7292,0.2708,0.6471,0.0588,False,how many electors were forecast for entity and entity combined
+S3P124,calculate,average,10,10,14,48,55,81,0.5385,0.6923,0.6727,0.3827,0.7,0.4286,False,for entity what is the unweighted average of the percentages for entity and entity
+S3P125,lookup,lookup,14,10,10,89,61,57,0.3529,0.5333,0.3258,0.5281,0.1429,0.4286,False,in entity what was the entity
+S3P126,lookup,lookup,14,9,10,72,56,54,0.3529,0.2632,0.3472,0.4861,0.2143,0.3571,False,for entity how many entity are shown
+S3P127,lookup,lookup,14,10,8,94,66,51,0.375,0.3333,0.2766,0.4574,0.1429,0.3571,False,how much did entity import in million kilograms
+S3P128,calculate,average,21,19,17,122,99,96,0.6818,0.3846,0.7377,0.377,0.7143,0.2381,False,on average how many grand slam victories did entity and entity have
+S3P129,lookup,lookup,15,11,12,86,55,63,0.4118,0.4118,0.314,0.4651,0.2,0.4,False,how much revenue was recorded in entity in billion u s dollars
+S3P130,calculate,difference,16,13,17,83,67,92,0.3684,0.2609,0.5783,0.1739,0.4375,0.0,False,by how many percentage points did entity in entity exceed that in entity
+S3P131,lookup,lookup,15,12,12,86,64,61,0.4706,0.4118,0.2326,0.4302,0.1333,0.3333,False,in entity how much were imports worth in billion u s dollars
+S3P132,calculate,ratio,15,14,18,76,72,92,0.7333,0.5882,0.7368,0.4891,0.7333,0.5,False,what is the ratio of turnover in entity to turnover in entity using the figures in million gbp
+S3P133,calculate,difference,13,10,11,64,48,51,0.2941,0.2222,0.4688,0.2812,0.3077,0.0,False,how many more units were sold in entity than in entity
+S3P134,calculate,sum,17,11,11,94,72,71,0.4211,0.2273,0.4787,0.266,0.2353,0.0588,False,how many millionaire households did entity and entity have between them
+S3P135,lookup,lookup,19,15,14,114,83,75,0.5,0.3913,0.2281,0.386,0.0526,0.3684,False,in entity how many prisoners were there per <NUM> <NUM> people
+S3P136,calculate,ratio,17,16,18,88,75,93,0.6667,0.4545,0.6705,0.4409,0.6471,0.3889,False,what is the ratio of entity revenue to entity revenue using the figures in billion u s dollars
+S3P137,calculate,difference,17,14,16,88,66,78,0.5,0.4091,0.5795,0.2273,0.5294,0.0,False,how many more entity were recorded in entity than in entity
+S3P138,calculate,sum,17,14,19,75,68,92,0.55,0.5,0.4133,0.5217,0.2353,0.4211,False,adding the death rates for entity and entity what is their sum in entity
+S3P139,lookup,lookup,15,12,10,101,77,64,0.4444,0.5,0.3465,0.3663,0.1333,0.2,False,what entity was in entity
+S3P140,calculate,ratio,15,13,13,76,61,71,0.6667,0.1905,0.7368,0.3421,0.7333,0.2,False,how many times as large were entity s sales as entity s in million gbp
+S3P141,lookup,lookup,15,11,10,99,71,60,0.4118,0.3529,0.3535,0.4646,0.2,0.3333,False,how much butter did entity produce in thousand metric tons
+S3P142,lookup,lookup,11,6,10,52,28,50,0.1429,0.3571,0.3077,0.2115,0.0909,0.1818,False,what entity is shown for entity in the entity series
+S3P143,calculate,average,19,17,22,113,93,115,0.7059,0.3913,0.7257,0.1913,0.6842,0.0455,False,on the index ranging from <NUM> to <NUM> what is the average of the values for the entity and entity
+S3P144,calculate,ratio,15,14,16,88,75,83,0.6471,0.6111,0.6705,0.4091,0.6,0.25,False,how many times as large was the entity in entity as in entity
+S3P145,lookup,lookup,14,10,10,82,52,52,0.3529,0.3529,0.2317,0.2317,0.0,0.0,True,what entity is listed for entity
+S3P146,lookup,lookup,13,8,9,71,50,53,0.25,0.25,0.4366,0.3239,0.2308,0.0769,False,how many inhabitants were there in entity in millions
+S3P147,lookup,lookup,13,8,9,81,52,49,0.3571,0.4615,0.2593,0.358,0.1538,0.3077,False,what was the expenditure in entity in million gbp
+S3P148,lookup,lookup,16,10,11,91,64,67,0.3889,0.4444,0.5824,0.5275,0.375,0.4375,False,for entity what was the entity
+S3P149,lookup,lookup,12,10,10,84,65,65,0.4,0.4,0.5952,0.5952,0.4167,0.4167,True,what value is recorded for entity in entity
+S3P150,calculate,sum,16,12,15,76,69,71,0.5882,0.7647,0.3158,0.5395,0.125,0.5625,False,what do the values for entity and entity add up to in billion qatari riyal
