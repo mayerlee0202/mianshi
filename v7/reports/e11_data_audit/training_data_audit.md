@@ -40,7 +40,7 @@ Status: **E11 full data constructed (974 rewrites in place; 3448 rows); NOT trai
 - qwen/Qwen3-VL-2B-Instruct AutoTokenizer (CPU, add_special_tokens=False for question text); {'e10a_total': 64130, 'e11_total': 65352, 'delta_total': 1222, 'orig_mean': 18.6, 'e11_mean': 18.95, 'delta_mean_overall': 0.35, 'delta_mean_rewritten_974': 1.25, 'delta_min': -3, 'delta_max': 9}
 - {'e10a_index_max_input_tokens': 1342, 'max_question_token_delta': 9, 'estimated_e11_max_input_tokens': 1342, 'max_length_limit': 4096, 'within_4096': True, 'note': 'Conservative estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length should be verified when training is authorized.'}
 - Supervised token totals unchanged: {'e10a': 117954, 'e11': 117954, 'evidence': 66056, 'expression': 11058, 'answer': 40840, 'plan': 0}.
-- Exact max_length / processor tokenization is verified in Phase D static preflight; target segments/loss masks are byte-identical, so supervised masks are unchanged.
+- Token length is a conservative estimate from question-text token delta; exact processor max_length should be verified when training is authorized. Target segments/loss masks are byte-identical, so supervised masks are unchanged.
 
 ## 6. Remaining risks / limitations
 

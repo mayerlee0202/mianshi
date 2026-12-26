@@ -332,7 +332,7 @@ def main():
              f"- {token_stats.get('tokenizer', 'tokenizer unavailable')}; {token_stats.get('question_text_token_stats', {})}",
              f"- {token_stats.get('input_len_estimate', {})}",
              f"- Supervised token totals unchanged: {token_stats.get('target_supervised_tokens', {})}.",
-             '- Exact max_length / processor tokenization is verified in Phase D static preflight; target segments/loss masks are byte-identical, so supervised masks are unchanged.', '',
+             '- Token length is a conservative estimate from question-text token delta; exact processor max_length should be verified when training is authorized. Target segments/loss masks are byte-identical, so supervised masks are unchanged.', '',
              '## 6. Remaining risks / limitations', '',
              '- Rewrites are AI-generated/AI-assisted naturalizations of synthetic questions, not human-authored natural questions. Pilot/final AI review is not human gold.',
              '- Utility-value/high-overlap risk cases are recorded; multiword entity ambiguity is mitigated with quotation marks in arithmetic prompts.',
