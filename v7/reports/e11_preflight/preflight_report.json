@@ -1,0 +1,330 @@
+{
+  "schema": "v7_e11_preflight_report_v1",
+  "generated_at": "2026-12-27T04:09:33",
+  "status": "READY_FOR_TRAINING_PREFLIGHT_REVIEW_NOT_TRAINED",
+  "scope": "static checks + CPU data-loading test + loss unit tests + dry-run only; NO GPU optimization step, NO smoke/formal training, NO inference",
+  "all_pass": true,
+  "n_checks": 25,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "environment_imports",
+      "pass": true,
+      "detail": {
+        "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+        "python_executable": "/mnt/hdd/lhy/env/chart_focus/bin/python",
+        "platform": "linux",
+        "cuda_visible_devices": "",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "swift": "4.6.2",
+        "qwen_vl_utils": "unknown",
+        "disk_free_gb": 7506.68,
+        "disk_total_gb": 44525.59
+      }
+    },
+    {
+      "name": "model_path_and_files",
+      "pass": true,
+      "detail": {
+        "path": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+        "files_ok": true
+      }
+    },
+    {
+      "name": "disk_space_sufficient",
+      "pass": true,
+      "detail": {
+        "free_gb": 7506.68,
+        "total_gb": 44525.59
+      }
+    },
+    {
+      "name": "checkpoint_output_dir_fresh",
+      "pass": true,
+      "detail": {
+        "output_dir": "/mnt/hdd/lhy/mianshi/v7/runs/full_e11_a_s42",
+        "exists": false,
+        "parent_writable": true
+      }
+    },
+    {
+      "name": "data_file_hashes_match_manifest",
+      "pass": true,
+      "detail": {
+        "e11_train": "29a47b1814264cce4806b95bc72f2a6dacf582d1ef09034431c59de598339e20",
+        "e11_index": "95ca252e40283c12a9643e39d8cb357da1e94d30d729a3242c2b810ceaf6c2fb"
+      }
+    },
+    {
+      "name": "row_counts_3448_974_2474",
+      "pass": true,
+      "detail": {
+        "rows": 3448,
+        "rewritten": 974
+      }
+    },
+    {
+      "name": "natural_1500_and_targets_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "order_ids_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all_3448_images_exist",
+      "pass": true,
+      "detail": {
+        "missing_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "message_structure_ok_and_target_tags_present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "supervised_tokens_unchanged",
+      "pass": true,
+      "detail": {
+        "e10a_supervised_total": 117954,
+        "e11_supervised_total": 117954
+      }
+    },
+    {
+      "name": "data_loading_test_image_and_tokenizer",
+      "pass": true,
+      "detail": {
+        "first_image": {
+          "size": [
+            800,
+            557
+          ],
+          "mode": "RGBA"
+        },
+        "tokenizer": {
+          "loaded": true,
+          "sample_input_ids": 28,
+          "sample_question": "What is the recorded value for 2001 in the Percentage of population series?",
+          "chat_template": true
+        }
+      }
+    },
+    {
+      "name": "e11_args_match_e10a_except_dataset_and_output_dir",
+      "pass": true,
+      "detail": {
+        "unexpected_differences": [],
+        "n_compared": 39
+      }
+    },
+    {
+      "name": "e11_loss_is_e10a_unmodified",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "e11_no_shuffle_controls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "e11_full_epochs_2_no_max_steps_override",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "e11_fresh_lora_not_resume",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "config_json_matches_e10a_hyperparameters",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "step_arithmetic_432",
+      "pass": true,
+      "detail": {
+        "microbatches_per_epoch": 1724,
+        "total_microbatches": 3448,
+        "optimizer_steps_total": 432,
+        "tail_microbatches_per_epoch": 4
+      }
+    },
+    {
+      "name": "max_length_within_4096_estimate",
+      "pass": true,
+      "detail": {
+        "e10a_index_max_input_tokens": 1342,
+        "max_question_token_delta": 9,
+        "estimated_e11_max_input_tokens": 1342,
+        "max_length_limit": 4096,
+        "within_4096": true,
+        "note": "Estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length verified in Phase D preflight."
+      }
+    },
+    {
+      "name": "data_target_consistency_audit_pass",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "independent_data_check_pass",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "loss_and_training_unit_tests_pass",
+      "pass": true,
+      "detail": {
+        "returncode": 0,
+        "tail": "test_plan_wrapper_supervises_plan_tokens (v6.tests.test_loss_compat.LossCompatibilityTests.test_plan_wrapper_supervises_plan_tokens) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.154s\n\nOK"
+      }
+    },
+    {
+      "name": "v7_all_unit_tests_pass",
+      "pass": true,
+      "detail": {
+        "returncode": 0,
+        "tail": "test_22_nonfinite_and_division_by_zero (test_metric_v2.MetricV2Tests.test_22_nonfinite_and_division_by_zero) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.246s\n\nOK"
+      }
+    },
+    {
+      "name": "train_e11_dry_run_ok_no_training_dir_created",
+      "pass": true,
+      "detail": {
+        "returncode": 0,
+        "dry_ok": true,
+        "out_dir_exists": false
+      }
+    }
+  ],
+  "failures": [],
+  "environment": {
+    "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+    "python_executable": "/mnt/hdd/lhy/env/chart_focus/bin/python",
+    "platform": "linux",
+    "cuda_visible_devices": "",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "swift": "4.6.2",
+    "qwen_vl_utils": "unknown",
+    "disk_free_gb": 7506.68,
+    "disk_total_gb": 44525.59
+  },
+  "data": {
+    "e11_train_sha256": "29a47b1814264cce4806b95bc72f2a6dacf582d1ef09034431c59de598339e20",
+    "e11_train_index_sha256": "95ca252e40283c12a9643e39d8cb357da1e94d30d729a3242c2b810ceaf6c2fb",
+    "n_rows": 3448,
+    "n_rewritten": 974,
+    "n_natural": 1500,
+    "all_images_exist": true,
+    "supervised_tokens_e10a": 117954,
+    "supervised_tokens_e11": 117954
+  },
+  "config_comparison": {
+    "n_compared": 39,
+    "unexpected_differences": [],
+    "allowed_differences": [
+      {
+        "key": "dataset",
+        "e10_a_value": "[\"/mnt/hdd/lhy/mianshi/v6/data/e10_a.jsonl\"]",
+        "e11_value": "\"/mnt/hdd/lhy/mianshi/v7/data/e11/e11_train.jsonl\"",
+        "same": false,
+        "allowed_difference": true
+      },
+      {
+        "key": "output_dir",
+        "e10_a_value": "\"/mnt/hdd/lhy/mianshi/v6/runs/full_e10_a_s42\"",
+        "e11_value": "\"/mnt/hdd/lhy/mianshi/v7/runs/full_e11_a_s42\"",
+        "same": false,
+        "allowed_difference": true
+      }
+    ]
+  },
+  "step_arithmetic": {
+    "samples": 3448,
+    "per_device_batch": 2,
+    "gradient_accumulation": 8,
+    "microbatches_per_epoch": 1724,
+    "microbatches_total": 3448,
+    "optimizer_steps_per_epoch": 216,
+    "optimizer_steps_total": 432,
+    "tail_steps": [
+      216,
+      432
+    ],
+    "tail_microbatches": 4
+  },
+  "token_statistics": {
+    "tokenizer": "qwen/Qwen3-VL-2B-Instruct AutoTokenizer (CPU, add_special_tokens=False for question text)",
+    "question_text_token_stats": {
+      "e10a_total": 64130,
+      "e11_total": 65352,
+      "delta_total": 1222,
+      "orig_mean": 18.6,
+      "e11_mean": 18.95,
+      "delta_mean_overall": 0.35,
+      "delta_mean_rewritten_974": 1.25,
+      "delta_min": -3,
+      "delta_max": 9
+    },
+    "input_len_estimate": {
+      "e10a_index_max_input_tokens": 1342,
+      "max_question_token_delta": 9,
+      "estimated_e11_max_input_tokens": 1342,
+      "max_length_limit": 4096,
+      "within_4096": true,
+      "note": "Estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length verified in Phase D preflight."
+    },
+    "target_supervised_tokens": {
+      "e10a": 117954,
+      "e11": 117954,
+      "evidence": 66056,
+      "expression": 11058,
+      "answer": 40840,
+      "plan": 0
+    },
+    "tokenizer_available": true
+  },
+  "output_dir": {
+    "path": "/mnt/hdd/lhy/mianshi/v7/runs/full_e11_a_s42",
+    "exists": false,
+    "checkpoint_steps": [
+      54,
+      108,
+      162,
+      216,
+      270,
+      324,
+      378,
+      432
+    ]
+  },
+  "unit_tests": {
+    "loss_training_returncode": 0,
+    "v7_returncode": 0,
+    "loss_log": "v7/reports/e11_preflight/loss_unit_test_results.txt",
+    "v7_log": "v7/reports/e11_preflight/v7_unit_test_results.txt"
+  },
+  "dry_run": {
+    "returncode": 0,
+    "ok": true,
+    "log": "v7/reports/e11_preflight/dry_run_stdout.txt",
+    "args": "v7/reports/e11_preflight/dry_run_args.json",
+    "note": "dry-run only prints args; does not load model or run optimizer"
+  },
+  "no_training_started": true,
+  "no_gpu_optimization_performed": true,
+  "model_weights_uploaded": false
+}

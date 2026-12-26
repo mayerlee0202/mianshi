@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+  "python_executable": "/mnt/hdd/lhy/env/chart_focus/bin/python",
+  "platform": "linux",
+  "cuda_visible_devices": "",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "peft": "0.22.0",
+  "accelerate": "1.16.0",
+  "swift": "4.6.2",
+  "qwen_vl_utils": "unknown",
+  "disk_free_gb": 7506.68,
+  "disk_total_gb": 44525.59
+}

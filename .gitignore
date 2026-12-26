@@ -19,3 +19,5 @@ v6/runs/*
 !v7/data/
 !v7/data/e11/
 !v7/data/e11/*
+
+v7/runs/

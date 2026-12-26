@@ -1,0 +1,50 @@
+/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[INFO:swift] Successfully registered `/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/swift/dataset/data/dataset_info.json`.
+test_e11_train_invariants (test_e11_data.E11DataTests.test_e11_train_invariants) ... /mnt/hdd/lhy/mianshi/v7/tests/test_e11_data.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/hdd/lhy/mianshi/v6/data/e10_a.jsonl' mode='r' encoding='utf-8'>
+  def loadl(p): return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/hdd/lhy/mianshi/v7/tests/test_e11_data.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/hdd/lhy/mianshi/v7/data/e11/e11_train.jsonl' mode='r' encoding='utf-8'>
+  def loadl(p): return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/hdd/lhy/mianshi/v7/tests/test_e11_data.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/hdd/lhy/mianshi/v7/data/e11/e11_rewrite_pairs.jsonl' mode='r' encoding='utf-8'>
+  def loadl(p): return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_pilot_review_complete (test_e11_data.E11DataTests.test_pilot_review_complete) ... /mnt/hdd/lhy/mianshi/v7/tests/test_e11_data.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/hdd/lhy/mianshi/v7/reports/e11_pilot/pilot_100.jsonl' mode='r' encoding='utf-8'>
+  def loadl(p): return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_rewrite_validator_catches_direction_and_entity_loss (test_e11_data.E11DataTests.test_rewrite_validator_catches_direction_and_entity_loss) ... ok
+test_selection_487_487_and_parent_coverage (test_e11_data.E11DataTests.test_selection_487_487_and_parent_coverage) ... /mnt/hdd/lhy/mianshi/v7/tests/test_e11_data.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/hdd/lhy/mianshi/v7/data/e11/rewrite_selection.jsonl' mode='r' encoding='utf-8'>
+  def loadl(p): return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_full_args_match_e10a_except_dataset_output (test_e11_training.E11TrainingTests.test_full_args_match_e10a_except_dataset_output) ... ok
+test_01_normal_variable_order (test_metric_v2.MetricV2Tests.test_01_normal_variable_order) ... ok
+test_02_swapped_variables_equivalent (test_metric_v2.MetricV2Tests.test_02_swapped_variables_equivalent) ... ok
+test_03_swapped_variables_not_equivalent (test_metric_v2.MetricV2Tests.test_03_swapped_variables_not_equivalent) ... ok
+test_04_same_value_different_entity (test_metric_v2.MetricV2Tests.test_04_same_value_different_entity) ... ok
+test_05_same_year_different_series (test_metric_v2.MetricV2Tests.test_05_same_year_different_series) ... ok
+test_06_same_series_different_year (test_metric_v2.MetricV2Tests.test_06_same_series_different_year) ... ok
+test_07_unit_mismatch (test_metric_v2.MetricV2Tests.test_07_unit_mismatch) ... ok
+test_08_missing_evidence (test_metric_v2.MetricV2Tests.test_08_missing_evidence) ... ok
+test_09_duplicate_evidence (test_metric_v2.MetricV2Tests.test_09_duplicate_evidence) ... ok
+test_10_unable_unique_mapping (test_metric_v2.MetricV2Tests.test_10_unable_unique_mapping) ... ok
+test_11_addition_commutative (test_metric_v2.MetricV2Tests.test_11_addition_commutative) ... ok
+test_12_average_operand_swap (test_metric_v2.MetricV2Tests.test_12_average_operand_swap) ... ok
+test_13_division_direction_reversed (test_metric_v2.MetricV2Tests.test_13_division_direction_reversed) ... ok
+test_14_subtraction_direction_reversed (test_metric_v2.MetricV2Tests.test_14_subtraction_direction_reversed) ... ok
+test_15_abs_vs_directional_subtraction (test_metric_v2.MetricV2Tests.test_15_abs_vs_directional_subtraction) ... ok
+test_16_numeric_coincidence_semantically_wrong (test_metric_v2.MetricV2Tests.test_16_numeric_coincidence_semantically_wrong) ... ok
+test_17_empty_expression_lookup (test_metric_v2.MetricV2Tests.test_17_empty_expression_lookup) ... ok
+test_18_single_variable_not_lookup (test_metric_v2.MetricV2Tests.test_18_single_variable_not_lookup) ... ok
+test_19_illegal_ast (test_metric_v2.MetricV2Tests.test_19_illegal_ast) ... ok
+test_20_complete_tags_but_field_parse_failure (test_metric_v2.MetricV2Tests.test_20_complete_tags_but_field_parse_failure) ... ok
+test_21_duplicate_tags_and_order_anomaly (test_metric_v2.MetricV2Tests.test_21_duplicate_tags_and_order_anomaly) ... ok
+test_22_nonfinite_and_division_by_zero (test_metric_v2.MetricV2Tests.test_22_nonfinite_and_division_by_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.246s
+
+OK
