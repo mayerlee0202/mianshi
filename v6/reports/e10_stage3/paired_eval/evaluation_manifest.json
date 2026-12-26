@@ -1,0 +1,199 @@
+{
+  "schema": "v6_e10_stage3_paired_eval_manifest_v1",
+  "generated_at": "2026-12-27T01:23:52",
+  "status": "stage3_paired_evaluation_complete_independently_verified",
+  "freeze_commit": "879b5ee091ea6abbe50e4771aca0a2ed0a79023c",
+  "review_source": "AI-assisted review (not human gold; not real natural questions)",
+  "boundary": {
+    "models": [
+      "E10_A",
+      "E10_B"
+    ],
+    "checkpoints": {
+      "E10_A": "v6/runs/full_e10_a_s42/checkpoint-432",
+      "E10_B": "v6/runs/full_e10_b_s42/checkpoint-432"
+    },
+    "variants": [
+      "original",
+      "paraphrase"
+    ],
+    "n_records": 600,
+    "n_pairs": 150,
+    "n_sensitivity_148": 148,
+    "n_unique_parents": 150,
+    "no_training": true,
+    "no_e11": true,
+    "no_extra_seeds": true,
+    "no_final_test_or_holdout_access": true,
+    "original_predictions": "reused Stage-1 Direct after full identity/config/prompt/adapter checks",
+    "paraphrase_predictions": "fresh Stage-3 Direct (300 calls: 150 x 2 models)",
+    "frozen_questions_not_modified_after_inference": true
+  },
+  "inference_protocol": {
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "direct_prompt": "{question}\\nAnswer the question using the chart.",
+    "generation": "greedy deterministic",
+    "chat_template": "same as Stage 1 / Stage 2 / frozen run_inference.py"
+  },
+  "models": {
+    "E10_A": {
+      "model_name": "E10-A-432",
+      "adapter_path": "v6/runs/full_e10_a_s42/checkpoint-432",
+      "adapter_sha256": "c20888f8cdbeef761c9a205b6c575cf6244ca312c43fed989f3d1939bea7b657",
+      "adapter_config_sha256": "4c718818b254ce3ede08b2c1da9cdd8b456b5361196ac1e3033b430b4ca94a38"
+    },
+    "E10_B": {
+      "model_name": "E10-B-432",
+      "adapter_path": "v6/runs/full_e10_b_s42/checkpoint-432",
+      "adapter_sha256": "f7cdaaf12e218f0832d504ecf0e8e4a48ec50c5d87054df5a1cf142d59a64556",
+      "adapter_config_sha256": "db04b9240b5e25358c90b48e585a8fbc7d7fbeca4306bfe4ad4b7156371b046f"
+    }
+  },
+  "frozen_data": {
+    "freeze_commit": "879b5ee091ea6abbe50e4771aca0a2ed0a79023c",
+    "frozen_manifest_sha256": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea",
+    "paired_eval_150_sha256": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+    "paired_eval_148_sha256": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+    "checksums_sha256": {
+      "v6/data/e10_stage3/final/paired_eval_150.jsonl": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+      "v6/data/e10_stage3/final/paired_eval_148_sensitivity.jsonl": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+      "v6/data/e10_stage3/final/final_index.csv": "fd604c2bedab871b66efa812b7dbe6f46d83bdd6c087f69cb35a9f99ba309b0d",
+      "v6/data/e10_stage3/final/review_decisions.csv": "f0af25cffeb9c25577ccbbb9c0885d2864cf03f54d3bb9014d0cb3c83e12082e",
+      "v6/data/e10_stage3/final/frozen_manifest.json": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea",
+      "v6/data/e10_stage3/final/checksums.sha256": "bbbcbba1592bdc1d6acc566c469ef97b1ce9b08c5beaf5a1fd2707e676046156"
+    }
+  },
+  "reuse_validation": {
+    "path": "v6/reports/e10_stage3/paired_eval/reuse_validation.json",
+    "sha256": "d6ba15c5e4a775f4c48199d5a860a74b2490f7b8ec11ca1238b5f8f0ea2314c1",
+    "all_reuse_ok": true
+  },
+  "smoke_validation": {
+    "path": "v6/reports/e10_stage3/paired_eval/smoke_validation.json",
+    "sha256": "2cc67ce93e50c62009411e2794862369a24995693d9f4a1bdfcc40f90485bbdc",
+    "all_pass": true
+  },
+  "prediction_outputs": {
+    "E10_A_original": {
+      "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_A_original.jsonl",
+      "sha256": "162ade99c0cc511eb27be2839ff7f1b4591149aaad762680ef463f5b5b8fc091",
+      "n": 150,
+      "source": "reused_stage1_direct",
+      "source_files_sha256": {
+        "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_direct.jsonl": "a3951096d2744f7145e96616043d061bb43778a82a059474ad1ee3c8b5d52785",
+        "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_direct.jsonl": "aa5a8af5cca2ef457f019ccf0a2fa0fc16d88310499c59426f4482bb57d14786"
+      }
+    },
+    "E10_A_paraphrase": {
+      "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_A_paraphrase.jsonl",
+      "sha256": "425e21de158464c2c7acaf80a50d41076bea447453133179efa573575e1627ef",
+      "n": 150,
+      "source": "fresh_stage3_paraphrase",
+      "source_prediction_file": "v6/runs/e10_stage3_eval/e10a_paraphrase/predictions.jsonl",
+      "source_prediction_sha256": "058d9ebfd5b6fc434c92782a6b948622503b7ac6eea11ac59daec163e12541a4",
+      "run_config": "v6/runs/e10_stage3_eval/e10a_paraphrase/run_config.json",
+      "run_config_sha256": "dd7a285f4672ee9bacc59a69c3c766aa657a7aa1b3eb29fe72a55231daba498f",
+      "manifest_sha256": "98de86c7ae0d4d35582bcd8e3c1a66004dd9a7f2adc38426b65190845e482587",
+      "adapter_sha256": "c20888f8cdbeef761c9a205b6c575cf6244ca312c43fed989f3d1939bea7b657"
+    },
+    "E10_B_original": {
+      "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_B_original.jsonl",
+      "sha256": "d54ff049b63d16ce1b21fa9f5ed6ca28eaf0d5e1679853ba32a1c7494463db08",
+      "n": 150,
+      "source": "reused_stage1_direct",
+      "source_files_sha256": {
+        "v6/reports/e10_stage1_eval/predictions/E10_B/h_lookup_direct.jsonl": "cf97d71291cff07c3ffaa685c89d17c1d78da5f0a4f6943c04383b2ea94e1598",
+        "v6/reports/e10_stage1_eval/predictions/E10_B/h_full_direct.jsonl": "421484f532354a4de46700a63d06045860ca1e84539dbfa305f0582d5f14b91d"
+      }
+    },
+    "E10_B_paraphrase": {
+      "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_B_paraphrase.jsonl",
+      "sha256": "605f46eff5c0e7cdbf5dc9afca4b59461ab0db410b3459d7eb424a6caece776f",
+      "n": 150,
+      "source": "fresh_stage3_paraphrase",
+      "source_prediction_file": "v6/runs/e10_stage3_eval/e10b_paraphrase/predictions.jsonl",
+      "source_prediction_sha256": "1c8d4048e49155dc4274ba4ba1a749b5ec1caead215098a607e49b07fe620df0",
+      "run_config": "v6/runs/e10_stage3_eval/e10b_paraphrase/run_config.json",
+      "run_config_sha256": "6027b0d4d5964244825b4fce6eb3a43803d93608aae4dacc96d1ad3d27461d9d",
+      "manifest_sha256": "98de86c7ae0d4d35582bcd8e3c1a66004dd9a7f2adc38426b65190845e482587",
+      "adapter_sha256": "f7cdaaf12e218f0832d504ecf0e8e4a48ec50c5d87054df5a1cf142d59a64556"
+    }
+  },
+  "statistics": {
+    "bootstrap_B": 10000,
+    "bootstrap_seed": 42,
+    "cluster_unit": "parent_chart_id",
+    "ci_method": "paired percentile bootstrap 95%",
+    "mcnemar": "exact two-sided binomial on discordant pairs",
+    "primary_tests": [
+      "E10_A evidence_expression_answer_coverage delta",
+      "E10_B evidence_expression_answer_coverage delta"
+    ],
+    "primary_correction": "Holm across the two pre-specified primary tests at scope 150",
+    "sensitivity_148": "separate scope; uncorrected and within-scope Holm reported; exploratory"
+  },
+  "metric_definitions": {
+    "answer_accuracy": "frozen chart_eval content_answer_accuracy",
+    "evidence_coverage": "parseable non-empty Evidence tag / n",
+    "expression_coverage": "valid Expression tag / n",
+    "evidence_expression_answer_coverage": "(Evidence valid AND Expression valid AND non-empty Answer tag) / n (E+X+A; common cross-model)",
+    "plan_coverage": "valid explicit Plan / n",
+    "plan_accuracy_all_n": "valid explicit Plan matching truth / n",
+    "plan_accuracy_valid_plan": "valid explicit Plan matching truth / valid Plan count",
+    "evidence_f1_all_samples": "frozen evidence_f1 with missing/invalid Evidence treated 0 / n",
+    "evidence_f1_valid_output": "mean evidence_f1 among valid parseable Evidence outputs",
+    "expression_exact_accuracy_all_n": "normalized Expression exact match / n (missing/invalid counted false)",
+    "expression_exact_accuracy_valid_output": "normalized Expression exact match among valid Expression outputs",
+    "process_fidelity": "historical Stage-3 definition on gold-process items: answer correct + Evidence F1=1 + valid empty lookup Expression or exact calculate Expression + strict P2-optional-Plan format",
+    "plan_aware_process_fidelity": "process_fidelity AND valid explicit Plan matching task",
+    "plan_action_conflict_rate_all_n": "plan/action conflict / n",
+    "plan_action_conflict_rate_judgeable": "conflict / items with valid Plan and valid expression action",
+    "strict_format_rate": "frozen strict_format_check protocol=p2 optional Plan / n",
+    "plan_evidence_expression_answer_coverage": "valid explicit Plan AND Evidence AND Expression AND non-empty Answer / n (P+E+X+A)",
+    "avg_generated_tokens": "mean output_tokens (including reused Stage-1 original tokens)",
+    "avg_inference_latency_ms": "mean latency_ms (including reused Stage-1 original latency)"
+  },
+  "figure_files": {
+    "fig1_process_coverage_original_vs_paraphrase.png": "Evidence/Expression/E+X+A/Plan/P+E+X+A coverage by model and variant",
+    "fig2_answer_accuracy_and_process_correctness.png": "Answer accuracy, process fidelity and plan-aware process fidelity by model and variant",
+    "fig3_process_transition_matrix.png": "Original -> Paraphrase E+X+A process presence transition matrices (counts)"
+  },
+  "output_sha256": {
+    "metrics.csv": "2bb0a98b08c5530fb3967224929234dc8d7318954bed87704209ba9b82d03b68",
+    "paired_comparison.csv": "58db462bda9d4e9a98655d6b5deab4ee38c9b5557cc1869be316518da2d3d780",
+    "process_transition.csv": "e982bb0ea4e5fa73908739777c938bf69c3d16b55769d48d2ee2fa5e8efc9240",
+    "plan_transition.csv": "d79b0a8cfff573f1bed7a8d8f4fe3164898cd05bae8c386c3a72fa4c4830da3a",
+    "behavior_cross_analysis.csv": "9a141cd5ed4b052b2ac696b6a6c9301c9821c7253e71b96f65fa592eb9c3e04a",
+    "lexical_sensitivity.csv": "7f1926e333855ec1358ae92d583842acfb6e3c7577c8a872d3bee1eadc267c48",
+    "subgroup_metrics.csv": "da106a021ac5594b1e190578dc07dc63ca3392ed6af823a06186f323518d91bb",
+    "bootstrap_results.csv": "5728dca24642b1f2e7dec6881619b20b26576a3a544e03d235c0b89961b2f764",
+    "sensitivity_148.csv": "7f927bb91e381eeafae43f6592a72f619364586ba9c8e1d615977dd475124dfb",
+    "case_studies.csv": "8766b83806205989339ecd2ce95cd6e2cec2c51afaa786fc72278c4eca2eddb8",
+    "evaluation_report.md": "b2f3e9c20f81297995cae6012b88c6b20d3b6f37e3420bd50236606853b95e4c",
+    "fig1_process_coverage_original_vs_paraphrase.png": "c5822819cdc87a44b5679f7aa3c27a600f7a82bc1f1ecacacc89b82493673544",
+    "fig2_answer_accuracy_and_process_correctness.png": "b837f6001cbca849690839b6b5f88e3f58af9b0f1cf95ab5e99df45745dd7721",
+    "fig3_process_transition_matrix.png": "561937d2fd78284442f95d45fcc89d9c2ad5e8169db2c8fcf42eff56e3ecbe7d"
+  },
+  "verification": {
+    "independent_recheck_path": "v6/reports/e10_stage3/paired_eval/independent_recheck.json",
+    "independent_recheck_all_pass": false,
+    "independent_recheck_n_checks": 24,
+    "independent_recheck_n_failed": 1,
+    "note": "independent_recheck.json is produced by verify_e10_stage3_paired_eval.py from raw predictions and frozen files; it is not self-hashed in the manifest to avoid a circular hash."
+  },
+  "evaluation_script_sha256": {
+    "v6/scripts/evaluate_e10_stage3_paired.py": "e5aae1a3cfd836778bd9bf01e8562d4db6de60baf1d960182492b7737239249f",
+    "v6/scripts/verify_e10_stage3_paired_eval.py": "6f751081d1fe9d7727123fd43bbaa40becbfcb1927731076b257480629cba709",
+    "v6/scripts/build_e10_stage3_evaluation_report.py": "7f232e259f1b9667d65e288f36c1df0bff03302661f20d0fdaf95284e082bd83",
+    "v6/scripts/build_e10_stage3_inference_inputs.py": "e9429c6026384b9e76ec4d7763dd5076eb9d9d5b33e8dbfd4e02c9639f33ed49",
+    "v6/scripts/verify_e10_stage3_smoke.py": "0b20625e8b644df9826af5a49aa499a64679b75f944012012d539ac653fe9905",
+    "v6/scripts/e10_stage3_metrics.py": "611eefaaf556aec42ff33c12532103beb1a314c0ee8443395910fab956ccc900"
+  },
+  "finalized_at": "2026-12-27T01:23:57"
+}

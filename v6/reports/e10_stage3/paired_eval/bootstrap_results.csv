@@ -1,0 +1,83 @@
+comparison_type,model,scope,metric,metric_type,n,n_clusters,bootstrap_B,bootstrap_seed,cluster_unit,original_value,paraphrase_value,delta_or_did,ci95_low,ci95_high,delta_e10a,delta_e10b,note
+paired_within_model,E10_A,150,answer_accuracy,binary,150,150,10000,42,parent_chart_id,0.946667,0.92,-0.026667,-0.066667,0.013333,,,delta = paraphrase - original
+paired_within_model,E10_A,150,evidence_expression_answer_coverage,binary,150,150,10000,42,parent_chart_id,0.926667,0.34,-0.586667,-0.673333,-0.5,,,delta = paraphrase - original
+paired_within_model,E10_A,150,evidence_f1_all_samples,continuous,150,150,10000,42,parent_chart_id,0.84,0.246667,-0.593333,-0.680083,-0.503333,,,delta = paraphrase - original
+paired_within_model,E10_A,150,process_fidelity,binary,150,150,10000,42,parent_chart_id,0.633333,0.186667,-0.446667,-0.54,-0.353333,,,delta = paraphrase - original
+paired_within_model,E10_A,150,plan_coverage,binary,150,150,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,150,plan_aware_process_fidelity,binary,150,150,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,150,evidence_coverage,binary,150,150,10000,42,parent_chart_id,0.926667,0.34,-0.586667,-0.673333,-0.5,,,delta = paraphrase - original
+paired_within_model,E10_A,150,expression_coverage,binary,150,150,10000,42,parent_chart_id,0.926667,0.36,-0.566667,-0.653333,-0.48,,,delta = paraphrase - original
+paired_within_model,E10_A,150,expression_exact_accuracy_all_n,binary,150,150,10000,42,parent_chart_id,0.72,0.28,-0.44,-0.526667,-0.346667,,,delta = paraphrase - original
+paired_within_model,E10_A,150,plan_accuracy_all_n,binary,150,150,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,150,plan_action_conflict_rate_all_n,binary,150,150,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,150,strict_format_rate,binary,150,150,10000,42,parent_chart_id,0.926667,0.34,-0.586667,-0.673333,-0.5,,,delta = paraphrase - original
+paired_within_model,E10_A,150,plan_evidence_expression_answer_coverage,binary,150,150,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,150,unit_accuracy,binary,150,150,10000,42,parent_chart_id,0.946667,0.92,-0.026667,-0.066667,0.013333,,,delta = paraphrase - original
+paired_within_model,E10_A,148,answer_accuracy,binary,148,148,10000,42,parent_chart_id,0.959459,0.932432,-0.027027,-0.067568,0.013514,,,delta = paraphrase - original
+paired_within_model,E10_A,148,evidence_expression_answer_coverage,binary,148,148,10000,42,parent_chart_id,0.932432,0.344595,-0.587838,-0.675676,-0.493243,,,delta = paraphrase - original
+paired_within_model,E10_A,148,evidence_f1_all_samples,continuous,148,148,10000,42,parent_chart_id,0.851351,0.25,-0.601351,-0.689189,-0.510135,,,delta = paraphrase - original
+paired_within_model,E10_A,148,process_fidelity,binary,148,148,10000,42,parent_chart_id,0.641892,0.189189,-0.452703,-0.547297,-0.358108,,,delta = paraphrase - original
+paired_within_model,E10_A,148,plan_coverage,binary,148,148,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,148,plan_aware_process_fidelity,binary,148,148,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,148,evidence_coverage,binary,148,148,10000,42,parent_chart_id,0.932432,0.344595,-0.587838,-0.675676,-0.493243,,,delta = paraphrase - original
+paired_within_model,E10_A,148,expression_coverage,binary,148,148,10000,42,parent_chart_id,0.932432,0.358108,-0.574324,-0.662162,-0.47973,,,delta = paraphrase - original
+paired_within_model,E10_A,148,expression_exact_accuracy_all_n,binary,148,148,10000,42,parent_chart_id,0.722973,0.277027,-0.445946,-0.533784,-0.351351,,,delta = paraphrase - original
+paired_within_model,E10_A,148,plan_accuracy_all_n,binary,148,148,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,148,plan_action_conflict_rate_all_n,binary,148,148,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,148,strict_format_rate,binary,148,148,10000,42,parent_chart_id,0.932432,0.344595,-0.587838,-0.675676,-0.493243,,,delta = paraphrase - original
+paired_within_model,E10_A,148,plan_evidence_expression_answer_coverage,binary,148,148,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_A,148,unit_accuracy,binary,148,148,10000,42,parent_chart_id,0.959459,0.932432,-0.027027,-0.067568,0.013514,,,delta = paraphrase - original
+paired_within_model,E10_B,150,answer_accuracy,binary,150,150,10000,42,parent_chart_id,0.953333,0.88,-0.073333,-0.126667,-0.026667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,evidence_expression_answer_coverage,binary,150,150,10000,42,parent_chart_id,1.0,0.34,-0.66,-0.733333,-0.586667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,evidence_f1_all_samples,continuous,150,150,10000,42,parent_chart_id,0.893333,0.193333,-0.7,-0.773333,-0.623333,,,delta = paraphrase - original
+paired_within_model,E10_B,150,process_fidelity,binary,150,150,10000,42,parent_chart_id,0.66,0.153333,-0.506667,-0.593333,-0.42,,,delta = paraphrase - original
+paired_within_model,E10_B,150,plan_coverage,binary,150,150,10000,42,parent_chart_id,1.0,0.433333,-0.566667,-0.646667,-0.486667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,plan_aware_process_fidelity,binary,150,150,10000,42,parent_chart_id,0.66,0.153333,-0.506667,-0.593333,-0.42,,,delta = paraphrase - original
+paired_within_model,E10_B,150,evidence_coverage,binary,150,150,10000,42,parent_chart_id,1.0,0.34,-0.66,-0.733333,-0.586667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,expression_coverage,binary,150,150,10000,42,parent_chart_id,1.0,0.433333,-0.566667,-0.646667,-0.486667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,expression_exact_accuracy_all_n,binary,150,150,10000,42,parent_chart_id,0.766667,0.293333,-0.473333,-0.553333,-0.386667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,plan_accuracy_all_n,binary,150,150,10000,42,parent_chart_id,1.0,0.433333,-0.566667,-0.646667,-0.486667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,plan_action_conflict_rate_all_n,binary,150,150,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_B,150,strict_format_rate,binary,150,150,10000,42,parent_chart_id,1.0,0.34,-0.66,-0.733333,-0.586667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,plan_evidence_expression_answer_coverage,binary,150,150,10000,42,parent_chart_id,1.0,0.34,-0.66,-0.733333,-0.586667,,,delta = paraphrase - original
+paired_within_model,E10_B,150,unit_accuracy,binary,150,150,10000,42,parent_chart_id,0.953333,0.88,-0.073333,-0.126667,-0.026667,,,delta = paraphrase - original
+paired_within_model,E10_B,148,answer_accuracy,binary,148,148,10000,42,parent_chart_id,0.966216,0.891892,-0.074324,-0.128378,-0.027027,,,delta = paraphrase - original
+paired_within_model,E10_B,148,evidence_expression_answer_coverage,binary,148,148,10000,42,parent_chart_id,1.0,0.337838,-0.662162,-0.736486,-0.587838,,,delta = paraphrase - original
+paired_within_model,E10_B,148,evidence_f1_all_samples,continuous,148,148,10000,42,parent_chart_id,0.902027,0.195946,-0.706081,-0.780405,-0.628378,,,delta = paraphrase - original
+paired_within_model,E10_B,148,process_fidelity,binary,148,148,10000,42,parent_chart_id,0.668919,0.155405,-0.513514,-0.601351,-0.425676,,,delta = paraphrase - original
+paired_within_model,E10_B,148,plan_coverage,binary,148,148,10000,42,parent_chart_id,1.0,0.425676,-0.574324,-0.655405,-0.493243,,,delta = paraphrase - original
+paired_within_model,E10_B,148,plan_aware_process_fidelity,binary,148,148,10000,42,parent_chart_id,0.668919,0.155405,-0.513514,-0.601351,-0.425676,,,delta = paraphrase - original
+paired_within_model,E10_B,148,evidence_coverage,binary,148,148,10000,42,parent_chart_id,1.0,0.337838,-0.662162,-0.736486,-0.587838,,,delta = paraphrase - original
+paired_within_model,E10_B,148,expression_coverage,binary,148,148,10000,42,parent_chart_id,1.0,0.425676,-0.574324,-0.655405,-0.493243,,,delta = paraphrase - original
+paired_within_model,E10_B,148,expression_exact_accuracy_all_n,binary,148,148,10000,42,parent_chart_id,0.77027,0.290541,-0.47973,-0.560811,-0.391892,,,delta = paraphrase - original
+paired_within_model,E10_B,148,plan_accuracy_all_n,binary,148,148,10000,42,parent_chart_id,1.0,0.425676,-0.574324,-0.655405,-0.493243,,,delta = paraphrase - original
+paired_within_model,E10_B,148,plan_action_conflict_rate_all_n,binary,148,148,10000,42,parent_chart_id,0.0,0.0,0.0,0.0,0.0,,,delta = paraphrase - original
+paired_within_model,E10_B,148,strict_format_rate,binary,148,148,10000,42,parent_chart_id,1.0,0.337838,-0.662162,-0.736486,-0.587838,,,delta = paraphrase - original
+paired_within_model,E10_B,148,plan_evidence_expression_answer_coverage,binary,148,148,10000,42,parent_chart_id,1.0,0.337838,-0.662162,-0.736486,-0.587838,,,delta = paraphrase - original
+paired_within_model,E10_B,148,unit_accuracy,binary,148,148,10000,42,parent_chart_id,0.966216,0.891892,-0.074324,-0.128378,-0.027027,,,delta = paraphrase - original
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,answer_accuracy,binary,150,150,10000,42,parent_chart_id,,,-0.046667,-0.093333,0.0,-0.026667,-0.073333,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,evidence_expression_answer_coverage,binary,150,150,10000,42,parent_chart_id,,,-0.073333,-0.14,-0.006667,-0.586667,-0.66,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,evidence_f1_all_samples,continuous,150,150,10000,42,parent_chart_id,,,-0.106667,-0.17,-0.043333,-0.593333,-0.7,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,process_fidelity,binary,150,150,10000,42,parent_chart_id,,,-0.06,-0.12,0.0,-0.446667,-0.506667,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,plan_coverage,binary,150,150,10000,42,parent_chart_id,,,-0.566667,-0.646667,-0.486667,0.0,-0.566667,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,plan_aware_process_fidelity,binary,150,150,10000,42,parent_chart_id,,,-0.506667,-0.593333,-0.42,0.0,-0.506667,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,evidence_coverage,binary,150,150,10000,42,parent_chart_id,,,-0.073333,-0.14,-0.006667,-0.586667,-0.66,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,expression_coverage,binary,150,150,10000,42,parent_chart_id,,,0.0,-0.066667,0.073333,-0.566667,-0.566667,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,expression_exact_accuracy_all_n,binary,150,150,10000,42,parent_chart_id,,,-0.033333,-0.093333,0.026667,-0.44,-0.473333,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,plan_accuracy_all_n,binary,150,150,10000,42,parent_chart_id,,,-0.566667,-0.646667,-0.486667,0.0,-0.566667,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,plan_action_conflict_rate_all_n,binary,150,150,10000,42,parent_chart_id,,,0.0,0.0,0.0,0.0,0.0,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,strict_format_rate,binary,150,150,10000,42,parent_chart_id,,,-0.073333,-0.14,-0.006667,-0.586667,-0.66,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,150,unit_accuracy,binary,150,150,10000,42,parent_chart_id,,,-0.046667,-0.093333,0.0,-0.026667,-0.073333,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,answer_accuracy,binary,148,148,10000,42,parent_chart_id,,,-0.047297,-0.094595,0.0,-0.027027,-0.074324,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,evidence_expression_answer_coverage,binary,148,148,10000,42,parent_chart_id,,,-0.074324,-0.141892,-0.006757,-0.587838,-0.662162,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,evidence_f1_all_samples,continuous,148,148,10000,42,parent_chart_id,,,-0.10473,-0.172297,-0.040541,-0.601351,-0.706081,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,process_fidelity,binary,148,148,10000,42,parent_chart_id,,,-0.060811,-0.121622,0.0,-0.452703,-0.513514,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,plan_coverage,binary,148,148,10000,42,parent_chart_id,,,-0.574324,-0.655405,-0.493243,0.0,-0.574324,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,plan_aware_process_fidelity,binary,148,148,10000,42,parent_chart_id,,,-0.513514,-0.601351,-0.425676,0.0,-0.513514,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,evidence_coverage,binary,148,148,10000,42,parent_chart_id,,,-0.074324,-0.141892,-0.006757,-0.587838,-0.662162,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,expression_coverage,binary,148,148,10000,42,parent_chart_id,,,0.0,-0.074324,0.067568,-0.574324,-0.574324,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,expression_exact_accuracy_all_n,binary,148,148,10000,42,parent_chart_id,,,-0.033784,-0.094595,0.027027,-0.445946,-0.47973,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,plan_accuracy_all_n,binary,148,148,10000,42,parent_chart_id,,,-0.574324,-0.655405,-0.493243,0.0,-0.574324,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,plan_action_conflict_rate_all_n,binary,148,148,10000,42,parent_chart_id,,,0.0,0.0,0.0,0.0,0.0,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,strict_format_rate,binary,148,148,10000,42,parent_chart_id,,,-0.074324,-0.141892,-0.006757,-0.587838,-0.662162,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive
+cross_model_difference_in_differences,E10_B_minus_E10_A,148,unit_accuracy,binary,148,148,10000,42,parent_chart_id,,,-0.047297,-0.094595,0.0,-0.027027,-0.074324,(E10-B paraphrase-E10-B original) - (E10-A paraphrase-E10-A original); same parent clusters; descriptive

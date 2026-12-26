@@ -1,0 +1,13 @@
+model,case_id,description,count,full_denominator,full_rate,conditional_denominator,conditional_rate,condition_description
+E10_A,A,"original has process, paraphrase no process, both answers correct",84,150,0.56,93,0.903226,original_has_process_and_paraphrase_no_process
+E10_A,B,"original has process, paraphrase no process, answer correct -> wrong",7,150,0.046667,93,0.075269,original_has_process_and_paraphrase_no_process
+E10_A,C,"both have process, Evidence correct -> wrong",7,150,0.046667,46,0.152174,both_have_process
+E10_A,D,"Evidence remains correct, Expression correct -> wrong",0,150,0.0,32,0.0,Evidence_correct_in_both
+E10_A,E,"Plan correct -> wrong, final answer remains correct both sides",0,150,0.0,0,,original_Plan_correct
+E10_A,F,both original and paraphrase processes correct,21,150,0.14,139,0.151079,original_has_process
+E10_B,A,"original has process, paraphrase no process, both answers correct",85,150,0.566667,99,0.858586,original_has_process_and_paraphrase_no_process
+E10_B,B,"original has process, paraphrase no process, answer correct -> wrong",12,150,0.08,99,0.121212,original_has_process_and_paraphrase_no_process
+E10_B,C,"both have process, Evidence correct -> wrong",11,150,0.073333,51,0.215686,both_have_process
+E10_B,D,"Evidence remains correct, Expression correct -> wrong",0,150,0.0,27,0.0,Evidence_correct_in_both
+E10_B,E,"Plan correct -> wrong, final answer remains correct both sides",0,150,0.0,150,0.0,original_Plan_correct
+E10_B,F,both original and paraphrase processes correct,20,150,0.133333,150,0.133333,original_has_process

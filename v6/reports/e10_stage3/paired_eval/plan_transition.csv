@@ -1,0 +1,13 @@
+model,transition,original_state,paraphrase_state,count,denominator,rate,original_state_distribution,paraphrase_state_distribution
+E10_A,correct_to_correct,correct,correct,0,150,0.0,"{""missing"": 150}","{""missing"": 150}"
+E10_A,correct_to_wrong,correct,wrong,0,150,0.0,"{""missing"": 150}","{""missing"": 150}"
+E10_A,correct_to_missing,correct,missing,0,150,0.0,"{""missing"": 150}","{""missing"": 150}"
+E10_A,wrong_to_correct,wrong,correct,0,150,0.0,"{""missing"": 150}","{""missing"": 150}"
+E10_A,missing_to_correct,missing,correct,0,150,0.0,"{""missing"": 150}","{""missing"": 150}"
+E10_A,other,other_combo,other_combo,150,150,1.0,"{""missing"": 150}","{""missing"": 150}"
+E10_B,correct_to_correct,correct,correct,65,150,0.433333,"{""correct"": 150}","{""correct"": 150}"
+E10_B,correct_to_wrong,correct,wrong,0,150,0.0,"{""correct"": 150}","{""correct"": 150}"
+E10_B,correct_to_missing,correct,missing,85,150,0.566667,"{""correct"": 150}","{""correct"": 150}"
+E10_B,wrong_to_correct,wrong,correct,0,150,0.0,"{""correct"": 150}","{""correct"": 150}"
+E10_B,missing_to_correct,missing,correct,0,150,0.0,"{""correct"": 150}","{""correct"": 150}"
+E10_B,other,other_combo,other_combo,0,150,0.0,"{""correct"": 150}","{""correct"": 150}"

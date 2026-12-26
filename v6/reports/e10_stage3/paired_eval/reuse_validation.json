@@ -1,0 +1,123 @@
+{
+  "schema": "v6_e10_stage3_reuse_validation_v1",
+  "generated_at": "2026-12-27T01:06:29",
+  "protocol": "Direct training-consistent prompt: {question}\\nAnswer the question using the chart.",
+  "frozen_config": {
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536
+  },
+  "models": {
+    "E10_A": {
+      "model_name": "E10-A-432",
+      "adapter_path": "v6/runs/full_e10_a_s42/checkpoint-432",
+      "adapter_sha256": "c20888f8cdbeef761c9a205b6c575cf6244ca312c43fed989f3d1939bea7b657",
+      "adapter_config_sha256": "4c718818b254ce3ede08b2c1da9cdd8b456b5361196ac1e3033b430b4ca94a38"
+    },
+    "E10_B": {
+      "model_name": "E10-B-432",
+      "adapter_path": "v6/runs/full_e10_b_s42/checkpoint-432",
+      "adapter_sha256": "f7cdaaf12e218f0832d504ecf0e8e4a48ec50c5d87054df5a1cf142d59a64556",
+      "adapter_config_sha256": "db04b9240b5e25358c90b48e585a8fbc7d7fbeca4306bfe4ad4b7156371b046f"
+    }
+  },
+  "checks": {
+    "E10_A": {
+      "run_config_path": "v6/runs/e10_stage1_eval/e10a_direct/run_config.json",
+      "run_config_sha256": "f19a0fe71c832dc0792e7684a78c9748dbea7da3d881fe1bd2936a3e88fba06d",
+      "source_prediction_files": {
+        "h_lookup": {
+          "path": "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_direct.jsonl",
+          "sha256": "a3951096d2744f7145e96616043d061bb43778a82a059474ad1ee3c8b5d52785"
+        },
+        "h_full": {
+          "path": "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_direct.jsonl",
+          "sha256": "aa5a8af5cca2ef457f019ccf0a2fa0fc16d88310499c59426f4482bb57d14786"
+        }
+      },
+      "run_config_checks": {
+        "base_model_match": true,
+        "dtype_bfloat16": true,
+        "attn_sdpa": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "no_image_false": true,
+        "image_max_pixels_match": true,
+        "image_min_pixels_match": true,
+        "adapter_path_match": true,
+        "adapter_sha_match": true,
+        "adapter_config_sha_match": true,
+        "no_errors_global": true
+      },
+      "n_checked": 150,
+      "n_failed": 0,
+      "failed_examples": [],
+      "reuse_ok": true
+    },
+    "E10_B": {
+      "run_config_path": "v6/runs/e10_stage1_eval/e10b_direct/run_config.json",
+      "run_config_sha256": "423bcfb1abd9276d7c0a73abf0beaa55a5764332801f83b97e81a094658a2455",
+      "source_prediction_files": {
+        "h_lookup": {
+          "path": "v6/reports/e10_stage1_eval/predictions/E10_B/h_lookup_direct.jsonl",
+          "sha256": "cf97d71291cff07c3ffaa685c89d17c1d78da5f0a4f6943c04383b2ea94e1598"
+        },
+        "h_full": {
+          "path": "v6/reports/e10_stage1_eval/predictions/E10_B/h_full_direct.jsonl",
+          "sha256": "421484f532354a4de46700a63d06045860ca1e84539dbfa305f0582d5f14b91d"
+        }
+      },
+      "run_config_checks": {
+        "base_model_match": true,
+        "dtype_bfloat16": true,
+        "attn_sdpa": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "no_image_false": true,
+        "image_max_pixels_match": true,
+        "image_min_pixels_match": true,
+        "adapter_path_match": true,
+        "adapter_sha_match": true,
+        "adapter_config_sha_match": true,
+        "no_errors_global": true
+      },
+      "n_checked": 150,
+      "n_failed": 0,
+      "failed_examples": [],
+      "reuse_ok": true
+    }
+  },
+  "all_reuse_ok": true,
+  "manifests": {
+    "paraphrase_150_direct": {
+      "path": "v6/reports/e10_stage3/paired_eval/manifests/paraphrase_150_direct.jsonl",
+      "sha256": "98de86c7ae0d4d35582bcd8e3c1a66004dd9a7f2adc38426b65190845e482587",
+      "n": 150,
+      "lookup": 75,
+      "calculate": 75
+    },
+    "smoke_6_direct": {
+      "path": "v6/reports/e10_stage3/paired_eval/manifests/smoke_6_direct.jsonl",
+      "sha256": "aeab957c5fe92802f2ecd97af1e294ea18408ccc8de3fff058f1a29a7da2327f",
+      "n": 6,
+      "ids": [
+        "S3P001",
+        "S3P002",
+        "S3P004",
+        "S3P003",
+        "S3P005",
+        "S3P006"
+      ],
+      "lookup": 3,
+      "calculate": 3
+    }
+  }
+}

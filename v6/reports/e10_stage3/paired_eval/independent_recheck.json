@@ -1,0 +1,284 @@
+{
+  "schema": "v6_e10_stage3_independent_recheck_v1",
+  "generated_at": "2026-12-27T01:24:02",
+  "all_pass": true,
+  "n_checks": 24,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "frozen_data_hashes_unchanged",
+      "pass": true,
+      "detail": {
+        "v6/data/e10_stage3/final/paired_eval_150.jsonl": {
+          "expected": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+          "actual": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+          "ok": true
+        },
+        "v6/data/e10_stage3/final/paired_eval_148_sensitivity.jsonl": {
+          "expected": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+          "actual": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+          "ok": true
+        },
+        "v6/data/e10_stage3/final/final_index.csv": {
+          "expected": "fd604c2bedab871b66efa812b7dbe6f46d83bdd6c087f69cb35a9f99ba309b0d",
+          "actual": "fd604c2bedab871b66efa812b7dbe6f46d83bdd6c087f69cb35a9f99ba309b0d",
+          "ok": true
+        },
+        "v6/data/e10_stage3/final/review_decisions.csv": {
+          "expected": "f0af25cffeb9c25577ccbbb9c0885d2864cf03f54d3bb9014d0cb3c83e12082e",
+          "actual": "f0af25cffeb9c25577ccbbb9c0885d2864cf03f54d3bb9014d0cb3c83e12082e",
+          "ok": true
+        },
+        "v6/data/e10_stage3/final/frozen_manifest.json": {
+          "expected": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea",
+          "actual": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea",
+          "ok": true
+        },
+        "v6/data/e10_stage3/final/checksums.sha256": {
+          "expected": "bbbcbba1592bdc1d6acc566c469ef97b1ce9b08c5beaf5a1fd2707e676046156",
+          "actual": "bbbcbba1592bdc1d6acc566c469ef97b1ce9b08c5beaf5a1fd2707e676046156",
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "freeze_commit_matches_manifest",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "final_150_unique_ids_and_parents",
+      "pass": true,
+      "detail": {
+        "n": 150,
+        "parents": 150
+      }
+    },
+    {
+      "name": "sensitivity_148_strict_subset",
+      "pass": true,
+      "detail": {
+        "n148": 148,
+        "excluded": [
+          "S3P011",
+          "S3P080"
+        ]
+      }
+    },
+    {
+      "name": "frozen_checksums_file_matches",
+      "pass": true,
+      "detail": 6
+    },
+    {
+      "name": "600_predictions_complete",
+      "pass": true,
+      "detail": {
+        "total": 600
+      }
+    },
+    {
+      "name": "raw_output_full_present_all_600",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no_prediction_errors",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "original_paraphrase_one_to_one_and_ids_aligned",
+      "pass": true,
+      "detail": {
+        "unique_parents": 150
+      }
+    },
+    {
+      "name": "prediction_provenance_raw_matches_sources",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stored_item_labels_match_fresh_parse",
+      "pass": true,
+      "detail": {
+        "mismatches": 0
+      }
+    },
+    {
+      "name": "metrics_csv_independent_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "subgroup_metrics_recompute",
+      "pass": true,
+      "detail": {
+        "rows": 880,
+        "errors": []
+      }
+    },
+    {
+      "name": "paired_comparison_independent_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "paired_denominators_150_and_148",
+      "pass": true,
+      "detail": {
+        "rows": 56
+      }
+    },
+    {
+      "name": "sensitivity_148_isolated",
+      "pass": true,
+      "detail": {
+        "rows": 28
+      }
+    },
+    {
+      "name": "bootstrap_results_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "process_transition_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "plan_transition_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "behavior_cross_analysis_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lexical_sensitivity_recompute_checks",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "figures_exist_nonempty",
+      "pass": true,
+      "detail": {
+        "fig1_process_coverage_original_vs_paraphrase.png": 93184,
+        "fig2_answer_accuracy_and_process_correctness.png": 101984,
+        "fig3_process_transition_matrix.png": 71916
+      }
+    },
+    {
+      "name": "manifest_output_hashes_match",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "manifest_freeze_commit_matches",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "verified_counts": {
+    "predictions": 600,
+    "pairs": 150,
+    "unique_parents": 150,
+    "sensitivity_148": 148,
+    "models": [
+      "E10_A",
+      "E10_B"
+    ],
+    "variants": [
+      "original",
+      "paraphrase"
+    ],
+    "prediction_files": {
+      "E10_A_original": {
+        "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_A_original.jsonl",
+        "sha256": "162ade99c0cc511eb27be2839ff7f1b4591149aaad762680ef463f5b5b8fc091",
+        "n": 150
+      },
+      "E10_A_paraphrase": {
+        "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_A_paraphrase.jsonl",
+        "sha256": "425e21de158464c2c7acaf80a50d41076bea447453133179efa573575e1627ef",
+        "n": 150
+      },
+      "E10_B_original": {
+        "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_B_original.jsonl",
+        "sha256": "d54ff049b63d16ce1b21fa9f5ed6ca28eaf0d5e1679853ba32a1c7494463db08",
+        "n": 150
+      },
+      "E10_B_paraphrase": {
+        "path": "v6/reports/e10_stage3/paired_eval/predictions/E10_B_paraphrase.jsonl",
+        "sha256": "605f46eff5c0e7cdbf5dc9afca4b59461ab0db410b3459d7eb424a6caece776f",
+        "n": 150
+      }
+    }
+  },
+  "frozen_hashes": {
+    "v6/data/e10_stage3/final/paired_eval_150.jsonl": {
+      "expected": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+      "actual": "35505f77eb5e938109c9845a3c045f933b9c6f59c09ae27a80e633261dd4f876",
+      "ok": true
+    },
+    "v6/data/e10_stage3/final/paired_eval_148_sensitivity.jsonl": {
+      "expected": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+      "actual": "cd32e9a98444fcb9b06cdd528377271000fdf76494a88b068efc3c825cde544d",
+      "ok": true
+    },
+    "v6/data/e10_stage3/final/final_index.csv": {
+      "expected": "fd604c2bedab871b66efa812b7dbe6f46d83bdd6c087f69cb35a9f99ba309b0d",
+      "actual": "fd604c2bedab871b66efa812b7dbe6f46d83bdd6c087f69cb35a9f99ba309b0d",
+      "ok": true
+    },
+    "v6/data/e10_stage3/final/review_decisions.csv": {
+      "expected": "f0af25cffeb9c25577ccbbb9c0885d2864cf03f54d3bb9014d0cb3c83e12082e",
+      "actual": "f0af25cffeb9c25577ccbbb9c0885d2864cf03f54d3bb9014d0cb3c83e12082e",
+      "ok": true
+    },
+    "v6/data/e10_stage3/final/frozen_manifest.json": {
+      "expected": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea",
+      "actual": "94f6fe781a2e9d554bd77c2b42175aaf88cb4b7a6592778f1797cb825c0f60ea",
+      "ok": true
+    },
+    "v6/data/e10_stage3/final/checksums.sha256": {
+      "expected": "bbbcbba1592bdc1d6acc566c469ef97b1ce9b08c5beaf5a1fd2707e676046156",
+      "actual": "bbbcbba1592bdc1d6acc566c469ef97b1ce9b08c5beaf5a1fd2707e676046156",
+      "ok": true
+    }
+  },
+  "recompute_summary": {
+    "primary_150": [
+      {
+        "model": "E10_A",
+        "original": "0.926667",
+        "paraphrase": "0.34",
+        "delta": "-0.586667",
+        "ci95": [
+          "-0.673333",
+          "-0.5"
+        ],
+        "mcnemar_p_exact": "4.5236497809156325e-22",
+        "holm_p_150": "4.5236497809156325e-22"
+      },
+      {
+        "model": "E10_B",
+        "original": "1.0",
+        "paraphrase": "0.34",
+        "delta": "-0.66",
+        "ci95": [
+          "-0.733333",
+          "-0.586667"
+        ],
+        "mcnemar_p_exact": "3.1554436208840472e-30",
+        "holm_p_150": "6.310887241768095e-30"
+      }
+    ],
+    "note": "Independent fresh parsing of raw_output using frozen chart_eval/evaluate_e10 parsers; formulas reimplemented; all outputs recomputed from raw predictions and frozen files."
+  }
+}

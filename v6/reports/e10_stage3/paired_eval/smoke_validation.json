@@ -1,0 +1,199 @@
+{
+  "schema": "v6_e10_stage3_smoke_validation_v1",
+  "generated_at": "2026-12-27T01:07:36",
+  "models": {
+    "E10_A": {
+      "job_dir": "v6/runs/e10_stage3_eval/smoke_e10a",
+      "checks": {
+        "n_6": true,
+        "ids_exact": true,
+        "lookup_3_calculate_3": true,
+        "no_errors": true,
+        "raw_output_saved": true,
+        "direct_prompt_exact": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "decode_config_match": true,
+        "no_abnormal_truncation": true,
+        "id_alignment_prompt_sha": true,
+        "parser_and_metric_calculable": true,
+        "labeled_states_present": true
+      },
+      "all_pass": true,
+      "raw_outputs": [
+        {
+          "id": "S3P001",
+          "task_type": "lookup",
+          "raw_output": "<answer>29.8</answer>",
+          "output_tokens": 11,
+          "truncated": false
+        },
+        {
+          "id": "S3P002",
+          "task_type": "lookup",
+          "raw_output": "<evidence>a=Czech|Views compared to world*|98|%</evidence><expression></expression><answer>98%</answer>",
+          "output_tokens": 32,
+          "truncated": false
+        },
+        {
+          "id": "S3P004",
+          "task_type": "lookup",
+          "raw_output": "<evidence>a=Domestic tourism|Losses in million U.S. dollars|530|million</evidence><expression></expression><answer>530 million</answer>",
+          "output_tokens": 41,
+          "truncated": false
+        },
+        {
+          "id": "S3P003",
+          "task_type": "calculate",
+          "raw_output": "<answer>97.5</answer>",
+          "output_tokens": 11,
+          "truncated": false
+        },
+        {
+          "id": "S3P005",
+          "task_type": "calculate",
+          "raw_output": "<evidence>a=2017|National debt in relation to GDP|47.06|%; b=2016|National debt in relation to GDP|44.05|%</evidence><expression>a+b</expression><answer>91.11%</answer>",
+          "output_tokens": 65,
+          "truncated": false
+        },
+        {
+          "id": "S3P006",
+          "task_type": "calculate",
+          "raw_output": "<answer>2</answer>",
+          "output_tokens": 8,
+          "truncated": false
+        }
+      ],
+      "smoke_metrics": {
+        "answer_accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "evidence_coverage": {
+          "numerator": 3,
+          "denominator": 6,
+          "rate": 0.5
+        },
+        "expression_coverage": {
+          "numerator": 3,
+          "denominator": 6,
+          "rate": 0.5
+        },
+        "evidence_expression_answer_coverage": {
+          "numerator": 3,
+          "denominator": 6,
+          "rate": 0.5
+        },
+        "plan_coverage": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "plan_aware_process_fidelity": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        }
+      },
+      "note": "Smoke only verifies engineering; smoke accuracy did not alter frozen questions or prompt."
+    },
+    "E10_B": {
+      "job_dir": "v6/runs/e10_stage3_eval/smoke_e10b",
+      "checks": {
+        "n_6": true,
+        "ids_exact": true,
+        "lookup_3_calculate_3": true,
+        "no_errors": true,
+        "raw_output_saved": true,
+        "direct_prompt_exact": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "decode_config_match": true,
+        "no_abnormal_truncation": true,
+        "id_alignment_prompt_sha": true,
+        "parser_and_metric_calculable": true,
+        "labeled_states_present": true
+      },
+      "all_pass": true,
+      "raw_outputs": [
+        {
+          "id": "S3P001",
+          "task_type": "lookup",
+          "raw_output": "<answer>29.8</answer>",
+          "output_tokens": 11,
+          "truncated": false
+        },
+        {
+          "id": "S3P002",
+          "task_type": "lookup",
+          "raw_output": "<plan>lookup</plan><evidence>a=Czech|Views compared to world*|98|%</evidence><expression></expression><answer>98%</answer>",
+          "output_tokens": 38,
+          "truncated": false
+        },
+        {
+          "id": "S3P004",
+          "task_type": "lookup",
+          "raw_output": "<plan>lookup</plan><evidence>a=Domestic tourism|Losses in million U.S. dollars|530|million</evidence><expression></expression><answer>530 million</answer>",
+          "output_tokens": 47,
+          "truncated": false
+        },
+        {
+          "id": "S3P003",
+          "task_type": "calculate",
+          "raw_output": "<answer>97.5</answer>",
+          "output_tokens": 11,
+          "truncated": false
+        },
+        {
+          "id": "S3P005",
+          "task_type": "calculate",
+          "raw_output": "<answer>91.56</answer>",
+          "output_tokens": 12,
+          "truncated": false
+        },
+        {
+          "id": "S3P006",
+          "task_type": "calculate",
+          "raw_output": "<answer>2</answer>",
+          "output_tokens": 8,
+          "truncated": false
+        }
+      ],
+      "smoke_metrics": {
+        "answer_accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "evidence_coverage": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        },
+        "expression_coverage": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        },
+        "evidence_expression_answer_coverage": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        },
+        "plan_coverage": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        },
+        "plan_aware_process_fidelity": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        }
+      },
+      "note": "Smoke only verifies engineering; smoke accuracy did not alter frozen questions or prompt."
+    }
+  },
+  "all_pass": true
+}
