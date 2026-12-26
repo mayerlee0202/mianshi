@@ -1,0 +1,61 @@
+{
+  "schema": "v6_e10_stage3_sampling_config_v1",
+  "seed": 42,
+  "target_total": 150,
+  "target_lookup": 75,
+  "target_calculate": 75,
+  "target_operations": {
+    "difference": 19,
+    "sum": 19,
+    "average": 19,
+    "ratio": 18
+  },
+  "max_per_parent": 1,
+  "unique_parents_required": true,
+  "source_pool": "H-full (300) and H-lookup (150), same 150-parent pool; no model predictions or performance read",
+  "sampling_algorithm": "For each operation sorted parent list shuffle with random.Random(42) (op order difference,sum,average,ratio); take target counts for calculate parents; remaining 75 parents assigned lookup. For each calculate parent choose one H-full row with rng.choice on sorted records. Sort final 150 by parent_chart_id; assign S3P001..S3P150.",
+  "data_and_config_sha256": {
+    "v4/data/h_full_300.jsonl": "879670f3e6dc14a14beb14b06d395a7c2e4564f241bd2395270cd02503ed5e8d",
+    "v6/manifests/h_lookup.jsonl": "5f12e2ab257cb38cee54f4a74534bd8614f0bc5751c99c30ddf5a051e5f8266f",
+    "v6/data/e10_a.jsonl": "1cd177949a533900642b2768e2d3250c689cfcd5ccabe7932737499b4ecf9839",
+    "v6/data/e10_b.jsonl": "84674d597cf26dcd1c52b88e835cecbece99d69a97cbb473862f0f188853ab91",
+    "v6/configs/e10_final_training_config.json": "fa88b41b90826778c9bc9adaaa91c03395f3619544611bc349c7c99bf8104433",
+    "v6/reports/e10_stage1_eval/evaluation_manifest.json": "6b6a9ee7d7a25beb25c21a86bb49b9029d78a44067101a7127c34d7f05c9902a",
+    "v6/reports/e10_stage2_diagnostics/diagnostics_manifest.json": "68ab2292cf930e3808e7321f16905a8af6ccb5c71cedac7320227f2d0c3c3a7f"
+  },
+  "selection_independence": "No model outputs, predictions, accuracy, plan behavior or error status used in sample selection.",
+  "actual_counts": {
+    "total": 150,
+    "lookup": 75,
+    "calculate": 75,
+    "operations_calculate": {
+      "average": 19,
+      "sum": 19,
+      "difference": 19,
+      "ratio": 18
+    },
+    "chart_types": {
+      "bar": 130,
+      "pie": 10,
+      "line": 10
+    },
+    "datasets": {
+      "H-lookup": 75,
+      "H-full": 75
+    },
+    "template_families": {
+      "h_lookup_eval_a": 42,
+      "h_lookup_eval_b": 33,
+      "avg_u1": 13,
+      "sum_s2": 12,
+      "diff_s1": 14,
+      "sum_u2": 7,
+      "ratio_s2": 13,
+      "avg_s1": 6,
+      "ratio_u2": 5,
+      "diff_u1": 5
+    },
+    "unique_parents": 150,
+    "unique_original_ids": 150
+  }
+}

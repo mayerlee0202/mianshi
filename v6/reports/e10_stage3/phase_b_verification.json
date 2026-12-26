@@ -1,0 +1,53 @@
+{
+  "schema": "v6_e10_stage3_phaseb_verification_v1",
+  "all_pass": true,
+  "n_checks": 28,
+  "failed_checks": [],
+  "errors": [],
+  "counts": {
+    "pairs": 150,
+    "lookup": 75,
+    "calculate": 75,
+    "unique_parents": 150,
+    "risk_count": 1,
+    "risk_pair_ids": [
+      "S3P048"
+    ],
+    "checksums_ok": {
+      "v6/data/e10_stage3/frozen_original_150.jsonl": true,
+      "v6/data/e10_stage3/paraphrase_pairs_150.jsonl": true,
+      "v6/data/e10_stage3/paraphrase_index.csv": true,
+      "v6/data/e10_stage3/sampling_config.json": true
+    }
+  },
+  "checks": {
+    "frozen_150": true,
+    "pairs_150": true,
+    "index_150": true,
+    "review_150": true,
+    "unique_pairs": true,
+    "unique_parents": true,
+    "unique_original_ids": true,
+    "lookup_75": true,
+    "calculate_75": true,
+    "ops_19_19_19_18": true,
+    "one_per_parent": true,
+    "pair_frozen_alignment": true,
+    "gold_preserved": true,
+    "rewrites_unique": true,
+    "rewrites_differ": true,
+    "all_gold_entities_present": true,
+    "no_new_numbers": true,
+    "initial_review_pending": true,
+    "review_human_fields_blank": true,
+    "checksums_all_ok": true,
+    "html_has_150_cards": true,
+    "html_images_embedded": true,
+    "html_has_review_options": true,
+    "html_has_save_export": true,
+    "html_no_model_prediction_terms": true,
+    "validator_all_structural_pass": true,
+    "risk_rows_match": true,
+    "sampling_distribution_matches": true
+  }
+}

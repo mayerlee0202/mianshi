@@ -1,0 +1,59 @@
+/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[INFO:swift] Successfully registered `/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/swift/dataset/data/dataset_info.json`.
+test_counts_and_order (test_e10_data.E10DataTests.test_counts_and_order) ... ok
+test_dev300_annotations_unconfirmed (test_e10_data.E10DataTests.test_dev300_annotations_unconfirmed) ... ok
+test_e10b_only_plan_diff (test_e10_data.E10DataTests.test_e10b_only_plan_diff) ... ok
+test_h_lookup_150_and_parent_pairing (test_e10_data.E10DataTests.test_h_lookup_150_and_parent_pairing) ... ok
+test_plan_counts_and_lookup_structure (test_e10_data.E10DataTests.test_plan_counts_and_lookup_structure) ... ok
+test_coverage_does_not_zero_e10a_without_plan (test_e10_stage3_metrics.Stage3MetricTests.test_coverage_does_not_zero_e10a_without_plan) ... ok
+test_duplicate_tags_strict_format_fails (test_e10_stage3_metrics.Stage3MetricTests.test_duplicate_tags_strict_format_fails) ... ok
+test_invalid_plan_and_empty_expression_conflict (test_e10_stage3_metrics.Stage3MetricTests.test_invalid_plan_and_empty_expression_conflict) ... ok
+test_lookup_plan_with_arithmetic_expression_conflict (test_e10_stage3_metrics.Stage3MetricTests.test_lookup_plan_with_arithmetic_expression_conflict) ... ok
+test_missing_plan_not_joint_for_optional_protocol_and_not_true (test_e10_stage3_metrics.Stage3MetricTests.test_missing_plan_not_joint_for_optional_protocol_and_not_true) ... ok
+test_no_gold_process_is_na_not_zero (test_e10_stage3_metrics.Stage3MetricTests.test_no_gold_process_is_na_not_zero) ... ok
+test_normal_calculate_plan_aware (test_e10_stage3_metrics.Stage3MetricTests.test_normal_calculate_plan_aware) ... ok
+test_normal_lookup_plan_aware (test_e10_stage3_metrics.Stage3MetricTests.test_normal_lookup_plan_aware) ... ok
+test_plan_action_conflict_summary (test_e10_stage3_metrics.Stage3MetricTests.test_plan_action_conflict_summary) ... ok
+test_prompt_comparison_orientation (test_e10_stage3_metrics.Stage3MetricTests.test_prompt_comparison_orientation) ... ok
+test_single_variable_and_other_and_missing_expression (test_e10_stage3_metrics.Stage3MetricTests.test_single_variable_and_other_and_missing_expression) ... ok
+test_wrong_plan_original_process_correct (test_e10_stage3_metrics.Stage3MetricTests.test_wrong_plan_original_process_correct) ... ok
+test_e10a_log_denominator_and_call_counter (test_e10_training.E10TrainingTests.test_e10a_log_denominator_and_call_counter) ... ok
+test_e10a_scalar_matches_e9_loss_exactly (test_e10_training.E10TrainingTests.test_e10a_scalar_matches_e9_loss_exactly) ... ok
+test_e10b_plan_lookup_differs_from_e10a_when_plan_present (test_e10_training.E10TrainingTests.test_e10b_plan_lookup_differs_from_e10a_when_plan_present) ... ok
+test_e10b_plan_tokens_supervised_and_no_plan_natural_unchanged (test_e10_training.E10TrainingTests.test_e10b_plan_tokens_supervised_and_no_plan_natural_unchanged) ... ok
+test_evaluator_helpers (test_e10_training.E10TrainingTests.test_evaluator_helpers) ... ok
+test_train_build_args_smoke_and_full (test_e10_training.E10TrainingTests.test_train_build_args_smoke_and_full) ... ok
+test_empty_expression_is_valid_lookup (test_evaluate_e10_v2.ExpressionStateTests.test_empty_expression_is_valid_lookup) ... ok
+test_invalid_expression_is_invalid (test_evaluate_e10_v2.ExpressionStateTests.test_invalid_expression_is_invalid) ... ok
+test_legal_arithmetic_expression_is_calculate (test_evaluate_e10_v2.ExpressionStateTests.test_legal_arithmetic_expression_is_calculate) ... ok
+test_missing_expression_is_invalid_not_lookup (test_evaluate_e10_v2.ExpressionStateTests.test_missing_expression_is_invalid_not_lookup) ... ok
+test_valid_single_variable_recorded_separately (test_evaluate_e10_v2.ExpressionStateTests.test_valid_single_variable_recorded_separately) ... ok
+test_frozen_protocol_and_manifests (test_evaluate_e10_v2.P3ProtocolTests.test_frozen_protocol_and_manifests) ... ok
+test_p3_format_requires_valid_plan_and_scores_like_structured (test_evaluate_e10_v2.P3ProtocolTests.test_p3_format_requires_valid_plan_and_scores_like_structured) ... ok
+test_p3_prompt_frozen_and_explicit (test_evaluate_e10_v2.P3ProtocolTests.test_p3_prompt_frozen_and_explicit) ... ok
+test_explicit_plan_denominator_correctness (test_evaluate_e10_v2.PlanMetricTests.test_explicit_plan_denominator_correctness) ... ok
+test_invalid_plan_state (test_evaluate_e10_v2.PlanMetricTests.test_invalid_plan_state) ... ok
+test_missing_plan_state_and_fallback_diagnostic (test_evaluate_e10_v2.PlanMetricTests.test_missing_plan_state_and_fallback_diagnostic) ... ok
+test_no_task_truth_excluded_from_primary_plan_denominator (test_evaluate_e10_v2.PlanMetricTests.test_no_task_truth_excluded_from_primary_plan_denominator) ... ok
+test_plan_expression_conflict_and_consistency (test_evaluate_e10_v2.PlanMetricTests.test_plan_expression_conflict_and_consistency) ... ok
+test_arithmetic_expression_must_reference_evidence_variable (test_evaluate_e10_v2.StrictFormatTests.test_arithmetic_expression_must_reference_evidence_variable) ... ok
+test_duplicate_and_out_of_order_tags_fail (test_evaluate_e10_v2.StrictFormatTests.test_duplicate_and_out_of_order_tags_fail) ... ok
+test_evidence_must_be_nonempty (test_evaluate_e10_v2.StrictFormatTests.test_evidence_must_be_nonempty) ... ok
+test_expression_must_be_legal (test_evaluate_e10_v2.StrictFormatTests.test_expression_must_be_legal) ... ok
+test_metric_added_without_removing_old_metrics (test_evaluate_e10_v2.StrictFormatTests.test_metric_added_without_removing_old_metrics) ... ok
+test_p3_requires_valid_plan (test_evaluate_e10_v2.StrictFormatTests.test_p3_requires_valid_plan) ... ok
+test_valid_p2_and_p3_strict (test_evaluate_e10_v2.StrictFormatTests.test_valid_p2_and_p3_strict) ... ok
+test_different_lengths_units_and_empty_unit (test_loss_compat.LossCompatibilityTests.test_different_lengths_units_and_empty_unit) ... ok
+test_empty_expression_tag_does_not_drop_or_nan (test_loss_compat.LossCompatibilityTests.test_empty_expression_tag_does_not_drop_or_nan) ... ok
+test_lookup_empty_expression_single_operand_supported (test_loss_compat.LossCompatibilityTests.test_lookup_empty_expression_single_operand_supported) ... ok
+test_masked_prefix_and_user_image_tokens_not_supervised (test_loss_compat.LossCompatibilityTests.test_masked_prefix_and_user_image_tokens_not_supervised) ... ok
+test_mixed_batch_with_plan_lookup_natural_and_padding (test_loss_compat.LossCompatibilityTests.test_mixed_batch_with_plan_lookup_natural_and_padding) ... ok
+test_natural_answer_only_loss_unchanged_behavior (test_loss_compat.LossCompatibilityTests.test_natural_answer_only_loss_unchanged_behavior) ... ok
+test_overall_e9_current_plan_token_failure (test_loss_compat.LossCompatibilityTests.test_overall_e9_current_plan_token_failure) ... ok
+test_plan_wrapper_supervises_plan_tokens (test_loss_compat.LossCompatibilityTests.test_plan_wrapper_supervises_plan_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.468s
+
+OK

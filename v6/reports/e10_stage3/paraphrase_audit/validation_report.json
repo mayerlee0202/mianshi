@@ -1,0 +1,75 @@
+{
+  "schema": "v6_e10_stage3_paraphrase_validation_v1",
+  "generated_at": "2026-12-27T00:44:22",
+  "checks": {
+    "count_150": true,
+    "unique_pair_id": true,
+    "unique_original_id": true,
+    "unique_parent_chart_id": true,
+    "lookup_75": true,
+    "calculate_75": true,
+    "ops_target": true,
+    "one_to_one_no_duplicate_rewrite": true,
+    "all_rewrites_differ": true,
+    "images_match_frozen": true,
+    "gold_answer_evidence_expression_preserved": true,
+    "all_structural_checks_pass": true
+  },
+  "all_structural_checks_pass": true,
+  "risk_count": 1,
+  "risk_flag_counts": {
+    "very_high_lexical_overlap": 1
+  },
+  "risk_pairs": [
+    {
+      "pair_id": "S3P048",
+      "task_type": "calculate",
+      "operation": "average",
+      "original_question": "What is the average of Audio and video recordings (includes purchased downloads) and Books (includes audio books and e-books) in the Share of e-commerce sales column?",
+      "paraphrase_question": "What is the average of Audio and video recordings (includes purchased downloads) and Books (includes audio books and e-books) in Share of e-commerce sales?",
+      "risk_flags": "very_high_lexical_overlap",
+      "jaccard_tokens": 0.9474
+    }
+  ],
+  "lexical_summary": {
+    "n": 150,
+    "risk_count": 1,
+    "risk_pair_ids": [
+      "S3P048"
+    ],
+    "risk_flag_counts": {
+      "very_high_lexical_overlap": 1
+    },
+    "jaccard_mean": 0.4813,
+    "jaccard_median": 0.4706,
+    "jaccard_max": 0.9474,
+    "jaccard_min": 0.1429,
+    "orig_words_mean": 15.27,
+    "paraphrase_words_mean": 12.36,
+    "unique_openings3": 57,
+    "top_opening3": [
+      [
+        "what is the",
+        44
+      ],
+      [
+        "how much larger",
+        9
+      ],
+      [
+        "how much higher",
+        9
+      ],
+      [
+        "what number of",
+        9
+      ],
+      [
+        "what value does",
+        6
+      ]
+    ],
+    "top_opening3_concentration": 0.293
+  },
+  "note": "Automatic structure/lexical checks cannot prove semantic equivalence. Every item starts pending; auto checks are not human approval. Risk-flagged items require particularly careful manual review."
+}

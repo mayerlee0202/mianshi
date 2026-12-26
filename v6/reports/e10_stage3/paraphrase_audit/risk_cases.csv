@@ -1,0 +1,2 @@
+pair_id,task_type,operation,original_question,paraphrase_question,risk_flags,jaccard_tokens
+S3P048,calculate,average,What is the average of Audio and video recordings (includes purchased downloads) and Books (includes audio books and e-books) in the Share of e-commerce sales column?,What is the average of Audio and video recordings (includes purchased downloads) and Books (includes audio books and e-books) in Share of e-commerce sales?,very_high_lexical_overlap,0.9474
