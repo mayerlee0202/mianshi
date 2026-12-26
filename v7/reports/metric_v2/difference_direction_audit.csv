@@ -1,0 +1,24 @@
+row_type,source,model,prompt,n_difference,a_gt_b,a_lt_b,a_eq_b,gold_a_minus_b,gold_abs_a_minus_b,gold_other_expression,nl_direction_explicit,nl_direction_not_explicit,pred_abs_difference_count,pred_abs_difference_rate_all_difference,pred_valid_arithmetic_expression_count,pred_abs_difference_rate_valid_expression,note
+gold_audit,E10-A training synthetic,,,293,216,77,0,0,293,0,143,150,,,,,
+gold_audit,H-full gold,,,76,76,0,0,76,0,0,2,74,,,,,
+gold_audit,Stage3 difference (original question),,,19,19,0,0,19,0,0,0,19,,,,,
+gold_audit,Stage3 difference (paraphrase question),,,19,19,0,0,19,0,0,19,0,,,,,
+prediction_abs_audit,stage1_h_full_predictions,E9,direct,76,,,,,,,,,65,0.8552631578947368,65,1.0,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E9,p2,76,,,,,,,,,49,0.6447368421052632,76,0.6447368421052632,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E9,p3,76,,,,,,,,,0,0.0,2,0.0,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E10_A,direct,76,,,,,,,,,66,0.868421052631579,66,1.0,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E10_A,p2,76,,,,,,,,,68,0.8947368421052632,76,0.8947368421052632,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E10_A,p3,76,,,,,,,,,0,0.0,0,,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E10_B,direct,76,,,,,,,,,76,1.0,76,1.0,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E10_B,p2,76,,,,,,,,,46,0.6052631578947368,76,0.6052631578947368,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage1_h_full_predictions,E10_B,p3,76,,,,,,,,,0,0.0,4,0.0,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage2_h_full_predictions,E9,D3,76,,,,,,,,,45,0.5921052631578947,48,0.9375,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage2_h_full_predictions,E9,D4,76,,,,,,,,,0,0.0,1,0.0,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage2_h_full_predictions,E10_A,D3,76,,,,,,,,,75,0.9868421052631579,76,0.9868421052631579,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage2_h_full_predictions,E10_A,D4,76,,,,,,,,,54,0.7105263157894737,74,0.7297297297297297,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage2_h_full_predictions,E10_B,D3,76,,,,,,,,,19,0.25,20,0.95,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage2_h_full_predictions,E10_B,D4,76,,,,,,,,,53,0.6973684210526315,54,0.9814814814814815,predicted expressions parsed from existing raw_output; abs(a-b) variant counted only if valid arithmetic
+prediction_abs_audit,stage3_difference_E10_A_original,E10_A,Direct,19,,,,,,,,,17,0.8947368421052632,17,1.0,Stage3 frozen difference subset (n=19); valid arithmetic expression denominator shown separately
+prediction_abs_audit,stage3_difference_E10_A_paraphrase,E10_A,Direct,19,,,,,,,,,0,0.0,0,,Stage3 frozen difference subset (n=19); valid arithmetic expression denominator shown separately
+prediction_abs_audit,stage3_difference_E10_B_original,E10_B,Direct,19,,,,,,,,,19,1.0,19,1.0,Stage3 frozen difference subset (n=19); valid arithmetic expression denominator shown separately
+prediction_abs_audit,stage3_difference_E10_B_paraphrase,E10_B,Direct,19,,,,,,,,,3,0.15789473684210525,8,0.375,Stage3 frozen difference subset (n=19); valid arithmetic expression denominator shown separately

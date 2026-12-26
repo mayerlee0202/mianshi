@@ -1,0 +1,80 @@
+{
+  "schema": "v7_metric_v2_audit_summary_v1",
+  "generated_at": "2026-12-27T03:46:46",
+  "raw_coverage_expected_check": {
+    "E10_A|original": {
+      "raw_process_coverage": {
+        "value": 139,
+        "expected": 139
+      },
+      "parseable_process_coverage": {
+        "value": 139,
+        "expected": 139
+      }
+    },
+    "E10_A|paraphrase": {
+      "raw_process_coverage": {
+        "value": 54,
+        "expected": 54
+      },
+      "parseable_process_coverage": {
+        "value": 51,
+        "expected": 51
+      }
+    },
+    "E10_B|original": {
+      "raw_process_coverage": {
+        "value": 150,
+        "expected": 150
+      },
+      "parseable_process_coverage": {
+        "value": 150,
+        "expected": 150
+      }
+    },
+    "E10_B|paraphrase": {
+      "raw_process_coverage": {
+        "value": 65,
+        "expected": 65
+      },
+      "parseable_process_coverage": {
+        "value": 51,
+        "expected": 51
+      }
+    }
+  },
+  "semantic_recovery_counts": {
+    "E10_A|original": 12,
+    "E10_A|paraphrase": 9,
+    "E10_B|original": 14,
+    "E10_B|paraphrase": 4
+  },
+  "semantic_recovery_expected_min": {
+    "E10_A|original": 9,
+    "E10_A|paraphrase": 4,
+    "E10_B|original": 10,
+    "E10_B|paraphrase": 3
+  },
+  "n_historical_metric_rows": 45,
+  "n_stage3_metric_rows": 28,
+  "n_paired_rows": 206,
+  "n_alignment_case_rows": 255,
+  "n_recovery_case_rows": 39,
+  "n_common_subset_rows": 60,
+  "difference_audit_rows": 23,
+  "unit_test_file": "v7/reports/metric_v2/unit_test_results.txt",
+  "inputs": {
+    "stage3_predictions": {
+      "E10_A": {
+        "original": "162ade99c0cc511eb27be2839ff7f1b4591149aaad762680ef463f5b5b8fc091",
+        "paraphrase": "425e21de158464c2c7acaf80a50d41076bea447453133179efa573575e1627ef"
+      },
+      "E10_B": {
+        "original": "d54ff049b63d16ce1b21fa9f5ed6ca28eaf0d5e1679853ba32a1c7494463db08",
+        "paraphrase": "605f46eff5c0e7cdbf5dc9afca4b59461ab0db410b3459d7eb424a6caece776f"
+      }
+    },
+    "stage1_prediction_files_count": 27,
+    "stage2_raw_recovered_files_count": 18
+  }
+}

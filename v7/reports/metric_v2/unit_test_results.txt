@@ -1,0 +1,27 @@
+test_01_normal_variable_order (v7.tests.test_metric_v2.MetricV2Tests.test_01_normal_variable_order) ... ok
+test_02_swapped_variables_equivalent (v7.tests.test_metric_v2.MetricV2Tests.test_02_swapped_variables_equivalent) ... ok
+test_03_swapped_variables_not_equivalent (v7.tests.test_metric_v2.MetricV2Tests.test_03_swapped_variables_not_equivalent) ... ok
+test_04_same_value_different_entity (v7.tests.test_metric_v2.MetricV2Tests.test_04_same_value_different_entity) ... ok
+test_05_same_year_different_series (v7.tests.test_metric_v2.MetricV2Tests.test_05_same_year_different_series) ... ok
+test_06_same_series_different_year (v7.tests.test_metric_v2.MetricV2Tests.test_06_same_series_different_year) ... ok
+test_07_unit_mismatch (v7.tests.test_metric_v2.MetricV2Tests.test_07_unit_mismatch) ... ok
+test_08_missing_evidence (v7.tests.test_metric_v2.MetricV2Tests.test_08_missing_evidence) ... ok
+test_09_duplicate_evidence (v7.tests.test_metric_v2.MetricV2Tests.test_09_duplicate_evidence) ... ok
+test_10_unable_unique_mapping (v7.tests.test_metric_v2.MetricV2Tests.test_10_unable_unique_mapping) ... ok
+test_11_addition_commutative (v7.tests.test_metric_v2.MetricV2Tests.test_11_addition_commutative) ... ok
+test_12_average_operand_swap (v7.tests.test_metric_v2.MetricV2Tests.test_12_average_operand_swap) ... ok
+test_13_division_direction_reversed (v7.tests.test_metric_v2.MetricV2Tests.test_13_division_direction_reversed) ... ok
+test_14_subtraction_direction_reversed (v7.tests.test_metric_v2.MetricV2Tests.test_14_subtraction_direction_reversed) ... ok
+test_15_abs_vs_directional_subtraction (v7.tests.test_metric_v2.MetricV2Tests.test_15_abs_vs_directional_subtraction) ... ok
+test_16_numeric_coincidence_semantically_wrong (v7.tests.test_metric_v2.MetricV2Tests.test_16_numeric_coincidence_semantically_wrong) ... ok
+test_17_empty_expression_lookup (v7.tests.test_metric_v2.MetricV2Tests.test_17_empty_expression_lookup) ... ok
+test_18_single_variable_not_lookup (v7.tests.test_metric_v2.MetricV2Tests.test_18_single_variable_not_lookup) ... ok
+test_19_illegal_ast (v7.tests.test_metric_v2.MetricV2Tests.test_19_illegal_ast) ... ok
+test_20_complete_tags_but_field_parse_failure (v7.tests.test_metric_v2.MetricV2Tests.test_20_complete_tags_but_field_parse_failure) ... ok
+test_21_duplicate_tags_and_order_anomaly (v7.tests.test_metric_v2.MetricV2Tests.test_21_duplicate_tags_and_order_anomaly) ... ok
+test_22_nonfinite_and_division_by_zero (v7.tests.test_metric_v2.MetricV2Tests.test_22_nonfinite_and_division_by_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.016s
+
+OK

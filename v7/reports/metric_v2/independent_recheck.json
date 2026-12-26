@@ -1,0 +1,129 @@
+{
+  "schema": "v7_metric_v2_independent_recheck_v1",
+  "generated_at": "2026-12-27T03:49:27",
+  "all_pass": true,
+  "n_checks": 10,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "stage3_independent_raw_coverage_counts",
+      "pass": true,
+      "detail": {
+        "E10_A|original": {
+          "raw_process_coverage": 139,
+          "parseable_process_coverage": 139
+        },
+        "E10_A|paraphrase": {
+          "raw_process_coverage": 54,
+          "parseable_process_coverage": 51
+        },
+        "E10_B|original": {
+          "raw_process_coverage": 150,
+          "parseable_process_coverage": 150
+        },
+        "E10_B|paraphrase": {
+          "raw_process_coverage": 65,
+          "parseable_process_coverage": 51
+        }
+      }
+    },
+    {
+      "name": "stage3_metrics_v2_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "semantic_recovery_minimum_counts",
+      "pass": true,
+      "detail": {
+        "E10_A|original": 12,
+        "E10_A|paraphrase": 9,
+        "E10_B|original": 14,
+        "E10_B|paraphrase": 4
+      }
+    },
+    {
+      "name": "semantic_recovery_cases_validated",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "difference_training_gold_audit_recompute",
+      "pass": true,
+      "detail": {
+        "calc": {
+          "n_difference": 293,
+          "a_gt_b": 216,
+          "a_lt_b": 77,
+          "a_eq_b": 0,
+          "gold_a_minus_b": 0,
+          "gold_abs_a_minus_b": 293,
+          "nl_direction_explicit": 143
+        }
+      }
+    },
+    {
+      "name": "difference_hfull_gold_audit_recompute",
+      "pass": true,
+      "detail": {
+        "calc": {
+          "n_difference": 76,
+          "a_gt_b": 76,
+          "a_lt_b": 0,
+          "a_eq_b": 0,
+          "gold_a_minus_b": 76,
+          "gold_abs_a_minus_b": 0,
+          "nl_direction_explicit": 2
+        }
+      }
+    },
+    {
+      "name": "common_subset_analysis_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "historical_metrics_45_rows_complete",
+      "pass": true,
+      "detail": {
+        "rows": 45
+      }
+    },
+    {
+      "name": "stage3_prediction_hashes_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "historical_source_files_exist_and_n",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "recomputed_stage3_raw_counts": {
+    "E10_A|original": {
+      "raw_process_coverage": 139,
+      "parseable_process_coverage": 139
+    },
+    "E10_A|paraphrase": {
+      "raw_process_coverage": 54,
+      "parseable_process_coverage": 51
+    },
+    "E10_B|original": {
+      "raw_process_coverage": 150,
+      "parseable_process_coverage": 150
+    },
+    "E10_B|paraphrase": {
+      "raw_process_coverage": 65,
+      "parseable_process_coverage": 51
+    }
+  },
+  "recomputed_recovery_counts": {
+    "E10_A|original": 12,
+    "E10_A|paraphrase": 9,
+    "E10_B|original": 14,
+    "E10_B|paraphrase": 4
+  },
+  "note": "Independent recheck re-reads all 600 Stage3 raw outputs and historical raw outputs; no model inference; frozen hash checks and raw tag counts use separate code."
+}
