@@ -287,7 +287,7 @@ def main():
             'input_len_estimate': {'e10a_index_max_input_tokens': max((r.get('input_tokens') or 0) for r in idx),
                                    'max_question_token_delta': max(deltas), 'estimated_e11_max_input_tokens': max(est_input),
                                    'max_length_limit': 4096, 'within_4096': max(est_input) <= 4096,
-                                   'note': 'Estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length verified in Phase D preflight.'},
+                                   'note': 'Conservative estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length should be verified when training is authorized.'},
             'target_supervised_tokens': {'e10a': sum(r.get('supervised_tokens', 0) for r in idx), 'e11': sum(r.get('supervised_tokens', 0) for r in e11_idx),
                                           'evidence': sum(r.get('evidence_tokens', 0) for r in e11_idx), 'expression': sum(r.get('expression_tokens', 0) for r in e11_idx),
                                           'answer': sum(r.get('answer_tokens', 0) for r in e11_idx), 'plan': sum(r.get('plan_tokens', 0) for r in e11_idx)},

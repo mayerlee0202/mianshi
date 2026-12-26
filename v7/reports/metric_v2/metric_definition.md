@@ -75,4 +75,4 @@ The report separates three concepts:
 
 - Natural task rows without Gold Evidence/Gold Expression (`dev300`) have `evidence_f1`, expression exact/semantic/instance, `original_process_fidelity`, `semantic_process_fidelity`, and Plan-aware fidelity = **NA (blank/None)**, never zero.
 - `process_fidelity` denominators use gold-process rows (150 on Stage 3). Lookup and calculate expression metrics use separate denominators; expression fields for lookup are reported separately as empty-expression accuracy.
-- Paired bootstrap CIs use 10,000 paired resamples clustered by `parent_chart_id` (seed 42); exact two-sided McNemar tests are used for binary metrics. All Python outputs are in `v7/reports/metric_v2/`.
+- Paired bootstrap CIs use 10,000 paired resamples clustered by `parent_chart_id` (seed 42); exact two-sided McNemar tests are used for binary metrics. All Python outputs are in `v7/reports/metric_v2/`; per-item Stage-3 scores with every v2 field and full `raw_output` are in `stage3_items_v2.jsonl` (600 rows).

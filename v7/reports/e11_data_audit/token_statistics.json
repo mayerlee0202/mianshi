@@ -17,7 +17,7 @@
     "estimated_e11_max_input_tokens": 1342,
     "max_length_limit": 4096,
     "within_4096": true,
-    "note": "Estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length verified in Phase D preflight."
+    "note": "Conservative estimate adds tokenizer question-text delta to E10-A index input_tokens (image tokens unchanged); exact processor max_length should be verified when training is authorized."
   },
   "target_supervised_tokens": {
     "e10a": 117954,
