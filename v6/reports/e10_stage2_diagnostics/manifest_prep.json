@@ -1,0 +1,89 @@
+{
+  "schema": "v6_e10_stage2_manifest_prep_v1",
+  "generated_at": "2026-12-26T23:30:21",
+  "prompts": {
+    "D3": {
+      "name": "D3",
+      "path": "v6/reports/e10_stage2_diagnostics/prompts/D3_concise.txt",
+      "sha256": "f36ec98a77c7eb00aae8e0dd1e02a240ffd3f68187bb073f81e09363c9560d2b",
+      "template": "{question}\nAnswer the question using the chart.\nUse exactly this format:\n<plan>lookup or calculate</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nWrite only lookup or calculate in <plan>. If no calculation is needed, use lookup and leave <expression></expression> empty. If a calculation is needed, use calculate with an arithmetic expression. Use as many evidence entries as needed.\n"
+    },
+    "D4": {
+      "name": "D4",
+      "path": "v6/reports/e10_stage2_diagnostics/prompts/D4_concise_swapped.txt",
+      "sha256": "b6117809b2fbc0cafe5c48440593288a9494f42c0314a7572ecb39b73e4e1746",
+      "template": "{question}\nAnswer the question using the chart.\nUse exactly this format:\n<plan>calculate or lookup</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nWrite only calculate or lookup in <plan>. If a calculation is needed, use calculate with an arithmetic expression. If no calculation is needed, use lookup and leave <expression></expression> empty. Use as many evidence entries as needed.\n"
+    }
+  },
+  "manifests": {
+    "D3": {
+      "datasets": {
+        "dev300": {
+          "n": 300,
+          "path": "v6/reports/e10_stage2_diagnostics/manifests/dev300_D3.jsonl",
+          "sha256": "ae668b6390b9f7c49e17a8ea58405c8ad8246ffb950d42f9d74d546bd17c9fa4"
+        },
+        "h_full": {
+          "n": 300,
+          "path": "v6/reports/e10_stage2_diagnostics/manifests/h_full_D3.jsonl",
+          "sha256": "b4b9189d71510e4b79d0e029656dbdc3d8fb902906c0b749a697050ad50ba1d1"
+        },
+        "h_lookup": {
+          "n": 150,
+          "path": "v6/reports/e10_stage2_diagnostics/manifests/h_lookup_D3.jsonl",
+          "sha256": "d64584b4c4f2108e911255f869ba16e1d89d35bb8d459a4fe5b9c19fb5d454d2"
+        }
+      },
+      "combined": {
+        "n": 750,
+        "path": "v6/reports/e10_stage2_diagnostics/manifests/all_D3.jsonl",
+        "sha256": "1d2397cd78b8189e3adffd8777db110241360ce0727529dd169ccadbd1e787b2"
+      }
+    },
+    "D4": {
+      "datasets": {
+        "dev300": {
+          "n": 300,
+          "path": "v6/reports/e10_stage2_diagnostics/manifests/dev300_D4.jsonl",
+          "sha256": "3068b9692380a2d1a2214a3048aeee72e1bb802e858b5b312b86bddde30d56bd"
+        },
+        "h_full": {
+          "n": 300,
+          "path": "v6/reports/e10_stage2_diagnostics/manifests/h_full_D4.jsonl",
+          "sha256": "38903b7149cc4b51f2f77f932c116e35c7d9bc1f3c1d91fb51711e08e7a84a24"
+        },
+        "h_lookup": {
+          "n": 150,
+          "path": "v6/reports/e10_stage2_diagnostics/manifests/h_lookup_D4.jsonl",
+          "sha256": "18e5bc5ffeeaae245271cd4b1dbc904b2583c9f9671d4f7d448313ffdb4ee5b4"
+        }
+      },
+      "combined": {
+        "n": 750,
+        "path": "v6/reports/e10_stage2_diagnostics/manifests/all_D4.jsonl",
+        "sha256": "de0134d16ba4161ed91cf8dfd05d91df266d163f667e5f20c828f5653de50365"
+      }
+    }
+  },
+  "d2_training_instruction_check": {
+    "e10_a_records": 3448,
+    "e10_b_records": 3448,
+    "eval_prompts_checked": 750,
+    "equals_direct": true,
+    "bad": [],
+    "suffix": "Answer the question using the chart.",
+    "training_step432_models": [
+      "E9",
+      "E10-A-432",
+      "E10-B-432"
+    ],
+    "training_prompt_pattern": "<image>\\n{question}\\nAnswer the question using the chart.",
+    "eval_direct_prompt_pattern": "{question}\\nAnswer the question using the chart.",
+    "note": "Processor inserts image token; text after image token is identical. D2 therefore reuses Stage-1 Direct predictions without new inference."
+  },
+  "reused_original_outputs": {
+    "Direct": "/mnt/hdd/lhy/mianshi/v6/reports/e10_stage1_eval/predictions",
+    "P2": "/mnt/hdd/lhy/mianshi/v6/reports/e10_stage1_eval/predictions",
+    "P3": "/mnt/hdd/lhy/mianshi/v6/reports/e10_stage1_eval/predictions"
+  }
+}

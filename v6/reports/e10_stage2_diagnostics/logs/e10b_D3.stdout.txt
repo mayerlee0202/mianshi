@@ -1,0 +1,34 @@
+/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+25/750 acc=0.0000 errors=0
+50/750 acc=0.0000 errors=0
+75/750 acc=0.0000 errors=0
+100/750 acc=0.0000 errors=0
+125/750 acc=0.0000 errors=0
+150/750 acc=0.0000 errors=0
+175/750 acc=0.0000 errors=0
+200/750 acc=0.0000 errors=0
+225/750 acc=0.0000 errors=0
+250/750 acc=0.0000 errors=0
+275/750 acc=0.0000 errors=0
+300/750 acc=0.0000 errors=0
+325/750 acc=0.0000 errors=0
+350/750 acc=0.0000 errors=0
+375/750 acc=0.0000 errors=0
+400/750 acc=0.0000 errors=0
+425/750 acc=0.0000 errors=0
+450/750 acc=0.0000 errors=0
+475/750 acc=0.0000 errors=0
+500/750 acc=0.0000 errors=0
+525/750 acc=0.0000 errors=0
+550/750 acc=0.0000 errors=0
+575/750 acc=0.0000 errors=0
+600/750 acc=0.0000 errors=0
+625/750 acc=0.0000 errors=0
+650/750 acc=0.0000 errors=0
+675/750 acc=0.0000 errors=0
+700/750 acc=0.0000 errors=0
+725/750 acc=0.0000 errors=0
+750/750 acc=0.0000 errors=0
+{"out_dir": "v6/runs/e10_stage2_eval/e10b_D3", "metrics": {"n": 750, "relaxed_accuracy": 0.0, "exact_match": 0.0, "strict_relaxed_accuracy": 0.5466666666666666, "strict_exact_match": 0.4666666666666667, "answer_accuracy": 0.7693333333333333, "unit_aware_accuracy": 0.7746666666666666, "strict_joint_accuracy": 0.6413333333333333, "unit_review_rate": 0.24533333333333332, "format_compliance_rate": 0.84, "evidence_present_rate": 0.9986666666666667, "expression_present_rate": 0.8413333333333334, "truncation_rate": 0.016, "strict_parse_failure_rate": 0.16, "relaxed_ci95": {"low": 0.0, "high": 0.0}}, "runtime": {"n": 750, "errors": 0, "latency_ms_mean": 2379.6682, "latency_ms_p50": 1933.9499999999998, "latency_ms_p95": 3140.5229999999997, "latency_ms_max": 21087.08, "preprocess_ms_mean": 19.948386666666668, "image_tokens_mean": 460.37333333333333, "input_tokens_mean": 596.8533333333334, "output_tokens_mean": 57.516, "parse_empty": 0}}

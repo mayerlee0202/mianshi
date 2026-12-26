@@ -1,0 +1,10 @@
+model,dataset,n,plan_present,plan_valid_lookup,plan_valid_calculate,plan_invalid,plan_missing,plan_correct,evidence_present,evidence_parse_valid,evidence_correct,expression_present,expression_valid,expression_empty,expression_arithmetic,strict_format_valid_p2_optional_plan,process_complete,process_fidelity,process_fidelity_n,answer_accuracy,evidence_f1
+E9,dev300,300,0,0,0,0,300,0,3,2,0,3,3,0,2,2,0,0,0,0.76,
+E9,h_full,300,0,0,0,0,300,0,251,250,221,251,251,0,251,250,0,108,300,0.9066666666666666,0.7633333333333333
+E9,h_lookup,150,0,0,0,0,150,0,0,0,0,0,0,0,0,0,0,0,150,0.9666666666666667,0.0
+E10_A,dev300,300,0,0,0,0,300,0,0,0,0,0,0,0,0,0,0,0,0,0.7766666666666666,
+E10_A,h_full,300,0,0,0,0,300,0,281,278,243,281,281,0,281,278,0,131,300,0.9066666666666666,0.8333333333333334
+E10_A,h_lookup,150,0,0,0,0,150,0,128,128,118,128,128,128,0,128,0,118,150,0.9733333333333334,0.7866666666666666
+E10_B,dev300,300,2,0,2,0,298,2,2,2,0,2,2,0,2,2,2,0,0,0.7633333333333333,
+E10_B,h_full,300,299,0,299,0,1,299,299,299,252,299,299,0,299,299,299,131,300,0.93,0.8683333333333333
+E10_B,h_lookup,150,149,149,0,0,1,149,149,149,134,149,149,149,0,149,149,134,150,0.98,0.8933333333333333

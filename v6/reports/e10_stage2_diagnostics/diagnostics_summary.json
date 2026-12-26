@@ -1,0 +1,49 @@
+{
+  "schema": "v6_e10_stage2_summary_v1",
+  "diagnostics_report": "v6/reports/e10_stage2_diagnostics/diagnostics_report.md",
+  "all_pass": true,
+  "d1_direct_e10b": {
+    "h_full": {
+      "plan_calculate": 299,
+      "n": 300
+    },
+    "h_lookup": {
+      "plan_lookup": 149,
+      "n": 150
+    },
+    "dev300": {
+      "plan_present": 2,
+      "n": 300
+    }
+  },
+  "p3_e10b": {
+    "plan_lookup_total": 750,
+    "n_total": 750
+  },
+  "d2_equals_direct": true,
+  "process_fidelity_e10a_hlookup_p2": {
+    "answer": 139,
+    "evidence": 78,
+    "empty_expr": 69,
+    "strict": 138,
+    "full_process": 63,
+    "n": 150
+  },
+  "dev300_p2_source": {
+    "human": {
+      "E9": 0.22666666666666666,
+      "E10_A": 0.3466666666666667,
+      "E10_B": 0.2866666666666667
+    },
+    "augmented": {
+      "E9": 0.09333333333333334,
+      "E10_A": 0.64,
+      "E10_B": 0.4666666666666667
+    },
+    "E10_A_net_new": {
+      "total": 100,
+      "augmented": 82,
+      "human": 18
+    }
+  }
+}

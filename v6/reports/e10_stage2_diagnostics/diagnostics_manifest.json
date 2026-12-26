@@ -1,0 +1,840 @@
+{
+  "schema": "v6_e10_stage2_diagnostics_manifest_v1",
+  "generated_at": "2026-12-27T00:07:10",
+  "status": "stage2_diagnostics_complete",
+  "boundary": {
+    "models": [
+      "E9-432",
+      "E10-A-432",
+      "E10-B-432"
+    ],
+    "step": 432,
+    "datasets": [
+      "dev300",
+      "h_full",
+      "h_lookup"
+    ],
+    "no_new_training": true,
+    "no_extra_seeds": true,
+    "no_e10_c": true,
+    "forbidden_final_test_or_holdout_accessed": false,
+    "original_stage1_results_preserved": true
+  },
+  "models": {
+    "E9": {
+      "model_name": "E9-432",
+      "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter_path": "v5/runs/full_e9_s42/checkpoint-432",
+      "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449"
+    },
+    "E10_A": {
+      "model_name": "E10-A-432",
+      "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter_path": "v6/runs/full_e10_a_s42/checkpoint-432",
+      "adapter_sha256": "c20888f8cdbeef761c9a205b6c575cf6244ca312c43fed989f3d1939bea7b657"
+    },
+    "E10_B": {
+      "model_name": "E10-B-432",
+      "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+      "adapter_path": "v6/runs/full_e10_b_s42/checkpoint-432",
+      "adapter_sha256": "f7cdaaf12e218f0832d504ecf0e8e4a48ec50c5d87054df5a1cf142d59a64556"
+    }
+  },
+  "prompts": {
+    "D3": {
+      "name": "D3",
+      "path": "v6/reports/e10_stage2_diagnostics/prompts/D3_concise.txt",
+      "sha256": "f36ec98a77c7eb00aae8e0dd1e02a240ffd3f68187bb073f81e09363c9560d2b",
+      "template": "{question}\nAnswer the question using the chart.\nUse exactly this format:\n<plan>lookup or calculate</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nWrite only lookup or calculate in <plan>. If no calculation is needed, use lookup and leave <expression></expression> empty. If a calculation is needed, use calculate with an arithmetic expression. Use as many evidence entries as needed.\n"
+    },
+    "D4": {
+      "name": "D4",
+      "path": "v6/reports/e10_stage2_diagnostics/prompts/D4_concise_swapped.txt",
+      "sha256": "b6117809b2fbc0cafe5c48440593288a9494f42c0314a7572ecb39b73e4e1746",
+      "template": "{question}\nAnswer the question using the chart.\nUse exactly this format:\n<plan>calculate or lookup</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>\nWrite only calculate or lookup in <plan>. If a calculation is needed, use calculate with an arithmetic expression. If no calculation is needed, use lookup and leave <expression></expression> empty. Use as many evidence entries as needed.\n"
+    }
+  },
+  "prompt_definitions": {
+    "D1_reparse": "No new inference: parse Evidence/Plan/Expression tags from existing Stage-1 Direct raw outputs.",
+    "D2_training_prompt": "Training-consistent native instruction; verified identical to Direct prompt for all E10-A/B training records and all 750 eval records after image-token handling; reuses Direct raw outputs.",
+    "P2": "Original frozen P2 prompt from Stage 1 (optional Plan allowed).",
+    "P3": "Original frozen P3 prompt from Stage 1 (explicit Plan required; all three models).",
+    "D3": "Concise structured instruction asking for plan/evidence/expression/answer; exploratory diagnostic prompt.",
+    "D4": "Same concise structured instruction with calculate listed before lookup; tests option-order bias."
+  },
+  "d2_training_instruction_check": {
+    "e10_a_records": 3448,
+    "e10_b_records": 3448,
+    "eval_prompts_checked": 750,
+    "equals_direct": true,
+    "bad": [],
+    "suffix": "Answer the question using the chart.",
+    "training_step432_models": [
+      "E9",
+      "E10-A-432",
+      "E10-B-432"
+    ],
+    "training_prompt_pattern": "<image>\\n{question}\\nAnswer the question using the chart.",
+    "eval_direct_prompt_pattern": "{question}\\nAnswer the question using the chart.",
+    "note": "Processor inserts image token; text after image token is identical. D2 therefore reuses Stage-1 Direct predictions without new inference."
+  },
+  "inference_config": {
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "record_prompt": true,
+    "evidence": "none",
+    "no_image": false,
+    "same_for_all_models": true
+  },
+  "raw_sources": {
+    "E9|dev300|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/dev300_direct.jsonl",
+      "source_sha256": "35f22413bccd202b22167a4516444ee32dd21350f07c4577081b20f25e4827d9",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E9/dev300.jsonl",
+      "enriched_sha256": "4f8be1ce92d524077e26a8a0db993f959a4eb53045369634dd10e92faf0eb0d6"
+    },
+    "E9|dev300|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/dev300_direct.jsonl",
+      "source_sha256": "35f22413bccd202b22167a4516444ee32dd21350f07c4577081b20f25e4827d9",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E9|dev300|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/dev300_p2.jsonl",
+      "source_sha256": "915d7f45eef8decc99a3a59f0186f51b8061d02f2a1755506c7456815dcd04c9",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E9|dev300|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/dev300_p3.jsonl",
+      "source_sha256": "d19036a80f20bc6cffdb81402642702fcbc3ceb4a6534359bb17e144ee0258ae",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 298,
+        "valid_calculate": 2
+      }
+    },
+    "E9|dev300|D3": {
+      "source": "v6/runs/e10_stage2_eval/e9_D3/predictions.jsonl",
+      "source_sha256": "046d9f2c3f347ad9b85f884df20fe66178530a65f6745ecf714594ea15c32ba9",
+      "reused_stage1": false,
+      "job": "e9_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e9_D3/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 269,
+        "invalid": 31
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E9/dev300.jsonl",
+      "enriched_sha256": "6a4c2819e07a54b3c1c3c0b90f5fcc3070681af2342af6e3b59f4099e77aa624"
+    },
+    "E9|dev300|D4": {
+      "source": "v6/runs/e10_stage2_eval/e9_D4/predictions.jsonl",
+      "source_sha256": "8b175e78c63d84b69b3561e63cceaa79df1a37637705e95f043fed97a1bd5a4b",
+      "reused_stage1": false,
+      "job": "e9_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e9_D4/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 260,
+        "invalid": 40
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E9/dev300.jsonl",
+      "enriched_sha256": "13c7281eb909a139116fe0354bac3344e9c76ceefc7c2b66ea66411f0af5cfc7"
+    },
+    "E9|h_full|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_full_direct.jsonl",
+      "source_sha256": "0e6b664c9d4f548c51687ef9948094e4344d9fa46f7bff3943de26247079d506",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E9/h_full.jsonl",
+      "enriched_sha256": "7ef4efd6e6b16fed7765a0077279da5a9fc536f1364e718059779e00ce82914b"
+    },
+    "E9|h_full|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_full_direct.jsonl",
+      "source_sha256": "0e6b664c9d4f548c51687ef9948094e4344d9fa46f7bff3943de26247079d506",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E9|h_full|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_full_p2.jsonl",
+      "source_sha256": "0d59a4ce8ae01e374e77f87e78c9866d4d9eeb727e562a37aa7fecfcc321d509",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E9|h_full|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_full_p3.jsonl",
+      "source_sha256": "2706eac8707b072797c82bb0e63666957bb5a77ae138a4947485c103923f8471",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 299,
+        "valid_calculate": 1
+      }
+    },
+    "E9|h_full|D3": {
+      "source": "v6/runs/e10_stage2_eval/e9_D3/predictions.jsonl",
+      "source_sha256": "046d9f2c3f347ad9b85f884df20fe66178530a65f6745ecf714594ea15c32ba9",
+      "reused_stage1": false,
+      "job": "e9_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e9_D3/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 224,
+        "invalid": 76
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E9/h_full.jsonl",
+      "enriched_sha256": "e4d45eb9daaaa85f90b3e4b4042c697bd39dd56e1068aa41bda587559e2074bb"
+    },
+    "E9|h_full|D4": {
+      "source": "v6/runs/e10_stage2_eval/e9_D4/predictions.jsonl",
+      "source_sha256": "8b175e78c63d84b69b3561e63cceaa79df1a37637705e95f043fed97a1bd5a4b",
+      "reused_stage1": false,
+      "job": "e9_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e9_D4/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 196,
+        "invalid": 104
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E9/h_full.jsonl",
+      "enriched_sha256": "62567873fd88c35419ca9ebd9e6633556b9b079de245414c872353aee342c369"
+    },
+    "E9|h_lookup|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_lookup_direct.jsonl",
+      "source_sha256": "0db53cea6d0a56d7f640659b2e14d264eeaa3cbea844e2d3e72989d5708da621",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E9/h_lookup.jsonl",
+      "enriched_sha256": "96bff43b50ba3074eae54ee51ea768639ab130d0ad5f90e2f57eb549887b7459"
+    },
+    "E9|h_lookup|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_lookup_direct.jsonl",
+      "source_sha256": "0db53cea6d0a56d7f640659b2e14d264eeaa3cbea844e2d3e72989d5708da621",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      }
+    },
+    "E9|h_lookup|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_lookup_p2.jsonl",
+      "source_sha256": "bcbd1bdcc4ce1f6ca683af5708777a75f2d78842498f86533f4035c62fa87e3e",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      }
+    },
+    "E9|h_lookup|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E9/h_lookup_p3.jsonl",
+      "source_sha256": "7d5324cbfdbdd7ffe8953cbc097d053f4e40b16a43acc7904cd197695c6eaaa6",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      }
+    },
+    "E9|h_lookup|D3": {
+      "source": "v6/runs/e10_stage2_eval/e9_D3/predictions.jsonl",
+      "source_sha256": "046d9f2c3f347ad9b85f884df20fe66178530a65f6745ecf714594ea15c32ba9",
+      "reused_stage1": false,
+      "job": "e9_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e9_D3/run_config.json",
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E9/h_lookup.jsonl",
+      "enriched_sha256": "9aded4a5d8484f2a8d9fa7641886f34ff24d43257d421bab445bba328f6e6015"
+    },
+    "E9|h_lookup|D4": {
+      "source": "v6/runs/e10_stage2_eval/e9_D4/predictions.jsonl",
+      "source_sha256": "8b175e78c63d84b69b3561e63cceaa79df1a37637705e95f043fed97a1bd5a4b",
+      "reused_stage1": false,
+      "job": "e9_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e9_D4/run_config.json",
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E9/h_lookup.jsonl",
+      "enriched_sha256": "48cfcddf81c51d6cb895dbd489329536dcc164ee025ad764822e48a5988d5689"
+    },
+    "E10_A|dev300|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/dev300_direct.jsonl",
+      "source_sha256": "b67c08502b0f42fee6fe498ace9376fa22951bdf2665ad09ff27883e8475fdfd",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E10_A/dev300.jsonl",
+      "enriched_sha256": "c34f7da698966dcf27db648ff822fd3b08a0b33cdb8a1052cd19cbbbe715d637"
+    },
+    "E10_A|dev300|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/dev300_direct.jsonl",
+      "source_sha256": "b67c08502b0f42fee6fe498ace9376fa22951bdf2665ad09ff27883e8475fdfd",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E10_A|dev300|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/dev300_p2.jsonl",
+      "source_sha256": "878966861bc59721f9f38715e2054725563f57a9549d4fc8413454553b74445a",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E10_A|dev300|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/dev300_p3.jsonl",
+      "source_sha256": "807b724ea76d3f2e9dd78be28467e814c2f22a504ae8ecd7c47703b529320643",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 298,
+        "valid_calculate": 2
+      }
+    },
+    "E10_A|dev300|D3": {
+      "source": "v6/runs/e10_stage2_eval/e10a_D3/predictions.jsonl",
+      "source_sha256": "ef172476321457e73b246ad54c7d0376659d1dfad88e2d9662835ee49d7568ad",
+      "reused_stage1": false,
+      "job": "e10a_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e10a_D3/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "invalid": 276,
+        "valid_lookup": 24
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E10_A/dev300.jsonl",
+      "enriched_sha256": "733fa424f9979d0b61fc07a24ff6c7292705e9cfebcdf1e708aa00e918d142c2"
+    },
+    "E10_A|dev300|D4": {
+      "source": "v6/runs/e10_stage2_eval/e10a_D4/predictions.jsonl",
+      "source_sha256": "25396b4e55654315ba7f3f3680db842313ef10cc6988b18592f9eec0a5f3fdec",
+      "reused_stage1": false,
+      "job": "e10a_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e10a_D4/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 270,
+        "invalid": 30
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E10_A/dev300.jsonl",
+      "enriched_sha256": "4f50f0e6d9851a41bc9e6be5fd49326c492206db10bf6d350493cefe4ff68b2e"
+    },
+    "E10_A|h_full|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_direct.jsonl",
+      "source_sha256": "aa5a8af5cca2ef457f019ccf0a2fa0fc16d88310499c59426f4482bb57d14786",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E10_A/h_full.jsonl",
+      "enriched_sha256": "f0d154bdd7acbfb74fd52f9d601abb0e79d1acf54b22365f7a56bfdbcb57ffec"
+    },
+    "E10_A|h_full|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_direct.jsonl",
+      "source_sha256": "aa5a8af5cca2ef457f019ccf0a2fa0fc16d88310499c59426f4482bb57d14786",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E10_A|h_full|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_p2.jsonl",
+      "source_sha256": "d1adc7b724edaa1912d92a80c2a50d5f9f2076797d01a27bb40640e0c3071399",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E10_A|h_full|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_p3.jsonl",
+      "source_sha256": "3fe8bc22db2919683e0e4ca4c33e864c04a9d9d8972d33133063245b1a541836",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 294,
+        "valid_calculate": 6
+      }
+    },
+    "E10_A|h_full|D3": {
+      "source": "v6/runs/e10_stage2_eval/e10a_D3/predictions.jsonl",
+      "source_sha256": "ef172476321457e73b246ad54c7d0376659d1dfad88e2d9662835ee49d7568ad",
+      "reused_stage1": false,
+      "job": "e10a_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e10a_D3/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "invalid": 300
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E10_A/h_full.jsonl",
+      "enriched_sha256": "47fea8b44ed53e056f41630524e9880e3cd6d1bf17dc9915f902a8887ded62f3"
+    },
+    "E10_A|h_full|D4": {
+      "source": "v6/runs/e10_stage2_eval/e10a_D4/predictions.jsonl",
+      "source_sha256": "25396b4e55654315ba7f3f3680db842313ef10cc6988b18592f9eec0a5f3fdec",
+      "reused_stage1": false,
+      "job": "e10a_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e10a_D4/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 300
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E10_A/h_full.jsonl",
+      "enriched_sha256": "b3a6ff1c5930be91763bdeba764dfbdc6306e95cce68b289a839ad510597481e"
+    },
+    "E10_A|h_lookup|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_direct.jsonl",
+      "source_sha256": "a3951096d2744f7145e96616043d061bb43778a82a059474ad1ee3c8b5d52785",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E10_A/h_lookup.jsonl",
+      "enriched_sha256": "5696f4fa6eaf46e4b9e1019a14637daea95bc9b1d053e7f99243ee79dcb5eb95"
+    },
+    "E10_A|h_lookup|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_direct.jsonl",
+      "source_sha256": "a3951096d2744f7145e96616043d061bb43778a82a059474ad1ee3c8b5d52785",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      }
+    },
+    "E10_A|h_lookup|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_p2.jsonl",
+      "source_sha256": "f82e48d6d46ed0028d7b2b065f8ac7c4bd269b345bab0078b8cb54de8fc940cc",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      }
+    },
+    "E10_A|h_lookup|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_p3.jsonl",
+      "source_sha256": "b4e0067489f38fddf74dab90550e901a2678f9bf64900c2a79f2625ef31cd28e",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      }
+    },
+    "E10_A|h_lookup|D3": {
+      "source": "v6/runs/e10_stage2_eval/e10a_D3/predictions.jsonl",
+      "source_sha256": "ef172476321457e73b246ad54c7d0376659d1dfad88e2d9662835ee49d7568ad",
+      "reused_stage1": false,
+      "job": "e10a_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e10a_D3/run_config.json",
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "invalid": 87,
+        "valid_lookup": 63
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E10_A/h_lookup.jsonl",
+      "enriched_sha256": "c7fe2fbc1748e2fd148f09a5ddee47fd99ec84333ba91672c7b3c655dca32ec7"
+    },
+    "E10_A|h_lookup|D4": {
+      "source": "v6/runs/e10_stage2_eval/e10a_D4/predictions.jsonl",
+      "source_sha256": "25396b4e55654315ba7f3f3680db842313ef10cc6988b18592f9eec0a5f3fdec",
+      "reused_stage1": false,
+      "job": "e10a_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e10a_D4/run_config.json",
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E10_A/h_lookup.jsonl",
+      "enriched_sha256": "de54431e56a2180386255373da0913f226d85c3f5c52ec37cef8aa1c50b7d078"
+    },
+    "E10_B|dev300|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/dev300_direct.jsonl",
+      "source_sha256": "b5bf89481e7611fc26c095753832c7206f1d1b1643cb36ef9c1657deadebdbe6",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 298,
+        "valid_calculate": 2
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E10_B/dev300.jsonl",
+      "enriched_sha256": "39a58b893869689e48bb4a829b7de03463b93551d3e50aa25002c96167452c66"
+    },
+    "E10_B|dev300|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/dev300_direct.jsonl",
+      "source_sha256": "b5bf89481e7611fc26c095753832c7206f1d1b1643cb36ef9c1657deadebdbe6",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 298,
+        "valid_calculate": 2
+      }
+    },
+    "E10_B|dev300|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/dev300_p2.jsonl",
+      "source_sha256": "107d576bfa5776131a5fa747b10d0338c5911f089b0ab06e0ae797d0f2b78a42",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E10_B|dev300|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/dev300_p3.jsonl",
+      "source_sha256": "1873a01bfb07200b7a857a5ef46cbecd15b9e03fcefad6daea6a75e029b2c475",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 300
+      }
+    },
+    "E10_B|dev300|D3": {
+      "source": "v6/runs/e10_stage2_eval/e10b_D3/predictions.jsonl",
+      "source_sha256": "1b960e268d5cbf3bbb041b7394ac6a4c8e6318c723ca57c51c31427ab6f6a70d",
+      "reused_stage1": false,
+      "job": "e10b_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e10b_D3/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 289,
+        "invalid": 10,
+        "valid_calculate": 1
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E10_B/dev300.jsonl",
+      "enriched_sha256": "6a2260db00962b0c865c7689597ad758afa9ddb00fba5293555af66607939835"
+    },
+    "E10_B|dev300|D4": {
+      "source": "v6/runs/e10_stage2_eval/e10b_D4/predictions.jsonl",
+      "source_sha256": "1f798455ee95ba3c3167fb553426f501c99740769ef1ac4cbb9119aa387e4ba0",
+      "reused_stage1": false,
+      "job": "e10b_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e10b_D4/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 289,
+        "invalid": 6,
+        "valid_calculate": 5
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E10_B/dev300.jsonl",
+      "enriched_sha256": "61e01054fc1cb6ffb650caa6755abbe6b295067746666638196d1a6d7427326a"
+    },
+    "E10_B|h_full|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_full_direct.jsonl",
+      "source_sha256": "421484f532354a4de46700a63d06045860ca1e84539dbfa305f0582d5f14b91d",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_calculate": 299,
+        "missing": 1
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E10_B/h_full.jsonl",
+      "enriched_sha256": "8cff2cdb58cf3d1cb58d7b7af2b2f14d210018a2ee4af8cb0a8b15a2da0574f1"
+    },
+    "E10_B|h_full|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_full_direct.jsonl",
+      "source_sha256": "421484f532354a4de46700a63d06045860ca1e84539dbfa305f0582d5f14b91d",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_calculate": 299,
+        "missing": 1
+      }
+    },
+    "E10_B|h_full|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_full_p2.jsonl",
+      "source_sha256": "b3e930c45eeed18be4f84f4a584cd9c95f6900f00f097bfa75c564e73703fd04",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 300
+      }
+    },
+    "E10_B|h_full|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_full_p3.jsonl",
+      "source_sha256": "4af5f7030bfd58ad47685640c5621549be538cd68a5cd20b8145809790e05d18",
+      "reused_stage1": true,
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 300
+      }
+    },
+    "E10_B|h_full|D3": {
+      "source": "v6/runs/e10_stage2_eval/e10b_D3/predictions.jsonl",
+      "source_sha256": "1b960e268d5cbf3bbb041b7394ac6a4c8e6318c723ca57c51c31427ab6f6a70d",
+      "reused_stage1": false,
+      "job": "e10b_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e10b_D3/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 289,
+        "invalid": 11
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E10_B/h_full.jsonl",
+      "enriched_sha256": "27fb3605ca8efd7fbef1cc01a01b9242ac5dea366ec3e301ac4d013f6bfd44df"
+    },
+    "E10_B|h_full|D4": {
+      "source": "v6/runs/e10_stage2_eval/e10b_D4/predictions.jsonl",
+      "source_sha256": "1f798455ee95ba3c3167fb553426f501c99740769ef1ac4cbb9119aa387e4ba0",
+      "reused_stage1": false,
+      "job": "e10b_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e10b_D4/run_config.json",
+      "n": 300,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 240,
+        "invalid": 55,
+        "valid_calculate": 5
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E10_B/h_full.jsonl",
+      "enriched_sha256": "4bfc3245399cdbd1baf7bda506b515af76b05a5d143d29dbd5e4da3760614464"
+    },
+    "E10_B|h_lookup|D1_reparse": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_lookup_direct.jsonl",
+      "source_sha256": "cf97d71291cff07c3ffaa685c89d17c1d78da5f0a4f6943c04383b2ea94e1598",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 149,
+        "missing": 1
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D1_reparse/E10_B/h_lookup.jsonl",
+      "enriched_sha256": "017e0627d081a4837d8dcda32abbdea77c0dedbd6979408820bb8f17c981f695"
+    },
+    "E10_B|h_lookup|D2_training_prompt": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_lookup_direct.jsonl",
+      "source_sha256": "cf97d71291cff07c3ffaa685c89d17c1d78da5f0a4f6943c04383b2ea94e1598",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 149,
+        "missing": 1
+      }
+    },
+    "E10_B|h_lookup|P2": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_lookup_p2.jsonl",
+      "source_sha256": "18d2d97b3be1631293a61a5b003eb2409dc36812c862c676656c1d504114b80f",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "missing": 150
+      }
+    },
+    "E10_B|h_lookup|P3": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_B/h_lookup_p3.jsonl",
+      "source_sha256": "1cdda29ddfefc46bdbb993645014f5ff70b5fb9fa2786e3400be42a40fa5da4e",
+      "reused_stage1": true,
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      }
+    },
+    "E10_B|h_lookup|D3": {
+      "source": "v6/runs/e10_stage2_eval/e10b_D3/predictions.jsonl",
+      "source_sha256": "1b960e268d5cbf3bbb041b7394ac6a4c8e6318c723ca57c51c31427ab6f6a70d",
+      "reused_stage1": false,
+      "job": "e10b_D3",
+      "run_config": "v6/runs/e10_stage2_eval/e10b_D3/run_config.json",
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D3/E10_B/h_lookup.jsonl",
+      "enriched_sha256": "f6c89efee436a136acce44b4f5debf18f501031f49d10d86b36d7deddbc61370"
+    },
+    "E10_B|h_lookup|D4": {
+      "source": "v6/runs/e10_stage2_eval/e10b_D4/predictions.jsonl",
+      "source_sha256": "1f798455ee95ba3c3167fb553426f501c99740769ef1ac4cbb9119aa387e4ba0",
+      "reused_stage1": false,
+      "job": "e10b_D4",
+      "run_config": "v6/runs/e10_stage2_eval/e10b_D4/run_config.json",
+      "n": 150,
+      "errors": 0,
+      "plan_counts": {
+        "valid_lookup": 150
+      },
+      "enriched_path": "v6/reports/e10_stage2_diagnostics/predictions/D4/E10_B/h_lookup.jsonl",
+      "enriched_sha256": "0ff968283f4ec0eab8282cbe01d14a60c7709ffc11b636fc0f3f37db13f46b98"
+    }
+  },
+  "metric_definitions": {
+    "answer_accuracy": "content_answer_accuracy via frozen chart_eval.evaluate (P0 Direct/D1/D2; P2/P3/D3/D4 structured)",
+    "strict_format_rate": "strict_format_check; for D1/D2/Direct as diagnostic optional-Plan P2 strict; for P2 optional Plan; for P3/D3/D4 explicit Plan required",
+    "process_fidelity_rate": "gold-process datasets only: lookup = answer correct AND Evidence exact AND valid empty Expression AND strict format; calculate = answer correct AND Evidence exact AND Expression exact AND strict format",
+    "process_complete_coverage": "valid explicit Plan AND Evidence present+parseable AND Expression valid AND nonempty answer tag",
+    "plan_distribution": "valid explicit plan labels lookup/calculate; invalid/missing separately",
+    "d5_groups": "synthetic_hfull/synthetic_hlookup vs natural_all/human/augmented/rule lookup/rule arithmetic; dev300 human/augmented source is original data source field"
+  },
+  "outputs": {
+    "metrics_csv": "v6/reports/e10_stage2_diagnostics/metrics.csv",
+    "plan_distribution_csv": "v6/reports/e10_stage2_diagnostics/plan_distribution.csv",
+    "process_fidelity_csv": "v6/reports/e10_stage2_diagnostics/process_fidelity.csv",
+    "d1_direct_reparse_csv": "v6/reports/e10_stage2_diagnostics/d1_direct_reparse.csv",
+    "d5_coverage_csv": "v6/reports/e10_stage2_diagnostics/d5_coverage.csv",
+    "prompt_comparison_csv": "v6/reports/e10_stage2_diagnostics/prompt_comparison.csv",
+    "predictions_dir": "v6/reports/e10_stage2_diagnostics/predictions",
+    "report": "v6/reports/e10_stage2_diagnostics/diagnostics_report.md"
+  },
+  "inference_config_validation": {
+    "all_pass": true,
+    "jobs": {
+      "E9_D3": {
+        "adapter_sha_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels": true,
+        "record_prompt": true,
+        "evidence_none": true,
+        "predictions_750": true
+      },
+      "E9_D4": {
+        "adapter_sha_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels": true,
+        "record_prompt": true,
+        "evidence_none": true,
+        "predictions_750": true
+      },
+      "E10_A_D3": {
+        "adapter_sha_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels": true,
+        "record_prompt": true,
+        "evidence_none": true,
+        "predictions_750": true
+      },
+      "E10_A_D4": {
+        "adapter_sha_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels": true,
+        "record_prompt": true,
+        "evidence_none": true,
+        "predictions_750": true
+      },
+      "E10_B_D3": {
+        "adapter_sha_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels": true,
+        "record_prompt": true,
+        "evidence_none": true,
+        "predictions_750": true
+      },
+      "E10_B_D4": {
+        "adapter_sha_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels": true,
+        "record_prompt": true,
+        "evidence_none": true,
+        "predictions_750": true
+      }
+    }
+  },
+  "independent_recheck": {
+    "all_pass": true,
+    "n_checks": 467,
+    "metrics_rows": 54,
+    "failed_checks": [],
+    "errors": []
+  }
+}

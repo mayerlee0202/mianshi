@@ -1,0 +1,5 @@
+{question}
+Answer the question using the chart.
+Use exactly this format:
+<plan>calculate or lookup</plan><evidence>a=category|series|value|unit; b=category|series|value|unit</evidence><expression>calculation</expression><answer>final answer</answer>
+Write only calculate or lookup in <plan>. If a calculation is needed, use calculate with an arithmetic expression. If no calculation is needed, use lookup and leave <expression></expression> empty. Use as many evidence entries as needed.
