@@ -1,0 +1,22 @@
+{
+  "schema": "v7_e11_target_consistency_v1",
+  "generated_at": "2026-12-27T04:03:21",
+  "n_rows": 3448,
+  "n_rewritten": 974,
+  "n_retained_original": 2474,
+  "target_mismatch_count": 0,
+  "image_mismatch_count": 0,
+  "row_order_preserved": true,
+  "natural_rows_fully_identical": true,
+  "unselected_rows_with_identical_targets": 2474,
+  "rewritten_only_user_question_changed": true,
+  "assistant_target_byte_identical_3448": true,
+  "images_identical_3448": true,
+  "supervised_and_segment_token_fields_unchanged": true,
+  "target_hash_multiset_preserved": true,
+  "total_supervised_tokens_e10a": 117954,
+  "total_supervised_tokens_e11": 117954,
+  "total_target_bytes_e10a": 309773,
+  "total_target_bytes_e11": 309773,
+  "all_pass": true
+}

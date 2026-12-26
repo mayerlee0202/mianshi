@@ -1,0 +1,158 @@
+{
+  "schema": "v7_e11_parent_overlap_v1",
+  "generated_at": "2026-12-27T04:03:21",
+  "e11_parent_sets": {
+    "all_train_parents": 1929,
+    "rewritten_parents": 974
+  },
+  "overlap_with_eval_sets": {
+    "H-full": {
+      "set": "H-full",
+      "e11_n": 1929,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "H-lookup": {
+      "set": "H-lookup",
+      "e11_n": 1929,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "dev300": {
+      "set": "dev300",
+      "e11_n": 1929,
+      "other_n": 300,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "Stage3_150": {
+      "set": "Stage3_150",
+      "e11_n": 1929,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "E9_train": {
+      "set": "E9_train",
+      "e11_n": 1929,
+      "other_n": 1940,
+      "overlap": 1929,
+      "overlap_ratio_of_e11": 1.0
+    },
+    "H-clean": {
+      "set": "H-clean",
+      "e11_n": 1929,
+      "other_n": 143,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    }
+  },
+  "rewritten_parent_overlap_with_eval_sets": {
+    "H-full": {
+      "set": "H-full",
+      "e11_n": 974,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "H-lookup": {
+      "set": "H-lookup",
+      "e11_n": 974,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "dev300": {
+      "set": "dev300",
+      "e11_n": 974,
+      "other_n": 300,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "Stage3_150": {
+      "set": "Stage3_150",
+      "e11_n": 974,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    }
+  },
+  "table_sha_overlap_with_eval_sets": {
+    "H-full": {
+      "set": "H-full",
+      "e11_n": 1928,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "H-lookup": {
+      "set": "H-lookup",
+      "e11_n": 1928,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "dev300": {
+      "set": "dev300",
+      "e11_n": 1928,
+      "other_n": 300,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "Stage3": {
+      "set": "Stage3",
+      "e11_n": 1928,
+      "other_n": 150,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    },
+    "H-clean": {
+      "set": "H-clean",
+      "e11_n": 1928,
+      "other_n": 143,
+      "overlap": 0,
+      "overlap_ratio_of_e11": 0.0
+    }
+  },
+  "all_train_parents_equal_e10a_parents": true,
+  "note": "Parent_chart_id equals ChartQA train image SHA256. E11 inherits E10-A training parent split unchanged; E11 adds no new image/table.",
+  "candidate_pool": {
+    "source": "data/processed/audit/clean_index.jsonl usable= true (ChartQA train only)",
+    "available_clean_parents": 22071,
+    "specified_exclusion": {
+      "n_candidates": 19681,
+      "n_with_table_file": 19681,
+      "chart_type_distribution": {
+        "bar": 15645,
+        "line": 2245,
+        "unknown": 1252,
+        "pie": 539
+      },
+      "excluded_sets": {
+        "e9_train": 1940,
+        "e10_e11_train": 1929,
+        "H-full": 150,
+        "H-lookup": 150,
+        "dev300": 300,
+        "Stage3_150": 150,
+        "H-clean": 143
+      },
+      "excluded_union": 2390
+    },
+    "strict_exclusion_also_v3_allocated": {
+      "n_candidates": 18346,
+      "n_with_table_file": 18346,
+      "chart_type_distribution": {
+        "bar": 14527,
+        "line": 2079,
+        "unknown": 1252,
+        "pie": 488
+      },
+      "excluded_union": 3725
+    },
+    "sufficient_for_future_independent_eval": true,
+    "note": "Counts only available ChartQA train parent charts; no new independent evaluation questions generated and no test/holdout accessed."
+  }
+}

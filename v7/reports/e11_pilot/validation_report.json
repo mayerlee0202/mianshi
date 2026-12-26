@@ -1,0 +1,147 @@
+{
+  "n": 100,
+  "checks": {
+    "n_100": true,
+    "lookup_50": true,
+    "calculate_50": true,
+    "all_ops_present": true,
+    "unique_sample_ids": true,
+    "unique_questions": true,
+    "no_auto_flags": true,
+    "target_exact_preserved": true,
+    "all_evidence_entities_preserved": true,
+    "number_multiset_preserved": true,
+    "unit_cues_preserved": true,
+    "ratio_operand_order_preserved": true,
+    "source_e10a_hash_matches_config": true,
+    "target_byte_identical": true
+  },
+  "all_pass": true,
+  "task_counts": {
+    "calculate": 50,
+    "lookup": 50
+  },
+  "operation_counts": {
+    "difference": 16,
+    "sum": 12,
+    "lookup": 50,
+    "average": 13,
+    "ratio": 9
+  },
+  "chart_type_counts": {
+    "bar": 89,
+    "line": 9,
+    "pie": 2
+  },
+  "template_family_counts": {
+    "diff_s2": 13,
+    "sum_s1": 10,
+    "lk_train_a": 17,
+    "lk_train_c": 16,
+    "avg_s1": 10,
+    "sum_s2": 2,
+    "lk_train_b": 17,
+    "ratio_s2": 8,
+    "diff_s1": 3,
+    "avg_s2": 3,
+    "ratio_s1": 1
+  },
+  "rewrite_template_counts": {
+    "difference_p04_c01": 1,
+    "sum_p03_c02": 3,
+    "lookup_v20": 6,
+    "difference_p04_c05": 1,
+    "lookup_v18": 1,
+    "average_p03_c04": 1,
+    "sum_p04_c01": 1,
+    "lookup_v16": 1,
+    "lookup_v11": 1,
+    "sum_p03_c04": 1,
+    "lookup_v22": 3,
+    "ratio_p05_c00": 4,
+    "difference_p06_c03": 1,
+    "lookup_v14": 2,
+    "difference_p01_c03": 1,
+    "average_p07_c03": 1,
+    "lookup_v04": 1,
+    "difference_p00_c05": 1,
+    "lookup_v12": 3,
+    "sum_p04_c00": 1,
+    "ratio_p07_c00": 1,
+    "lookup_v02": 1,
+    "lookup_v21": 1,
+    "ratio_p05_c03": 1,
+    "sum_p05_c02": 2,
+    "average_p03_c02": 1,
+    "lookup_v09": 3,
+    "average_p06_c05": 2,
+    "sum_p05_c01": 1,
+    "lookup_v05": 2,
+    "average_p01_c02": 2,
+    "lookup_v19": 1,
+    "lookup_v15": 2,
+    "lookup_v01": 2,
+    "sum_p07_c00": 1,
+    "average_p02_c05": 1,
+    "lookup_v08": 2,
+    "difference_p07_c00": 2,
+    "lookup_v17": 3,
+    "lookup_v06": 2,
+    "difference_p02_c05": 1,
+    "difference_p05_c04": 1,
+    "average_p06_c04": 1,
+    "average_p06_c02": 2,
+    "lookup_v13": 6,
+    "ratio_p03_c00": 1,
+    "lookup_v24": 2,
+    "difference_p05_c01": 2,
+    "difference_p02_c04": 1,
+    "average_p06_c03": 1,
+    "ratio_p00_c00": 1,
+    "lookup_v07": 3,
+    "difference_p03_c01": 1,
+    "sum_p07_c04": 1,
+    "sum_p00_c00": 1,
+    "lookup_v10": 1,
+    "difference_p05_c00": 1,
+    "difference_p04_c02": 1,
+    "lookup_v00": 1,
+    "ratio_p05_c04": 1,
+    "difference_p06_c01": 1,
+    "average_p04_c03": 1
+  },
+  "risk_flag_count": 4,
+  "lexical_summary": {
+    "mean_orig_words": 14.96,
+    "mean_rewrite_words": 16.1,
+    "mean_token_jaccard": 0.5771,
+    "mean_char_edit_similarity": 0.5871,
+    "first_word_top5": [
+      [
+        "what",
+        46
+      ],
+      [
+        "tell",
+        6
+      ],
+      [
+        "calculate",
+        6
+      ],
+      [
+        "for",
+        6
+      ],
+      [
+        "when",
+        6
+      ]
+    ],
+    "unique_first_words": 18,
+    "unique_template_ids": 62,
+    "top_template_share": 0.06
+  },
+  "review_source": "AI-assisted review (not human gold)",
+  "review_decisions_initial": "pending"
+}

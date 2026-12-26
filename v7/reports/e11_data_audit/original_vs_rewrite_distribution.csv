@@ -1,0 +1,87 @@
+dimension,value,original_count,rewrite_count,original_share,rewrite_share
+rewrite_task_type,calculate,487,487,0.5,0.5
+rewrite_task_type,lookup,487,487,0.5,0.5
+operation,average,121,121,0.12423,0.12423
+operation,difference,146,146,0.149897,0.149897
+operation,lookup,487,487,0.5,0.5
+operation,ratio,97,97,0.099589,0.099589
+operation,sum,123,123,0.126283,0.126283
+chart_type,bar,882,882,0.905544,0.905544
+chart_type,line,77,77,0.079055,0.079055
+chart_type,pie,15,15,0.0154,0.0154
+template_family,avg_s1,69,69,0.070842,0.070842
+template_family,avg_s2,52,52,0.053388,0.053388
+template_family,diff_s1,78,78,0.080082,0.080082
+template_family,diff_s2,68,68,0.069815,0.069815
+template_family,lk_train_a,162,162,0.166324,0.166324
+template_family,lk_train_b,164,164,0.168378,0.168378
+template_family,lk_train_c,161,161,0.165298,0.165298
+template_family,ratio_s1,44,44,0.045175,0.045175
+template_family,ratio_s2,53,53,0.054415,0.054415
+template_family,sum_s1,65,65,0.066735,0.066735
+template_family,sum_s2,58,58,0.059548,0.059548
+unit,,366,366,0.37577,0.37577
+unit,%,212,212,0.217659,0.217659
+unit,USD,1,1,0.001027,0.001027
+unit,billion,93,93,0.095483,0.095483
+unit,dollars,22,22,0.022587,0.022587
+unit,million,217,217,0.222793,0.222793
+unit,pp,50,50,0.051335,0.051335
+unit,thousand,13,13,0.013347,0.013347
+numeric_kind,decimal,514,514,0.527721,0.527721
+numeric_kind,integer,460,460,0.472279,0.472279
+length_bin,Q1,348,348,0.35729,0.35729
+length_bin,Q2,178,178,0.182752,0.182752
+length_bin,Q3,258,258,0.264887,0.264887
+length_bin,Q4,190,190,0.195072,0.195072
+first_word,what,685,478,0.703285,0.49076
+first_word,for,160,86,0.164271,0.088296
+first_word,how,121,53,0.12423,0.054415
+first_word,in,0,42,0.0,0.043121
+first_word,taking,0,32,0.0,0.032854
+first_word,reading,0,28,0.0,0.028747
+first_word,tell,0,28,0.0,0.028747
+first_word,when,0,24,0.0,0.024641
+first_word,by,0,24,0.0,0.024641
+first_word,find,4,19,0.004107,0.019507
+first_word,calculate,0,21,0.0,0.021561
+first_word,from,0,19,0.0,0.019507
+first_word,looking,0,19,0.0,0.019507
+first_word,compute,0,18,0.0,0.01848
+first_word,on,0,16,0.0,0.016427
+first_word,under,0,15,0.0,0.0154
+first_word,could,0,14,0.0,0.014374
+first_word,if,0,14,0.0,0.014374
+first_word,using,0,14,0.0,0.014374
+first_word,express,0,10,0.0,0.010267
+first_word,report,4,0,0.004107,0.0
+opening3,what is the,626,192,0.64271,0.197125
+opening3,how many times,53,18,0.054415,0.01848
+opening3,how much more,68,0,0.069815,0.0
+opening3,what value is,0,34,0.0,0.034908
+opening3,what value do,0,31,0.0,0.031828
+opening3,tell me the,0,28,0.0,0.028747
+opening3,what does the,0,27,0.0,0.027721
+opening3,what value does,1,24,0.001027,0.024641
+opening3,by how much,0,24,0.0,0.024641
+opening3,when looking at,0,24,0.0,0.024641
+opening3,how far apart,0,22,0.0,0.022587
+opening3,calculate the average,0,21,0.0,0.021561
+opening3,what value can,0,20,0.0,0.020534
+opening3,looking at the,0,19,0.0,0.019507
+opening3,find the absolute,0,19,0.0,0.019507
+opening3,what value belongs,0,19,0.0,0.019507
+opening3,what value corresponds,0,19,0.0,0.019507
+opening3,in the chart,0,19,0.0,0.019507
+opening3,compute the sum,0,18,0.0,0.01848
+opening3,what combined value,0,18,0.0,0.01848
+opening3,taking the values,0,17,0.0,0.017454
+opening3,on average what,0,16,0.0,0.016427
+opening3,what total results,0,16,0.0,0.016427
+opening3,what figure appears,0,16,0.0,0.016427
+opening3,what mean value,0,15,0.0,0.0154
+opening3,if you add,0,14,0.0,0.014374
+opening3,could you give,0,14,0.0,0.014374
+opening3,how much do,0,13,0.0,0.013347
+opening3,what figure is,0,12,0.0,0.01232
+opening3,for 2008 what,7,3,0.007187,0.00308

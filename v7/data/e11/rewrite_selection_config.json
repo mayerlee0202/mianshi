@@ -1,0 +1,611 @@
+{
+  "schema": "v7_e11_rewrite_selection_config_v1",
+  "generated_at": "2026-12-27T03:53:32",
+  "seed": 42,
+  "method": "binary MILP over 974 lookup/calculate parent pairs; each parent exactly one rewritten side; total 487 lookup + 487 calculate; stratum half-balance constraints",
+  "constraints": [
+    {
+      "name": "lookup_template_family=lk_train_a",
+      "total": 325,
+      "target_x_range": [
+        161,
+        164
+      ]
+    },
+    {
+      "name": "lookup_template_family=lk_train_b",
+      "total": 325,
+      "target_x_range": [
+        161,
+        164
+      ]
+    },
+    {
+      "name": "lookup_template_family=lk_train_c",
+      "total": 324,
+      "target_x_range": [
+        161,
+        163
+      ]
+    },
+    {
+      "name": "chart_type=bar",
+      "total": 882,
+      "target_x_range": [
+        440,
+        442
+      ]
+    },
+    {
+      "name": "chart_type=line",
+      "total": 77,
+      "target_x_range": [
+        37,
+        40
+      ]
+    },
+    {
+      "name": "chart_type=pie",
+      "total": 15,
+      "target_x_range": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "lookup_unit=%",
+      "total": 294,
+      "target_x_range": [
+        146,
+        148
+      ]
+    },
+    {
+      "name": "lookup_unit=(blank)",
+      "total": 298,
+      "target_x_range": [
+        148,
+        150
+      ]
+    },
+    {
+      "name": "lookup_unit=USD",
+      "total": 1,
+      "target_x_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "lookup_unit=billion",
+      "total": 105,
+      "target_x_range": [
+        51,
+        54
+      ]
+    },
+    {
+      "name": "lookup_unit=dollars",
+      "total": 23,
+      "target_x_range": [
+        10,
+        13
+      ]
+    },
+    {
+      "name": "lookup_unit=million",
+      "total": 238,
+      "target_x_range": [
+        118,
+        120
+      ]
+    },
+    {
+      "name": "lookup_unit=thousand",
+      "total": 15,
+      "target_x_range": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "lookup_numeric_kind=decimal",
+      "total": 502,
+      "target_x_range": [
+        250,
+        252
+      ]
+    },
+    {
+      "name": "lookup_numeric_kind=integer",
+      "total": 472,
+      "target_x_range": [
+        235,
+        237
+      ]
+    },
+    {
+      "name": "lookup_length_bin=Q1",
+      "total": 364,
+      "target_x_range": [
+        181,
+        183
+      ]
+    },
+    {
+      "name": "lookup_length_bin=Q2",
+      "total": 134,
+      "target_x_range": [
+        66,
+        68
+      ]
+    },
+    {
+      "name": "lookup_length_bin=Q3",
+      "total": 256,
+      "target_x_range": [
+        127,
+        129
+      ]
+    },
+    {
+      "name": "lookup_length_bin=Q4",
+      "total": 220,
+      "target_x_range": [
+        109,
+        111
+      ]
+    },
+    {
+      "name": "calc_operation=average",
+      "total": 244,
+      "target_x_range": [
+        121,
+        123
+      ]
+    },
+    {
+      "name": "calc_operation=difference",
+      "total": 293,
+      "target_x_range": [
+        145,
+        148
+      ]
+    },
+    {
+      "name": "calc_operation=ratio",
+      "total": 194,
+      "target_x_range": [
+        96,
+        98
+      ]
+    },
+    {
+      "name": "calc_operation=sum",
+      "total": 243,
+      "target_x_range": [
+        120,
+        123
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=avg_s1",
+      "total": 140,
+      "target_x_range": [
+        69,
+        71
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=avg_s2",
+      "total": 104,
+      "target_x_range": [
+        51,
+        53
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=diff_s1",
+      "total": 155,
+      "target_x_range": [
+        76,
+        79
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=diff_s2",
+      "total": 138,
+      "target_x_range": [
+        68,
+        70
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=ratio_s1",
+      "total": 86,
+      "target_x_range": [
+        42,
+        44
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=ratio_s2",
+      "total": 108,
+      "target_x_range": [
+        53,
+        55
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=sum_s1",
+      "total": 129,
+      "target_x_range": [
+        63,
+        66
+      ]
+    },
+    {
+      "name": "calc_calc_template_family=sum_s2",
+      "total": 114,
+      "target_x_range": [
+        56,
+        58
+      ]
+    },
+    {
+      "name": "calc_chart_type=bar",
+      "total": 882,
+      "target_x_range": [
+        440,
+        442
+      ]
+    },
+    {
+      "name": "calc_chart_type=line",
+      "total": 77,
+      "target_x_range": [
+        37,
+        40
+      ]
+    },
+    {
+      "name": "calc_chart_type=pie",
+      "total": 15,
+      "target_x_range": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "calc_calc_unit=%",
+      "total": 128,
+      "target_x_range": [
+        63,
+        65
+      ]
+    },
+    {
+      "name": "calc_calc_unit=(blank)",
+      "total": 432,
+      "target_x_range": [
+        215,
+        217
+      ]
+    },
+    {
+      "name": "calc_calc_unit=USD",
+      "total": 1,
+      "target_x_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "calc_calc_unit=billion",
+      "total": 86,
+      "target_x_range": [
+        42,
+        44
+      ]
+    },
+    {
+      "name": "calc_calc_unit=dollars",
+      "total": 20,
+      "target_x_range": [
+        9,
+        11
+      ]
+    },
+    {
+      "name": "calc_calc_unit=million",
+      "total": 197,
+      "target_x_range": [
+        97,
+        100
+      ]
+    },
+    {
+      "name": "calc_calc_unit=pp",
+      "total": 97,
+      "target_x_range": [
+        47,
+        50
+      ]
+    },
+    {
+      "name": "calc_calc_unit=thousand",
+      "total": 13,
+      "target_x_range": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "calc_calc_numeric_kind=decimal",
+      "total": 524,
+      "target_x_range": [
+        261,
+        263
+      ]
+    },
+    {
+      "name": "calc_calc_numeric_kind=integer",
+      "total": 450,
+      "target_x_range": [
+        224,
+        226
+      ]
+    },
+    {
+      "name": "calc_calc_length_bin=Q1",
+      "total": 331,
+      "target_x_range": [
+        164,
+        167
+      ]
+    },
+    {
+      "name": "calc_calc_length_bin=Q2",
+      "total": 226,
+      "target_x_range": [
+        112,
+        114
+      ]
+    },
+    {
+      "name": "calc_calc_length_bin=Q3",
+      "total": 260,
+      "target_x_range": [
+        129,
+        131
+      ]
+    },
+    {
+      "name": "calc_calc_length_bin=Q4",
+      "total": 157,
+      "target_x_range": [
+        77,
+        80
+      ]
+    }
+  ],
+  "lookup_length_quartiles": [
+    12.0,
+    13.0,
+    15.0
+  ],
+  "calculate_length_quartiles": [
+    14.0,
+    16.0,
+    18.0
+  ],
+  "counts": {
+    "parents": 974,
+    "rewrite_lookup": 487,
+    "rewrite_calculate": 487,
+    "retained_original": 974,
+    "total_process_rows": 1948
+  },
+  "selected_distributions": {
+    "rewrite_task_type": {
+      "calculate": 487,
+      "lookup": 487
+    },
+    "operation": {
+      "difference": 146,
+      "lookup": 487,
+      "average": 121,
+      "sum": 123,
+      "ratio": 97
+    },
+    "chart_type": {
+      "bar": 882,
+      "line": 77,
+      "pie": 15
+    },
+    "template_family": {
+      "diff_s1": 78,
+      "lk_train_b": 164,
+      "avg_s1": 69,
+      "sum_s2": 58,
+      "diff_s2": 68,
+      "avg_s2": 52,
+      "lk_train_c": 161,
+      "lk_train_a": 162,
+      "ratio_s2": 53,
+      "sum_s1": 65,
+      "ratio_s1": 44
+    },
+    "unit": {
+      "": 366,
+      "%": 212,
+      "dollars": 22,
+      "million": 217,
+      "billion": 93,
+      "thousand": 13,
+      "pp": 50,
+      "USD": 1
+    },
+    "numeric_kind": {
+      "integer": 460,
+      "decimal": 514
+    },
+    "length_bin": {
+      "Q2": 178,
+      "Q1": 348,
+      "Q4": 190,
+      "Q3": 258
+    }
+  },
+  "all_parents_contact_both_styles": true,
+  "selection_independent_of_model_predictions": true,
+  "model_predictions_used_for_selection": false,
+  "source_hashes": {
+    "e10_a": "1cd177949a533900642b2768e2d3250c689cfcd5ccabe7932737499b4ecf9839",
+    "e10_a_index": "e1934170f7fa101eea815615203581af011011376f05e50306c6f237bd6d1fd8"
+  },
+  "pilot_ids_count": 100,
+  "pilot_ids": [
+    "v3_syn_0215",
+    "v3_syn_1624",
+    "e10_lookup_0571",
+    "v3_syn_0211",
+    "e10_lookup_0745",
+    "e10_lookup_0360",
+    "v3_syn_0328",
+    "v3_syn_0370",
+    "e10_lookup_0367",
+    "e10_lookup_0597",
+    "v3_syn_0208",
+    "e10_lookup_0107",
+    "v3_syn_0707",
+    "v3_syn_1162",
+    "e10_lookup_0617",
+    "v3_syn_1534",
+    "v3_syn_1757",
+    "e10_lookup_0338",
+    "v3_syn_0442",
+    "e10_lookup_0141",
+    "v3_syn_0028",
+    "v3_syn_1699",
+    "e10_lookup_0871",
+    "v3_syn_1067",
+    "e10_lookup_0546",
+    "e10_lookup_0598",
+    "v3_syn_1563",
+    "e10_lookup_0013",
+    "v3_syn_1756",
+    "v3_syn_1053",
+    "e10_lookup_0545",
+    "v3_syn_0342",
+    "v4_clean2_0008",
+    "v3_syn_0504",
+    "e10_lookup_0906",
+    "v3_syn_0246",
+    "e10_lookup_0307",
+    "e10_lookup_0373",
+    "e10_lookup_0952",
+    "e10_lookup_0935",
+    "e10_lookup_0510",
+    "v3_syn_1020",
+    "v3_syn_1993",
+    "e10_lookup_0857",
+    "v3_syn_0969",
+    "v3_syn_0384",
+    "v3_syn_1930",
+    "e10_lookup_0867",
+    "v3_syn_0810",
+    "e10_lookup_0484",
+    "v3_syn_1498",
+    "v3_syn_0306",
+    "v3_syn_0882",
+    "e10_lookup_0388",
+    "v3_syn_0415",
+    "v3_syn_1141",
+    "v3_syn_0537",
+    "e10_lookup_0709",
+    "e10_lookup_0043",
+    "e10_lookup_0066",
+    "v3_syn_1911",
+    "v3_syn_1900",
+    "e10_lookup_0312",
+    "e10_lookup_0973",
+    "e10_lookup_0194",
+    "v3_syn_0039",
+    "e10_lookup_0217",
+    "v3_syn_0866",
+    "e10_lookup_0453",
+    "v3_syn_0059",
+    "v3_syn_0380",
+    "v3_syn_0735",
+    "e10_lookup_0209",
+    "e10_lookup_0609",
+    "v3_syn_0017",
+    "e10_lookup_0241",
+    "e10_lookup_0162",
+    "v3_syn_1272",
+    "v3_syn_0240",
+    "e10_lookup_0494",
+    "e10_lookup_0737",
+    "e10_lookup_0687",
+    "e10_lookup_0852",
+    "e10_lookup_0860",
+    "e10_lookup_0267",
+    "e10_lookup_0926",
+    "e10_lookup_0782",
+    "e10_lookup_0955",
+    "e10_lookup_0776",
+    "e10_lookup_0582",
+    "v3_syn_0903",
+    "v3_syn_0279",
+    "v3_syn_0930",
+    "e10_lookup_0344",
+    "v3_syn_1955",
+    "e10_lookup_0824",
+    "v3_syn_1969",
+    "v3_syn_1570",
+    "v3_syn_1005",
+    "e10_lookup_0371"
+  ],
+  "pilot_distribution": {
+    "task_type": {
+      "calculate": 50,
+      "lookup": 50
+    },
+    "operation": {
+      "difference": 16,
+      "sum": 12,
+      "lookup": 50,
+      "average": 13,
+      "ratio": 9
+    },
+    "chart_type": {
+      "bar": 89,
+      "line": 9,
+      "pie": 2
+    },
+    "template_family": {
+      "diff_s2": 13,
+      "sum_s1": 10,
+      "lk_train_a": 17,
+      "lk_train_c": 16,
+      "avg_s1": 10,
+      "sum_s2": 2,
+      "lk_train_b": 17,
+      "ratio_s2": 8,
+      "diff_s1": 3,
+      "avg_s2": 3,
+      "ratio_s1": 1
+    },
+    "unit": {
+      "million": 24,
+      "billion": 10,
+      "": 40,
+      "%": 20,
+      "pp": 3,
+      "dollars": 1,
+      "USD": 1,
+      "thousand": 1
+    }
+  }
+}

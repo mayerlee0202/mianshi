@@ -1,0 +1,7 @@
+{
+  "pre_generation_template_adjustments": [
+    "quoted multiword \"and\" entities for arithmetic operand clarity",
+    "replaced awkward reading/mean-share template wording"
+  ],
+  "post_generation_per_item_edits": []
+}

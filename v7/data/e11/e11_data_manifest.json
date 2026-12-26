@@ -1,0 +1,68 @@
+{
+  "schema": "v7_e11_data_manifest_v1",
+  "generated_at": "2026-12-27T04:00:29",
+  "status": "e11_data_constructed_not_trained",
+  "source_e10_a": {
+    "path": "v6/data/e10_a.jsonl",
+    "sha256": "1cd177949a533900642b2768e2d3250c689cfcd5ccabe7932737499b4ecf9839"
+  },
+  "source_e10_a_index": {
+    "path": "v6/manifests/e10_a_index.jsonl",
+    "sha256": "e1934170f7fa101eea815615203581af011011376f05e50306c6f237bd6d1fd8"
+  },
+  "counts": {
+    "total": 3448,
+    "synthetic_arithmetic": 974,
+    "synthetic_lookup": 974,
+    "natural_answer_supervision": 1500,
+    "rewritten": 974,
+    "retained_original": 2474,
+    "rewritten_lookup": 487,
+    "rewritten_calculate": 487
+  },
+  "checks": {
+    "e11_rows_3448": true,
+    "e11_index_rows_3448": true,
+    "rewrites_974": true,
+    "rewritten_lookup_487": true,
+    "rewritten_calculate_487": true,
+    "retained_original_2474": true,
+    "natural_1500_unchanged": true,
+    "unselected_2474_byte_identical": true,
+    "order_preserved": true,
+    "images_preserved": true,
+    "assistant_targets_identical": true,
+    "only_974_user_questions_changed": true,
+    "targets_unchanged_count": true,
+    "supervised_token_fields_unchanged": true,
+    "loss_mask_supervised_tokens_unchanged": true,
+    "rewritten_questions_unique_974": true,
+    "no_rewrite_question_collision_with_other_rows": true,
+    "no_validation_flags": true,
+    "final_review_100_plus_high_risk": true,
+    "final_review_prioritizes_non_pilot": true
+  },
+  "all_pass": true,
+  "final_review": {
+    "n": 100,
+    "sample_path": "v7/reports/e11_data_audit/final_review_sample.jsonl",
+    "csv_path": "v7/reports/e11_data_audit/final_review_100_review.csv",
+    "html_path": "v7/reports/e11_data_audit/final_review_100_review_offline.html",
+    "outside_pilot": true
+  },
+  "files": {
+    "e11_train": {
+      "path": "v7/data/e11/e11_train.jsonl",
+      "sha256": "29a47b1814264cce4806b95bc72f2a6dacf582d1ef09034431c59de598339e20"
+    },
+    "e11_train_index": {
+      "path": "v7/data/e11/e11_train_index.jsonl",
+      "sha256": "95ca252e40283c12a9643e39d8cb357da1e94d30d729a3242c2b810ceaf6c2fb"
+    },
+    "e11_rewrite_pairs": {
+      "path": "v7/data/e11/e11_rewrite_pairs.jsonl",
+      "sha256": "f3e514f04ee0207b1bda5559aaad192966152d98c08eb9a7c61cfd12d0a83e29"
+    }
+  },
+  "token_note": "Supervised token fields unchanged from E10-A because targets are byte-identical. Input question text changed for 974 rows; exact tokenizer/preflight statistics are computed separately in v7/reports/e11_data_audit/."
+}

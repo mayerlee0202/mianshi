@@ -1,0 +1,13 @@
+{
+  "n": 100,
+  "review_source": "AI-assisted review (assistant; not human gold; Codex CLI unavailable due auth)",
+  "reviewer": "AI_assisted_semantic_review_assistant",
+  "reviewed_at": "2026-12-27T03:57:09",
+  "decision_counts": {
+    "accept": 100
+  },
+  "risk_reviewed_count": 4,
+  "substantive_semantic_errors_found": 0,
+  "edits_made_after_generation": 0,
+  "notes": "Pilot generated under frozen selection; pre-freeze template fix quoted multiword entities containing \"and\" and removed awkward template wording. No per-item edits after generation; risk cases reviewed with notes above; no substantive semantic error found. Materials remain available for human/Codex review; auto checks are not human approval."
+}

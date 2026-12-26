@@ -1,0 +1,12 @@
+{
+  "n": 100,
+  "review_source": "AI-assisted review (assistant; not human gold; Codex CLI unavailable)",
+  "reviewer": "AI_assisted_semantic_review_assistant",
+  "reviewed_at": "2026-12-27T04:00:29",
+  "decision_counts": {
+    "accept": 100
+  },
+  "risk_flagged_count": 9,
+  "substantive_unresolved_count": 0,
+  "note": "Final batch sample drawn with fixed seed42 from non-pilot rows; high-risk validation rows outside sample would be added (none). Auto checks are not human approval."
+}

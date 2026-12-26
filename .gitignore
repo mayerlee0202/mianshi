@@ -15,3 +15,7 @@ v6/runs/*
 !v6/data/
 !v6/data/e10_a.jsonl
 !v6/data/e10_b.jsonl
+
+!v7/data/
+!v7/data/e11/
+!v7/data/e11/*

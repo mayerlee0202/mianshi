@@ -1,0 +1,213 @@
+{
+  "schema": "v7_e11_leakage_audit_v1",
+  "generated_at": "2026-12-27T04:03:22",
+  "generation_used_stage3_examples": false,
+  "generation_used_eval_predictions_or_model_outputs": false,
+  "stage3_role": "seen diagnostic set; not used for rewrite generation and not a held-out uniqueness guarantee",
+  "rewritten_vs_stage3": {
+    "n_e11": 974,
+    "n_other": 300,
+    "exact_match_count": 0,
+    "exact_examples": [],
+    "pairs_jaccard_ge_0.80": 0,
+    "pairs_jaccard_ge_0.85": 0,
+    "pairs_jaccard_ge_0.90": 0,
+    "max_jaccard": 0.7778,
+    "max_jaccard_pair": {
+      "e11_id": "v3_syn_1243",
+      "other_id": "S3P:S3P075:final",
+      "e11_question": "What is the ratio of 2009 to 2010 in the Deaths per 1,000 live births series?",
+      "other_question": "For deaths per 1,000 live births, what is the ratio of the 2009 rate to the 2010 rate?"
+    },
+    "top_high_similarity": []
+  },
+  "all_train_questions_vs_stage3": {
+    "n_e11": 3448,
+    "n_other": 300,
+    "exact_match_count": 6,
+    "exact_examples": [
+      {
+        "e11_id": "v3_syn_1582",
+        "eval_id": "S3P:S3P137:original",
+        "question": "What is the difference between 2009 and 2010 in the Deaths per 1,000 live births column?"
+      },
+      {
+        "e11_id": "v3_syn_0958",
+        "eval_id": "S3P:S3P099:original",
+        "question": "What is the difference between 1999 and 2000 in the Unemployment rate column?"
+      },
+      {
+        "e11_id": "v3_syn_0427",
+        "eval_id": "S3P:S3P075:original",
+        "question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?"
+      },
+      {
+        "e11_id": "v3_syn_0096",
+        "eval_id": "S3P:S3P005:original",
+        "question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?"
+      },
+      {
+        "e11_id": "v3_syn_0584",
+        "eval_id": "S3P:S3P005:original",
+        "question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?"
+      },
+      {
+        "e11_id": "v3_syn_1243",
+        "eval_id": "S3P:S3P075:original",
+        "question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?"
+      }
+    ],
+    "pairs_jaccard_ge_0.80": 14,
+    "pairs_jaccard_ge_0.85": 11,
+    "pairs_jaccard_ge_0.90": 6,
+    "max_jaccard": 1.0,
+    "max_jaccard_pair": {
+      "e11_id": "v3_syn_1582",
+      "other_id": "S3P:S3P137:original",
+      "e11_question": "What is the difference between 2009 and 2010 in the Deaths per 1,000 live births column?",
+      "other_question": "What is the difference between 2009 and 2010 in the Deaths per 1,000 live births column?"
+    },
+    "top_high_similarity": [
+      {
+        "e11_id": "v3_syn_1582",
+        "eval_id": "S3P:S3P137:original",
+        "jaccard": 1.0,
+        "e11_question": "What is the difference between 2009 and 2010 in the Deaths per 1,000 live births column?",
+        "eval_question": "What is the difference between 2009 and 2010 in the Deaths per 1,000 live births column?"
+      },
+      {
+        "e11_id": "v3_syn_0958",
+        "eval_id": "S3P:S3P099:original",
+        "jaccard": 1.0,
+        "e11_question": "What is the difference between 1999 and 2000 in the Unemployment rate column?",
+        "eval_question": "What is the difference between 1999 and 2000 in the Unemployment rate column?"
+      },
+      {
+        "e11_id": "v3_syn_0427",
+        "eval_id": "S3P:S3P075:original",
+        "jaccard": 1.0,
+        "e11_question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?",
+        "eval_question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?"
+      },
+      {
+        "e11_id": "v3_syn_0096",
+        "eval_id": "S3P:S3P005:original",
+        "jaccard": 1.0,
+        "e11_question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?",
+        "eval_question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?"
+      },
+      {
+        "e11_id": "v3_syn_0584",
+        "eval_id": "S3P:S3P005:original",
+        "jaccard": 1.0,
+        "e11_question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?",
+        "eval_question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?"
+      },
+      {
+        "e11_id": "v3_syn_1243",
+        "eval_id": "S3P:S3P075:original",
+        "jaccard": 1.0,
+        "e11_question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?",
+        "eval_question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?"
+      },
+      {
+        "e11_id": "v3_syn_0959",
+        "eval_id": "S3P:S3P075:original",
+        "jaccard": 0.8889,
+        "e11_question": "How many times is 2010 compared with 2011 in the Deaths per 1,000 live births column?",
+        "eval_question": "How many times is 2009 compared with 2010 in the Deaths per 1,000 live births column?"
+      },
+      {
+        "e11_id": "v3_syn_1162",
+        "eval_id": "S3P:S3P043:original",
+        "jaccard": 0.8824,
+        "e11_question": "What is the difference between 2008 and 2009 in the Net income in million U.S. dollars column?",
+        "eval_question": "What is the difference between 2009 and 2008 in the Net sales in million U.S. dollars column?"
+      },
+      {
+        "e11_id": "chartqa_train_augmented_07714",
+        "eval_id": "S3P:S3P055:final",
+        "jaccard": 0.875,
+        "e11_question": "How many hospitals were there in Latvia in 2000?",
+        "eval_question": "How many hospitals were there in 2000?"
+      },
+      {
+        "e11_id": "v3_syn_0978",
+        "eval_id": "S3P:S3P082:original",
+        "jaccard": 0.8667,
+        "e11_question": "What is the difference between 2008 and 2007 in the Number of visitors in millions column?",
+        "eval_question": "What is the difference between 2007 and 2008 in the Number of nights in millions column?"
+      }
+    ]
+  },
+  "rewritten_vs_Hfull": {
+    "n_e11": 974,
+    "n_other": 300,
+    "exact_match_count": 0,
+    "exact_examples": [],
+    "pairs_jaccard_ge_0.80": 1,
+    "pairs_jaccard_ge_0.85": 1,
+    "pairs_jaccard_ge_0.90": 0,
+    "max_jaccard": 0.8667,
+    "max_jaccard_pair": {
+      "e11_id": "v3_syn_1831",
+      "other_id": "v4_h_0091_seen",
+      "e11_question": "How many times is 1999 compared with 2000 in the Youth unemployment rate series?",
+      "other_question": "How many times is 1999 compared with 2000 in the Youth unemployment rate column?"
+    },
+    "top_high_similarity": [
+      {
+        "e11_id": "v3_syn_1831",
+        "eval_id": "v4_h_0091_seen",
+        "jaccard": 0.8667,
+        "e11_question": "How many times is 1999 compared with 2000 in the Youth unemployment rate series?",
+        "eval_question": "How many times is 1999 compared with 2000 in the Youth unemployment rate column?"
+      }
+    ]
+  },
+  "rewritten_vs_Hlookup": {
+    "n_e11": 974,
+    "n_other": 150,
+    "exact_match_count": 0,
+    "exact_examples": [],
+    "pairs_jaccard_ge_0.80": 0,
+    "pairs_jaccard_ge_0.85": 0,
+    "pairs_jaccard_ge_0.90": 0,
+    "max_jaccard": 0.7059,
+    "max_jaccard_pair": {
+      "e11_id": "e10_lookup_0026",
+      "other_id": "h_lookup_0081",
+      "e11_question": "For 2009, report the value shown in the Deaths per 1,000 live births series.",
+      "other_question": "Which value is shown for 2009 in the Deaths per 1,000 live births column?"
+    },
+    "top_high_similarity": []
+  },
+  "rewritten_vs_dev300": {
+    "n_e11": 974,
+    "n_other": 300,
+    "exact_match_count": 0,
+    "exact_examples": [],
+    "pairs_jaccard_ge_0.80": 0,
+    "pairs_jaccard_ge_0.85": 0,
+    "pairs_jaccard_ge_0.90": 0,
+    "max_jaccard": 0.4737,
+    "max_jaccard_pair": {
+      "e11_id": "e10_lookup_0160",
+      "other_id": "dev_a_0092",
+      "e11_question": "What value corresponds to 2010 in the Number of children born per woman series?",
+      "other_question": "What was the average number of children born per one woman in the urban area?"
+    },
+    "top_high_similarity": []
+  },
+  "parent_overlap_with_stage3": 0,
+  "parent_overlap_with_Hfull": 0,
+  "parent_overlap_with_Hlookup": 0,
+  "parent_overlap_with_dev300": 0,
+  "template_family_overlap_with_stage3": [
+    "avg_s1",
+    "diff_s1",
+    "ratio_s2",
+    "sum_s2"
+  ],
+  "note": "Overlap scores are screening; any surprising overlap is reported. No test/holdout data read. High lexical similarity to eval alone is not used to rewrite questions; leakage audit runs after rewrite freeze."
+}

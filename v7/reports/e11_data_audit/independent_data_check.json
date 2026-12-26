@@ -1,0 +1,103 @@
+{
+  "schema": "v7_e11_independent_data_check_v1",
+  "generated_at": "2026-12-27T04:04:02",
+  "all_pass": true,
+  "n_checks": 15,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "counts_3448_974",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "selection_487_lookup_487_calculate_unique_parents",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "pilot_and_full_review",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "targets_images_order_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "only_974_user_questions_changed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "natural_1500_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "supervised_loss_tokens_unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all_rewrites_validate_no_flags",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "rewrites_unique_974",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "pilot_review_100_accept",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "final_review_n100_accept",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no_eval_parent_overlap",
+      "pass": true,
+      "detail": {
+        "H-full": 0,
+        "H-lookup": 0,
+        "dev300": 0,
+        "Stage3_150": 0
+      }
+    },
+    {
+      "name": "candidate_pool_available",
+      "pass": true,
+      "detail": 18346
+    },
+    {
+      "name": "data_checksums_match",
+      "pass": true,
+      "detail": {
+        "v7/data/e11/rewrite_selection.jsonl": true,
+        "v7/data/e11/rewrite_selection_config.json": true,
+        "v7/data/e11/e11_train.jsonl": true,
+        "v7/data/e11/e11_train_index.jsonl": true,
+        "v7/data/e11/e11_rewrite_pairs.jsonl": true,
+        "v7/data/e11/e11_selection_manifest.json": true,
+        "v7/data/e11/e11_data_manifest.json": true
+      }
+    },
+    {
+      "name": "target_consistency_all_pass",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "counts": {
+    "train_rows": 3448,
+    "rewritten": 974,
+    "pilot": 100,
+    "final_review": 100
+  }
+}
