@@ -1,0 +1,95 @@
+{
+  "overall": {
+    "n": 2,
+    "relaxed_accuracy": 0.0,
+    "exact_match": 0.0,
+    "strict_relaxed_accuracy": 1.0,
+    "strict_exact_match": 0.5,
+    "answer_accuracy": 0.5,
+    "unit_aware_accuracy": 1.0,
+    "strict_joint_accuracy": 0.0,
+    "unit_review_rate": 0.5,
+    "format_compliance_rate": 0.0,
+    "evidence_present_rate": 0.0,
+    "expression_present_rate": 1.0,
+    "truncation_rate": 0.0,
+    "strict_parse_failure_rate": 1.0,
+    "relaxed_ci95": {
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "by_source": {
+    "human": {
+      "n": 2,
+      "relaxed_accuracy": 0.0,
+      "exact_match": 0.0,
+      "strict_relaxed_accuracy": 1.0,
+      "strict_exact_match": 0.5,
+      "answer_accuracy": 0.5,
+      "unit_aware_accuracy": 1.0,
+      "strict_joint_accuracy": 0.0,
+      "unit_review_rate": 0.5,
+      "format_compliance_rate": 0.0,
+      "evidence_present_rate": 0.0,
+      "expression_present_rate": 1.0,
+      "truncation_rate": 0.0,
+      "strict_parse_failure_rate": 1.0
+    }
+  },
+  "by_chart_type": {
+    "bar": {
+      "n": 2,
+      "relaxed_accuracy": 0.0,
+      "exact_match": 0.0,
+      "strict_relaxed_accuracy": 1.0,
+      "strict_exact_match": 0.5,
+      "answer_accuracy": 0.5,
+      "unit_aware_accuracy": 1.0,
+      "strict_joint_accuracy": 0.0,
+      "unit_review_rate": 0.5,
+      "format_compliance_rate": 0.0,
+      "evidence_present_rate": 0.0,
+      "expression_present_rate": 1.0,
+      "truncation_rate": 0.0,
+      "strict_parse_failure_rate": 1.0
+    }
+  },
+  "by_source_chart_type": {
+    "human|bar": {
+      "n": 2,
+      "relaxed_accuracy": 0.0,
+      "exact_match": 0.0,
+      "strict_relaxed_accuracy": 1.0,
+      "strict_exact_match": 0.5,
+      "answer_accuracy": 0.5,
+      "unit_aware_accuracy": 1.0,
+      "strict_joint_accuracy": 0.0,
+      "unit_review_rate": 0.5,
+      "format_compliance_rate": 0.0,
+      "evidence_present_rate": 0.0,
+      "expression_present_rate": 1.0,
+      "truncation_rate": 0.0,
+      "strict_parse_failure_rate": 1.0
+    }
+  },
+  "runtime": {
+    "n": 2,
+    "errors": 0,
+    "latency_ms_mean": 1618.0349999999999,
+    "latency_ms_p50": 1618.0349999999999,
+    "latency_ms_p95": 1645.0395,
+    "latency_ms_max": 1648.04,
+    "preprocess_ms_mean": 188.29,
+    "image_tokens_mean": 513.0,
+    "input_tokens_mean": 722.5,
+    "output_tokens_mean": 24.0,
+    "parse_empty": 0
+  },
+  "experiment": "stage1_smoke_e10b_p3",
+  "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+  "started_at": "2026-12-26T22:44:27",
+  "finished_at": "2026-12-26T22:44:30",
+  "peak_memory_allocated_gb": 4.512,
+  "peak_memory_reserved_gb": 4.624
+}

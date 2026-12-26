@@ -1,0 +1,16 @@
+/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+25/300 acc=0.0000 errors=0
+50/300 acc=0.0000 errors=0
+75/300 acc=0.0000 errors=0
+100/300 acc=0.0000 errors=0
+125/300 acc=0.0000 errors=0
+150/300 acc=0.0000 errors=0
+175/300 acc=0.0000 errors=0
+200/300 acc=0.0000 errors=0
+225/300 acc=0.0000 errors=0
+250/300 acc=0.0000 errors=0
+275/300 acc=0.0000 errors=0
+300/300 acc=0.0000 errors=0
+{"out_dir": "v6/runs/e10_stage1_eval/e9_hfull_direct", "metrics": {"n": 300, "relaxed_accuracy": 0.0, "exact_match": 0.0, "strict_relaxed_accuracy": 0.0, "strict_exact_match": 0.0, "answer_accuracy": 0.9066666666666666, "unit_aware_accuracy": 0.9066666666666666, "strict_joint_accuracy": 0.0, "unit_review_rate": 0.13, "format_compliance_rate": null, "evidence_present_rate": 0.8366666666666667, "expression_present_rate": 0.8366666666666667, "truncation_rate": 0.0, "strict_parse_failure_rate": 0.0, "relaxed_ci95": {"low": 0.0, "high": 0.0}}, "runtime": {"n": 300, "errors": 0, "latency_ms_mean": 2930.7077000000004, "latency_ms_p50": 3167.76, "latency_ms_p95": 4084.994500000001, "latency_ms_max": 4414.42, "preprocess_ms_mean": 35.788133333333334, "image_tokens_mean": 471.2, "input_tokens_mean": 511.71666666666664, "output_tokens_mean": 53.2, "parse_empty": 0}}

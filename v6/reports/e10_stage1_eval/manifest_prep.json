@@ -1,0 +1,423 @@
+{
+  "schema": "v6_e10_stage1_manifest_prep_v1",
+  "generated_at": "2026-12-26T22:43:34",
+  "datasets": {
+    "dev300": 300,
+    "h_full": 300,
+    "h_lookup": 150
+  },
+  "total_per_protocol": 750,
+  "prompte_metadata": {
+    "p2": {
+      "path": "v4/prompts/v3/P2.txt",
+      "sha256": "33cb97b9f76adc69b17041f1274f8db46a9c1b83c95a61e58373f67493fe3e23",
+      "builder": "v6/scripts/e10_prompts.py::build_p2_prompt"
+    },
+    "p3": {
+      "path": "v6/prompts/P3.txt",
+      "sha256": "c21831b533df03be7c4001bf5348925d64c175e9419f10ac1fa1bfb25493ef31",
+      "builder": "v6/scripts/e10_prompts.py::build_p3_prompt"
+    },
+    "direct": {
+      "builder": "v6/scripts/e10_prompts.py::build_direct_prompt",
+      "suffix": "Answer the question using the chart."
+    }
+  },
+  "manifests": {
+    "direct": {
+      "datasets": {
+        "dev300": {
+          "n": 300,
+          "path": "v6/reports/e10_stage1_eval/manifests/dev300_direct.jsonl",
+          "sha256": "53fdc06dc37bdc74ddc4b9b70d7d69f92f131463aa8adf7a02023fcbdb842627"
+        },
+        "h_full": {
+          "n": 300,
+          "path": "v6/reports/e10_stage1_eval/manifests/h_full_direct.jsonl",
+          "sha256": "80e69eb8de704ea70dc91c7a418c78a3bbb5cd6716e73c3d0be8c6896510ee3d"
+        },
+        "h_lookup": {
+          "n": 150,
+          "path": "v6/reports/e10_stage1_eval/manifests/h_lookup_direct.jsonl",
+          "sha256": "0263a91dac248645a66b5398fdbef0d263964d2a7bdc2f705b4407524dccf35f"
+        }
+      },
+      "combined": {
+        "n": 750,
+        "path": "v6/reports/e10_stage1_eval/manifests/all_direct.jsonl",
+        "sha256": "a36e1f4c70025045d389bda948476d21ff3a3617a83ef43103947e0363fa7b78"
+      }
+    },
+    "p2": {
+      "datasets": {
+        "dev300": {
+          "n": 300,
+          "path": "v6/reports/e10_stage1_eval/manifests/dev300_p2.jsonl",
+          "sha256": "0aa739658857bd9871d996510eb4a8516b7f27bd043ae6a855ef1e1b2d98d6ca"
+        },
+        "h_full": {
+          "n": 300,
+          "path": "v6/reports/e10_stage1_eval/manifests/h_full_p2.jsonl",
+          "sha256": "c154dae6c553c626f5b914887c0c1a40fbd88367535b99f17883636fb630602e"
+        },
+        "h_lookup": {
+          "n": 150,
+          "path": "v6/reports/e10_stage1_eval/manifests/h_lookup_p2.jsonl",
+          "sha256": "2e3d4586e0d7aafd5050c09bcd17976ca83ababa7e5f8755ebc297ae563e1f55"
+        }
+      },
+      "combined": {
+        "n": 750,
+        "path": "v6/reports/e10_stage1_eval/manifests/all_p2.jsonl",
+        "sha256": "cbcae854f55e67cb6cb24413e1069bee2642dcde7b051bbd3f68916b33f9d904"
+      }
+    },
+    "p3": {
+      "datasets": {
+        "dev300": {
+          "n": 300,
+          "path": "v6/reports/e10_stage1_eval/manifests/dev300_p3.jsonl",
+          "sha256": "c76547814d0c6a9e24f3a5b0250facc89c7f0cbe9d2903e4667270debcab0e13"
+        },
+        "h_full": {
+          "n": 300,
+          "path": "v6/reports/e10_stage1_eval/manifests/h_full_p3.jsonl",
+          "sha256": "eea4805153c58cc3d1651328dc7e55750bf66664b1015069841fc3eb8493e004"
+        },
+        "h_lookup": {
+          "n": 150,
+          "path": "v6/reports/e10_stage1_eval/manifests/h_lookup_p3.jsonl",
+          "sha256": "d11461ca5373b8282be841cd2abfd31679287f6f298f24c2744e78278a0386a4"
+        }
+      },
+      "combined": {
+        "n": 750,
+        "path": "v6/reports/e10_stage1_eval/manifests/all_p3.jsonl",
+        "sha256": "cb1a0b6f9998dd17ec532dba4c2c77c5d4427df7ea1c79b1343c8d904d218fcb"
+      }
+    }
+  },
+  "existing_eval_input_checks": {
+    "dev300_direct": {
+      "path": "v6/manifests/eval_inputs/dev300_direct.jsonl",
+      "sha256": "53fdc06dc37bdc74ddc4b9b70d7d69f92f131463aa8adf7a02023fcbdb842627",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    },
+    "h_lookup_direct": {
+      "path": "v6/manifests/eval_inputs/h_lookup_direct.jsonl",
+      "sha256": "754b58aa1373baa2dc49c51dbcc1d04357c07705d2f5968e9ad04b21af900bf7",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    },
+    "dev300_p2": {
+      "path": "v6/manifests/eval_inputs/dev300_p2.jsonl",
+      "sha256": "0aa739658857bd9871d996510eb4a8516b7f27bd043ae6a855ef1e1b2d98d6ca",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    },
+    "h_lookup_p2": {
+      "path": "v6/manifests/eval_inputs/h_lookup_p2.jsonl",
+      "sha256": "ac0056c0edcbb392f98fbdb356272c96585878fac8f1d72a1291d900e2835077",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    },
+    "dev300_p3": {
+      "path": "v6/manifests/eval_inputs/dev300_p3.jsonl",
+      "sha256": "c76547814d0c6a9e24f3a5b0250facc89c7f0cbe9d2903e4667270debcab0e13",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    },
+    "h_full_p3": {
+      "path": "v6/manifests/eval_inputs/h_full_p3.jsonl",
+      "sha256": "eea4805153c58cc3d1651328dc7e55750bf66664b1015069841fc3eb8493e004",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    },
+    "h_lookup_p3": {
+      "path": "v6/manifests/eval_inputs/h_lookup_p3.jsonl",
+      "sha256": "d11461ca5373b8282be841cd2abfd31679287f6f298f24c2744e78278a0386a4",
+      "same_ids": true,
+      "same_prompt": true,
+      "same_question_answer": true
+    }
+  },
+  "e9_reuse_validation": {
+    "dev300_direct": {
+      "dataset": "dev300",
+      "protocol": "direct",
+      "dir": "v6/predictions/e9_dev300_direct",
+      "predictions_sha256": "000ce10e31dbc3986dc3432970dabad39995f1d7c5585d34a941c2e9aac5d570",
+      "run_config": {
+        "experiment": "v6_e9_dev300_direct",
+        "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+        "model_dtype": "bfloat16",
+        "attn_implementation": "sdpa",
+        "manifest": "v6/manifests/eval_inputs/dev300_direct.jsonl",
+        "manifest_sha256": "53fdc06dc37bdc74ddc4b9b70d7d69f92f131463aa8adf7a02023fcbdb842627",
+        "n_samples": 300,
+        "evidence": "none",
+        "no_image": false,
+        "record_prompt": true,
+        "parse_final": false,
+        "crop_manifest": null,
+        "crop_manifest_sha256": null,
+        "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+        "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+        "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "image_max_pixels": 16777216,
+        "image_min_pixels": 65536,
+        "device": "cuda:0",
+        "cuda_visible_devices": "6",
+        "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+        "gpu_total_memory_gb": 50.87,
+        "torch_version": "2.8.0+cu128",
+        "transformers_version": "4.57.6",
+        "qwen_vl_utils_version": "unknown",
+        "started_at": "2026-12-23T22:15:18",
+        "finished_at": "2026-12-23T22:20:47",
+        "peak_memory_allocated_gb": 4.609,
+        "peak_memory_reserved_gb": 4.828
+      },
+      "checks": {
+        "n_ids_match": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels_match": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "old_manifest_prompt_exact_match": true,
+        "question_answer_fields_match": true,
+        "no_inference_errors": true
+      },
+      "reusable": true
+    },
+    "dev300_p2": {
+      "dataset": "dev300",
+      "protocol": "p2",
+      "dir": "v6/predictions/e9_dev300_p2",
+      "predictions_sha256": "11d0f2deba7952d2a0f23c85bf9fe8e56f39752e1a53166aa2b035ca2c7a17b9",
+      "run_config": {
+        "experiment": "v6_e9_dev300_p2",
+        "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+        "model_dtype": "bfloat16",
+        "attn_implementation": "sdpa",
+        "manifest": "v6/manifests/eval_inputs/dev300_p2.jsonl",
+        "manifest_sha256": "0aa739658857bd9871d996510eb4a8516b7f27bd043ae6a855ef1e1b2d98d6ca",
+        "n_samples": 300,
+        "evidence": "none",
+        "no_image": false,
+        "record_prompt": true,
+        "parse_final": false,
+        "crop_manifest": null,
+        "crop_manifest_sha256": null,
+        "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+        "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+        "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "image_max_pixels": 16777216,
+        "image_min_pixels": 65536,
+        "device": "cuda:0",
+        "cuda_visible_devices": "6",
+        "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+        "gpu_total_memory_gb": 50.87,
+        "torch_version": "2.8.0+cu128",
+        "transformers_version": "4.57.6",
+        "qwen_vl_utils_version": "unknown",
+        "started_at": "2026-12-23T22:15:18",
+        "finished_at": "2026-12-23T22:30:52",
+        "peak_memory_allocated_gb": 4.632,
+        "peak_memory_reserved_gb": 4.874
+      },
+      "checks": {
+        "n_ids_match": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels_match": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "old_manifest_prompt_exact_match": true,
+        "question_answer_fields_match": true,
+        "no_inference_errors": true
+      },
+      "reusable": true
+    },
+    "h_lookup_direct": {
+      "dataset": "h_lookup",
+      "protocol": "direct",
+      "dir": "v6/predictions/e9_hlookup_direct",
+      "predictions_sha256": "ef30af11e9798eaa3a070d6b25fb55045e3a12f4d2ff4bdb597ca0886a4ffc64",
+      "run_config": {
+        "experiment": "v6_e9_hlookup_direct",
+        "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+        "model_dtype": "bfloat16",
+        "attn_implementation": "sdpa",
+        "manifest": "v6/manifests/eval_inputs/h_lookup_direct.jsonl",
+        "manifest_sha256": "754b58aa1373baa2dc49c51dbcc1d04357c07705d2f5968e9ad04b21af900bf7",
+        "n_samples": 150,
+        "evidence": "none",
+        "no_image": false,
+        "record_prompt": true,
+        "parse_final": false,
+        "crop_manifest": null,
+        "crop_manifest_sha256": null,
+        "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+        "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+        "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "image_max_pixels": 16777216,
+        "image_min_pixels": 65536,
+        "device": "cuda:0",
+        "cuda_visible_devices": "6",
+        "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+        "gpu_total_memory_gb": 50.87,
+        "torch_version": "2.8.0+cu128",
+        "transformers_version": "4.57.6",
+        "qwen_vl_utils_version": "unknown",
+        "started_at": "2026-12-23T22:15:18",
+        "finished_at": "2026-12-23T22:18:16",
+        "peak_memory_allocated_gb": 4.6,
+        "peak_memory_reserved_gb": 4.777
+      },
+      "checks": {
+        "n_ids_match": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels_match": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "old_manifest_prompt_exact_match": true,
+        "question_answer_fields_match": true,
+        "no_inference_errors": true
+      },
+      "reusable": true
+    },
+    "h_lookup_p2": {
+      "dataset": "h_lookup",
+      "protocol": "p2",
+      "dir": "v6/predictions/e9_hlookup_p2",
+      "predictions_sha256": "16e8fe7016747737108f419474ffa3141d604f0268a05d1b78feaa223bced488",
+      "run_config": {
+        "experiment": "v6_e9_hlookup_p2",
+        "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+        "model_dtype": "bfloat16",
+        "attn_implementation": "sdpa",
+        "manifest": "v6/manifests/eval_inputs/h_lookup_p2.jsonl",
+        "manifest_sha256": "ac0056c0edcbb392f98fbdb356272c96585878fac8f1d72a1291d900e2835077",
+        "n_samples": 150,
+        "evidence": "none",
+        "no_image": false,
+        "record_prompt": true,
+        "parse_final": false,
+        "crop_manifest": null,
+        "crop_manifest_sha256": null,
+        "adapter": "v5/runs/full_e9_s42/checkpoint-432",
+        "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+        "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "image_max_pixels": 16777216,
+        "image_min_pixels": 65536,
+        "device": "cuda:0",
+        "cuda_visible_devices": "6",
+        "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+        "gpu_total_memory_gb": 50.87,
+        "torch_version": "2.8.0+cu128",
+        "transformers_version": "4.57.6",
+        "qwen_vl_utils_version": "unknown",
+        "started_at": "2026-12-23T22:15:18",
+        "finished_at": "2026-12-23T22:24:36",
+        "peak_memory_allocated_gb": 4.624,
+        "peak_memory_reserved_gb": 4.796
+      },
+      "checks": {
+        "n_ids_match": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels_match": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "old_manifest_prompt_exact_match": true,
+        "question_answer_fields_match": true,
+        "no_inference_errors": true
+      },
+      "reusable": true
+    },
+    "h_full_p2": {
+      "dataset": "h_full",
+      "protocol": "p2",
+      "dir": "v5/predictions/e9eval_hfull_p2_e9432",
+      "predictions_sha256": "8c8813a5104be0c21c76a2465402cbd3ca4fbe956431d54f8d2ffd20c53c7dd7",
+      "run_config": {
+        "experiment": "v5_e9eval_hfull_p2_e9432",
+        "model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+        "model_dtype": "bfloat16",
+        "attn_implementation": "sdpa",
+        "manifest": "/mnt/hdd/lhy/mianshi/v4/manifests/v3/h_full_P2.jsonl",
+        "manifest_sha256": "a9dc2928015ed24f9318a4fe1694087285ec8d6e17661c7b10dea75f73cfc168",
+        "n_samples": 300,
+        "evidence": "none",
+        "no_image": false,
+        "record_prompt": true,
+        "parse_final": false,
+        "crop_manifest": null,
+        "crop_manifest_sha256": null,
+        "adapter": "/mnt/hdd/lhy/mianshi/v5/runs/full_e9_s42/checkpoint-432",
+        "adapter_sha256": "0037e21b2b1e6b1f29b174db78ae8e9340198a6cfc8c08534d9422aada767449",
+        "prompt_template": "Answer the question using a single word or phrase based on the chart.\n\nQuestion: {question}\nAnswer:",
+        "max_new_tokens": 512,
+        "do_sample": false,
+        "image_max_pixels": 16777216,
+        "image_min_pixels": 65536,
+        "device": "cuda:0",
+        "cuda_visible_devices": "4",
+        "gpu_name": "NVIDIA RTX 5880 Ada Generation",
+        "gpu_total_memory_gb": 50.87,
+        "torch_version": "2.8.0+cu128",
+        "transformers_version": "4.57.6",
+        "qwen_vl_utils_version": "unknown",
+        "started_at": "2026-12-15T18:39:26",
+        "finished_at": "2026-12-15T18:53:25",
+        "peak_memory_allocated_gb": 4.625,
+        "peak_memory_reserved_gb": 4.786
+      },
+      "checks": {
+        "n_ids_match": true,
+        "model_base_match": true,
+        "adapter_match": true,
+        "max_new_tokens_512": true,
+        "do_sample_false": true,
+        "attn_sdpa": true,
+        "image_pixels_match": true,
+        "record_prompt_true": true,
+        "evidence_none": true,
+        "old_manifest_prompt_exact_match": false,
+        "question_answer_fields_match": true,
+        "no_inference_errors": true
+      },
+      "reusable": false
+    }
+  }
+}
