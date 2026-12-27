@@ -1,0 +1,92 @@
+{
+  "schema": "v7_e11_eval_manifest_v1",
+  "generated_at": "2026-12-27T17:35:38",
+  "status": "e11_eval_complete_with_report",
+  "models": {
+    "E10_A": {
+      "adapter": "v6/runs/full_e10_a_s42/checkpoint-432",
+      "adapter_sha256": "c20888f8cdbeef761c9a205b6c575cf6244ca312c43fed989f3d1939bea7b657",
+      "prediction_source": "reused_r10a_stage3_and_stage1_direct"
+    },
+    "E11": {
+      "adapter": "v7/runs/full_e11_a_s42/checkpoint-432",
+      "adapter_sha256": "a05a8aaff94da80b7ac0329ecb114071f651d13539fcb98f65b399addf97b3b4",
+      "prediction_source": "fresh_inference_1050"
+    }
+  },
+  "protocol": {
+    "name": "Direct",
+    "prompt": "{question}\\nAnswer the question using the chart.",
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "torch_dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "record_prompt": true,
+    "same_chat_template": true,
+    "no_plan_evidence_expression_instruction": true
+  },
+  "datasets": {
+    "stage3_original": 150,
+    "stage3_paraphrase": 150,
+    "h_full": 300,
+    "h_lookup": 150,
+    "dev300": 300
+  },
+  "total_prediction_records": 2100,
+  "checks": {
+    "e10_reuse_records_1050": true,
+    "e11_records_1050": true,
+    "e11_no_errors_truncation": true,
+    "e11_run_adapter_sha": true,
+    "e11_run_config_match": true,
+    "e11_ids_questions_images_match": true,
+    "e10_questions_images_match": true,
+    "smoke_all_pass": true
+  },
+  "smoke_all_pass": true,
+  "sources": {
+    "e11_raw_predictions": "v7/runs/e11_eval/e11_direct_all/predictions.jsonl",
+    "e11_raw_predictions_sha256": "ed65cee7d09b59a7ded9bc2b1feb54e9c6dcb5f1677f5dd457eda3b580560df9",
+    "e11_run_config": "v7/runs/e11_eval/e11_direct_all/run_config.json",
+    "e11_run_config_sha256": "a94c02d99d88cc683c8786277ba015be2c253b9e349c5e01f7ab17c6c5a55abd",
+    "e10a_reused_sha256": "aafb5592b40db6dc6348baf2a0b0464af01a27787a3d666f63b1b89f221ec847"
+  },
+  "output_sha256": {
+    "gold_eval_1050.jsonl": "130ee6f4182e4401f659a6df4e6c4bc74936c603897edc5f48afc4c107dcabdb",
+    "e10a_reused_predictions_1050.jsonl": "aafb5592b40db6dc6348baf2a0b0464af01a27787a3d666f63b1b89f221ec847",
+    "manifest_freeze.json": "8e9f0b302674c9df441d09a0eb250cdc2428663523efdc79c555de17ebddfb4e",
+    "reuse_validation.json": "11a05d47551a1c5bf07b207c53477e5a25944753d1caae9e65e2ce2c9ed8f943",
+    "smoke_validation.json": "35398f89b88669db4fadd3bda3f92648bcd3296d5ef10c9761ef01202053eb29",
+    "metrics.csv": "b9727008ae09032e82c0576cb78d86a8139764b8f69a302aaff36ca1ff430047",
+    "paired_comparison.csv": "7bf4ae73820830f7c32e9805dcaac597a5661a59a111eff6f986bdff5bf5cce4",
+    "stage3_gap_and_did.csv": "b93d91e6aed8931b97c71a7870033b387a9f0b35950835cdfcda26b703dc3b0f",
+    "stage3_did.csv": "9c8b97dd118a400d493568ba9e34aa306d553f262eddf7869b479e161b85b888",
+    "keyword_group_analysis.csv": "2db78b1a14a7efde7c3f6cb9c04d2fa45d4d47816c3a7031397db2acd2f642ea",
+    "target_evaluation.csv": "3d3ad3584ecdcbc40ec27e0c5d9e6344dce345cdadc35e8a745690f44fb06757",
+    "predictions/E10_A/dev300.jsonl": "a3cea620933489f77b223a769427f59714d3d9765b547cffca470170de51590d",
+    "predictions/E10_A/h_full.jsonl": "f3f9a053aa25078325324f95b35a396ef46e866406ab8d17ce4c6649d98d4328",
+    "predictions/E10_A/h_lookup.jsonl": "7c1e41e2630f45afda099bb12dae04a91c97f2d6e9321310426593c0dfd98cff",
+    "predictions/E10_A/stage3_original.jsonl": "d5d66e090f3f74cad05185d608a0c983b46cf2942f57b698c8ed48e6ebeda822",
+    "predictions/E10_A/stage3_paraphrase.jsonl": "fefd9344afe05152f7a2290d90d634ff3c695bd8dea458d423f687432ff69782",
+    "predictions/E11/dev300.jsonl": "e7c944fb711f891fdc9f386d743a3a4c27a2d07969b1f3c62c3eea1c31600590",
+    "predictions/E11/h_full.jsonl": "5ffe6b1d47d59eae4c795b661cd397bf9a7f8a8bbcbad10415e7b29a4bca1db6",
+    "predictions/E11/h_lookup.jsonl": "3860e093525893cdfab28b389a3f37916055759f1d9f02a464abcda076526165",
+    "predictions/E11/stage3_original.jsonl": "919e044498706e415447f33d36546d8a32d7698f95a98b80ff8d594416f9a6ab",
+    "predictions/E11/stage3_paraphrase.jsonl": "1a91db0a39269213b9ddcf2dfcc31b6cee18326a16cf4af5ddaa99ca96586ed5",
+    "evaluation_report.md": "7ba87dd32eb2dff026f340fde61e69c42a8dd849d2474a0e77ed8d2afb607d20"
+  },
+  "evaluation_files": {
+    "evaluate_e11.py": "cb129b6cef6e64e7f52171e9e172f6f620024db049069385c1dcd82a78ad1dc4",
+    "metric_v2.py": "9871f59e389fbed2a4d48678d716027c0e4967257af69e1fdd52009b6f7d4b4f"
+  },
+  "boundary": {
+    "no_training_during_eval": true,
+    "no_clean_official_holdout": true,
+    "seen_diagnostics_only": true,
+    "no_weight_upload": true
+  },
+  "note": "E10-A predictions reused only after full source/config/prompt/adapter checks; E11 newly inferred 1050 items. No final test/holdout access."
+}

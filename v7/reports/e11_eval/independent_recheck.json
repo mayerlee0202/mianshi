@@ -1,0 +1,78 @@
+{
+  "schema": "v7_e11_eval_independent_recheck_v1",
+  "generated_at": "2026-12-27T17:37:45",
+  "all_pass": true,
+  "n_checks": 11,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "gold_1050_unique",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "e10_reused_1050",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "e11_1050_raw",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "e11_config_matches_frozen",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "metrics_csv_independent_reparse",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "e10a_stage3_matches_historical_v2",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "keyword_group_independent_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "target_table_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "paired_comparison_recompute_keys",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "evaluation_manifest_output_hashes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "smoke_validation_pass",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "verified_counts": {
+    "E10_A_records": 1050,
+    "E11_records": 1050,
+    "total": 2100,
+    "gold_sets": {
+      "stage3_original": 150,
+      "stage3_paraphrase": 150,
+      "h_full": 300,
+      "h_lookup": 150,
+      "dev300": 300
+    },
+    "E11_raw_sha256": "ed65cee7d09b59a7ded9bc2b1feb54e9c6dcb5f1677f5dd457eda3b580560df9"
+  }
+}

@@ -1,0 +1,7 @@
+target,dataset,metric,e10a_baseline,e11_value,delta_e11_minus_e10a,threshold,rule,threshold_met
+rewritten_effective_process_coverage,stage3_paraphrase_150,parseable_process_coverage,0.34,0.366667,0.026666999999999996,0.75,≥,False
+rewritten_evidence_f1_all_samples,stage3_paraphrase_150,evidence_f1_all_samples,0.246667,0.256667,0.009999999999999981,0.6,≥,False
+rewritten_semantic_process_accuracy,stage3_paraphrase_150,semantic_process_fidelity,0.246667,0.253333,0.0066659999999999775,,显著提升（相对 E10-A）,
+rewritten_answer_accuracy,stage3_paraphrase_150,answer_accuracy,0.92,0.92,0.0,0.92,≥,True
+original_answer_accuracy,stage3_original_150,answer_accuracy,0.946667,0.953333,0.00666599999999995,0.92,≥,True
+dev300_direct_answer_accuracy,dev300_300,answer_accuracy,0.776667,0.786667,0.010000000000000009,0.76,≥,True

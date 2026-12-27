@@ -1,0 +1,141 @@
+{
+  "schema": "v7_e11_eval_manifest_frozen_v1",
+  "generated_at": "2026-12-27T17:05:41",
+  "status": "frozen_before_E11_inference",
+  "models": {
+    "E10_A": {
+      "adapter": "v6/runs/full_e10_a_s42/checkpoint-432",
+      "adapter_sha256": "c20888f8cdbeef761c9a205b6c575cf6244ca312c43fed989f3d1939bea7b657",
+      "adapter_config_sha256": "4c718818b254ce3ede08b2c1da9cdd8b456b5361196ac1e3033b430b4ca94a38"
+    },
+    "E11": {
+      "adapter": "v7/runs/full_e11_a_s42/checkpoint-432",
+      "adapter_sha256": "a05a8aaff94da80b7ac0329ecb114071f651d13539fcb98f65b399addf97b3b4",
+      "adapter_config_sha256": "0006dd1f03d00391b2a6c459f5d71e75e699cb0fffd129a3ed3a0a14e4b7b475",
+      "training_report": "v7/reports/e11_training/training_report.json",
+      "training_all_pass": true
+    }
+  },
+  "protocol": {
+    "name": "Direct",
+    "prompt": "{question}\\nAnswer the question using the chart.",
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "torch_dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "record_prompt": true,
+    "same_chat_template": true,
+    "no_plan_evidence_expression_instruction": true
+  },
+  "datasets": {
+    "stage3_original": 150,
+    "stage3_paraphrase": 150,
+    "h_full": 300,
+    "h_lookup": 150,
+    "dev300": 300
+  },
+  "total_eval_items": 1050,
+  "total_models": 2,
+  "total_prediction_records_planned": 2100,
+  "primary_sets": [
+    "stage3_original",
+    "stage3_paraphrase",
+    "stage3_sensitivity_148",
+    "h_full",
+    "h_lookup",
+    "dev300"
+  ],
+  "e10a_reuse_ok": true,
+  "reuse_source_info": {
+    "stage3_original": {
+      "source": "v6/reports/e10_stage3/paired_eval/predictions/E10_A_original.jsonl",
+      "source_sha256": "162ade99c0cc511eb27be2839ff7f1b4591149aaad762680ef463f5b5b8fc091",
+      "n_source": 150,
+      "n_eval": 150,
+      "missing": [],
+      "extra": [],
+      "n_full_checks_ok": 150,
+      "n_raw_ok": 150,
+      "n_prompt_ok": 150,
+      "run_config": "v6/runs/e10_stage1_eval/e10a_direct/run_config.json",
+      "run_config_sha256": "f19a0fe71c832dc0792e7684a78c9748dbea7da3d881fe1bd2936a3e88fba06d",
+      "run_config_ok": true
+    },
+    "stage3_paraphrase": {
+      "source": "v6/reports/e10_stage3/paired_eval/predictions/E10_A_paraphrase.jsonl",
+      "source_sha256": "425e21de158464c2c7acaf80a50d41076bea447453133179efa573575e1627ef",
+      "n_source": 150,
+      "n_eval": 150,
+      "missing": [],
+      "extra": [],
+      "n_full_checks_ok": 150,
+      "n_raw_ok": 150,
+      "n_prompt_ok": 150,
+      "run_config": "v6/runs/e10_stage3_eval/e10a_paraphrase/run_config.json",
+      "run_config_sha256": "dd7a285f4672ee9bacc59a69c3c766aa657a7aa1b3eb29fe72a55231daba498f",
+      "run_config_ok": true
+    },
+    "h_full": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_full_direct.jsonl",
+      "source_sha256": "aa5a8af5cca2ef457f019ccf0a2fa0fc16d88310499c59426f4482bb57d14786",
+      "n_source": 300,
+      "n_eval": 300,
+      "missing": [],
+      "extra": [],
+      "n_full_checks_ok": 300,
+      "n_raw_ok": 300,
+      "n_prompt_ok": 300,
+      "run_config": "v6/runs/e10_stage1_eval/e10a_direct/run_config.json",
+      "run_config_sha256": "f19a0fe71c832dc0792e7684a78c9748dbea7da3d881fe1bd2936a3e88fba06d",
+      "run_config_ok": true
+    },
+    "h_lookup": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/h_lookup_direct.jsonl",
+      "source_sha256": "a3951096d2744f7145e96616043d061bb43778a82a059474ad1ee3c8b5d52785",
+      "n_source": 150,
+      "n_eval": 150,
+      "missing": [],
+      "extra": [],
+      "n_full_checks_ok": 150,
+      "n_raw_ok": 150,
+      "n_prompt_ok": 150,
+      "run_config": "v6/runs/e10_stage1_eval/e10a_direct/run_config.json",
+      "run_config_sha256": "f19a0fe71c832dc0792e7684a78c9748dbea7da3d881fe1bd2936a3e88fba06d",
+      "run_config_ok": true
+    },
+    "dev300": {
+      "source": "v6/reports/e10_stage1_eval/predictions/E10_A/dev300_direct.jsonl",
+      "source_sha256": "b67c08502b0f42fee6fe498ace9376fa22951bdf2665ad09ff27883e8475fdfd",
+      "n_source": 300,
+      "n_eval": 300,
+      "missing": [],
+      "extra": [],
+      "n_full_checks_ok": 300,
+      "n_raw_ok": 300,
+      "n_prompt_ok": 300,
+      "run_config": "v6/runs/e10_stage1_eval/e10a_direct/run_config.json",
+      "run_config_sha256": "f19a0fe71c832dc0792e7684a78c9748dbea7da3d881fe1bd2936a3e88fba06d",
+      "run_config_ok": true
+    }
+  },
+  "reuse_errors": [],
+  "files": {
+    "gold_eval": "v7/reports/e11_eval/gold_eval_1050.jsonl",
+    "gold_eval_sha256": "130ee6f4182e4401f659a6df4e6c4bc74936c603897edc5f48afc4c107dcabdb",
+    "e10a_reused": "v7/reports/e11_eval/e10a_reused_predictions_1050.jsonl",
+    "e10a_reused_sha256": "aafb5592b40db6dc6348baf2a0b0464af01a27787a3d666f63b1b89f221ec847",
+    "e11_manifest": "v7/reports/e11_eval/manifests/e11_direct_1050.jsonl",
+    "e11_manifest_sha256": "5e5dd7c271b903e11fa08de96fdd8e1183cf8d9f42da7167e063f21839f4f456",
+    "smoke_manifest": "v7/reports/e11_eval/manifests/smoke_6_direct.jsonl",
+    "smoke_manifest_sha256": "e691357acbed3e7b7f4766c1f4eb0545718e12ebe63bd91d94de1e699a7ca946"
+  },
+  "boundary": {
+    "no_training_during_eval": true,
+    "no_clean_official_chartqapro_holdout": true,
+    "E10_A_predictions_reused_only_after_checks": true,
+    "E11_predictions_fresh": true
+  }
+}

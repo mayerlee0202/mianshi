@@ -1,0 +1,53 @@
+{
+  "all_pass": true,
+  "checks": {
+    "n6": true,
+    "ids": true,
+    "no_errors": true,
+    "raw_nonempty": true,
+    "no_trunc": true,
+    "adapter_ok": true,
+    "config_ok": true,
+    "prompt_ok": true,
+    "ids_align": true,
+    "parse_ok": true
+  },
+  "n": 6,
+  "sample_raw": [
+    {
+      "id": "h_lookup:h_lookup_0001",
+      "tokens": 45,
+      "raw": "<evidence>a=2010|Expenditure on innovation in billion euros|29.8|billion</evidence><expression></expression><answer>29.8 billion</answer>"
+    },
+    {
+      "id": "h_lookup:h_lookup_0002",
+      "tokens": 32,
+      "raw": "<evidence>a=Czech|Views compared to world*|98|%</evidence><expression></expression><answer>98%</answer>"
+    },
+    {
+      "id": "h_lookup:h_lookup_0003",
+      "tokens": 39,
+      "raw": "<evidence>a=2009|Export value in TIV in millions|80|million</evidence><expression></expression><answer>80 million</answer>"
+    },
+    {
+      "id": "h_full:v4_h_0018_seen",
+      "tokens": 67,
+      "raw": "<evidence>a=2021|Market revenue in billion U.S. dollars|9.5|billion; b=2019|Market revenue in billion U.S. dollars|2.5|billion</evidence><expression>a+b</expression><answer>12 bill"
+    },
+    {
+      "id": "h_full:v4_h_0018_unseen",
+      "tokens": 67,
+      "raw": "<evidence>a=2021|Market revenue in billion U.S. dollars|9.5|billion; b=2019|Market revenue in billion U.S. dollars|2.5|billion</evidence><expression>a+b</expression><answer>12 bill"
+    },
+    {
+      "id": "h_full:v4_h_0022_seen",
+      "tokens": 66,
+      "raw": "<evidence>a=2017|Inflation rate compared to previous year|3.22|%; b=2016|Inflation rate compared to previous year|2.7|%</evidence><expression>(a+b)/2</expression><answer>2.96%</ans"
+    }
+  ],
+  "metrics": {
+    "answer_correct": 6,
+    "raw_process": 6,
+    "exact_calc": 6
+  }
+}
