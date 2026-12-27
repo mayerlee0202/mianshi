@@ -1,0 +1,9 @@
+model,condition,n_total,n_raw_process,raw_evidence_correct_rate,raw_answer_accuracy,n_parseable_process,parseable_evidence_correct_rate,parseable_answer_accuracy
+E10_A,A,75,73,0.9452054794520548,1.0,73,0.9452054794520548,1.0
+E10_A,A_minus_series,75,11,1.0,1.0,11,1.0,1.0
+E10_A,D,75,38,0.9736842105263158,1.0,38,0.9736842105263158,1.0
+E10_A,D_minus_series,75,2,1.0,1.0,2,1.0,1.0
+E11,A,75,72,0.9444444444444444,1.0,72,0.9444444444444444,1.0
+E11,A_minus_series,75,3,1.0,1.0,3,1.0,1.0
+E11,D,75,72,0.9444444444444444,1.0,72,0.9444444444444444,1.0
+E11,D_minus_series,75,6,1.0,1.0,6,1.0,1.0

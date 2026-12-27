@@ -1,0 +1,36 @@
+{
+  "schema": "v7_keyword_minimal_eval_manifest_v1",
+  "generated_at": "2026-12-27T19:01:10",
+  "status": "keyword_minimal_experiment_complete",
+  "n_parents": 75,
+  "n_conditions": 4,
+  "n_new_questions": 150,
+  "n_new_prediction_records": 300,
+  "n_reused_prediction_records": 300,
+  "total_scored_records": 600,
+  "models": [
+    "E10_A",
+    "E11"
+  ],
+  "checks": {
+    "E10_A": {
+      "n150": true,
+      "errors": true,
+      "config": true
+    },
+    "E11": {
+      "n150": true,
+      "errors": true,
+      "config": true
+    }
+  },
+  "manifest_freeze_sha256": "0a76fc35e961c0d72746b61302bed7e44aaf5428a5c21e3e5ede31d6110c4226",
+  "output_sha256": {
+    "metrics_by_condition.csv": "9e3230076e7904d8bf16a86dd7419ddcac75e49e9701be8d2d64a27e71c507f6",
+    "contrasts_minimal.csv": "33ca9a46ebb4159716663fa14c39bdf0a58145784df75e484f2492787622b3eb",
+    "conditional_evidence_minimal.csv": "6debd8e851d9353b434478a72f6611aa6bd69e072145b310e69c5eae05ae6cf2",
+    "predictions/E10_A.jsonl": "c1d9be7a6111824b9a273391d3dca682b53da24dca97b55ee05e9a29b8da7992",
+    "predictions/E11.jsonl": "46905eb3759db90fef93b55f21db55dc91cb9a9f2ea70d7f89f548c12ba648b9",
+    "minimal_keyword_report.md": "1770c2b6b9c40b9415ddf94e951efb015932721c7a4cac5f81d533f71ed272f2"
+  }
+}

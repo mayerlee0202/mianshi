@@ -1,0 +1,66 @@
+{
+  "schema": "v7_keyword_minimal_recheck_v1",
+  "generated_at": "2026-12-27T19:02:05",
+  "all_pass": true,
+  "n_checks": 10,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "validation_all_pass",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "manifest_new_questions_hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "questions_150_and_no_series",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E10_A_new150_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E10_A_config_adapter",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E11_new150_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E11_config_adapter",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "metrics_recompute_from_raw",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "evaluation_output_hashes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "minimal_deletion_validation_values",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "new_questions": 150,
+    "new_predictions": 300,
+    "reused_predictions": 300,
+    "total_scored": 600
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "v7_keyword_minimal_manifest_frozen_v1",
+  "generated_at": "2026-12-27T18:56:47",
+  "status": "frozen_before_inference",
+  "n_parents": 75,
+  "n_new_variants_per_parent": 2,
+  "n_new_questions": 150,
+  "models": [
+    "E10_A",
+    "E11"
+  ],
+  "new_prediction_records_planned": 300,
+  "reused_baseline_variants": {
+    "A": {
+      "path": "v7/reports/e11_keyword_experiment/predictions/E10_A.jsonl & E11.jsonl",
+      "variant": "A"
+    },
+    "D": {
+      "path": "v7/reports/e11_keyword_experiment/predictions/E10_A.jsonl & E11.jsonl",
+      "variant": "D"
+    }
+  },
+  "reused_files": {
+    "questions_300": "v7/reports/e11_keyword_experiment/questions_300.jsonl",
+    "questions_300_sha256": "3cb8dbff6d55e24443e9bb65a46a1bf90fdefa86819b9359e949fc73882bfb52",
+    "predictions_E10_A": "v7/reports/e11_keyword_experiment/predictions/E10_A.jsonl",
+    "predictions_E10_A_sha256": "5d562d31704196a7a26ad6e709cf4a17c4b08c686258127ff4efa5682a1d3291",
+    "predictions_E11": "v7/reports/e11_keyword_experiment/predictions/E11.jsonl",
+    "predictions_E11_sha256": "132dfe960d42a65b5b247152646c4f84f393662a1a4ef6c4307c3fbb4df69d82"
+  },
+  "new_questions": {
+    "path": "v7/reports/e11_keyword_minimal/questions_150.jsonl",
+    "sha256": "df97dc52d94380cfa7c8f5db604fe77fa7981a9c6f3cdc818b860d68e1c713bc"
+  },
+  "protocol": {
+    "prompt": "{question}\\nAnswer the question using the chart.",
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "record_prompt": true
+  },
+  "intervention": "remove only the word series from A and D; keep the, entities, numbers, grammar and all other characters unchanged"
+}
