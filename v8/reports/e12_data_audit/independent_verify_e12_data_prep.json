@@ -1,0 +1,24 @@
+{
+  "all_pass": true,
+  "checks": {
+    "audit_all_pass": true,
+    "audit_check_count_41": true,
+    "checksums_all_hashes": true,
+    "control_cells_single_mode": true,
+    "design_doc_exists": true,
+    "direct_targets_answer_only": true,
+    "freeze_all_hashes": true,
+    "heldout_4_direct_4_structured_unique": true,
+    "heldout_not_in_training_prompts": true,
+    "no_v8_runs_artifacts": true,
+    "paired_cells_both_modes": true,
+    "paired_control_same_positions": true,
+    "rows_imply_exact_budget": true,
+    "structured_targets_no_plan": true,
+    "target_status_no_training": true,
+    "target_terms_present": true,
+    "train_file_counts_aligned": true
+  },
+  "failed": [],
+  "schema": "e12_data_prep_independent_verify_v1"
+}

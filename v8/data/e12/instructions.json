@@ -1,0 +1,56 @@
+{
+  "auxiliary_legacy_standard_suffix": {
+    "id": "legacy_standard_suffix",
+    "instruction": "Answer the question using the chart.",
+    "note": "E10-A natural answer supervision is retained unchanged with this legacy prompt; it is not one of the two E12 controlled instruction modes."
+  },
+  "canonical": {
+    "direct": {
+      "id": "direct_canonical",
+      "instruction": "Return only the final answer."
+    },
+    "structured": {
+      "id": "structured_canonical",
+      "instruction": "Provide the supporting evidence, expression and answer."
+    }
+  },
+  "heldout_unseen": {
+    "direct": [
+      {
+        "id": "heldout_direct_01",
+        "instruction": "Answer with only the final answer."
+      },
+      {
+        "id": "heldout_direct_02",
+        "instruction": "Give the final answer and nothing else."
+      },
+      {
+        "id": "heldout_direct_03",
+        "instruction": "Output only the final answer."
+      },
+      {
+        "id": "heldout_direct_04",
+        "instruction": "Respond with just the final answer."
+      }
+    ],
+    "structured": [
+      {
+        "id": "heldout_structured_01",
+        "instruction": "Show the supporting evidence and expression, then give the answer."
+      },
+      {
+        "id": "heldout_structured_02",
+        "instruction": "Provide the evidence, expression, and final answer."
+      },
+      {
+        "id": "heldout_structured_03",
+        "instruction": "Give supporting evidence and a calculation expression before the final answer."
+      },
+      {
+        "id": "heldout_structured_04",
+        "instruction": "State the evidence and expression along with the answer."
+      }
+    ]
+  },
+  "schema": "e12_instruction_catalog_v1"
+}

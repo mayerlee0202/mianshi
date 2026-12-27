@@ -1,0 +1,34 @@
+[
+  {
+    "base_id": "e12b123",
+    "direct_target": "<answer>0.3</answer>",
+    "gold_answer": "0.3",
+    "operation": "",
+    "original_question": "What is the value of 2001 in the Subscriptions per 100 inhabitants series?",
+    "questions": {
+      "natural_kw": "What is the value for 2001 when reading the Subscriptions per 100 inhabitants series?",
+      "natural_nokw": "What is the value for 2001 when reading the Subscriptions per 100 inhabitants?",
+      "synth_kw": "What is the value for 2001 in the Subscriptions per 100 inhabitants series?",
+      "synth_nokw": "What is the value for 2001 in the Subscriptions per 100 inhabitants?"
+    },
+    "source_sample_id": "e10_lookup_0004",
+    "structured_target_unchanged": "<evidence>a=2001|Subscriptions per 100 inhabitants|0.3|</evidence><expression></expression><answer>0.3</answer>",
+    "task_type": "lookup"
+  },
+  {
+    "base_id": "e12b001",
+    "direct_target": "<answer>46.05 dollars</answer>",
+    "gold_answer": "46.05 dollars",
+    "operation": "sum",
+    "original_question": "What is the sum of 2006 and 2007 in the Average ticket price in U.S. dollars column?",
+    "questions": {
+      "natural_kw": "What total results from adding 2006 and 2007 in the Average ticket price in U.S. dollars series?",
+      "natural_nokw": "What total results from adding 2006 and 2007 in the Average ticket price in U.S. dollars?",
+      "synth_kw": "What is the sum of 2006 and 2007 in the Average ticket price in U.S. dollars series?",
+      "synth_nokw": "What is the sum of 2006 and 2007 in the Average ticket price in U.S. dollars?"
+    },
+    "source_sample_id": "v3_syn_0012",
+    "structured_target_unchanged": "<evidence>a=2007|Average ticket price in U.S. dollars|22.65|dollars; b=2006|Average ticket price in U.S. dollars|23.4|dollars</evidence><expression>a+b</expression><answer>46.05 dollars</answer>",
+    "task_type": "calculate"
+  }
+]

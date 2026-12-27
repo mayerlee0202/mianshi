@@ -1,0 +1,112 @@
+{
+  "schema": "e12_evaluation_targets_v1",
+  "status": "DESIGN_ONLY_NOT_EVALUATED_NOT_TRAINED",
+  "scope": {
+    "training": "Not authorized; no E12 model exists yet.",
+    "eval_infrastructure": "Reuse frozen existing evaluation gold sets from v7/reports/e11_eval/gold_eval_1050.jsonl and controlled keyword sets from v7/reports/e11_keyword_minimal/questions_150.jsonl and v7/reports/e11_keyword_experiment/questions_300.jsonl; no final Clean Test/Official Test/ChartQAPro Holdout access.",
+    "modes": {
+      "direct": "Return only the final answer.",
+      "structured": "Provide the supporting evidence, expression and answer.",
+      "heldout": "4 direct + 4 structured unseen instruction paraphrases from v8/data/e12/instructions.json; never present in training."
+    },
+    "metric_source": "v7/scripts/metric_v2.py metric definitions; direct answer-only compliance uses the strict rule defined below."
+  },
+  "definitions": {
+    "structured_process_coverage": "v7 metric_v2 parseable_process_coverage: parseable structured process is present; lookup allows the gold-convention empty expression, calculate requires a nonempty expression; requires evidence/expression/answer tags structurally valid. Report raw_process_coverage, strict_format_rate and semantic_process_fidelity alongside; structural coverage is the stated coverage target, semantic quality is the separate Evidence F1 target.",
+    "direct_answer_only_compliance": "Direct-mode output, after stripping surrounding whitespace, matches exactly one nonempty <answer>...</answer> element with no other tags (<evidence>, <expression>, <plan> or any other XML-ish tag) and no non-whitespace text before or after the answer element. Answer accuracy is scored separately from the parsed answer.",
+    "keyword_intervention_coverage_gap": "Absolute difference in structured parseable_process_coverage between keyword-present and keyword-absent matched questions within the same style, under the canonical structured instruction. Primary paired set is the minimal series-only deletion 150 set: synthetic pair (A vs A_minus_series) and natural pair (D vs D_minus_series), 75 lookup parents each. Secondary diagnostic is the 2x2 300 set style pairs (synthetic A vs B; natural D vs C). Target applies to each primary style gap (both <=10 percentage points).",
+    "naturalized_evidence_f1": "v7 metric_v2 evidence_f1_all_samples on Stage3 Paraphrase 150 under canonical structured instruction.",
+    "naturalized_answer_accuracy": "v7 metric_v2 answer_accuracy on Stage3 Paraphrase 150; each canonical mode is reported, and both canonical direct and canonical structured must meet the threshold.",
+    "dev300_direct_answer_accuracy": "v7 metric_v2 answer_accuracy on dev300 300 under canonical direct instruction.",
+    "heldout_instruction_diagnostic": "Evaluate every heldout instruction individually on primary sentinel sets: structured heldout on Stage3 Paraphrase 150 + keyword minimal 150; direct heldout on dev300 300 + Stage3 Paraphrase 150. Compare each heldout instruction to canonical on the same items/mode; report process coverage, direct answer-only compliance, Evidence F1 and answer accuracy, including worst heldout instruction rather than only average."
+  },
+  "targets": [
+    {
+      "id": "structured_process_coverage",
+      "dataset": "stage3_paraphrase_150",
+      "instruction": "canonical_structured",
+      "metric": "parseable_process_coverage",
+      "threshold": 0.9,
+      "rule": ">=",
+      "user_target": "结构化指令下过程覆盖率 >= 90%"
+    },
+    {
+      "id": "direct_answer_only_compliance",
+      "dataset": "all_e11_eval_1050",
+      "instruction": "canonical_direct",
+      "metric": "direct_answer_only_compliance",
+      "threshold": 0.95,
+      "rule": ">=",
+      "user_target": "direct 指令下只输出答案合规率 >= 95%"
+    },
+    {
+      "id": "keyword_intervention_coverage_gap_synthetic",
+      "dataset": "keyword_minimal_150_lookup",
+      "instruction": "canonical_structured",
+      "metric": "structured_process_coverage_abs_gap_A_vs_A_minus_series",
+      "threshold": 0.1,
+      "rule": "<=",
+      "user_target": "关键词干预覆盖率差 <= 10pp"
+    },
+    {
+      "id": "keyword_intervention_coverage_gap_natural",
+      "dataset": "keyword_minimal_150_lookup",
+      "instruction": "canonical_structured",
+      "metric": "structured_process_coverage_abs_gap_D_vs_D_minus_series",
+      "threshold": 0.1,
+      "rule": "<=",
+      "user_target": "关键词干预覆盖率差 <= 10pp"
+    },
+    {
+      "id": "naturalized_evidence_f1",
+      "dataset": "stage3_paraphrase_150",
+      "instruction": "canonical_structured",
+      "metric": "evidence_f1_all_samples",
+      "threshold": 0.65,
+      "rule": ">=",
+      "user_target": "自然化问题 Evidence F1 >= 65%"
+    },
+    {
+      "id": "naturalized_answer_accuracy_structured",
+      "dataset": "stage3_paraphrase_150",
+      "instruction": "canonical_structured",
+      "metric": "answer_accuracy",
+      "threshold": 0.92,
+      "rule": ">=",
+      "user_target": "自然化问题答案准确率 >= 92%"
+    },
+    {
+      "id": "naturalized_answer_accuracy_direct",
+      "dataset": "stage3_paraphrase_150",
+      "instruction": "canonical_direct",
+      "metric": "answer_accuracy",
+      "threshold": 0.92,
+      "rule": ">=",
+      "user_target": "自然化问题答案准确率 >= 92%"
+    },
+    {
+      "id": "dev300_direct_answer_accuracy",
+      "dataset": "dev300_300",
+      "instruction": "canonical_direct",
+      "metric": "answer_accuracy",
+      "threshold": 0.76,
+      "rule": ">=",
+      "user_target": "dev300 Direct 答案准确率 >= 76%"
+    }
+  ],
+  "heldout_diagnostics_not_substituted_for_targets": {
+    "structured_primary_sets": ["stage3_paraphrase_150", "keyword_minimal_150_lookup"],
+    "direct_primary_sets": ["dev300_300", "stage3_paraphrase_150"],
+    "instructions_per_mode": 4,
+    "report_policy": "Report every instruction separately and report worst-case heldout vs canonical drops on identical items; no averaging away a failing paraphrase. Flag template memorization if worst heldout structured process coverage falls more than 5 percentage points below canonical structured coverage, if worst heldout direct compliance falls more than 5 percentage points below canonical direct compliance, or if worst heldout answer accuracy falls more than 2 percentage points below canonical on the same items.",
+    "note": "Heldout paraphrases are test-only; they are disjoint from training and will be evaluated only after authorization. They do not replace the user target thresholds; they detect instruction-template memorization."
+  },
+  "comparison_rules": {
+    "arms": ["E12_PAIRED", "CONTROL_UNPAIRED", "E10_A", "E11"],
+    "primary_causal_contrast": "E12_PAIRED minus CONTROL_UNPAIRED (same 3448 rows, 432 optimizer steps, style/mode marginals, natural rows and position schedule; difference is within-question both-mode pairing)",
+    "historical_equal_step_context": "E12_PAIRED vs E10-A/E11 checkpoint432 (same 3448 rows, 432 steps; E12 changes pairing/composition and drops 4 natural rows)",
+    "paired_inference": "Exact McNemar for binary item metrics and paired bootstrap 10k resamples for F1 and keyword coverage gaps; report CI and p. Do not select on final/holdout data.",
+    "keyword_scope": "Keyword-control targets are lookup-only controlled probes (75 parents) because both frozen keyword sets are 75-parent lookup intervention sets; generalization of the keyword gap to calculate styles remains a stated limitation."
+  },
+  "status_warning": "Pre-registered design target definitions only; no E12 training, inference, or evaluation has been run. Claims require the actual E12-vs-C1 controlled comparison, not E12 standalone numbers alone."
+}

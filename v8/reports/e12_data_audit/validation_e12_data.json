@@ -1,0 +1,245 @@
+{
+  "all_pass": true,
+  "checks": {
+    "all_e12_parents_disjoint_e11_eval_gold_parents": {
+      "detail": {
+        "eval_parents": 450,
+        "overlap": 0
+      },
+      "pass": true
+    },
+    "all_e12_parents_disjoint_keyword_probes": {
+      "detail": {
+        "overlap": 0
+      },
+      "pass": true
+    },
+    "all_evidence_labels_preserved": {
+      "detail": null,
+      "pass": true
+    },
+    "all_image_paths_exist": {
+      "detail": null,
+      "pass": true
+    },
+    "all_numeric_tokens_preserved_vs_original": {
+      "detail": null,
+      "pass": true
+    },
+    "base_images_exist": {
+      "detail": null,
+      "pass": true
+    },
+    "base_labels_no_standalone_series_word": {
+      "detail": null,
+      "pass": true
+    },
+    "base_parents_disjoint_keyword_eval_and_minimal": {
+      "detail": {
+        "keyword_parents": 75,
+        "overlap": 0
+      },
+      "pass": true
+    },
+    "base_selected_parents_in_excluded": {
+      "detail": null,
+      "pass": true
+    },
+    "base_selection_122_lookup_122_calculate": {
+      "detail": {
+        "calculate": 122,
+        "lookup": 122
+      },
+      "pass": true
+    },
+    "base_selection_count": {
+      "detail": 244,
+      "pass": true
+    },
+    "base_unique_images_244": {
+      "detail": null,
+      "pass": true
+    },
+    "base_unique_parents_244": {
+      "detail": null,
+      "pass": true
+    },
+    "checksums_sha256_match": {
+      "detail": {
+        "entries": 10
+      },
+      "pass": true
+    },
+    "control_cells_direct488_structured488": {
+      "detail": {
+        "direct": 488,
+        "structured": 488
+      },
+      "pass": true
+    },
+    "control_cells_single_mode_repeated": {
+      "detail": null,
+      "pass": true
+    },
+    "control_mode_assignment_reproducible": {
+      "detail": null,
+      "pass": true
+    },
+    "control_style_x_mode_counts": {
+      "detail": null,
+      "pass": true
+    },
+    "direct_targets_answer_only_exact_gold": {
+      "detail": null,
+      "pass": true
+    },
+    "exact_equal_budget_3448_rows_432_steps_tail4": {
+      "detail": {
+        "microbatches_per_epoch": 1724,
+        "rows": 3448,
+        "steps_per_epoch": 216,
+        "tail_microbatches": 4,
+        "total_steps": 432
+      },
+      "pass": true
+    },
+    "freeze_hashes_match": {
+      "detail": {
+        "files": 9
+      },
+      "pass": true
+    },
+    "heldout_catalog_4_plus_4_unique": {
+      "detail": null,
+      "pass": true
+    },
+    "heldout_disjoint_from_train_and_canonical": {
+      "detail": null,
+      "pass": true
+    },
+    "keyword_pairs_exact_series_deletion": {
+      "detail": null,
+      "pass": true
+    },
+    "keyword_presence_one_vs_zero_no_column": {
+      "detail": null,
+      "pass": true
+    },
+    "natural_aux_rows_unchanged_from_e10a": {
+      "detail": null,
+      "pass": true
+    },
+    "natural_kept_1496_and_dropped_4": {
+      "detail": null,
+      "pass": true
+    },
+    "naturalized_differs_from_synthetic_all_bases": {
+      "detail": {
+        "max": 0.9545,
+        "min": 0.2381,
+        "token_jaccard_mean": 0.6872
+      },
+      "pass": true
+    },
+    "no_heldout_instruction_in_training_prompts": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_and_control_row_counts_3448": {
+      "detail": [
+        3448,
+        3448,
+        3448,
+        3448
+      ],
+      "pass": true
+    },
+    "paired_cells_complete_both_modes": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_control_counts": {
+      "detail": {
+        "calculate": 976,
+        "lookup": 976,
+        "natural": 1496
+      },
+      "pass": true
+    },
+    "paired_style_x_mode_counts": {
+      "detail": null,
+      "pass": true
+    },
+    "prompts_canonical_or_legacy_exact": {
+      "detail": null,
+      "pass": true
+    },
+    "same_cell_natural_schedule_positions": {
+      "detail": null,
+      "pass": true
+    },
+    "same_fixed_position_schedule": {
+      "detail": {
+        "first_pos": "cell:e12b140__synth_kw:slot0",
+        "last_pos": "natural:chartqa_train_human_06696"
+      },
+      "pass": true
+    },
+    "structured_targets_e10a_exact_no_plan": {
+      "detail": null,
+      "pass": true
+    },
+    "structured_targets_not_used_in_control_direct_wrong": {
+      "detail": null,
+      "pass": true
+    },
+    "style_four_each_244": {
+      "detail": {
+        "natural_kw": 244,
+        "natural_nokw": 244,
+        "synth_kw": 244,
+        "synth_nokw": 244
+      },
+      "pass": true
+    },
+    "style_keyword_true_false_balanced": {
+      "detail": {
+        "false": 488,
+        "true": 488
+      },
+      "pass": true
+    },
+    "style_questions_count_976": {
+      "detail": 976,
+      "pass": true
+    }
+  },
+  "failed": [],
+  "schema": "e12_data_audit_v1",
+  "summary": {
+    "base_rows": 244,
+    "control_cells_single_mode": 976,
+    "control_direct_synthetic": 976,
+    "control_rows": 3448,
+    "control_structured_synthetic": 976,
+    "control_synthetic_rows": 1952,
+    "microbatches_per_epoch": 1724,
+    "natural_dropped": [
+      "chartqa_train_augmented_02190",
+      "chartqa_train_augmented_09785",
+      "chartqa_train_human_00375",
+      "chartqa_train_human_05349"
+    ],
+    "natural_kept": 1496,
+    "optimizer_steps_per_epoch": 216,
+    "paired_cells_both_modes": 976,
+    "paired_direct_synthetic": 976,
+    "paired_rows": 3448,
+    "paired_structured_synthetic": 976,
+    "paired_synthetic_rows": 1952,
+    "rows_per_epoch": 3448,
+    "style_questions": 976,
+    "tail_accum_microbatches_per_epoch": 4,
+    "total_optimizer_steps": 432
+  }
+}

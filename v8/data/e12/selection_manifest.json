@@ -1,0 +1,80 @@
+{
+  "candidate_meta": {
+    "candidate_rows": 1946,
+    "eligible_parents": 973,
+    "milp_objective": 3.235371457484057,
+    "solve_success": true,
+    "unit_targets": {
+      "calculate:": 54.166495,
+      "calculate:%": 15.923947,
+      "calculate:USD": 0.125385,
+      "calculate:billion": 10.783145,
+      "calculate:dollars": 2.507708,
+      "calculate:million": 24.700925,
+      "calculate:pp": 12.162384,
+      "calculate:thousand": 1.63001,
+      "lookup:": 37.364851,
+      "lookup:%": 36.737924,
+      "lookup:USD": 0.125385,
+      "lookup:billion": 13.165468,
+      "lookup:dollars": 2.883864,
+      "lookup:million": 29.841727,
+      "lookup:thousand": 1.880781
+    }
+  },
+  "eligibility": "synthetic lookup/calculate rows, one task per unique parent chart, 244 distinct parents; parents whose evidence labels contain the standalone word series excluded",
+  "excluded_label_series_parents": [
+    "268fe061dc3118d861039ddb43fbdc055939ea691b5fa94142fe48428171fe3c"
+  ],
+  "requested_counts": {
+    "calculate": 122,
+    "lookup": 122,
+    "unique_parents": 244
+  },
+  "schema": "e12_base_selection_manifest_v1",
+  "seed": 42,
+  "selected_counts": {
+    "chart_type": {
+      "bar": 220,
+      "line": 20,
+      "pie": 4
+    },
+    "operation": {
+      "average": 31,
+      "difference": 37,
+      "lookup": 122,
+      "ratio": 24,
+      "sum": 30
+    },
+    "task_type": {
+      "calculate": 122,
+      "lookup": 122
+    },
+    "template_family": {
+      "avg_s1": 18,
+      "avg_s2": 13,
+      "diff_s1": 19,
+      "diff_s2": 18,
+      "lk_train_a": 41,
+      "lk_train_b": 41,
+      "lk_train_c": 40,
+      "ratio_s1": 10,
+      "ratio_s2": 14,
+      "sum_s1": 16,
+      "sum_s2": 14
+    },
+    "total": 244,
+    "unique_images": 244,
+    "unique_parents": 244,
+    "unit": {
+      "": 91,
+      "%": 53,
+      "billion": 24,
+      "dollars": 5,
+      "million": 55,
+      "pp": 12,
+      "thousand": 4
+    }
+  },
+  "selection_source": "v6/manifests/e10_a_index.jsonl + v6/data/e10_a.jsonl"
+}

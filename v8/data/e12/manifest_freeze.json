@@ -1,0 +1,34 @@
+{
+  "budget": {
+    "epochs": 2,
+    "gradient_accumulation_steps": 8,
+    "microbatches_per_epoch": 1724,
+    "optimizer_steps_per_epoch": 216,
+    "per_device_batch_size": 2,
+    "rows": 3448,
+    "tail_accum_microbatches_per_epoch": 4,
+    "total_optimizer_steps": 432
+  },
+  "counts": {
+    "base_selections": 244,
+    "control_rows": 3448,
+    "dropped_natural_rows": 4,
+    "natural_rows": 1496,
+    "paired_rows": 3448,
+    "style_questions": 976
+  },
+  "files": {
+    "arms_and_budget.json": "8d2e78f9d75744db24c4cb94399f66fbf4bbb5362adb543f84b526bbb73eec55",
+    "base_selection_244.jsonl": "f0a71809e01aa1511b3801d2a147dffb7eb623d00fbdd5055547e5d9c1cfad5c",
+    "control_unpaired_index_3448.jsonl": "d4353f380fa5b2d99100ebd0c4df9692e0e5fb7581b2699b4e56a7c7c17efb65",
+    "control_unpaired_train_3448.jsonl": "7ee3e35b908fee2a4ed2806b965c3f985292f926976388e105c6ceb08be20088",
+    "e12_train_3448.jsonl": "fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385",
+    "e12_train_index_3448.jsonl": "edf7ecab625d60cdb1992a679526ee7f7e8f0bd895c9cc8303786f633354c145",
+    "instructions.json": "2d461e4c6d48d7f4d50157f677c7b6e02bd8371864ab4d6729ab95e215e0514f",
+    "question_styles_976.jsonl": "5b2708006e8aeb0348f03140aaf2ced1aab58c471cb0d6965a32cd64b3b8fd3b",
+    "selection_manifest.json": "d7fd14258b016c96a47a4383c4de068187a85bced4ef80c95311eb947fc4ac39"
+  },
+  "schema": "e12_data_manifest_freeze_v1",
+  "seed": 42,
+  "status": "E12_DESIGN_DATA_PREP_ONLY_NOT_TRAINED_NOT_AUTHORIZED"
+}
