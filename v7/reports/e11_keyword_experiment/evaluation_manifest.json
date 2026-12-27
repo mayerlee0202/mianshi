@@ -1,0 +1,79 @@
+{
+  "schema": "v7_keyword_experiment_manifest_v1",
+  "generated_at": "2026-12-27T18:40:24",
+  "status": "keyword_experiment_complete_with_report",
+  "n_parents": 75,
+  "n_variants_per_parent": 4,
+  "n_questions_per_model": 300,
+  "n_prediction_records": 600,
+  "models": [
+    "E10_A",
+    "E11"
+  ],
+  "protocol": {
+    "prompt": "{question}\\nAnswer the question using the chart.",
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "record_prompt": true
+  },
+  "variants": {
+    "A": {
+      "style": "synthetic",
+      "keyword": "present"
+    },
+    "B": {
+      "style": "synthetic",
+      "keyword": "absent"
+    },
+    "C": {
+      "style": "natural",
+      "keyword": "absent"
+    },
+    "D": {
+      "style": "natural",
+      "keyword": "present"
+    }
+  },
+  "templates": {
+    "A": "What is the value for {category} in {series_np} series?",
+    "B": "What is the value for {category} in {series}?",
+    "C": "Looking at {series}, what was recorded for {category}?",
+    "D": "Looking at {series_np} series, what was recorded for {category}?"
+  },
+  "checks": {
+    "E10_A": {
+      "n300": true,
+      "no_errors_trunc": true,
+      "config_ok": true,
+      "adapter_ok": true
+    },
+    "E11": {
+      "n300": true,
+      "no_errors_trunc": true,
+      "config_ok": true,
+      "adapter_ok": true
+    }
+  },
+  "source_manifest_sha256": "264a62f016ff7fb1da7fe1a21825846db7231237f9e50f7f6712afb2c24c8e3f",
+  "output_sha256": {
+    "questions_300.jsonl": "3cb8dbff6d55e24443e9bb65a46a1bf90fdefa86819b9359e949fc73882bfb52",
+    "metrics_by_variant.csv": "c79070c8b6bf7bd796076d7d57f94928109930763d4fee970beb6317086853aa",
+    "conditional_evidence.csv": "926f96acb061888f7ea5f6ce5a83628c148d0713307850950efa4f309fbd6765",
+    "contrasts.csv": "a14abe5cb1a552e48ac14016365100e58a237f82fca74553f83265b0277e82bd",
+    "keyword_2x2_summary.csv": "167f2160b7717d05dc77d10ede0b7d0ffeb817296a1d87529cee3111d85fdb4a",
+    "predictions/E10_A.jsonl": "5d562d31704196a7a26ad6e709cf4a17c4b08c686258127ff4efa5682a1d3291",
+    "predictions/E11.jsonl": "132dfe960d42a65b5b247152646c4f84f393662a1a4ef6c4307c3fbb4df69d82",
+    "keyword_experiment_report.md": "b95e96415f06cd95542805693b231887b02ad84f85a969f882f1fd9c40ef6d7d"
+  },
+  "boundary": {
+    "no_training": true,
+    "no_final_test_or_holdout_access": true,
+    "only_75_lookup_parents": true,
+    "all_same_image_gold": true
+  }
+}

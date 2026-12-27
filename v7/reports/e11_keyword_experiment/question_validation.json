@@ -1,0 +1,17 @@
+{
+  "n_questions": 300,
+  "n_parents": 75,
+  "n_variants_each": {
+    "A": 75,
+    "B": 75,
+    "C": 75,
+    "D": 75
+  },
+  "same_image_gold_within_parent": true,
+  "keyword_presence_matches": true,
+  "entities_preserved": true,
+  "each_parent_has_4_variants": true,
+  "prompt_exact": true,
+  "numbers_from_entities_only": true,
+  "all_pass": true
+}

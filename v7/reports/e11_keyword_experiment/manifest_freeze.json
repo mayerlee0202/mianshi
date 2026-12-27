@@ -1,0 +1,55 @@
+{
+  "schema": "v7_keyword_experiment_manifest_frozen_v1",
+  "generated_at": "2026-12-27T18:27:12",
+  "status": "frozen_before_inference",
+  "n_parents": 75,
+  "n_variants_per_parent": 4,
+  "n_questions_per_model": 300,
+  "models": [
+    "E10_A",
+    "E11"
+  ],
+  "total_prediction_records_planned": 600,
+  "variants": {
+    "A": {
+      "style": "synthetic",
+      "keyword": "present"
+    },
+    "B": {
+      "style": "synthetic",
+      "keyword": "absent"
+    },
+    "C": {
+      "style": "natural",
+      "keyword": "absent"
+    },
+    "D": {
+      "style": "natural",
+      "keyword": "present"
+    }
+  },
+  "templates": {
+    "A": "What is the value for {category} in {series_np} series?",
+    "B": "What is the value for {category} in {series}?",
+    "C": "Looking at {series}, what was recorded for {category}?",
+    "D": "Looking at {series_np} series, what was recorded for {category}?"
+  },
+  "protocol": {
+    "prompt": "{question}\\nAnswer the question using the chart.",
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "image_max_pixels": 16777216,
+    "image_min_pixels": 65536,
+    "record_prompt": true
+  },
+  "parents_source": "v6/data/e10_stage3/final/paired_eval_150.jsonl task_type=lookup (75 unique parent charts; 75 H-lookup rows)",
+  "files": {
+    "questions_300": "v7/reports/e11_keyword_experiment/questions_300.jsonl",
+    "questions_300_sha256": "3cb8dbff6d55e24443e9bb65a46a1bf90fdefa86819b9359e949fc73882bfb52"
+  },
+  "selection_independent_of_model_predictions": true,
+  "no_final_test_or_holdout_access": true
+}

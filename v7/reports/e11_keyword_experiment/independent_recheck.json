@@ -1,0 +1,72 @@
+{
+  "schema": "v7_keyword_experiment_recheck_v1",
+  "generated_at": "2026-12-27T18:41:23",
+  "all_pass": true,
+  "n_checks": 11,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "E10_A_300_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E10_A_raw_and_config",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E11_300_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "E11_raw_and_config",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "questions_300_variants_images_gold_keyword",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "metrics_by_variant_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "conditional_evidence_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "keyword_2x2_summary_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "contrasts_selected_recompute",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "manifest_output_hashes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "same_image_gold_across_variants",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "verified_counts": {
+    "questions": 300,
+    "parents": 75,
+    "E10_A_predictions": 300,
+    "E11_predictions": 300,
+    "total_predictions": 600
+  }
+}

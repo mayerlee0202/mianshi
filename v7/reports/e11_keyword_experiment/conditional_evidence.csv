@@ -1,0 +1,9 @@
+model,variant,style,keyword_present,n_total,n_raw_process_generated,raw_process_evidence_correct_rate,raw_process_mean_evidence_f1,raw_process_answer_accuracy,n_parseable_process,parseable_process_evidence_correct_rate,parseable_process_mean_evidence_f1,parseable_process_answer_accuracy
+E10_A,A,synthetic,True,75,73,0.9452054794520548,0.9452054794520548,1.0,73,0.9452054794520548,0.9452054794520548,1.0
+E10_A,B,synthetic,False,75,6,1.0,1.0,1.0,6,1.0,1.0,1.0
+E10_A,C,natural,False,75,1,1.0,1.0,1.0,1,1.0,1.0,1.0
+E10_A,D,natural,True,75,38,0.9736842105263158,0.9736842105263158,1.0,38,0.9736842105263158,0.9736842105263158,1.0
+E11,A,synthetic,True,75,72,0.9444444444444444,0.9444444444444444,1.0,72,0.9444444444444444,0.9444444444444444,1.0
+E11,B,synthetic,False,75,1,1.0,1.0,1.0,1,1.0,1.0,1.0
+E11,C,natural,False,75,9,0.8888888888888888,0.8888888888888888,1.0,9,0.8888888888888888,0.8888888888888888,1.0
+E11,D,natural,True,75,72,0.9444444444444444,0.9444444444444444,1.0,72,0.9444444444444444,0.9444444444444444,1.0
