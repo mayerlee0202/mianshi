@@ -26,6 +26,15 @@
       "detail": null,
       "pass": true
     },
+    "assistant_target_multiset_equal_per_base_and_global": {
+      "detail": {
+        "bases_equal": 244,
+        "global_unique_targets_control": 1524,
+        "global_unique_targets_paired": 1524,
+        "natural_rows_included_global": true
+      },
+      "pass": true
+    },
     "base_images_exist": {
       "detail": null,
       "pass": true
@@ -66,8 +75,30 @@
     },
     "checksums_sha256_match": {
       "detail": {
-        "entries": 10
+        "entries": 11
       },
+      "pass": true
+    },
+    "control_assignment_each_base_two_direct_two_structured_disjoint": {
+      "detail": null,
+      "pass": true
+    },
+    "control_assignment_file_244_bases_six_pairs": {
+      "detail": {
+        "bases": 244,
+        "pairs_all": [
+          "synth_kw+synth_nokw",
+          "synth_kw+natural_kw",
+          "synth_kw+natural_nokw",
+          "synth_nokw+natural_kw",
+          "synth_nokw+natural_nokw",
+          "natural_kw+natural_nokw"
+        ]
+      },
+      "pass": true
+    },
+    "control_cell_modes_match_pair_assignment": {
+      "detail": null,
       "pass": true
     },
     "control_cells_direct488_structured488": {
@@ -81,7 +112,26 @@
       "detail": null,
       "pass": true
     },
-    "control_mode_assignment_reproducible": {
+    "control_has_244_bases_matching_paired_4_4": {
+      "detail": null,
+      "pass": true
+    },
+    "control_pair_schemes_balanced_global": {
+      "detail": {
+        "natural_kw+natural_nokw": 41,
+        "synth_kw+natural_kw": 41,
+        "synth_kw+natural_nokw": 40,
+        "synth_kw+synth_nokw": 41,
+        "synth_nokw+natural_kw": 40,
+        "synth_nokw+natural_nokw": 41
+      },
+      "pass": true
+    },
+    "control_pair_schemes_balanced_within_operation": {
+      "detail": null,
+      "pass": true
+    },
+    "control_pair_schemes_balanced_within_task": {
       "detail": null,
       "pass": true
     },
@@ -109,11 +159,19 @@
       },
       "pass": true
     },
+    "freeze_v2_control_refrozen_and_paired_unchanged": {
+      "detail": "Corrected CONTROL_UNPAIRED allocation to per-base balanced direct/structured supervision (4/4 rows per base; balanced six pair-scheme randomization) and added target/token equality evidence; E12_PAIRED data is byte-unchanged from v1 commit 8ac15ec.",
+      "pass": true
+    },
     "heldout_catalog_4_plus_4_unique": {
       "detail": null,
       "pass": true
     },
     "heldout_disjoint_from_train_and_canonical": {
+      "detail": null,
+      "pass": true
+    },
+    "keyword_mode_marginals_equal_between_arms": {
       "detail": null,
       "pass": true
     },
@@ -145,6 +203,58 @@
       "detail": null,
       "pass": true
     },
+    "operation_mode_totals_equal_between_arms_exact": {
+      "detail": {
+        "('op_mode', 'average', 'direct')": [
+          124,
+          124
+        ],
+        "('op_mode', 'average', 'structured')": [
+          124,
+          124
+        ],
+        "('op_mode', 'difference', 'direct')": [
+          148,
+          148
+        ],
+        "('op_mode', 'difference', 'structured')": [
+          148,
+          148
+        ],
+        "('op_mode', 'lookup', 'direct')": [
+          488,
+          488
+        ],
+        "('op_mode', 'lookup', 'structured')": [
+          488,
+          488
+        ],
+        "('op_mode', 'ratio', 'direct')": [
+          96,
+          96
+        ],
+        "('op_mode', 'ratio', 'structured')": [
+          96,
+          96
+        ],
+        "('op_mode', 'sum', 'direct')": [
+          120,
+          120
+        ],
+        "('op_mode', 'sum', 'structured')": [
+          120,
+          120
+        ]
+      },
+      "pass": true
+    },
+    "operation_style_direct_rows_within_one_of_paired": {
+      "detail": {
+        "max_abs_diff_rows": 1,
+        "odd_group_note": "difference=37 and average=31 have odd base counts; style-level rows differ by at most 1 because 2 rows per assigned base"
+      },
+      "pass": true
+    },
     "paired_and_control_row_counts_3448": {
       "detail": [
         3448,
@@ -168,6 +278,17 @@
     },
     "paired_style_x_mode_counts": {
       "detail": null,
+      "pass": true
+    },
+    "per_base_4_direct_4_structured_4_kw_4_nokw_both_arms": {
+      "detail": {
+        "control_dist": {
+          "[4, 4, 4, 4]": 244
+        },
+        "paired_dist": {
+          "[4, 4, 4, 4]": 244
+        }
+      },
       "pass": true
     },
     "prompts_canonical_or_legacy_exact": {
@@ -209,17 +330,52 @@
       },
       "pass": true
     },
+    "style_mode_marginals_equal_between_arms": {
+      "detail": null,
+      "pass": true
+    },
     "style_questions_count_976": {
       "detail": 976,
+      "pass": true
+    },
+    "supervised_target_token_totals_equal": {
+      "detail": {
+        "control_total": 72512,
+        "paired_total": 72512,
+        "per_base_tokens_equal": 244,
+        "tokenizer": "qwen/Qwen3-VL-2B-Instruct local; assistant target only; add_special_tokens=false"
+      },
+      "pass": true
+    },
+    "task_style_mode_marginals_equal_between_arms": {
+      "detail": null,
+      "pass": true
+    },
+    "zero_bases_missing_direct_or_structured_both_arms": {
+      "detail": null,
       "pass": true
     }
   },
   "failed": [],
-  "schema": "e12_data_audit_v1",
+  "schema": "e12_data_audit_v2",
   "summary": {
+    "assistant_target_multiset_equal_bases": 244,
+    "assistant_target_multiset_equal_global": true,
     "base_rows": 244,
+    "control_assistant_target_token_total": 72512,
     "control_cells_single_mode": 976,
     "control_direct_synthetic": 976,
+    "control_pair_scheme_counts": {
+      "natural_kw+natural_nokw": 41,
+      "synth_kw+natural_kw": 41,
+      "synth_kw+natural_nokw": 40,
+      "synth_kw+synth_nokw": 41,
+      "synth_nokw+natural_kw": 40,
+      "synth_nokw+natural_nokw": 41
+    },
+    "control_per_base_direct_structured_kw_absent_dist": {
+      "[4, 4, 4, 4]": 244
+    },
     "control_rows": 3448,
     "control_structured_synthetic": 976,
     "control_synthetic_rows": 1952,
@@ -232,8 +388,12 @@
     ],
     "natural_kept": 1496,
     "optimizer_steps_per_epoch": 216,
+    "paired_assistant_target_token_total": 72512,
     "paired_cells_both_modes": 976,
     "paired_direct_synthetic": 976,
+    "paired_per_base_direct_structured_kw_absent_dist": {
+      "[4, 4, 4, 4]": 244
+    },
     "paired_rows": 3448,
     "paired_structured_synthetic": 976,
     "paired_synthetic_rows": 1952,

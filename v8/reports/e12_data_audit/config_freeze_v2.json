@@ -1,0 +1,36 @@
+{
+  "audit": {
+    "path": "v8/reports/e12_data_audit/validation_e12_data.json",
+    "sha256": "850967ee5f49e9ac7fab2e3b0d594e2a1bfa8554f38f56964e97e88d84950d6d"
+  },
+  "authorization": {
+    "formal_training": false,
+    "smoke_5_steps": true
+  },
+  "configs": {
+    "e12_control_s42.json": "1c8e4db56a1a66474bfd2a989d3106b42790cec9da7c3ac8e2a22c6fbda703a1",
+    "e12_paired_s42.json": "96f8e6f53f0e508330f7c89da98687505a6cf4080c8dc21f92a5246b6420d92d"
+  },
+  "control_assignment": {
+    "path": "v8/data/e12/control_pair_assignment.json",
+    "sha256": "6678b27aac0116ec8799fc7554984874b4948fa3ef9a933f9a37e7d77d4f6dd2"
+  },
+  "data_manifest": {
+    "path": "v8/data/e12/manifest_freeze.json",
+    "schema": "e12_data_manifest_freeze_v2",
+    "sha256": "dac4cad08ecf175c930261f846a36aba21edc121e0c153118449ebf12d24ee68"
+  },
+  "generated_at": "2026-12-27",
+  "paired_unchanged": {
+    "e12_train_3448.jsonl": "fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385",
+    "e12_train_index_3448.jsonl": "edf7ecab625d60cdb1992a679526ee7f7e8f0bd895c9cc8303786f633354c145",
+    "matches_v1_commit": "8ac15ecc00a37139d8df1a385d5454670bdf221d"
+  },
+  "refreeze_reason": "CONTROL_UNPAIRED corrected to per-base 4 Direct/4 Structured balanced six-pair randomization; E12_PAIRED data bytes unchanged from v1 commit 8ac15ec.",
+  "schema": "e12_config_freeze_v2",
+  "status": "CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED",
+  "trainer_script": {
+    "path": "v8/scripts/train_e12.py",
+    "sha256": "43bc898b3701d55e2b691bf21360dd1c0f0363b39a932968a062b8b5e894f3ea"
+  }
+}

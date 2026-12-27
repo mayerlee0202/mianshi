@@ -1,0 +1,2726 @@
+{
+  "assignment": {
+    "e12b001": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b002": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b003": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b004": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b005": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b006": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b007": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b008": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b009": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b010": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b011": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b012": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b013": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b014": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b015": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b016": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b017": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b018": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b019": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b020": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b021": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b022": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b023": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b024": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b025": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b026": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b027": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b028": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b029": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b030": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b031": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b032": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b033": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b034": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b035": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b036": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b037": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b038": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b039": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b040": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b041": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b042": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b043": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b044": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b045": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b046": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b047": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b048": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b049": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b050": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b051": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b052": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b053": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b054": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b055": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b056": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b057": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b058": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b059": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b060": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b061": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b062": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b063": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b064": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b065": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b066": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b067": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b068": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b069": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b070": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b071": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b072": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b073": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b074": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b075": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b076": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b077": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b078": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b079": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b080": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b081": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b082": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b083": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b084": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b085": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b086": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b087": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b088": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b089": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b090": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b091": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b092": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b093": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b094": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b095": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b096": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b097": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b098": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b099": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b100": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b101": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b102": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b103": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b104": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b105": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b106": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b107": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b108": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b109": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b110": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b111": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b112": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b113": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b114": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b115": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b116": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b117": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b118": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b119": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b120": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b121": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b122": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b123": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b124": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b125": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b126": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b127": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b128": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b129": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b130": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b131": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b132": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b133": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b134": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b135": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b136": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b137": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b138": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b139": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b140": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b141": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b142": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b143": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b144": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b145": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b146": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b147": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b148": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b149": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b150": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b151": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b152": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b153": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b154": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b155": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b156": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b157": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b158": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b159": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b160": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b161": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b162": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b163": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b164": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b165": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b166": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b167": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b168": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b169": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b170": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b171": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b172": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b173": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b174": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b175": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b176": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b177": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b178": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b179": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b180": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b181": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b182": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b183": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b184": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b185": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b186": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b187": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b188": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b189": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b190": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b191": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b192": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b193": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b194": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b195": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b196": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b197": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b198": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b199": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b200": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b201": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b202": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b203": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b204": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b205": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b206": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b207": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b208": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b209": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b210": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b211": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b212": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b213": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b214": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b215": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b216": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b217": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b218": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b219": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b220": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b221": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b222": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b223": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b224": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b225": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b226": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b227": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b228": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b229": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b230": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b231": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b232": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b233": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b234": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    },
+    "e12b235": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b236": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_kw+natural_kw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ]
+    },
+    "e12b237": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b238": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ],
+      "pair_scheme": "synth_nokw+natural_kw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b239": {
+      "direct_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ],
+      "pair_scheme": "synth_kw+synth_nokw",
+      "structured_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ]
+    },
+    "e12b240": {
+      "direct_styles": [
+        "natural_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "natural_kw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "synth_nokw"
+      ]
+    },
+    "e12b241": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b242": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b243": {
+      "direct_styles": [
+        "synth_nokw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_nokw+natural_nokw",
+      "structured_styles": [
+        "synth_kw",
+        "natural_kw"
+      ]
+    },
+    "e12b244": {
+      "direct_styles": [
+        "synth_kw",
+        "natural_nokw"
+      ],
+      "pair_scheme": "synth_kw+natural_nokw",
+      "structured_styles": [
+        "synth_nokw",
+        "natural_kw"
+      ]
+    }
+  },
+  "constraints": {
+    "global_style_direct_base_count_each": 122,
+    "global_style_direct_rows_each": 244,
+    "global_style_structured_rows_each": 244,
+    "per_base_direct_rows": 4,
+    "per_base_keyword_absent_rows": 4,
+    "per_base_keyword_present_rows": 4,
+    "per_base_structured_rows": 4,
+    "per_base_total_rows": 8,
+    "per_op_style_direct_base_count": "floor/ceil half of operation base count",
+    "per_pair_scheme_base_counts": "floor/ceil(total/6) globally, within task and operation groups",
+    "per_task_style_direct_base_count_each": 61
+  },
+  "method": "MILP balanced randomization of six unordered two-of-four style pairs as Direct-only per base; selected styles duplicated x2 Direct, complement duplicated x2 Structured; same cells/natural rows/positions as E12_PAIRED",
+  "pair_scheme_counts": {
+    "natural_kw+natural_nokw": 41,
+    "synth_kw+natural_kw": 41,
+    "synth_kw+natural_nokw": 40,
+    "synth_kw+synth_nokw": 41,
+    "synth_nokw+natural_kw": 40,
+    "synth_nokw+natural_nokw": 41
+  },
+  "pairs_all": [
+    "synth_kw+synth_nokw",
+    "synth_kw+natural_kw",
+    "synth_kw+natural_nokw",
+    "synth_nokw+natural_kw",
+    "synth_nokw+natural_nokw",
+    "natural_kw+natural_nokw"
+  ],
+  "schema": "e12_control_pair_assignment_v2",
+  "seed": 42,
+  "style_order": [
+    "synth_kw",
+    "synth_nokw",
+    "natural_kw",
+    "natural_nokw"
+  ]
+}

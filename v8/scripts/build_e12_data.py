@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build frozen E12 paired-instruction data, equal-budget unpaired control, and metadata."""
-import hashlib, json, math, re, sys
+import hashlib, itertools, json, math, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -21,6 +21,12 @@ E10_INDEX = ROOT / 'v6/manifests/e10_a_index.jsonl'
 E10_DATA = ROOT / 'v6/data/e10_a.jsonl'
 OUT = ROOT / 'v8/data/e12'
 SEED = 42
+EXPECTED_PAIRED_TRAIN_SHA256 = 'fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385'
+EXPECTED_PAIRED_INDEX_SHA256 = 'edf7ecab625d60cdb1992a679526ee7f7e8f0bd895c9cc8303786f633354c145'
+EXPECTED_PAIRED_FILES = {
+    'e12_train_3448.jsonl': EXPECTED_PAIRED_TRAIN_SHA256,
+    'e12_train_index_3448.jsonl': EXPECTED_PAIRED_INDEX_SHA256,
+}
 N_LOOKUP = 122
 N_CALC = 122
 N_BASES = N_LOOKUP + N_CALC
@@ -220,6 +226,133 @@ def select_bases(eligible_parents):
     return chosen, meta
 
 
+def assign_balanced_control_pairs(bases):
+    from scipy.sparse import lil_matrix
+    pairs = list(itertools.combinations(STYLE_ORDER, 2))
+    base_ids = [b['base_id'] for b in bases]
+    base_by_id = {b['base_id']: b for b in bases}
+    n = len(base_ids); P = len(pairs)
+    nvars = n * P
+
+    def var(bi, pi):
+        return bi * P + pi
+
+    rows = []; lbs = []; ubs = []
+
+    def add(coefs, lb, ub):
+        row = [0.0] * nvars
+        for j, c in coefs:
+            row[j] += c
+        rows.append(row); lbs.append(float(lb)); ubs.append(float(ub))
+
+    for bi, bid in enumerate(base_ids):
+        add([(var(bi, pi), 1.0) for pi in range(P)], 1, 1)
+
+    def group_bases(kind, key):
+        out = []
+        for bi, bid in enumerate(base_ids):
+            b = base_by_id[bid]
+            if kind == 'task':
+                ok = b['task_type'] == key
+            elif kind == 'op':
+                op = b['operation'] or 'lookup'
+                ok = op == key
+            else:
+                ok = True
+            if ok:
+                out.append(bi)
+        return out
+
+    def add_style_target(group, style, lb, ub):
+        coefs = []
+        for bi in group:
+            for pi, pair in enumerate(pairs):
+                if style in pair:
+                    coefs.append((var(bi, pi), 1.0))
+        add(coefs, lb, ub)
+
+    def add_pair_target(group, pi, lb, ub):
+        add([(var(bi, pi), 1.0) for bi in group], lb, ub)
+
+    all_groups = {'all': list(range(n))}
+    task_groups = {f'task:{t}': group_bases('task', t) for t in ('lookup', 'calculate')}
+    op_groups = {f'op:{op}': group_bases('op', op) for op in ('lookup', 'difference', 'average', 'sum', 'ratio')}
+
+    for style in STYLE_ORDER:
+        add_style_target(all_groups['all'], style, 122, 122)
+    for g in task_groups.values():
+        for style in STYLE_ORDER:
+            add_style_target(g, style, 61, 61)
+    for g in op_groups.values():
+        n_g = len(g)
+        for style in STYLE_ORDER:
+            add_style_target(g, style, math.floor(n_g / 2), math.ceil(n_g / 2))
+    for pi in range(P):
+        add_pair_target(all_groups['all'], pi, math.floor(n / P), math.ceil(n / P))
+    for g in task_groups.values():
+        n_g = len(g)
+        for pi in range(P):
+            add_pair_target(g, pi, math.floor(n_g / P), math.ceil(n_g / P))
+    for g in op_groups.values():
+        n_g = len(g)
+        for pi in range(P):
+            add_pair_target(g, pi, math.floor(n_g / P), math.ceil(n_g / P))
+
+    c = np.zeros(nvars)
+    for bi, bid in enumerate(base_ids):
+        for pi, pair in enumerate(pairs):
+            c[var(bi, pi)] = (stable_hash('e12-control-v2-assign', bid, '+'.join(pair)) % 10000) / 10000.0
+    A = lil_matrix((len(rows), nvars))
+    for i, row in enumerate(rows):
+        if any(row):
+            A[i, :] = row
+    integrality = np.ones(nvars)
+    bounds = Bounds(np.zeros(nvars), np.ones(nvars))
+    res = milp(c=c, integrality=integrality, bounds=bounds,
+               constraints=LinearConstraint(A.tocsr(), np.array(lbs), np.array(ubs)),
+               options={'time_limit': 180, 'presolve': True, 'mip_rel_gap': 0.0})
+    if res.x is None or not res.success:
+        raise RuntimeError(f'E12 control balance assignment MILP failed: {res.status} {res.message}')
+    mode = {}
+    assignment = {}
+    pair_counts = Counter()
+    for bi, bid in enumerate(base_ids):
+        chosen = [pi for pi in range(P) if res.x[var(bi, pi)] > 0.5]
+        if len(chosen) != 1:
+            raise RuntimeError(f'base {bid} assigned {len(chosen)} pairs')
+        pair = pairs[chosen[0]]
+        pair_key = '+'.join(pair)
+        pair_counts[pair_key] += 1
+        assignment[bid] = {
+            'direct_styles': list(pair),
+            'structured_styles': [x for x in STYLE_ORDER if x not in pair],
+            'pair_scheme': pair_key,
+        }
+        for style in STYLE_ORDER:
+            mode[(bid, style)] = 'direct' if style in pair else 'structured'
+    for (bid, style), m in mode.items():
+        b = base_by_id[bid]
+    return mode, {
+        'schema': 'e12_control_pair_assignment_v2',
+        'seed': SEED,
+        'method': 'MILP balanced randomization of six unordered two-of-four style pairs as Direct-only per base; selected styles duplicated x2 Direct, complement duplicated x2 Structured; same cells/natural rows/positions as E12_PAIRED',
+        'style_order': list(STYLE_ORDER),
+        'pairs_all': ['+'.join(p) for p in pairs],
+        'constraints': {
+            'per_base_direct_rows': 4, 'per_base_structured_rows': 4,
+            'per_base_keyword_present_rows': 4, 'per_base_keyword_absent_rows': 4,
+            'per_base_total_rows': 8,
+            'global_style_direct_base_count_each': 122,
+            'per_task_style_direct_base_count_each': 61,
+            'per_op_style_direct_base_count': 'floor/ceil half of operation base count',
+            'per_pair_scheme_base_counts': 'floor/ceil(total/6) globally, within task and operation groups',
+            'global_style_direct_rows_each': 244, 'global_style_structured_rows_each': 244,
+        },
+        'pair_scheme_counts': dict(sorted(pair_counts.items())),
+        'assignment': dict(sorted(assignment.items())),
+    }
+
+
 def make_row(image_abs, question, instruction, target):
     return {
         'images': [image_abs],
@@ -343,15 +476,7 @@ def main():
     if any(DIRECT_INSTRUCTION == s or STRUCTURED_INSTRUCTION == s for s in all_heldout):
         raise ValueError('heldout canonical collision')
 
-    unpaired_mode = {}
-    for style in STYLE_ORDER:
-        style_bases = [c['base_id'] for c in cells if c['style'] == style]
-        style_bases = sorted(set(style_bases))
-        ordered = sorted(style_bases, key=lambda bid: (stable_hash('e12-unpaired-assignment', style, bid), bid))
-        if len(ordered) != 244:
-            raise ValueError((style, len(ordered)))
-        for j, bid in enumerate(ordered):
-            unpaired_mode[(bid, style)] = 'direct' if j < 122 else 'structured'
+    unpaired_mode, control_assignment = assign_balanced_control_pairs(bases)
 
     positions = []
     for cell in cells:
@@ -397,7 +522,7 @@ def main():
             target = cell['target_direct'] if mode == 'direct' else cell['target_structured']
             row = make_row(cell['image'], cell['question'], instr, target)
             rows_out.append(row)
-            index_out.append({
+            entry = {
                 'sample_id': f'{prefix}_{pos_i + 1:04d}',
                 'dataset_row': pos_i, 'position_key': pkey, 'arm_position': pos_i,
                 'base_id': cell['base_id'], 'cell_id': cell['cell_id'],
@@ -411,7 +536,14 @@ def main():
                 'gold_answer': cell['gold_answer'], 'pair_slot': slot,
                 'prompt_strategy': 'paired_direct_structured_per_question' if arm_name == 'paired' else 'unpaired_single_mode_cell_replicated',
                 'unpaired_assigned_mode': unpaired_mode.get((cell['base_id'], cell['style'])) if arm_name == 'control' else None,
-            })
+            }
+            if arm_name == 'control':
+                entry.update({
+                    'control_pair_scheme': control_assignment['assignment'][cell['base_id']]['pair_scheme'],
+                    'control_direct_styles': control_assignment['assignment'][cell['base_id']]['direct_styles'],
+                    'control_structured_styles': control_assignment['assignment'][cell['base_id']]['structured_styles'],
+                })
+            index_out.append(entry)
     if len(paired_rows) != len(ctrl_rows) or len(paired_rows) != 3448:
         raise ValueError((len(paired_rows), len(ctrl_rows)))
 
@@ -422,6 +554,7 @@ def main():
     dump_jsonl(OUT / 'control_unpaired_train_3448.jsonl', ctrl_rows)
     dump_jsonl(OUT / 'control_unpaired_index_3448.jsonl', ctrl_index)
     (OUT / 'instructions.json').write_text(json.dumps(instructions, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    (OUT / 'control_pair_assignment.json').write_text(json.dumps(control_assignment, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
     def dist(chosen_list, keyfn):
         return dict(sorted(Counter(keyfn(c) for c in chosen_list).items()))
@@ -448,8 +581,8 @@ def main():
     (OUT / 'selection_manifest.json').write_text(json.dumps(selection_manifest, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
     arms_budget = {
-        'schema': 'e12_arms_and_budget_v1',
-        'status': 'DESIGN_AND_DATA_PREP_ONLY_NOT_AUTHORIZED_FOR_TRAINING',
+        'schema': 'e12_arms_and_budget_v2',
+        'status': 'CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED',
         'reference_equal_step_budget': {
             'arms': ['E10_A', 'E11'],
             'rows_per_epoch': 3448, 'epochs': 2, 'per_device_batch_size': 2,
@@ -477,21 +610,34 @@ def main():
             'natural_auxiliary': '1496 unchanged E10-A natural answer-only rows with legacy prompt; same rows/order in both arms; not part of controlled new-instruction modes',
         },
         'CONTROL_UNPAIRED': {
-            'role': 'equal-budget unpaired-modes control; same rows, styles, mode marginals, base questions, natural rows and position schedule, but every base_id x style cell is assigned only one mode and replicated into both slots; no cell appears under both instructions',
+            'role': 'corrected equal-budget unpaired-modes control: same rows, styles, mode marginals, per-base supervision, targets, natural rows and position schedule as E12_PAIRED, but every base gets 2 Direct-only styles (each duplicated x2) and 2 Structured-only styles (each duplicated x2); no base has zero direct or zero structured supervision and no base-style cell has both modes',
             'dataset': 'v8/data/e12/control_unpaired_train_3448.jsonl',
             'index': 'v8/data/e12/control_unpaired_index_3448.jsonl',
+            'assignment_file': 'v8/data/e12/control_pair_assignment.json',
             'counts': {
                 'total_rows': 3448, 'synthetic_mode_rows': 1952, 'natural_auxiliary_rows': 1496,
                 'direct_synthetic_rows': 976, 'structured_synthetic_rows': 976,
                 'direct_cells': 488, 'structured_cells': 488, 'paired_cells_with_both_modes': 0,
                 'style_kw_present_rows_each': 488, 'style_kw_absent_rows_each': 488,
+                'direct_rows_per_base': 4, 'structured_rows_per_base': 4,
+                'keyword_present_rows_per_base': 4, 'keyword_absent_rows_per_base': 4,
+                'total_rows_per_base': 8,
+                'bases_with_zero_direct': 0, 'bases_with_zero_structured': 0,
+                'bases_matching_paired_direct_and_structured_counts_4_4': 244,
+                'pair_schemes': 6, 'pair_scheme_counts': control_assignment['pair_scheme_counts'],
+                'per_style_direct_rows_each': 244, 'per_style_structured_rows_each': 244,
+                'per_task_direct_rows_lookup_calculate': [488, 488],
+                'per_task_structured_rows_lookup_calculate': [488, 488],
+                'per_style_direct_bases_per_task': 61,
+                'assistant_target_multiset_equal_to_paired_per_base_and_global': True,
+                'supervised_target_token_totals_equal_to_paired': True,
             },
             'budget': {'epochs': 2, 'per_device_batch_size': 2, 'gradient_accumulation_steps': 8,
                        'effective_batch_size': 16, 'microbatches_per_epoch': 1724,
                        'microbatches_total': 3448, 'optimizer_steps_per_epoch': 216,
                        'optimizer_steps_total': 432, 'tail_accum_microbatches_per_epoch': 4,
                        'tail_accum_steps': [216, 432]},
-            'assignment': 'within each of 4 styles, 122 of 244 bases assigned direct and 122 structured; both pair slots use the assigned mode; deterministic seed42 hash assignment',
+            'assignment': 'per base, MILP balanced randomization seed42 over the six unordered two-of-four style pairs as Direct-only; chosen two styles duplicated x2 Direct, complementary two styles duplicated x2 Structured; balanced globally/task/operation across pair schemes, each style 122 Direct bases globally and 61 Direct bases per task; per-operation style counts floor/ceil half because odd base totals (37/31) cannot split exactly; global and per-operation Direct/Structured row totals remain exact and per-base targets/tokens exact',
             'order_control': 'same fixed position schedule keys and slot positions as E12_PAIRED; natural rows same positions; order deterministic seed42 hash',
         },
         'naturally_dropped_auxiliary_rows': sorted(idx[i]['sample_id'] for i in nat_dropped),
@@ -502,7 +648,8 @@ def main():
             'E12 reduces unique synthetic base parent charts to 244 (from 974 in E10-A/E11) to fit paired instruction crossing at the exact E10-A/E11 optimizer-step budget; generalization from fewer unique charts is a design tradeoff.',
             'The 1496 natural rows are auxiliary legacy-prompt answer-only supervision and are not part of the direct-vs-structured instruction treatment.',
             'Natural-1500 was trimmed by 4 rows solely for exact row/step/tail budget matching; IDs are recorded.',
-            'This file records design/data only; no model, adapter, run directory, training command, or weights exist for E12 yet.'
+            'For odd operation groups (difference 37, average 31), style-level Direct base counts can differ by at most one base (2 rows) because integer half is impossible; per-operation Direct/Structured totals and all per-base balances are exact.',
+            'This file records refrozen design/data only; smoke training authorized separately; formal training is not authorized; no formal model/adapter/run/weights exist for E12 yet.'
         ],
     }
     (OUT / 'arms_and_budget.json').write_text(json.dumps(arms_budget, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
@@ -511,12 +658,20 @@ def main():
         'base_selection_244.jsonl', 'question_styles_976.jsonl', 'e12_train_3448.jsonl',
         'e12_train_index_3448.jsonl', 'control_unpaired_train_3448.jsonl',
         'control_unpaired_index_3448.jsonl', 'instructions.json', 'selection_manifest.json',
-        'arms_and_budget.json',
+        'arms_and_budget.json', 'control_pair_assignment.json',
     ]
     hashes = {name: sha256_file(OUT / name) for name in files}
+    for name, expected in EXPECTED_PAIRED_FILES.items():
+        if hashes[name] != expected:
+            raise RuntimeError(f'E12_PAIRED file changed during control refreeze: {name} {hashes[name]} != {expected}')
     freeze = {
-        'schema': 'e12_data_manifest_freeze_v1',
+        'schema': 'e12_data_manifest_freeze_v2',
         'seed': SEED,
+        'refrozen_at': '2026-12-27',
+        'refreeze_reason': 'Corrected CONTROL_UNPAIRED allocation to per-base balanced direct/structured supervision (4/4 rows per base; balanced six pair-scheme randomization) and added target/token equality evidence; E12_PAIRED data is byte-unchanged from v1 commit 8ac15ec.',
+        'e12_paired_unchanged': True,
+        'e12_paired_expected_sha256': EXPECTED_PAIRED_FILES,
+        'previous_freeze_commit': '8ac15ecc00a37139d8df1a385d5454670bdf221d',
         'files': hashes,
         'counts': {
             'base_selections': len(selections), 'style_questions': len(style_rows),
@@ -529,7 +684,7 @@ def main():
             'optimizer_steps_per_epoch': 216, 'total_optimizer_steps': 432,
             'tail_accum_microbatches_per_epoch': 4,
         },
-        'status': 'E12_DESIGN_DATA_PREP_ONLY_NOT_TRAINED_NOT_AUTHORIZED',
+        'status': 'CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED',
     }
     (OUT / 'manifest_freeze.json').write_text(json.dumps(freeze, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     checksum_lines = []

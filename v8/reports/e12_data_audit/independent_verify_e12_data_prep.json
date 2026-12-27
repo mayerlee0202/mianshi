@@ -1,24 +1,35 @@
 {
   "all_pass": true,
   "checks": {
+    "assistant_target_multiset_equal_global_and_per_base": true,
     "audit_all_pass": true,
-    "audit_check_count_41": true,
+    "audit_check_count_57": true,
     "checksums_all_hashes": true,
+    "control_assignment_matches_index_modes": true,
     "control_cells_single_mode": true,
+    "control_six_pair_schemes_40_or_41": true,
     "design_doc_exists": true,
     "direct_targets_answer_only": true,
+    "e12_paired_unchanged_v1_hashes": true,
     "freeze_all_hashes": true,
     "heldout_4_direct_4_structured_unique": true,
     "heldout_not_in_training_prompts": true,
-    "no_v8_runs_artifacts": true,
+    "no_formal_training_or_tracked_weights": true,
     "paired_cells_both_modes": true,
     "paired_control_same_positions": true,
+    "per_base_all_244_4_direct_4_structured_both_arms": true,
     "rows_imply_exact_budget": true,
     "structured_targets_no_plan": true,
+    "supervised_target_token_totals_equal": true,
     "target_status_no_training": true,
     "target_terms_present": true,
+    "task_style_mode_marginals_equal": true,
     "train_file_counts_aligned": true
   },
   "failed": [],
-  "schema": "e12_data_prep_independent_verify_v1"
+  "schema": "e12_data_prep_independent_verify_v2",
+  "token_totals": {
+    "control": 72512,
+    "paired": 72512
+  }
 }

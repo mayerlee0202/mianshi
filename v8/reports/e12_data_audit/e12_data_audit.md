@@ -1,18 +1,47 @@
-# E12 design/data-preparation audit
+# E12 design/data-preparation audit (v2 control refreeze)
 
-**Status:** `E12_DESIGN_DATA_PREP_ONLY_NOT_AUTHORIZED_FOR_TRAINING`; no E12 model/run/weights exist.
+**Status:** `CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED`; no formal E12 model/run/weights exist.
 
-- Validation: **ALL PASS** (41/41 checks). Failed: []
-- Files are frozen in `v8/data/e12/manifest_freeze.json` and `checksums.sha256`.
+- Validation: **ALL PASS** (57/57 checks). Failed: []
+- Files are frozen in `v8/data/e12/manifest_freeze.json` (schema v2) and `checksums.sha256`.
+- **E12_PAIRED is byte-unchanged** from v1 commit `8ac15ec`: `e12_train_3448.jsonl` sha256 `fdc5c257a8c8...d4e57385`; `e12_train_index_3448.jsonl` sha256 `edf7ecab625d...633354c145`. Only CONTROL_UNPAIRED, assignment metadata, and experiment configs were refrozen.
 
 ## Data summary
 
 - 244 base synthetic questions = 122 lookup + 122 calculate; 244 distinct parent charts/images.
 - 976 four-style question variants = 244 x 4; keyword-present/absent each 488; no-keyword variants contain zero `series`/`column` tokens and differ from keyword-present only by exact deletion of one ` series`.
 - E12_PAIRED: 3,448 rows = 1,952 synthetic (244 bases x 4 styles x 2 canonical modes) + 1,496 unchanged E10-A natural auxiliary rows.
-- CONTROL_UNPAIRED: 3,448 rows = same 1,952 synthetic rows/mode marginals + same 1,496 natural rows; 488 cells direct-only repeated twice + 488 cells structured-only repeated twice; zero cells with both modes.
-- Exact budget both arms: 3,448 rows/epoch, 2 epochs, batch 2, accum 8 => 1,724 microbatches/epoch, 216 optimizer steps/epoch, **432 total optimizer steps**, tail 4 microbatches at steps 216/432 — exactly E10-A/E11.
-- Four natural auxiliary rows were dropped deterministically (`naturally_dropped_auxiliary_rows`) to make 1,952 + 1,496 = 3,448 exact; they are not replaced/modified.
+- CONTROL_UNPAIRED v2: 3,448 rows = same 1,952 synthetic + same 1,496 natural rows; each base gets **4 Direct rows + 4 Structured rows + 4 keyword-present + 4 keyword-absent rows (8 total)**, with two styles Direct-only (duplicated x2) and the complementary two styles Structured-only (duplicated x2); zero cells have both modes.
+- Exact budget both arms: 3,448 rows/epoch, 2 epochs, batch 2, accum 8 => 1,724 microbatches/epoch, 216 optimizer steps/epoch, **432 total optimizer steps**, tail 4 microbatches at steps 216/432 — identical to E10-A/E11.
+- Four natural auxiliary rows were dropped deterministically only to hit 3,448 exactly; they are listed in `arms_and_budget.json` and otherwise untouched.
+
+## Base-level supervision balance (corrected control)
+
+| Per-base / global balance | E12_PAIRED | CONTROL_UNPAIRED v2 |
+|---|---:|---:|
+| Bases total | 244 | 244 |
+| Direct rows per base | 4 (all 244 bases) | 4 (all 244 bases) |
+| Structured rows per base | 4 (all 244 bases) | 4 (all 244 bases) |
+| Keyword-present rows per base | 4 (all 244 bases) | 4 (all 244 bases) |
+| Keyword-absent rows per base | 4 (all 244 bases) | 4 (all 244 bases) |
+| Total rows per base | 8 | 8 |
+| Bases with Direct=0 | 0 | 0 |
+| Bases with Structured=0 | 0 | 0 |
+| Bases with matching 4/4 | 244 | 244 |
+| Synthetic Direct rows total | 976 | 976 |
+| Synthetic Structured rows total | 976 | 976 |
+| Per-style Direct rows each | 244 | 244 |
+| Per-style Structured rows each | 244 | 244 |
+| Per-task Direct rows (lookup/calculate) | 488 / 488 | 488 / 488 |
+| Per-task Structured rows (lookup/calculate) | 488 / 488 | 488 / 488 |
+
+- Six-pair scheme counts (choose 2 of 4 styles as Direct-only, duplicated x2): `{'natural_kw+natural_nokw': 41, 'synth_kw+natural_kw': 41, 'synth_kw+natural_nokw': 40, 'synth_kw+synth_nokw': 41, 'synth_nokw+natural_kw': 40, 'synth_nokw+natural_nokw': 41}`; each scheme 40–41 bases; balanced within task (20–21 each) and within operation (floor/ceil of n/6).
+- Global style×mode, task×style×mode, operation×mode, and keyword×mode marginal counts are identical between arms. Per-operation style-level Direct rows can differ by at most 1 row for odd groups (difference 37, average 31) because the balanced assignment uses 2 copies per assigned base; per-operation Direct/Structured totals remain exact.
+
+## Assistant target and supervised-token equality
+
+- Assistant target multiset: **identical per base for all 244 bases and globally** (`paired == control`). Each base has exactly 4 Direct targets and 4 Structured targets in both arms; held-out/natural target rows are shared unchanged.
+- Supervised assistant-target token totals (local Qwen3-VL-2B tokenizer, target only, add_special_tokens=false): **E12_PAIRED 72,512**, **CONTROL_UNPAIRED 72,512**; exact equality across full dataset and for all 244 synthetic bases.
 
 ## Selected base distribution
 
@@ -24,25 +53,14 @@
 | Template family | {'avg_s1': 18, 'avg_s2': 13, 'diff_s1': 19, 'diff_s2': 18, 'lk_train_a': 41, 'lk_train_b': 41, 'lk_train_c': 40, 'ratio_s1': 10, 'ratio_s2': 14, 'sum_s1': 16, 'sum_s2': 14} |
 | Unit | {'%': 53, '(empty)': 91, 'billion': 24, 'dollars': 5, 'million': 55, 'pp': 12, 'thousand': 4} |
 
-## Mode / style balance
+## Instructions, targets, leakage and invariants
 
-| Arm | Synthetic direct | Synthetic structured | Direct cells | Structured cells | Both-mode cells | Natural aux | Total |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| E12_PAIRED | 976 | 976 | 976 | 976 | 976 | 1,496 | 3,448 |
-| CONTROL_UNPAIRED | 976 | 976 | 488 | 488 | 0 | 1,496 | 3,448 |
-
-## Instructions and targets
-
-- Canonical direct: `Return only the final answer.` -> target strictly `<answer>GOLD</answer>` (checked: no other tags/text; gold exact).
+- Canonical direct: `Return only the final answer.` -> target strictly `<answer>GOLD</answer>` (no other tags/text; gold exact).
 - Canonical structured: `Provide the supporting evidence, expression and answer.` -> target byte-identical to E10-A structured target `<evidence>...</evidence><expression>...</expression><answer>...</answer>` (no Plan; empty lookup expression allowed as in E10-A).
-- Held-out unseen catalog: 4 direct + 4 structured instruction paraphrases; all 8 are unique and disjoint from all training/canonical/legacy prompt strings; absent from every E12 training prompt.
-- Legacy natural auxiliary prompt `Answer the question using the chart.` and answer-only E10-A messages are unchanged for the 1,496 retained natural rows; these are not part of the controlled new-instruction mode treatment.
-
-## Leakage and invariants
-
-- Selected base parents overlap with keyword 2x2 (75 parents): 0; with keyword minimal (75): 0.
-- All E12 synthetic + natural training parent charts overlap with E11 eval gold parents (450): 0.
-- Evidence labels preserved in all four styles; numeric-token multiset preserved versus original E10-A question; images exist; selected parents exclude standalone `series` label parents.
+- Held-out unseen catalog: 4 direct + 4 structured instruction paraphrases; unique, disjoint from canonical/legacy/training prompts, absent from every E12 training prompt.
+- Legacy natural auxiliary prompt `Answer the question using the chart.` and 1,496 retained natural rows are unchanged and shared identically between arms.
+- Selected base parents overlap with keyword 2x2 probes: 0; keyword minimal probes: 0; all E12 training parents overlap with E11 eval gold parents: 0.
+- Evidence labels preserved in all four styles; numeric-token multiset preserved versus original E10-A question; all images exist; selected parents exclude standalone `series` label parents.
 - Naturalized vs synthetic token Jaccard across 244 bases: mean 0.6872, range [0.2381, 0.9545]; no natural question equals its synthetic counterpart.
 
 ## Examples
@@ -67,7 +85,7 @@
 
 ## Design notes and limits
 
-- E12 tests paired instruction supervision / output-mode control. It does **not** imply a claim that internal reasoning is absent or that generation equals internal reasoning; report mode-compliance/output behavior only.
-- Budget preservation reduces unique synthetic parent coverage to 244 (from 974 in E10-A/E11) while keeping the exact row count/optimizer-step budget by fully crossing 244 bases x 4 styles x 2 modes and trimming 4 natural aux rows; generalization limitations must be reported.
-- Counterfactual equal-budget unpaired control changes mode pairing only: same row count, same per-style/per-mode marginal counts, same base/style/question/target sets, same natural rows and same position schedule; only which rows share a cell and mode-within-cell differ.
-- No E12 training, inference, model, optimizer, or weight artifact has been started or uploaded.
+- E12 tests instruction-conditioned output behavior; it does **not** claim generated process equals internal reasoning or that internal reasoning is absent. Report mode-compliance/output behavior only.
+- Budget preservation reduces unique synthetic parent coverage to 244 (from 974 in E10-A/E11) while fully crossing 244 bases x 4 styles x 2 modes and trimming 4 natural aux rows; generalization limitations must be reported.
+- Corrected equal-budget control changes mode pairing only; same per-base 4 Direct/4 Structured supervision, same global/task/style/operation/keyword marginals (with odd-operation style-row tolerance <=1), same assistant target multiset and supervised target tokens, same natural rows and same position schedule. Primary comparison: E12_PAIRED vs CONTROL_UNPAIRED_v2; historical E10-A/E11 remain secondary equal-step baselines.
+- No formal E12 training has been authorized or started. Smoke training (5 steps per arm) is the only authorized GPU step; no weight upload.

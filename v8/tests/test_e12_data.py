@@ -31,6 +31,33 @@ class E12DataTests(unittest.TestCase):
         self.assertEqual(len(pc), 976); self.assertTrue(all(v == {'direct', 'structured'} for v in pc.values()))
         self.assertEqual(len(cc), 976); self.assertTrue(all(len(v) == 1 for v in cc.values()))
         self.assertEqual(Counter(r['mode'] for r in c if r['task_type'] != 'natural'), {'direct': 976, 'structured': 976})
+        def per_base(rows):
+            d = defaultdict(Counter)
+            for r in rows:
+                if r['task_type'] != 'natural':
+                    d[r['base_id']][r['mode']] += 1
+                    d[r['base_id']]['kw' if r['keyword_present'] else 'nokw'] += 1
+            return d
+        bp, bc = per_base(p), per_base(c)
+        self.assertEqual(len(bc), 244)
+        for d in list(bp.values()) + list(bc.values()):
+            self.assertEqual((d['direct'], d['structured'], d['kw'], d['nokw']), (4, 4, 4, 4))
+        ca = json.loads((D / 'control_pair_assignment.json').read_text())
+        self.assertEqual(sorted(Counter(v['pair_scheme'] for v in ca['assignment'].values()).values()), [40, 40, 41, 41, 41, 41])
+
+    def test_control_assistant_targets_match_paired(self):
+        p_rows = loadl(D / 'e12_train_3448.jsonl'); p_idx = loadl(D / 'e12_train_index_3448.jsonl')
+        c_rows = loadl(D / 'control_unpaired_train_3448.jsonl'); c_idx = loadl(D / 'control_unpaired_index_3448.jsonl')
+        def per_base(rows, idx):
+            d = defaultdict(Counter)
+            for r, x in zip(rows, idx):
+                if x['task_type'] != 'natural':
+                    d[x['base_id']][r['messages'][1]['content']] += 1
+            return d
+        bp, bc = per_base(p_rows, p_idx), per_base(c_rows, c_idx)
+        self.assertEqual(len(bp), 244)
+        self.assertTrue(all(bp[k] == bc[k] for k in bp))
+        self.assertEqual(Counter(r['messages'][1]['content'] for r in p_rows), Counter(r['messages'][1]['content'] for r in c_rows))
 
     def test_four_styles_and_keyword_deletion(self):
         rs = loadl(D / 'question_styles_976.jsonl')

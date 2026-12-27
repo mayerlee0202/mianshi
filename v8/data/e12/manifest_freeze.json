@@ -17,18 +17,27 @@
     "paired_rows": 3448,
     "style_questions": 976
   },
+  "e12_paired_expected_sha256": {
+    "e12_train_3448.jsonl": "fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385",
+    "e12_train_index_3448.jsonl": "edf7ecab625d60cdb1992a679526ee7f7e8f0bd895c9cc8303786f633354c145"
+  },
+  "e12_paired_unchanged": true,
   "files": {
-    "arms_and_budget.json": "8d2e78f9d75744db24c4cb94399f66fbf4bbb5362adb543f84b526bbb73eec55",
+    "arms_and_budget.json": "78ec01537568b31437711616d59fbca7452b067cc9f0fef4731576aa238b1b11",
     "base_selection_244.jsonl": "f0a71809e01aa1511b3801d2a147dffb7eb623d00fbdd5055547e5d9c1cfad5c",
-    "control_unpaired_index_3448.jsonl": "d4353f380fa5b2d99100ebd0c4df9692e0e5fb7581b2699b4e56a7c7c17efb65",
-    "control_unpaired_train_3448.jsonl": "7ee3e35b908fee2a4ed2806b965c3f985292f926976388e105c6ceb08be20088",
+    "control_pair_assignment.json": "6678b27aac0116ec8799fc7554984874b4948fa3ef9a933f9a37e7d77d4f6dd2",
+    "control_unpaired_index_3448.jsonl": "6367a5b61e0e5d0b5a89634e0242c3405ea3ebf605411787654dd3edb66e3342",
+    "control_unpaired_train_3448.jsonl": "8ba56cdf31b983aacfaa6a3dfedf49fc45f15a09000f299be7a9ead3a5dd8eae",
     "e12_train_3448.jsonl": "fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385",
     "e12_train_index_3448.jsonl": "edf7ecab625d60cdb1992a679526ee7f7e8f0bd895c9cc8303786f633354c145",
     "instructions.json": "2d461e4c6d48d7f4d50157f677c7b6e02bd8371864ab4d6729ab95e215e0514f",
     "question_styles_976.jsonl": "5b2708006e8aeb0348f03140aaf2ced1aab58c471cb0d6965a32cd64b3b8fd3b",
     "selection_manifest.json": "d7fd14258b016c96a47a4383c4de068187a85bced4ef80c95311eb947fc4ac39"
   },
-  "schema": "e12_data_manifest_freeze_v1",
+  "previous_freeze_commit": "8ac15ecc00a37139d8df1a385d5454670bdf221d",
+  "refreeze_reason": "Corrected CONTROL_UNPAIRED allocation to per-base balanced direct/structured supervision (4/4 rows per base; balanced six pair-scheme randomization) and added target/token equality evidence; E12_PAIRED data is byte-unchanged from v1 commit 8ac15ec.",
+  "refrozen_at": "2026-12-27",
+  "schema": "e12_data_manifest_freeze_v2",
   "seed": 42,
-  "status": "E12_DESIGN_DATA_PREP_ONLY_NOT_TRAINED_NOT_AUTHORIZED"
+  "status": "CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED"
 }

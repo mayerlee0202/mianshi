@@ -1,6 +1,7 @@
 {
   "CONTROL_UNPAIRED": {
-    "assignment": "within each of 4 styles, 122 of 244 bases assigned direct and 122 structured; both pair slots use the assigned mode; deterministic seed42 hash assignment",
+    "assignment": "per base, MILP balanced randomization seed42 over the six unordered two-of-four style pairs as Direct-only; chosen two styles duplicated x2 Direct, complementary two styles duplicated x2 Structured; balanced globally/task/operation across pair schemes, each style 122 Direct bases globally and 61 Direct bases per task; per-operation style counts floor/ceil half because odd base totals (37/31) cannot split exactly; global and per-operation Direct/Structured row totals remain exact and per-base targets/tokens exact",
+    "assignment_file": "v8/data/e12/control_pair_assignment.json",
     "budget": {
       "effective_batch_size": 16,
       "epochs": 2,
@@ -17,21 +18,51 @@
       ]
     },
     "counts": {
+      "assistant_target_multiset_equal_to_paired_per_base_and_global": true,
+      "bases_matching_paired_direct_and_structured_counts_4_4": 244,
+      "bases_with_zero_direct": 0,
+      "bases_with_zero_structured": 0,
       "direct_cells": 488,
+      "direct_rows_per_base": 4,
       "direct_synthetic_rows": 976,
+      "keyword_absent_rows_per_base": 4,
+      "keyword_present_rows_per_base": 4,
       "natural_auxiliary_rows": 1496,
+      "pair_scheme_counts": {
+        "natural_kw+natural_nokw": 41,
+        "synth_kw+natural_kw": 41,
+        "synth_kw+natural_nokw": 40,
+        "synth_kw+synth_nokw": 41,
+        "synth_nokw+natural_kw": 40,
+        "synth_nokw+natural_nokw": 41
+      },
+      "pair_schemes": 6,
       "paired_cells_with_both_modes": 0,
+      "per_style_direct_bases_per_task": 61,
+      "per_style_direct_rows_each": 244,
+      "per_style_structured_rows_each": 244,
+      "per_task_direct_rows_lookup_calculate": [
+        488,
+        488
+      ],
+      "per_task_structured_rows_lookup_calculate": [
+        488,
+        488
+      ],
       "structured_cells": 488,
+      "structured_rows_per_base": 4,
       "structured_synthetic_rows": 976,
       "style_kw_absent_rows_each": 488,
       "style_kw_present_rows_each": 488,
+      "supervised_target_token_totals_equal_to_paired": true,
       "synthetic_mode_rows": 1952,
-      "total_rows": 3448
+      "total_rows": 3448,
+      "total_rows_per_base": 8
     },
     "dataset": "v8/data/e12/control_unpaired_train_3448.jsonl",
     "index": "v8/data/e12/control_unpaired_index_3448.jsonl",
     "order_control": "same fixed position schedule keys and slot positions as E12_PAIRED; natural rows same positions; order deterministic seed42 hash",
-    "role": "equal-budget unpaired-modes control; same rows, styles, mode marginals, base questions, natural rows and position schedule, but every base_id x style cell is assigned only one mode and replicated into both slots; no cell appears under both instructions"
+    "role": "corrected equal-budget unpaired-modes control: same rows, styles, mode marginals, per-base supervision, targets, natural rows and position schedule as E12_PAIRED, but every base gets 2 Direct-only styles (each duplicated x2) and 2 Structured-only styles (each duplicated x2); no base has zero direct or zero structured supervision and no base-style cell has both modes"
   },
   "E12_PAIRED": {
     "budget": {
@@ -71,7 +102,8 @@
     "E12 reduces unique synthetic base parent charts to 244 (from 974 in E10-A/E11) to fit paired instruction crossing at the exact E10-A/E11 optimizer-step budget; generalization from fewer unique charts is a design tradeoff.",
     "The 1496 natural rows are auxiliary legacy-prompt answer-only supervision and are not part of the direct-vs-structured instruction treatment.",
     "Natural-1500 was trimmed by 4 rows solely for exact row/step/tail budget matching; IDs are recorded.",
-    "This file records design/data only; no model, adapter, run directory, training command, or weights exist for E12 yet."
+    "For odd operation groups (difference 37, average 31), style-level Direct base counts can differ by at most one base (2 rows) because integer half is impossible; per-operation Direct/Structured totals and all per-base balances are exact.",
+    "This file records refrozen design/data only; smoke training authorized separately; formal training is not authorized; no formal model/adapter/run/weights exist for E12 yet."
   ],
   "natural_aux_rows_kept": 1496,
   "natural_aux_rows_total_source": 1500,
@@ -101,7 +133,7 @@
     "total_microbatches_over_2_epochs": 3448,
     "total_optimizer_steps": 432
   },
-  "schema": "e12_arms_and_budget_v1",
-  "status": "DESIGN_AND_DATA_PREP_ONLY_NOT_AUTHORIZED_FOR_TRAINING",
+  "schema": "e12_arms_and_budget_v2",
+  "status": "CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED",
   "why_1496_natural": "244 bases x 4 styles x 2 modes = 1952 synthetic rows; keeping 1496 of 1500 natural aux rows gives exactly 3448 total rows, 2 epochs, 1724 microbatches/epoch, 432 optimizer steps and tail-4 exactly matching E10-A/E11; four natural auxiliary rows dropped deterministically to preserve exact equal-budget."
 }

@@ -67,6 +67,10 @@ def main():
         h, name = line.split('  ', 1); sums[name] = h
     rec('checksums_sha256_match', all(sha(D / n) == sums.get(n) for n in files + ['manifest_freeze.json']),
         {'entries': len(sums)})
+    rec('freeze_v2_control_refrozen_and_paired_unchanged',
+        freeze.get('schema') == 'e12_data_manifest_freeze_v2' and freeze.get('e12_paired_unchanged') is True and
+        all(freeze.get('e12_paired_expected_sha256', {}).get(n) == sha(D / n) for n in ('e12_train_3448.jsonl', 'e12_train_index_3448.jsonl')),
+        freeze.get('refreeze_reason'))
 
     rec('base_selection_count', len(bases) == 244, len(bases))
     rec('base_selection_122_lookup_122_calculate',
@@ -155,15 +159,100 @@ def main():
         Counter(v[0] for v in ctrl_cell_modes.values()) == {'direct': 488, 'structured': 488},
         dict(Counter(v[0] for v in ctrl_cell_modes.values())))
 
-    # deterministic unpaired assignment
-    assign_ref = {}
-    for style in ('synth_kw', 'synth_nokw', 'natural_kw', 'natural_nokw'):
-        bids = sorted({r['base_id'] for r in p_idx if r['task_type'] != 'natural' and r['style'] == style})
-        ordered = sorted(bids, key=lambda bid: (stable_hash('e12-unpaired-assignment', style, bid), bid))
-        for j, bid in enumerate(ordered):
-            assign_ref[(bid, style)] = 'direct' if j < 122 else 'structured'
-    rec('control_mode_assignment_reproducible',
-        all(assign_ref[(r['base_id'], r['style'])] == r['mode'] for r in c_idx if r['task_type'] != 'natural'))
+    control_assignment = json.loads((D / 'control_pair_assignment.json').read_text())
+    style_list = ['synth_kw', 'synth_nokw', 'natural_kw', 'natural_nokw']
+    pair_combo_keys = []
+    import itertools as _it
+    for _pair in _it.combinations(style_list, 2):
+        pair_combo_keys.append('+'.join(_pair))
+    assigns = control_assignment['assignment']
+    rec('control_assignment_file_244_bases_six_pairs', len(assigns) == 244 and len(set(assigns)) == 244,
+        {'bases': len(assigns), 'pairs_all': control_assignment.get('pairs_all')})
+    scheme_counts = Counter(v['pair_scheme'] for v in assigns.values())
+    rec('control_pair_schemes_balanced_global',
+        set(scheme_counts) == set(pair_combo_keys) and min(scheme_counts.values()) >= 40 and max(scheme_counts.values()) <= 41,
+        dict(scheme_counts))
+    assign_ok = True
+    for bid, v in assigns.items():
+        if len(v['direct_styles']) != 2 or len(v['structured_styles']) != 2:
+            assign_ok = False
+        if set(v['direct_styles']) | set(v['structured_styles']) != set(style_list) or set(v['direct_styles']) & set(v['structured_styles']):
+            assign_ok = False
+        if v['pair_scheme'] != '+'.join(v['direct_styles']):
+            assign_ok = False
+    rec('control_assignment_each_base_two_direct_two_structured_disjoint', assign_ok)
+
+    def base_mode_counts(rows):
+        d = defaultdict(Counter)
+        for r in rows:
+            if r['task_type'] == 'natural':
+                continue
+            x = d[r['base_id']]
+            x['total'] += 1; x[r['mode']] += 1; x['kwT' if r['keyword_present'] else 'kwF'] += 1
+        return d
+    bm_p = base_mode_counts(p_idx); bm_c = base_mode_counts(c_idx)
+    tuple_ok = lambda d: len(d) == 244 and all(x['direct'] == 4 and x['structured'] == 4 and x['kwT'] == 4 and x['kwF'] == 4 and x['total'] == 8 for x in d.values())
+    rec('per_base_4_direct_4_structured_4_kw_4_nokw_both_arms', tuple_ok(bm_p) and tuple_ok(bm_c),
+        {'paired_dist': {str(list(k)): v for k, v in Counter((x['direct'], x['structured'], x['kwT'], x['kwF']) for x in bm_p.values()).items()},
+         'control_dist': {str(list(k)): v for k, v in Counter((x['direct'], x['structured'], x['kwT'], x['kwF']) for x in bm_c.values()).items()}})
+    rec('zero_bases_missing_direct_or_structured_both_arms',
+        all(x['direct'] > 0 and x['structured'] > 0 for x in list(bm_p.values()) + list(bm_c.values())))
+    rec('control_has_244_bases_matching_paired_4_4',
+        sum(1 for bid in bm_p if bm_p[bid]['direct'] == bm_c[bid]['direct'] == 4 and bm_p[bid]['structured'] == bm_c[bid]['structured'] == 4) == 244)
+    mode_map_ok = True
+    for r in c_idx:
+        if r['task_type'] == 'natural':
+            continue
+        want = 'direct' if r['style'] in assigns[r['base_id']]['direct_styles'] else 'structured'
+        if r['mode'] != want or r.get('control_pair_scheme') != assigns[r['base_id']]['pair_scheme']:
+            mode_map_ok = False
+        if r['mode'] == 'direct' and r['style'] not in assigns[r['base_id']]['direct_styles']:
+            mode_map_ok = False
+        if r['mode'] == 'structured' and r['style'] not in assigns[r['base_id']]['structured_styles']:
+            mode_map_ok = False
+    rec('control_cell_modes_match_pair_assignment', mode_map_ok)
+
+    def marginals(rows):
+        c = Counter()
+        for r in rows:
+            if r['task_type'] == 'natural':
+                continue
+            op = r['operation'] or 'lookup'
+            k = 'present' if r['keyword_present'] else 'absent'
+            c[('style_mode', r['style'], r['mode'])] += 1
+            c[('task_style_mode', r['task_type'], r['style'], r['mode'])] += 1
+            c[('op_mode', op, r['mode'])] += 1
+            c[('op_style_mode', op, r['style'], r['mode'])] += 1
+            c[('kw_mode', k, r['mode'])] += 1
+            c[('task_kw_mode', r['task_type'], k, r['mode'])] += 1
+        return c
+    pm = marginals(p_idx); cm = marginals(c_idx)
+    rec('style_mode_marginals_equal_between_arms',
+        all(pm[k] == cm[k] for k in list(pm) + list(cm) if k[0] == 'style_mode'))
+    rec('task_style_mode_marginals_equal_between_arms',
+        all(pm[k] == cm[k] for k in list(pm) + list(cm) if k[0] == 'task_style_mode'))
+    rec('operation_mode_totals_equal_between_arms_exact',
+        all(pm[k] == cm[k] for k in list(pm) + list(cm) if k[0] == 'op_mode'),
+        {str(k): [pm[k], cm[k]] for k in sorted(k for k in set(pm) | set(cm) if k[0] == 'op_mode')})
+    rec('keyword_mode_marginals_equal_between_arms',
+        all(pm[k] == cm[k] for k in list(pm) + list(cm) if k[0] in ('kw_mode', 'task_kw_mode')))
+    diffs = {str(k): abs(pm[k] - cm[k]) for k in set(pm) | set(cm) if k[0] == 'op_style_mode'}
+    rec('operation_style_direct_rows_within_one_of_paired', all(v <= 1 for v in diffs.values()),
+        {'max_abs_diff_rows': max(diffs.values()) if diffs else None, 'odd_group_note': 'difference=37 and average=31 have odd base counts; style-level rows differ by at most 1 because 2 rows per assigned base'})
+
+    task_pair_ok = True; op_pair_ok = True
+    group_defs_task = {'lookup': [b for b in bases if b['task_type'] == 'lookup'], 'calculate': [b for b in bases if b['task_type'] == 'calculate']}
+    group_defs_op = {op: [b for b in bases if (b['operation'] or 'lookup') == op] for op in ('lookup', 'difference', 'average', 'sum', 'ratio')}
+    for gname, g in list(group_defs_task.items()) + list(group_defs_op.items()):
+        counts = Counter(assigns[b['base_id']]['pair_scheme'] for b in g)
+        n_g = len(g)
+        if set(counts) != set(pair_combo_keys) or any(not (math.floor(n_g / 6) <= counts[p] <= math.ceil(n_g / 6)) for p in pair_combo_keys):
+            if gname in group_defs_task:
+                task_pair_ok = False
+            else:
+                op_pair_ok = False
+    rec('control_pair_schemes_balanced_within_task', task_pair_ok)
+    rec('control_pair_schemes_balanced_within_operation', op_pair_ok)
 
     rec('same_fixed_position_schedule',
         [r['position_key'] for r in p_idx] == [r['position_key'] for r in c_idx],
@@ -235,6 +324,38 @@ def main():
             nat_same = False
     rec('natural_aux_rows_unchanged_from_e10a', nat_same)
 
+    from transformers import AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(str(ROOT / 'qwen/Qwen3-VL-2B-Instruct'), trust_remote_code=True)
+    tok_cache = {}
+    def tok_len(t):
+        if t not in tok_cache:
+            tok_cache[t] = len(tokenizer(t, add_special_tokens=False)['input_ids'])
+        return tok_cache[t]
+
+    def collect_targets(rows, index_rows):
+        gc = Counter(); bc = defaultdict(Counter); bt = defaultdict(int); total_tok = 0
+        for row, ix in zip(rows, index_rows):
+            t = row['messages'][1]['content']
+            w = tok_len(t)
+            gc[t] += 1; total_tok += w
+            if ix['task_type'] != 'natural':
+                bc[ix['base_id']][t] += 1; bt[ix['base_id']] += w
+        return gc, bc, bt, total_tok
+    pgc, pbc, pbt, p_total_tok = collect_targets(p_rows, p_idx)
+    cgc, cbc, cbt, c_total_tok = collect_targets(c_rows, c_idx)
+    target_per_base_ok = (len(pbc) == len(cbc) == 244 and
+                          all(pbc[k] == cbc[k] for k in pbc) and
+                          all(pbc[b['base_id']][b['target_direct']] == 4 and pbc[b['base_id']][b['target_structured']] == 4 for b in bases) and
+                          all(cbc[b['base_id']][b['target_direct']] == 4 and cbc[b['base_id']][b['target_structured']] == 4 for b in bases))
+    rec('assistant_target_multiset_equal_per_base_and_global', target_per_base_ok and pgc == cgc,
+        {'bases_equal': sum(1 for k in pbc if pbc[k] == cbc[k]), 'global_unique_targets_paired': len(pgc),
+         'global_unique_targets_control': len(cgc), 'natural_rows_included_global': True})
+    rec('supervised_target_token_totals_equal',
+        p_total_tok == c_total_tok and all(pbt[k] == cbt[k] for k in pbt) and len(pbt) == len(cbt) == 244,
+        {'paired_total': p_total_tok, 'control_total': c_total_tok,
+         'per_base_tokens_equal': sum(1 for k in pbt if pbt[k] == cbt[k]),
+         'tokenizer': 'qwen/Qwen3-VL-2B-Instruct local; assistant target only; add_special_tokens=false'})
+
     # instruction catalog
     held = instr['heldout_unseen']
     all_held = [x['instruction'] for x in held['direct']] + [x['instruction'] for x in held['structured']]
@@ -282,7 +403,7 @@ def main():
 
     failed = [k for k, v in checks.items() if not v['pass']]
     validation = {
-        'schema': 'e12_data_audit_v1',
+        'schema': 'e12_data_audit_v2',
         'all_pass': not failed,
         'failed': failed,
         'checks': checks,
@@ -294,6 +415,13 @@ def main():
             'paired_direct_synthetic': 976, 'paired_structured_synthetic': 976,
             'control_direct_synthetic': 976, 'control_structured_synthetic': 976,
             'paired_cells_both_modes': 976, 'control_cells_single_mode': 976,
+            'control_per_base_direct_structured_kw_absent_dist': {str(list(k)): v for k, v in Counter((x['direct'], x['structured'], x['kwT'], x['kwF']) for x in bm_c.values()).items()},
+            'paired_per_base_direct_structured_kw_absent_dist': {str(list(k)): v for k, v in Counter((x['direct'], x['structured'], x['kwT'], x['kwF']) for x in bm_p.values()).items()},
+            'control_pair_scheme_counts': dict(sorted(scheme_counts.items())),
+            'paired_assistant_target_token_total': p_total_tok,
+            'control_assistant_target_token_total': c_total_tok,
+            'assistant_target_multiset_equal_global': bool(pgc == cgc),
+            'assistant_target_multiset_equal_bases': sum(1 for k in pbc if pbc[k] == cbc[k]),
             'rows_per_epoch': rows, 'microbatches_per_epoch': per_epoch,
             'optimizer_steps_per_epoch': steps_epoch, 'total_optimizer_steps': steps_epoch * 2,
             'tail_accum_microbatches_per_epoch': tail,
@@ -314,8 +442,11 @@ def main():
     add('selected_unit', Counter(b['unit'] for b in bases))
     add('paired_style', Counter(r['style'] for r in p_idx if r['task_type'] != 'natural'))
     add('paired_style_mode', Counter(f"{r['style']}|{r['mode']}" for r in p_idx if r['task_type'] != 'natural'))
-    add('control_style_mode', Counter(f"{r['style']}|{r['mode']}" for r in c_idx if r['task_type'] != 'natural'))
     add('paired_task_style', Counter(f"{r['task_type']}|{r['style']}" for r in p_idx if r['task_type'] != 'natural'))
+    add('control_style_mode', Counter(f"{r['style']}|{r['mode']}" for r in c_idx if r['task_type'] != 'natural'))
+    add('control_pair_scheme', scheme_counts)
+    add('paired_per_base_mode_count_tuple', Counter(f"direct={x['direct']}|structured={x['structured']}|kw={x['kwT']}|nokw={x['kwF']}" for x in bm_p.values()))
+    add('control_per_base_mode_count_tuple', Counter(f"direct={x['direct']}|structured={x['structured']}|kw={x['kwT']}|nokw={x['kwF']}" for x in bm_c.values()))
     add('natural_chart', Counter(r['chart_type'] for r in p_idx if r['task_type'] == 'natural'))
     (REP / 'distribution_summary.csv').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -334,23 +465,51 @@ def main():
         })
     (REP / 'style_examples.json').write_text(json.dumps(ex, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
-    # markdown
     md = []
-    md.append('# E12 design/data-preparation audit')
+    md.append('# E12 design/data-preparation audit (v2 control refreeze)')
     md.append('')
-    md.append('**Status:** `E12_DESIGN_DATA_PREP_ONLY_NOT_AUTHORIZED_FOR_TRAINING`; no E12 model/run/weights exist.')
+    md.append('**Status:** `CONTROL_REFROZEN_V2_SMOKE_ONLY_FORMAL_TRAINING_NOT_AUTHORIZED`; no formal E12 model/run/weights exist.')
     md.append('')
-    md.append(f"- Validation: **{'ALL PASS' if validation['all_pass'] else 'FAILED' }** ({len(checks)-len(failed)}/{len(checks)} checks). Failed: {failed}")
-    md.append('- Files are frozen in `v8/data/e12/manifest_freeze.json` and `checksums.sha256`.')
+    md.append(f"- Validation: **{'ALL PASS' if validation['all_pass'] else 'FAILED'}** ({len(checks)-len(failed)}/{len(checks)} checks). Failed: {failed}")
+    md.append('- Files are frozen in `v8/data/e12/manifest_freeze.json` (schema v2) and `checksums.sha256`.')
+    md.append('- **E12_PAIRED is byte-unchanged** from v1 commit `8ac15ec`: `e12_train_3448.jsonl` sha256 `fdc5c257a8c8...d4e57385`; `e12_train_index_3448.jsonl` sha256 `edf7ecab625d...633354c145`. Only CONTROL_UNPAIRED, assignment metadata, and experiment configs were refrozen.')
     md.append('')
     md.append('## Data summary')
     md.append('')
-    md.append(f"- 244 base synthetic questions = 122 lookup + 122 calculate; 244 distinct parent charts/images.")
-    md.append(f"- 976 four-style question variants = 244 x 4; keyword-present/absent each 488; no-keyword variants contain zero `series`/`column` tokens and differ from keyword-present only by exact deletion of one ` series`.")
-    md.append(f"- E12_PAIRED: 3,448 rows = 1,952 synthetic (244 bases x 4 styles x 2 canonical modes) + 1,496 unchanged E10-A natural auxiliary rows.")
-    md.append(f"- CONTROL_UNPAIRED: 3,448 rows = same 1,952 synthetic rows/mode marginals + same 1,496 natural rows; 488 cells direct-only repeated twice + 488 cells structured-only repeated twice; zero cells with both modes.")
-    md.append(f"- Exact budget both arms: 3,448 rows/epoch, 2 epochs, batch 2, accum 8 => 1,724 microbatches/epoch, 216 optimizer steps/epoch, **432 total optimizer steps**, tail 4 microbatches at steps 216/432 — exactly E10-A/E11.")
-    md.append('- Four natural auxiliary rows were dropped deterministically (`naturally_dropped_auxiliary_rows`) to make 1,952 + 1,496 = 3,448 exact; they are not replaced/modified.')
+    md.append('- 244 base synthetic questions = 122 lookup + 122 calculate; 244 distinct parent charts/images.')
+    md.append('- 976 four-style question variants = 244 x 4; keyword-present/absent each 488; no-keyword variants contain zero `series`/`column` tokens and differ from keyword-present only by exact deletion of one ` series`.')
+    md.append('- E12_PAIRED: 3,448 rows = 1,952 synthetic (244 bases x 4 styles x 2 canonical modes) + 1,496 unchanged E10-A natural auxiliary rows.')
+    md.append('- CONTROL_UNPAIRED v2: 3,448 rows = same 1,952 synthetic + same 1,496 natural rows; each base gets **4 Direct rows + 4 Structured rows + 4 keyword-present + 4 keyword-absent rows (8 total)**, with two styles Direct-only (duplicated x2) and the complementary two styles Structured-only (duplicated x2); zero cells have both modes.')
+    md.append('- Exact budget both arms: 3,448 rows/epoch, 2 epochs, batch 2, accum 8 => 1,724 microbatches/epoch, 216 optimizer steps/epoch, **432 total optimizer steps**, tail 4 microbatches at steps 216/432 — identical to E10-A/E11.')
+    md.append('- Four natural auxiliary rows were dropped deterministically only to hit 3,448 exactly; they are listed in `arms_and_budget.json` and otherwise untouched.')
+    md.append('')
+    md.append('## Base-level supervision balance (corrected control)')
+    md.append('')
+    md.append('| Per-base / global balance | E12_PAIRED | CONTROL_UNPAIRED v2 |')
+    md.append('|---|---:|---:|')
+    md.append('| Bases total | 244 | 244 |')
+    md.append('| Direct rows per base | 4 (all 244 bases) | 4 (all 244 bases) |')
+    md.append('| Structured rows per base | 4 (all 244 bases) | 4 (all 244 bases) |')
+    md.append('| Keyword-present rows per base | 4 (all 244 bases) | 4 (all 244 bases) |')
+    md.append('| Keyword-absent rows per base | 4 (all 244 bases) | 4 (all 244 bases) |')
+    md.append('| Total rows per base | 8 | 8 |')
+    md.append('| Bases with Direct=0 | 0 | 0 |')
+    md.append('| Bases with Structured=0 | 0 | 0 |')
+    md.append('| Bases with matching 4/4 | 244 | 244 |')
+    md.append('| Synthetic Direct rows total | 976 | 976 |')
+    md.append('| Synthetic Structured rows total | 976 | 976 |')
+    md.append('| Per-style Direct rows each | 244 | 244 |')
+    md.append('| Per-style Structured rows each | 244 | 244 |')
+    md.append('| Per-task Direct rows (lookup/calculate) | 488 / 488 | 488 / 488 |')
+    md.append('| Per-task Structured rows (lookup/calculate) | 488 / 488 | 488 / 488 |')
+    md.append('')
+    md.append(f"- Six-pair scheme counts (choose 2 of 4 styles as Direct-only, duplicated x2): `{dict(sorted(scheme_counts.items()))}`; each scheme 40–41 bases; balanced within task (20–21 each) and within operation (floor/ceil of n/6).")
+    md.append('- Global style×mode, task×style×mode, operation×mode, and keyword×mode marginal counts are identical between arms. Per-operation style-level Direct rows can differ by at most 1 row for odd groups (difference 37, average 31) because the balanced assignment uses 2 copies per assigned base; per-operation Direct/Structured totals remain exact.')
+    md.append('')
+    md.append('## Assistant target and supervised-token equality')
+    md.append('')
+    md.append(f"- Assistant target multiset: **identical per base for all 244 bases and globally** (`paired == control`). Each base has exactly 4 Direct targets and 4 Structured targets in both arms; held-out/natural target rows are shared unchanged.")
+    md.append(f"- Supervised assistant-target token totals (local Qwen3-VL-2B tokenizer, target only, add_special_tokens=false): **E12_PAIRED {p_total_tok:,}**, **CONTROL_UNPAIRED {c_total_tok:,}**; exact equality across full dataset and for all 244 synthetic bases.")
     md.append('')
     md.append('## Selected base distribution')
     md.append('')
@@ -365,25 +524,14 @@ def main():
     ]:
         md.append(f"| {label} | {dict(sorted(c.items()))} |")
     md.append('')
-    md.append('## Mode / style balance')
+    md.append('## Instructions, targets, leakage and invariants')
     md.append('')
-    md.append('| Arm | Synthetic direct | Synthetic structured | Direct cells | Structured cells | Both-mode cells | Natural aux | Total |')
-    md.append('|---|---:|---:|---:|---:|---:|---:|---:|')
-    md.append('| E12_PAIRED | 976 | 976 | 976 | 976 | 976 | 1,496 | 3,448 |')
-    md.append('| CONTROL_UNPAIRED | 976 | 976 | 488 | 488 | 0 | 1,496 | 3,448 |')
-    md.append('')
-    md.append('## Instructions and targets')
-    md.append('')
-    md.append(f"- Canonical direct: `{CANON_D}` -> target strictly `<answer>GOLD</answer>` (checked: no other tags/text; gold exact).")
+    md.append(f"- Canonical direct: `{CANON_D}` -> target strictly `<answer>GOLD</answer>` (no other tags/text; gold exact).")
     md.append(f"- Canonical structured: `{CANON_S}` -> target byte-identical to E10-A structured target `<evidence>...</evidence><expression>...</expression><answer>...</answer>` (no Plan; empty lookup expression allowed as in E10-A).")
-    md.append('- Held-out unseen catalog: 4 direct + 4 structured instruction paraphrases; all 8 are unique and disjoint from all training/canonical/legacy prompt strings; absent from every E12 training prompt.')
-    md.append('- Legacy natural auxiliary prompt `Answer the question using the chart.` and answer-only E10-A messages are unchanged for the 1,496 retained natural rows; these are not part of the controlled new-instruction mode treatment.')
-    md.append('')
-    md.append('## Leakage and invariants')
-    md.append('')
-    md.append(f"- Selected base parents overlap with keyword 2x2 (75 parents): {len(selected_parents & kw_parents)}; with keyword minimal (75): {len(selected_parents & kwm_parents)}.")
-    md.append(f"- All E12 synthetic + natural training parent charts overlap with E11 eval gold parents ({len(eval_parents)}): {len((selected_parents | nat_parents) & eval_parents)}.")
-    md.append('- Evidence labels preserved in all four styles; numeric-token multiset preserved versus original E10-A question; images exist; selected parents exclude standalone `series` label parents.')
+    md.append('- Held-out unseen catalog: 4 direct + 4 structured instruction paraphrases; unique, disjoint from canonical/legacy/training prompts, absent from every E12 training prompt.')
+    md.append('- Legacy natural auxiliary prompt `Answer the question using the chart.` and 1,496 retained natural rows are unchanged and shared identically between arms.')
+    md.append(f"- Selected base parents overlap with keyword 2x2 probes: {len(selected_parents & kw_parents)}; keyword minimal probes: {len(selected_parents & kwm_parents)}; all E12 training parents overlap with E11 eval gold parents: {len((selected_parents | nat_parents) & eval_parents)}.")
+    md.append('- Evidence labels preserved in all four styles; numeric-token multiset preserved versus original E10-A question; all images exist; selected parents exclude standalone `series` label parents.')
     md.append(f"- Naturalized vs synthetic token Jaccard across 244 bases: mean {sum(jac)/len(jac):.4f}, range [{min(jac):.4f}, {max(jac):.4f}]; no natural question equals its synthetic counterpart.")
     md.append('')
     md.append('## Examples')
@@ -400,10 +548,10 @@ def main():
         md.append('')
     md.append('## Design notes and limits')
     md.append('')
-    md.append('- E12 tests paired instruction supervision / output-mode control. It does **not** imply a claim that internal reasoning is absent or that generation equals internal reasoning; report mode-compliance/output behavior only.')
-    md.append('- Budget preservation reduces unique synthetic parent coverage to 244 (from 974 in E10-A/E11) while keeping the exact row count/optimizer-step budget by fully crossing 244 bases x 4 styles x 2 modes and trimming 4 natural aux rows; generalization limitations must be reported.')
-    md.append('- Counterfactual equal-budget unpaired control changes mode pairing only: same row count, same per-style/per-mode marginal counts, same base/style/question/target sets, same natural rows and same position schedule; only which rows share a cell and mode-within-cell differ.')
-    md.append('- No E12 training, inference, model, optimizer, or weight artifact has been started or uploaded.')
+    md.append('- E12 tests instruction-conditioned output behavior; it does **not** claim generated process equals internal reasoning or that internal reasoning is absent. Report mode-compliance/output behavior only.')
+    md.append('- Budget preservation reduces unique synthetic parent coverage to 244 (from 974 in E10-A/E11) while fully crossing 244 bases x 4 styles x 2 modes and trimming 4 natural aux rows; generalization limitations must be reported.')
+    md.append('- Corrected equal-budget control changes mode pairing only; same per-base 4 Direct/4 Structured supervision, same global/task/style/operation/keyword marginals (with odd-operation style-row tolerance <=1), same assistant target multiset and supervised target tokens, same natural rows and same position schedule. Primary comparison: E12_PAIRED vs CONTROL_UNPAIRED_v2; historical E10-A/E11 remain secondary equal-step baselines.')
+    md.append('- No formal E12 training has been authorized or started. Smoke training (5 steps per arm) is the only authorized GPU step; no weight upload.')
     (REP / 'e12_data_audit.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
     print(json.dumps({'all_pass': validation['all_pass'], 'checks': len(checks), 'failed': failed}, ensure_ascii=False))
     if failed:

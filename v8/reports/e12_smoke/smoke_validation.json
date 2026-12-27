@@ -1,0 +1,337 @@
+{
+  "all_pass": true,
+  "boundary": {
+    "five_steps_per_arm": true,
+    "formal_training_started": false,
+    "weight_upload": false
+  },
+  "checks": {
+    "config_freeze_hashes_match": {
+      "detail": null,
+      "pass": true
+    },
+    "control_args_dataset_hash_matches_config": {
+      "detail": null,
+      "pass": true
+    },
+    "control_args_dataset_matches_config": {
+      "detail": [
+        "/mnt/hdd/lhy/mianshi/v8/data/e12/control_unpaired_train_3448.jsonl"
+      ],
+      "pass": true
+    },
+    "control_args_match_e12_smoke_hyperparameters": {
+      "detail": {},
+      "pass": true
+    },
+    "control_args_output_dir_matches": {
+      "detail": "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42",
+      "pass": true
+    },
+    "control_checkpoint5_adapter_nonzero": {
+      "detail": null,
+      "pass": true
+    },
+    "control_checkpoint5_has_adapter_optimizer_trainer_state": {
+      "detail": [
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "additional_config.json",
+        "args.json",
+        "optimizer.pt",
+        "rng_state.pth",
+        "scheduler.pt",
+        "trainer_state.json",
+        "training_args.bin"
+      ],
+      "pass": true
+    },
+    "control_checkpoint5_trainer_step5_and_lora_r16_alpha32": {
+      "detail": {
+        "global_step": 5,
+        "lora_alpha": 32.0,
+        "max_steps": 5,
+        "r": 16
+      },
+      "pass": true
+    },
+    "control_logging_5_entries_steps1_to_5": {
+      "detail": 5,
+      "pass": true
+    },
+    "control_logging_metrics_finite": {
+      "detail": {
+        "losses": [
+          2.84194136,
+          2.82599616,
+          2.7014575,
+          2.01683974,
+          1.8434459
+        ],
+        "token_acc": [
+          0.66768293,
+          0.68807339,
+          0.69230769,
+          0.70052083,
+          0.67948718
+        ]
+      },
+      "pass": true
+    },
+    "control_loss_stats_40_microbatches_5x8": {
+      "detail": 40,
+      "pass": true
+    },
+    "control_loss_stats_all_finite_no_plan_denom8": {
+      "detail": null,
+      "pass": true
+    },
+    "control_no_traceback_or_oom": {
+      "detail": null,
+      "pass": true
+    },
+    "control_rc_zero": {
+      "detail": "0",
+      "pass": true
+    },
+    "control_trainer_banner_present": {
+      "detail": null,
+      "pass": true
+    },
+    "formal_training_not_authorized_in_freeze": {
+      "detail": null,
+      "pass": true
+    },
+    "no_formal_run_dirs_created": {
+      "detail": null,
+      "pass": true
+    },
+    "no_weights_tracked_under_v8": {
+      "detail": [],
+      "pass": true
+    },
+    "no_weights_uploaded_or_formal_checkpoint_exists": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_args_dataset_hash_matches_config": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_args_dataset_matches_config": {
+      "detail": [
+        "/mnt/hdd/lhy/mianshi/v8/data/e12/e12_train_3448.jsonl"
+      ],
+      "pass": true
+    },
+    "paired_args_match_e12_smoke_hyperparameters": {
+      "detail": {},
+      "pass": true
+    },
+    "paired_args_output_dir_matches": {
+      "detail": "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42",
+      "pass": true
+    },
+    "paired_checkpoint5_adapter_nonzero": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_checkpoint5_has_adapter_optimizer_trainer_state": {
+      "detail": [
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "additional_config.json",
+        "args.json",
+        "optimizer.pt",
+        "rng_state.pth",
+        "scheduler.pt",
+        "trainer_state.json",
+        "training_args.bin"
+      ],
+      "pass": true
+    },
+    "paired_checkpoint5_trainer_step5_and_lora_r16_alpha32": {
+      "detail": {
+        "global_step": 5,
+        "lora_alpha": 32.0,
+        "max_steps": 5,
+        "r": 16
+      },
+      "pass": true
+    },
+    "paired_control_args_identical_except_data_and_output_paths": {
+      "detail": {
+        "dataset": [
+          [
+            "/mnt/hdd/lhy/mianshi/v8/data/e12/e12_train_3448.jsonl"
+          ],
+          [
+            "/mnt/hdd/lhy/mianshi/v8/data/e12/control_unpaired_train_3448.jsonl"
+          ]
+        ],
+        "logging_dir": [
+          "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42/runs",
+          "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42/runs"
+        ],
+        "output_dir": [
+          "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42",
+          "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42"
+        ],
+        "run_name": [
+          "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42",
+          "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42"
+        ],
+        "training_args": [
+          "Seq2SeqTrainingArguments(output_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42', overwrite_output_dir=False, do_train=False, do_eval=False, do_predict=False, eval_strategy=<IntervalStrategy.NO: 'no'>, prediction_loss_only=False, per_device_train_batch_size=2, per_device_eval_batch_size=1, per_gpu_train_batch_size=None, per_gpu_eval_batch_size=None, gradient_accumulation_steps=8, eval_accumulation_steps=None, eval_delay=0, torch_empty_cache_steps=None, learning_rate=0.0001, weight_decay=0.01, adam_beta1=0.9, adam_beta2=0.95, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=1.0, max_steps=5, lr_scheduler_type=<SchedulerType.COSINE: 'cosine'>, lr_scheduler_kwargs=None, warmup_ratio=0.05, warmup_steps=0, log_level='passive', log_level_replica='warning', log_on_each_node=True, logging_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42/runs', logging_strategy=<IntervalStrategy.STEPS: 'steps'>, logging_first_step=True, logging_steps=1, logging_nan_inf_filter=True, save_strategy=<SaveStrategy.STEPS: 'steps'>, save_steps=5, save_total_limit=1, save_safetensors=True, save_on_each_node=False, save_only_model=False, restore_callback_states_from_checkpoint=False, no_cuda=False, use_cpu=False, use_mps_device=False, seed=42, data_seed=42, jit_mode_eval=False, bf16=True, fp16=False, fp16_opt_level='O1', half_precision_backend='auto', bf16_full_eval=False, fp16_full_eval=False, tf32=None, local_rank=0, ddp_backend=None, tpu_num_cores=None, tpu_metrics_debug=False, debug=[], dataloader_drop_last=False, eval_steps=5.0, dataloader_num_workers=0, dataloader_prefetch_factor=None, past_index=-1, run_name='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42', disable_tqdm=False, remove_unused_columns=False, label_names=None, load_best_model_at_end=False, metric_for_best_model='loss', greater_is_better=False, ignore_data_skip=False, fsdp=[], fsdp_min_num_params=0, fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_v2': False, 'xla_fsdp_grad_ckpt': False}, fsdp_transformer_layer_cls_to_wrap=None, accelerator_config=AcceleratorConfig(split_batches=False, dispatch_batches=False, even_batches=True, use_seedable_sampler=True, non_blocking=False, gradient_accumulation_kwargs=None, use_configured_state=False), parallelism_config=None, deepspeed=None, label_smoothing_factor=0.0, optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>, optim_args=None, adafactor=False, group_by_length=False, length_column_name='length', report_to=[], project='huggingface', trackio_space_id='trackio', ddp_find_unused_parameters=None, ddp_bucket_cap_mb=None, ddp_broadcast_buffers=None, dataloader_pin_memory=True, dataloader_persistent_workers=False, skip_memory_metrics=True, use_legacy_prediction_loop=False, push_to_hub=False, resume_from_checkpoint=None, hub_model_id=None, hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>, hub_token=None, hub_private_repo=None, hub_always_push=False, hub_revision=None, gradient_checkpointing=True, gradient_checkpointing_kwargs=None, include_inputs_for_metrics=False, include_for_metrics=[], eval_do_concat_batches=True, fp16_backend='auto', push_to_hub_model_id=None, push_to_hub_organization=None, push_to_hub_token=None, mp_parameters='', auto_find_batch_size=False, full_determinism=False, torchdynamo=None, ray_scope='last', ddp_timeout=18000000, torch_compile=False, torch_compile_backend=None, torch_compile_mode=None, include_tokens_per_second=None, include_num_input_tokens_seen=None, neftune_noise_alpha=None, optim_target_modules=None, batch_eval_metrics=False, eval_on_start=False, use_liger_kernel=False, liger_kernel_config=None, eval_use_gather_object=False, average_tokens_across_devices=None, sortish_sampler=False, predict_with_generate=False, generation_max_length=None, generation_num_beams=None, generation_config=None, tuner_backend='peft', vit_gradient_checkpointing=False, router_aux_loss_coef=0.0, enable_dft_loss=False, enable_channel_loss=False, safe_serialization=True, max_shard_size='5GB', dataloader_multiprocessing_context=None, check_model=True, acc_strategy='token', train_dataloader_shuffle=False, max_epochs=None, aligner_lr=None, vit_lr=None, use_logits_to_keep=None, ds3_gather_for_generation=True, resume_only_model=False, optimizer=None, loss_type='v10_e10_a', mrl_dims=None, eval_metric=None, callbacks=[], early_stop_interval=None, eval_use_evalscope=False, eval_dataset=[], eval_dataset_args=None, eval_limit=None, eval_generation_config=None, extra_eval_args=None, tuner_type='lora', use_galore=False, galore_target_modules=None, galore_rank=128, galore_update_proj_gap=50, galore_scale=1.0, galore_proj_type='std', galore_optim_per_parameter=False, galore_with_embedding=False, galore_quantization=False, galore_proj_quant=False, galore_proj_bits=4, galore_proj_group_size=256, galore_cos_threshold=0.4, galore_gamma_proj=2, galore_queue_size=5, lisa_activated_layers=0, lisa_step_interval=20, use_flash_ckpt=False)",
+          "Seq2SeqTrainingArguments(output_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42', overwrite_output_dir=False, do_train=False, do_eval=False, do_predict=False, eval_strategy=<IntervalStrategy.NO: 'no'>, prediction_loss_only=False, per_device_train_batch_size=2, per_device_eval_batch_size=1, per_gpu_train_batch_size=None, per_gpu_eval_batch_size=None, gradient_accumulation_steps=8, eval_accumulation_steps=None, eval_delay=0, torch_empty_cache_steps=None, learning_rate=0.0001, weight_decay=0.01, adam_beta1=0.9, adam_beta2=0.95, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=1.0, max_steps=5, lr_scheduler_type=<SchedulerType.COSINE: 'cosine'>, lr_scheduler_kwargs=None, warmup_ratio=0.05, warmup_steps=0, log_level='passive', log_level_replica='warning', log_on_each_node=True, logging_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42/runs', logging_strategy=<IntervalStrategy.STEPS: 'steps'>, logging_first_step=True, logging_steps=1, logging_nan_inf_filter=True, save_strategy=<SaveStrategy.STEPS: 'steps'>, save_steps=5, save_total_limit=1, save_safetensors=True, save_on_each_node=False, save_only_model=False, restore_callback_states_from_checkpoint=False, no_cuda=False, use_cpu=False, use_mps_device=False, seed=42, data_seed=42, jit_mode_eval=False, bf16=True, fp16=False, fp16_opt_level='O1', half_precision_backend='auto', bf16_full_eval=False, fp16_full_eval=False, tf32=None, local_rank=0, ddp_backend=None, tpu_num_cores=None, tpu_metrics_debug=False, debug=[], dataloader_drop_last=False, eval_steps=5.0, dataloader_num_workers=0, dataloader_prefetch_factor=None, past_index=-1, run_name='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42', disable_tqdm=False, remove_unused_columns=False, label_names=None, load_best_model_at_end=False, metric_for_best_model='loss', greater_is_better=False, ignore_data_skip=False, fsdp=[], fsdp_min_num_params=0, fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_v2': False, 'xla_fsdp_grad_ckpt': False}, fsdp_transformer_layer_cls_to_wrap=None, accelerator_config=AcceleratorConfig(split_batches=False, dispatch_batches=False, even_batches=True, use_seedable_sampler=True, non_blocking=False, gradient_accumulation_kwargs=None, use_configured_state=False), parallelism_config=None, deepspeed=None, label_smoothing_factor=0.0, optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>, optim_args=None, adafactor=False, group_by_length=False, length_column_name='length', report_to=[], project='huggingface', trackio_space_id='trackio', ddp_find_unused_parameters=None, ddp_bucket_cap_mb=None, ddp_broadcast_buffers=None, dataloader_pin_memory=True, dataloader_persistent_workers=False, skip_memory_metrics=True, use_legacy_prediction_loop=False, push_to_hub=False, resume_from_checkpoint=None, hub_model_id=None, hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>, hub_token=None, hub_private_repo=None, hub_always_push=False, hub_revision=None, gradient_checkpointing=True, gradient_checkpointing_kwargs=None, include_inputs_for_metrics=False, include_for_metrics=[], eval_do_concat_batches=True, fp16_backend='auto', push_to_hub_model_id=None, push_to_hub_organization=None, push_to_hub_token=None, mp_parameters='', auto_find_batch_size=False, full_determinism=False, torchdynamo=None, ray_scope='last', ddp_timeout=18000000, torch_compile=False, torch_compile_backend=None, torch_compile_mode=None, include_tokens_per_second=None, include_num_input_tokens_seen=None, neftune_noise_alpha=None, optim_target_modules=None, batch_eval_metrics=False, eval_on_start=False, use_liger_kernel=False, liger_kernel_config=None, eval_use_gather_object=False, average_tokens_across_devices=None, sortish_sampler=False, predict_with_generate=False, generation_max_length=None, generation_num_beams=None, generation_config=None, tuner_backend='peft', vit_gradient_checkpointing=False, router_aux_loss_coef=0.0, enable_dft_loss=False, enable_channel_loss=False, safe_serialization=True, max_shard_size='5GB', dataloader_multiprocessing_context=None, check_model=True, acc_strategy='token', train_dataloader_shuffle=False, max_epochs=None, aligner_lr=None, vit_lr=None, use_logits_to_keep=None, ds3_gather_for_generation=True, resume_only_model=False, optimizer=None, loss_type='v10_e10_a', mrl_dims=None, eval_metric=None, callbacks=[], early_stop_interval=None, eval_use_evalscope=False, eval_dataset=[], eval_dataset_args=None, eval_limit=None, eval_generation_config=None, extra_eval_args=None, tuner_type='lora', use_galore=False, galore_target_modules=None, galore_rank=128, galore_update_proj_gap=50, galore_scale=1.0, galore_proj_type='std', galore_optim_per_parameter=False, galore_with_embedding=False, galore_quantization=False, galore_proj_quant=False, galore_proj_bits=4, galore_proj_group_size=256, galore_cos_threshold=0.4, galore_gamma_proj=2, galore_queue_size=5, lisa_activated_layers=0, lisa_step_interval=20, use_flash_ckpt=False)"
+        ]
+      },
+      "pass": true
+    },
+    "paired_logging_5_entries_steps1_to_5": {
+      "detail": 5,
+      "pass": true
+    },
+    "paired_logging_metrics_finite": {
+      "detail": {
+        "losses": [
+          2.93935895,
+          2.67717123,
+          2.73512554,
+          2.03348541,
+          1.7429744
+        ],
+        "token_acc": [
+          0.69940476,
+          0.68589744,
+          0.69318182,
+          0.71346705,
+          0.67261905
+        ]
+      },
+      "pass": true
+    },
+    "paired_loss_stats_40_microbatches_5x8": {
+      "detail": 40,
+      "pass": true
+    },
+    "paired_loss_stats_all_finite_no_plan_denom8": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_no_traceback_or_oom": {
+      "detail": null,
+      "pass": true
+    },
+    "paired_rc_zero": {
+      "detail": "0",
+      "pass": true
+    },
+    "paired_trainer_banner_present": {
+      "detail": null,
+      "pass": true
+    }
+  },
+  "config_freeze_sha256": "ae4fb1f008615b9e35216058cede12835c40c2c712a59d994ee424dbb28f0ff6",
+  "failed": [],
+  "paired_control_args_diff": {
+    "dataset": [
+      [
+        "/mnt/hdd/lhy/mianshi/v8/data/e12/e12_train_3448.jsonl"
+      ],
+      [
+        "/mnt/hdd/lhy/mianshi/v8/data/e12/control_unpaired_train_3448.jsonl"
+      ]
+    ],
+    "logging_dir": [
+      "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42/runs",
+      "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42/runs"
+    ],
+    "output_dir": [
+      "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42",
+      "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42"
+    ],
+    "run_name": [
+      "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42",
+      "/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42"
+    ],
+    "training_args": [
+      "Seq2SeqTrainingArguments(output_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42', overwrite_output_dir=False, do_train=False, do_eval=False, do_predict=False, eval_strategy=<IntervalStrategy.NO: 'no'>, prediction_loss_only=False, per_device_train_batch_size=2, per_device_eval_batch_size=1, per_gpu_train_batch_size=None, per_gpu_eval_batch_size=None, gradient_accumulation_steps=8, eval_accumulation_steps=None, eval_delay=0, torch_empty_cache_steps=None, learning_rate=0.0001, weight_decay=0.01, adam_beta1=0.9, adam_beta2=0.95, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=1.0, max_steps=5, lr_scheduler_type=<SchedulerType.COSINE: 'cosine'>, lr_scheduler_kwargs=None, warmup_ratio=0.05, warmup_steps=0, log_level='passive', log_level_replica='warning', log_on_each_node=True, logging_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42/runs', logging_strategy=<IntervalStrategy.STEPS: 'steps'>, logging_first_step=True, logging_steps=1, logging_nan_inf_filter=True, save_strategy=<SaveStrategy.STEPS: 'steps'>, save_steps=5, save_total_limit=1, save_safetensors=True, save_on_each_node=False, save_only_model=False, restore_callback_states_from_checkpoint=False, no_cuda=False, use_cpu=False, use_mps_device=False, seed=42, data_seed=42, jit_mode_eval=False, bf16=True, fp16=False, fp16_opt_level='O1', half_precision_backend='auto', bf16_full_eval=False, fp16_full_eval=False, tf32=None, local_rank=0, ddp_backend=None, tpu_num_cores=None, tpu_metrics_debug=False, debug=[], dataloader_drop_last=False, eval_steps=5.0, dataloader_num_workers=0, dataloader_prefetch_factor=None, past_index=-1, run_name='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_paired_s42', disable_tqdm=False, remove_unused_columns=False, label_names=None, load_best_model_at_end=False, metric_for_best_model='loss', greater_is_better=False, ignore_data_skip=False, fsdp=[], fsdp_min_num_params=0, fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_v2': False, 'xla_fsdp_grad_ckpt': False}, fsdp_transformer_layer_cls_to_wrap=None, accelerator_config=AcceleratorConfig(split_batches=False, dispatch_batches=False, even_batches=True, use_seedable_sampler=True, non_blocking=False, gradient_accumulation_kwargs=None, use_configured_state=False), parallelism_config=None, deepspeed=None, label_smoothing_factor=0.0, optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>, optim_args=None, adafactor=False, group_by_length=False, length_column_name='length', report_to=[], project='huggingface', trackio_space_id='trackio', ddp_find_unused_parameters=None, ddp_bucket_cap_mb=None, ddp_broadcast_buffers=None, dataloader_pin_memory=True, dataloader_persistent_workers=False, skip_memory_metrics=True, use_legacy_prediction_loop=False, push_to_hub=False, resume_from_checkpoint=None, hub_model_id=None, hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>, hub_token=None, hub_private_repo=None, hub_always_push=False, hub_revision=None, gradient_checkpointing=True, gradient_checkpointing_kwargs=None, include_inputs_for_metrics=False, include_for_metrics=[], eval_do_concat_batches=True, fp16_backend='auto', push_to_hub_model_id=None, push_to_hub_organization=None, push_to_hub_token=None, mp_parameters='', auto_find_batch_size=False, full_determinism=False, torchdynamo=None, ray_scope='last', ddp_timeout=18000000, torch_compile=False, torch_compile_backend=None, torch_compile_mode=None, include_tokens_per_second=None, include_num_input_tokens_seen=None, neftune_noise_alpha=None, optim_target_modules=None, batch_eval_metrics=False, eval_on_start=False, use_liger_kernel=False, liger_kernel_config=None, eval_use_gather_object=False, average_tokens_across_devices=None, sortish_sampler=False, predict_with_generate=False, generation_max_length=None, generation_num_beams=None, generation_config=None, tuner_backend='peft', vit_gradient_checkpointing=False, router_aux_loss_coef=0.0, enable_dft_loss=False, enable_channel_loss=False, safe_serialization=True, max_shard_size='5GB', dataloader_multiprocessing_context=None, check_model=True, acc_strategy='token', train_dataloader_shuffle=False, max_epochs=None, aligner_lr=None, vit_lr=None, use_logits_to_keep=None, ds3_gather_for_generation=True, resume_only_model=False, optimizer=None, loss_type='v10_e10_a', mrl_dims=None, eval_metric=None, callbacks=[], early_stop_interval=None, eval_use_evalscope=False, eval_dataset=[], eval_dataset_args=None, eval_limit=None, eval_generation_config=None, extra_eval_args=None, tuner_type='lora', use_galore=False, galore_target_modules=None, galore_rank=128, galore_update_proj_gap=50, galore_scale=1.0, galore_proj_type='std', galore_optim_per_parameter=False, galore_with_embedding=False, galore_quantization=False, galore_proj_quant=False, galore_proj_bits=4, galore_proj_group_size=256, galore_cos_threshold=0.4, galore_gamma_proj=2, galore_queue_size=5, lisa_activated_layers=0, lisa_step_interval=20, use_flash_ckpt=False)",
+      "Seq2SeqTrainingArguments(output_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42', overwrite_output_dir=False, do_train=False, do_eval=False, do_predict=False, eval_strategy=<IntervalStrategy.NO: 'no'>, prediction_loss_only=False, per_device_train_batch_size=2, per_device_eval_batch_size=1, per_gpu_train_batch_size=None, per_gpu_eval_batch_size=None, gradient_accumulation_steps=8, eval_accumulation_steps=None, eval_delay=0, torch_empty_cache_steps=None, learning_rate=0.0001, weight_decay=0.01, adam_beta1=0.9, adam_beta2=0.95, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=1.0, max_steps=5, lr_scheduler_type=<SchedulerType.COSINE: 'cosine'>, lr_scheduler_kwargs=None, warmup_ratio=0.05, warmup_steps=0, log_level='passive', log_level_replica='warning', log_on_each_node=True, logging_dir='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42/runs', logging_strategy=<IntervalStrategy.STEPS: 'steps'>, logging_first_step=True, logging_steps=1, logging_nan_inf_filter=True, save_strategy=<SaveStrategy.STEPS: 'steps'>, save_steps=5, save_total_limit=1, save_safetensors=True, save_on_each_node=False, save_only_model=False, restore_callback_states_from_checkpoint=False, no_cuda=False, use_cpu=False, use_mps_device=False, seed=42, data_seed=42, jit_mode_eval=False, bf16=True, fp16=False, fp16_opt_level='O1', half_precision_backend='auto', bf16_full_eval=False, fp16_full_eval=False, tf32=None, local_rank=0, ddp_backend=None, tpu_num_cores=None, tpu_metrics_debug=False, debug=[], dataloader_drop_last=False, eval_steps=5.0, dataloader_num_workers=0, dataloader_prefetch_factor=None, past_index=-1, run_name='/mnt/hdd/lhy/mianshi/v8/runs/smoke_e12_control_s42', disable_tqdm=False, remove_unused_columns=False, label_names=None, load_best_model_at_end=False, metric_for_best_model='loss', greater_is_better=False, ignore_data_skip=False, fsdp=[], fsdp_min_num_params=0, fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_v2': False, 'xla_fsdp_grad_ckpt': False}, fsdp_transformer_layer_cls_to_wrap=None, accelerator_config=AcceleratorConfig(split_batches=False, dispatch_batches=False, even_batches=True, use_seedable_sampler=True, non_blocking=False, gradient_accumulation_kwargs=None, use_configured_state=False), parallelism_config=None, deepspeed=None, label_smoothing_factor=0.0, optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>, optim_args=None, adafactor=False, group_by_length=False, length_column_name='length', report_to=[], project='huggingface', trackio_space_id='trackio', ddp_find_unused_parameters=None, ddp_bucket_cap_mb=None, ddp_broadcast_buffers=None, dataloader_pin_memory=True, dataloader_persistent_workers=False, skip_memory_metrics=True, use_legacy_prediction_loop=False, push_to_hub=False, resume_from_checkpoint=None, hub_model_id=None, hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>, hub_token=None, hub_private_repo=None, hub_always_push=False, hub_revision=None, gradient_checkpointing=True, gradient_checkpointing_kwargs=None, include_inputs_for_metrics=False, include_for_metrics=[], eval_do_concat_batches=True, fp16_backend='auto', push_to_hub_model_id=None, push_to_hub_organization=None, push_to_hub_token=None, mp_parameters='', auto_find_batch_size=False, full_determinism=False, torchdynamo=None, ray_scope='last', ddp_timeout=18000000, torch_compile=False, torch_compile_backend=None, torch_compile_mode=None, include_tokens_per_second=None, include_num_input_tokens_seen=None, neftune_noise_alpha=None, optim_target_modules=None, batch_eval_metrics=False, eval_on_start=False, use_liger_kernel=False, liger_kernel_config=None, eval_use_gather_object=False, average_tokens_across_devices=None, sortish_sampler=False, predict_with_generate=False, generation_max_length=None, generation_num_beams=None, generation_config=None, tuner_backend='peft', vit_gradient_checkpointing=False, router_aux_loss_coef=0.0, enable_dft_loss=False, enable_channel_loss=False, safe_serialization=True, max_shard_size='5GB', dataloader_multiprocessing_context=None, check_model=True, acc_strategy='token', train_dataloader_shuffle=False, max_epochs=None, aligner_lr=None, vit_lr=None, use_logits_to_keep=None, ds3_gather_for_generation=True, resume_only_model=False, optimizer=None, loss_type='v10_e10_a', mrl_dims=None, eval_metric=None, callbacks=[], early_stop_interval=None, eval_use_evalscope=False, eval_dataset=[], eval_dataset_args=None, eval_limit=None, eval_generation_config=None, extra_eval_args=None, tuner_type='lora', use_galore=False, galore_target_modules=None, galore_rank=128, galore_update_proj_gap=50, galore_scale=1.0, galore_proj_type='std', galore_optim_per_parameter=False, galore_with_embedding=False, galore_quantization=False, galore_proj_quant=False, galore_proj_bits=4, galore_proj_group_size=256, galore_cos_threshold=0.4, galore_gamma_proj=2, galore_queue_size=5, lisa_activated_layers=0, lisa_step_interval=20, use_flash_ckpt=False)"
+    ]
+  },
+  "schema": "e12_smoke_validation_v2",
+  "status": "SMOKE_ONLY_COMPLETE_FORMAL_TRAINING_NOT_AUTHORIZED",
+  "summary": {
+    "control": {
+      "adapter_model_bytes": 69788264,
+      "adapter_model_sha256": "1d0fc8449ffde356a5c00e6e577af9aefd253994e512ed158ea58a5adf4b0aeb",
+      "checkpoint_files": [
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "additional_config.json",
+        "args.json",
+        "optimizer.pt",
+        "rng_state.pth",
+        "scheduler.pt",
+        "trainer_state.json",
+        "training_args.bin"
+      ],
+      "epochs": 1.0,
+      "final_grad_norm": 8.08680534,
+      "final_logged_loss": 1.8434459,
+      "final_token_acc": 0.67948718,
+      "global_step": 5,
+      "loss_stats_all_finite": true,
+      "losses": [
+        2.84194136,
+        2.82599616,
+        2.7014575,
+        2.01683974,
+        1.8434459
+      ],
+      "max_steps": 5,
+      "mean_logged_loss": 2.445936132,
+      "microbatches": 40,
+      "optimizer_steps": 5,
+      "rc": 0
+    },
+    "paired": {
+      "adapter_model_bytes": 69788264,
+      "adapter_model_sha256": "a9eb450692bf88128fb7fc9328e72480d78e137e15f0f8e98beb42fc1d3f2d6f",
+      "checkpoint_files": [
+        "README.md",
+        "adapter_config.json",
+        "adapter_model.safetensors",
+        "additional_config.json",
+        "args.json",
+        "optimizer.pt",
+        "rng_state.pth",
+        "scheduler.pt",
+        "trainer_state.json",
+        "training_args.bin"
+      ],
+      "epochs": 1.0,
+      "final_grad_norm": 6.96603775,
+      "final_logged_loss": 1.7429744,
+      "final_token_acc": 0.67261905,
+      "global_step": 5,
+      "loss_stats_all_finite": true,
+      "losses": [
+        2.93935895,
+        2.67717123,
+        2.73512554,
+        2.03348541,
+        1.7429744
+      ],
+      "max_steps": 5,
+      "mean_logged_loss": 2.4256231059999998,
+      "microbatches": 40,
+      "optimizer_steps": 5,
+      "rc": 0
+    }
+  }
+}
