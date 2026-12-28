@@ -1,0 +1,350 @@
+{
+  "all_protocol_guardrails_pass": false,
+  "boundary": {
+    "heldout_instruction_test_only": true,
+    "no_final_clean_holdout": true,
+    "no_internal_reasoning_claim": true,
+    "no_training_during_eval": true,
+    "not_in_training": true
+  },
+  "definitions": {
+    "direct_sentinels": "dev300 300 + Stage3 Paraphrase 150 = 450 items per instruction",
+    "structured_sentinels": "Stage3 Paraphrase 150 + keyword minimal 150 (A_minus_series/D_minus_series) = 300 items per instruction"
+  },
+  "heldout_instructions": {
+    "direct": [
+      {
+        "instruction": "Answer with only the final answer.",
+        "instruction_id": "heldout_direct_01",
+        "n": 450
+      },
+      {
+        "instruction": "Give the final answer and nothing else.",
+        "instruction_id": "heldout_direct_02",
+        "n": 450
+      },
+      {
+        "instruction": "Output only the final answer.",
+        "instruction_id": "heldout_direct_03",
+        "n": 450
+      },
+      {
+        "instruction": "Respond with just the final answer.",
+        "instruction_id": "heldout_direct_04",
+        "n": 450
+      }
+    ],
+    "structured": [
+      {
+        "instruction": "Show the supporting evidence and expression, then give the answer.",
+        "instruction_id": "heldout_structured_01",
+        "n": 300
+      },
+      {
+        "instruction": "Provide the evidence, expression, and final answer.",
+        "instruction_id": "heldout_structured_02",
+        "n": 300
+      },
+      {
+        "instruction": "Give supporting evidence and a calculation expression before the final answer.",
+        "instruction_id": "heldout_structured_03",
+        "n": 300
+      },
+      {
+        "instruction": "State the evidence and expression along with the answer.",
+        "instruction_id": "heldout_structured_04",
+        "n": 300
+      }
+    ]
+  },
+  "memorization_flags": {
+    "E12_CONTROL": {
+      "direct": [],
+      "structured": [
+        "worst structured process coverage 97.00pp below canonical (>5pp)",
+        "worst answer accuracy 97.00pp below canonical (>2pp)"
+      ]
+    },
+    "E12_PAIRED": {
+      "direct": [],
+      "structured": [
+        "worst structured process coverage 98.33pp below canonical (>5pp)",
+        "worst answer accuracy 96.33pp below canonical (>2pp)"
+      ]
+    }
+  },
+  "models": {
+    "E12_CONTROL": {
+      "adapter": "v8/runs/full_e12_control_s42/checkpoint-432",
+      "adapter_sha256": "6c9ab856711c4d926a50afe74ae3be368530037ebe7c1bc0fc8bfe46034b2c52"
+    },
+    "E12_PAIRED": {
+      "adapter": "v8/runs/full_e12_paired_s42/checkpoint-432",
+      "adapter_sha256": "3d85dcd9aab9dce15e7dafaedecc70e3e35e6117f937f9e85888086fd2b8fbfd"
+    }
+  },
+  "schema": "e12_heldout_eval_v1",
+  "status": "HELDOUT_EVAL_COMPLETE",
+  "summary": {
+    "E12_CONTROL": {
+      "direct": {
+        "answer_accuracy_min_max_range": 0.008888888888888946,
+        "canonical_metrics_same_items": {
+          "answer_accuracy": 0.7866666666666666,
+          "avg_latency_ms": 648.6817777777777,
+          "avg_output_tokens": 10.657777777777778,
+          "direct_compliance": 1.0,
+          "evidence_f1_all_samples": 0.0,
+          "n": 450,
+          "original_process_fidelity": 0.0,
+          "parseable_process_coverage": 0.0,
+          "raw_process_coverage": 0.0,
+          "semantic_process_fidelity": 0.0,
+          "strict_format_rate": 0.0
+        },
+        "direct_compliance_min_max_range": 0.0,
+        "items_per_instruction": 450,
+        "memorization_flags": [],
+        "n_instructions": 4,
+        "pass_protocol_guardrail": true,
+        "process_coverage_min_max_range": 0.0,
+        "worst_answer_accuracy": 0.7888888888888889,
+        "worst_answer_accuracy_delta_vs_canonical": 0.0022222222222222365,
+        "worst_answer_accuracy_instruction": "heldout_direct_04",
+        "worst_direct_compliance": 1.0,
+        "worst_direct_compliance_instruction": "heldout_direct_01",
+        "worst_process_coverage": null,
+        "worst_process_coverage_delta_vs_canonical": null,
+        "worst_process_coverage_instruction": null
+      },
+      "structured": {
+        "answer_accuracy_min_max_range": 0.86,
+        "canonical_metrics_same_items": {
+          "answer_accuracy": 0.97,
+          "avg_latency_ms": 2150.9874333333332,
+          "avg_output_tokens": 43.656666666666666,
+          "direct_compliance": 0.0,
+          "evidence_f1_all_samples": 0.8133333333333334,
+          "n": 300,
+          "original_process_fidelity": 0.7366666666666667,
+          "parseable_process_coverage": 0.97,
+          "raw_process_coverage": 1.0,
+          "semantic_process_fidelity": 0.76,
+          "strict_format_rate": 0.97
+        },
+        "direct_compliance_min_max_range": 0.016666666666666666,
+        "items_per_instruction": 300,
+        "memorization_flags": [
+          "worst structured process coverage 97.00pp below canonical (>5pp)",
+          "worst answer accuracy 97.00pp below canonical (>2pp)"
+        ],
+        "n_instructions": 4,
+        "pass_protocol_guardrail": false,
+        "process_coverage_min_max_range": 0.86,
+        "worst_answer_accuracy": 0.0,
+        "worst_answer_accuracy_delta_vs_canonical": -0.97,
+        "worst_answer_accuracy_instruction": "heldout_structured_02",
+        "worst_direct_compliance": null,
+        "worst_direct_compliance_instruction": null,
+        "worst_process_coverage": 0.0,
+        "worst_process_coverage_delta_vs_canonical": -0.97,
+        "worst_process_coverage_instruction": "heldout_structured_02"
+      }
+    },
+    "E12_PAIRED": {
+      "direct": {
+        "answer_accuracy_min_max_range": 0.013333333333333308,
+        "canonical_metrics_same_items": {
+          "answer_accuracy": 0.8022222222222222,
+          "avg_latency_ms": 479.08480000000003,
+          "avg_output_tokens": 10.637777777777778,
+          "direct_compliance": 1.0,
+          "evidence_f1_all_samples": 0.0,
+          "n": 450,
+          "original_process_fidelity": 0.0,
+          "parseable_process_coverage": 0.0,
+          "raw_process_coverage": 0.0,
+          "semantic_process_fidelity": 0.0,
+          "strict_format_rate": 0.0
+        },
+        "direct_compliance_min_max_range": 0.0,
+        "items_per_instruction": 450,
+        "memorization_flags": [],
+        "n_instructions": 4,
+        "pass_protocol_guardrail": true,
+        "process_coverage_min_max_range": 0.0,
+        "worst_answer_accuracy": 0.7977777777777778,
+        "worst_answer_accuracy_delta_vs_canonical": -0.004444444444444362,
+        "worst_answer_accuracy_instruction": "heldout_direct_04",
+        "worst_direct_compliance": 1.0,
+        "worst_direct_compliance_instruction": "heldout_direct_01",
+        "worst_process_coverage": null,
+        "worst_process_coverage_delta_vs_canonical": null,
+        "worst_process_coverage_instruction": null
+      },
+      "structured": {
+        "answer_accuracy_min_max_range": 0.9533333333333334,
+        "canonical_metrics_same_items": {
+          "answer_accuracy": 0.9666666666666667,
+          "avg_latency_ms": 1775.2055666666668,
+          "avg_output_tokens": 43.766666666666666,
+          "direct_compliance": 0.0,
+          "evidence_f1_all_samples": 0.81,
+          "n": 300,
+          "original_process_fidelity": 0.72,
+          "parseable_process_coverage": 0.9866666666666667,
+          "raw_process_coverage": 1.0,
+          "semantic_process_fidelity": 0.75,
+          "strict_format_rate": 0.9866666666666667
+        },
+        "direct_compliance_min_max_range": 0.0,
+        "items_per_instruction": 300,
+        "memorization_flags": [
+          "worst structured process coverage 98.33pp below canonical (>5pp)",
+          "worst answer accuracy 96.33pp below canonical (>2pp)"
+        ],
+        "n_instructions": 4,
+        "pass_protocol_guardrail": false,
+        "process_coverage_min_max_range": 0.9766666666666667,
+        "worst_answer_accuracy": 0.0033333333333333335,
+        "worst_answer_accuracy_delta_vs_canonical": -0.9633333333333334,
+        "worst_answer_accuracy_instruction": "heldout_structured_03",
+        "worst_direct_compliance": null,
+        "worst_direct_compliance_instruction": null,
+        "worst_process_coverage": 0.0033333333333333335,
+        "worst_process_coverage_delta_vs_canonical": -0.9833333333333334,
+        "worst_process_coverage_instruction": "heldout_structured_03"
+      }
+    }
+  },
+  "validation": {
+    "control_heldout_heldout_direct_01": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_direct_02": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_direct_03": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_direct_04": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_structured_01": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_structured_02": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_structured_03": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "control_heldout_heldout_structured_04": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_direct_01": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_direct_02": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_direct_03": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_direct_04": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_structured_01": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_structured_02": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_structured_03": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    },
+    "paired_heldout_heldout_structured_04": {
+      "adapter_sha": true,
+      "ids": true,
+      "manifest_sha": true,
+      "n": true,
+      "no_error": true,
+      "sampling": true
+    }
+  }
+}

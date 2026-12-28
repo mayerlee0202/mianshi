@@ -1,0 +1,28 @@
+{
+  "files": {
+    "direct_to_structured_by_dataset.csv": 1408,
+    "direct_to_structured_by_operation.csv": 2017,
+    "expression_instance_correct_answer_wrong.csv": 9119,
+    "expression_instance_correct_answer_wrong.jsonl": 16596,
+    "factor_answer_relationship.csv": 898,
+    "gain_analysis_report.md": 4517,
+    "overall_transition.csv": 636,
+    "token_latency_cost.csv": 3748
+  },
+  "rows": {
+    "cost": 16,
+    "expression_correct_answer_wrong": 31,
+    "factor_answer_relationship": 8,
+    "transition_dataset": 8,
+    "transition_operation": 10,
+    "transition_overall": 2
+  },
+  "schema": "e12_gain_analysis_v1",
+  "source_predictions": [
+    "v8/reports/e12_eval/predictions/E12_PAIRED/canonical_direct_1050.jsonl",
+    "v8/reports/e12_eval/predictions/E12_PAIRED/canonical_structured_750.jsonl",
+    "v8/reports/e12_eval/predictions/E12_CONTROL/canonical_direct_1050.jsonl",
+    "v8/reports/e12_eval/predictions/E12_CONTROL/canonical_structured_750.jsonl"
+  ],
+  "status": "COMPLETE_REUSED_PREDICTIONS_NO_NEW_INFERENCE"
+}

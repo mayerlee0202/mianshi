@@ -1,0 +1,3 @@
+model,scope,n,direct_answer_acc,structured_answer_acc,answer_acc_delta_structured_minus_direct,direct_only_correct,structured_only_gain,both_correct,both_wrong,direct_answer_correct_n,structured_answer_correct_n,structured_evidence_f1,structured_process_coverage,structured_semantic_process_fidelity,direct_process_coverage
+E12_PAIRED,overall_process_750,750,0.8426666666666667,0.9413333333333334,0.09866666666666668,12,86,620,32,632,706,0.84,0.9786666666666667,0.6773333333333333,0.0
+E12_CONTROL,overall_process_750,750,0.8306666666666667,0.944,0.11333333333333329,16,101,607,26,623,708,0.8406666666666667,0.972,0.6786666666666666,0.0
