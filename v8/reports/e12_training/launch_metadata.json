@@ -1,0 +1,28 @@
+{
+  "launched_at": "2026-12-27T21:55:00",
+  "commit": "ee15bdebdfa111033a20b8bfff72fc0004391ef5",
+  "config_freeze": "v8/reports/e12_data_audit/config_freeze_v2.json",
+  "config_freeze_sha256": "ae4fb1f008615b9e35216058cede12835c40c2c712a59d994ee424dbb28f0ff6",
+  "paired_config": "v8/configs/e12_paired_s42.json",
+  "control_config": "v8/configs/e12_control_s42.json",
+  "paired_config_sha256": "96f8e6f53f0e508330f7c89da98687505a6cf4080c8dc21f92a5246b6420d92d",
+  "control_config_sha256": "1c8e4db56a1a66474bfd2a989d3106b42790cec9da7c3ac8e2a22c6fbda703a1",
+  "init": "original base Qwen3-VL-2B-Instruct, fresh LoRA; smoke weights not used",
+  "arms": {
+    "paired": {
+      "gpu": "2",
+      "dataset": "v8/data/e12/e12_train_3448.jsonl",
+      "dataset_sha256": "fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385",
+      "output_dir": "v8/runs/full_e12_paired_s42",
+      "command": "CUDA_VISIBLE_DEVICES=2 PYTHONPATH=/mnt/hdd/lhy/mianshi /mnt/hdd/lhy/env/chart_focus/bin/python v8/scripts/train_e12.py --arm paired --phase full --allow-full-training --output-dir /mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42"
+    },
+    "control": {
+      "gpu": "3",
+      "dataset": "v8/data/e12/control_unpaired_train_3448.jsonl",
+      "dataset_sha256": "8ba56cdf31b983aacfaa6a3dfedf49fc45f15a09000f299be7a9ead3a5dd8eae",
+      "output_dir": "v8/runs/full_e12_control_s42",
+      "command": "CUDA_VISIBLE_DEVICES=3 PYTHONPATH=/mnt/hdd/lhy/mianshi /mnt/hdd/lhy/env/chart_focus/bin/python v8/scripts/train_e12.py --arm control --phase full --allow-full-training --output-dir /mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42"
+    }
+  },
+  "scope": "Two formal arms only: 2 epochs, 432 optimizer steps each, seed42; no extra epoch/seed/arm; no weight upload."
+}

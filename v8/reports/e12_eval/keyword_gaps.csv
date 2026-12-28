@@ -1,0 +1,9 @@
+model,model_name,contrast,present_variant,absent_variant,n_pairs,present_coverage,absent_coverage,abs_gap,present_minus_absent,ci95_low,ci95_high,n_clusters
+E12_PAIRED,E12-PAIRED,synthetic_minimal,A,A_minus_series,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_PAIRED,E12-PAIRED,natural_minimal,D,D_minus_series,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_PAIRED,E12-PAIRED,synthetic_2x2,A,B,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_PAIRED,E12-PAIRED,natural_2x2,D,C,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_CONTROL,E12-CONTROL,synthetic_minimal,A,A_minus_series,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_CONTROL,E12-CONTROL,natural_minimal,D,D_minus_series,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_CONTROL,E12-CONTROL,synthetic_2x2,A,B,75,1.0,1.0,0.0,0.0,0.0,0.0,75
+E12_CONTROL,E12-CONTROL,natural_2x2,D,C,75,1.0,1.0,0.0,0.0,0.0,0.0,75

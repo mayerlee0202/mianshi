@@ -1,0 +1,40 @@
+{
+  "all_pass": true,
+  "boundary": {
+    "no_final_clean_holdout": true,
+    "no_training_during_eval": true,
+    "no_weight_upload": true,
+    "single_seed_42": true
+  },
+  "checks": {
+    "adapter_hashes_match_training_report": true,
+    "all_scored_counts": true,
+    "control_targets_met_7_of_8": true,
+    "count_E12_CONTROL_canonical_direct_1050": true,
+    "count_E12_CONTROL_canonical_structured_750": true,
+    "count_E12_CONTROL_keyword_structured_450": true,
+    "count_E12_PAIRED_canonical_direct_1050": true,
+    "count_E12_PAIRED_canonical_structured_750": true,
+    "count_E12_PAIRED_keyword_structured_450": true,
+    "eval_status_complete": true,
+    "eval_validation_all_true": true,
+    "heldout_not_run_core": true,
+    "keyword_gaps_all_zero": true,
+    "naturalized_direct_answer_target_failed_both": true,
+    "no_formal_test_or_holdout_access": true,
+    "paired_targets_met_7_of_8": true,
+    "report_mentions_bottom_line_and_direct_fail": true,
+    "target_count_16": true,
+    "training_all_pass": true
+  },
+  "failed": [],
+  "schema": "e12_eval_independent_recheck_v1",
+  "scored_counts": {
+    "E12_CONTROL:canonical_direct_1050": 1050,
+    "E12_CONTROL:canonical_structured_750": 750,
+    "E12_CONTROL:keyword_structured_450": 450,
+    "E12_PAIRED:canonical_direct_1050": 1050,
+    "E12_PAIRED:canonical_structured_750": 750,
+    "E12_PAIRED:keyword_structured_450": 450
+  }
+}

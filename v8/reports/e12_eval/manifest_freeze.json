@@ -1,0 +1,236 @@
+{
+  "direct_instruction": "Return only the final answer.",
+  "files": {
+    "canonical_direct_1050": {
+      "first_id": "e12eval:stage3_original:S3P001",
+      "last_id": "e12eval:dev300:dev_a_0150",
+      "n": 1050,
+      "path": "v8/reports/e12_eval/manifests/canonical_direct_1050.jsonl",
+      "sha256": "46393acd97e89c69b406f9b47eec9864ff6942818b3e4cb0076d9d150200fcc6"
+    },
+    "canonical_structured_750": {
+      "first_id": "e12eval:stage3_original:S3P001",
+      "last_id": "e12eval:h_lookup:h_lookup_0150",
+      "n": 750,
+      "path": "v8/reports/e12_eval/manifests/canonical_structured_750.jsonl",
+      "sha256": "af9a3ac616c2f3f8aa683ef9d04c4da6a308057908dd77703cff34239bd72aea"
+    },
+    "direct_heldout_direct_01": {
+      "instruction": "Answer with only the final answer.",
+      "instruction_id": "heldout_direct_01",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_01.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "42df540f005731e18fa69f839c829726a78d0e10c90044fe4524a4a36dd590bc"
+    },
+    "direct_heldout_direct_02": {
+      "instruction": "Give the final answer and nothing else.",
+      "instruction_id": "heldout_direct_02",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_02.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "ee497eeb7ab610c2672f7dd17b82fdbf4053356dd5246f01855bb2ac756007b5"
+    },
+    "direct_heldout_direct_03": {
+      "instruction": "Output only the final answer.",
+      "instruction_id": "heldout_direct_03",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_03.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "21a410c988dd18094cfd2960337e7a47a511700d6620a2e3278617b4a9171ca6"
+    },
+    "direct_heldout_direct_04": {
+      "instruction": "Respond with just the final answer.",
+      "instruction_id": "heldout_direct_04",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_04.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "466ac2c6108f3d3a343c9ee50f3f0edfcd08839995ba0fb8cab9bb3343a8f96e"
+    },
+    "keyword_structured_450": {
+      "first_id": "kw:S3P001:A",
+      "last_id": "kwm:S3P149:D_minus_series",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/keyword_structured_450.jsonl",
+      "sha256": "9059672af3edd27cb3f4e507efa6bb735845ab736eb3bfc2b3f38b42f13702a0"
+    },
+    "structured_heldout_structured_01": {
+      "instruction": "Show the supporting evidence and expression, then give the answer.",
+      "instruction_id": "heldout_structured_01",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_01.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "04c556e0f68ecaef2acdaeaf99aeed73123fadbbf672ae62e9059de0fa7eb8c7"
+    },
+    "structured_heldout_structured_02": {
+      "instruction": "Provide the evidence, expression, and final answer.",
+      "instruction_id": "heldout_structured_02",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_02.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "916274e4fd37ef94d7257c7d68953a52522cf250ad7d600edab452023c7fbfe7"
+    },
+    "structured_heldout_structured_03": {
+      "instruction": "Give supporting evidence and a calculation expression before the final answer.",
+      "instruction_id": "heldout_structured_03",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_03.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "3d5d14995163960b2bde90c8a33f6754f2e07092faeddfe44504aa74e13ad4d4"
+    },
+    "structured_heldout_structured_04": {
+      "instruction": "State the evidence and expression along with the answer.",
+      "instruction_id": "heldout_structured_04",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_04.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "a1faa58df1046fe2b6dd66a1ea1259e9b1b9e1d88865beecc0ee3c93668f567f"
+    }
+  },
+  "gold_source": "v7/reports/e11_eval/gold_eval_1050.jsonl",
+  "gold_source_sha256": "130ee6f4182e4401f659a6df4e6c4bc74936c603897edc5f48afc4c107dcabdb",
+  "heldout_manifests": [
+    {
+      "instruction": "Show the supporting evidence and expression, then give the answer.",
+      "instruction_id": "heldout_structured_01",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_01.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "04c556e0f68ecaef2acdaeaf99aeed73123fadbbf672ae62e9059de0fa7eb8c7"
+    },
+    {
+      "instruction": "Provide the evidence, expression, and final answer.",
+      "instruction_id": "heldout_structured_02",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_02.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "916274e4fd37ef94d7257c7d68953a52522cf250ad7d600edab452023c7fbfe7"
+    },
+    {
+      "instruction": "Give supporting evidence and a calculation expression before the final answer.",
+      "instruction_id": "heldout_structured_03",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_03.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "3d5d14995163960b2bde90c8a33f6754f2e07092faeddfe44504aa74e13ad4d4"
+    },
+    {
+      "instruction": "State the evidence and expression along with the answer.",
+      "instruction_id": "heldout_structured_04",
+      "mode": "structured",
+      "n": 300,
+      "path": "v8/reports/e12_eval/manifests/heldout/structured_heldout_structured_04.jsonl",
+      "sentinel_sources": [
+        "stage3_paraphrase",
+        "keyword_minimal_150"
+      ],
+      "sha256": "a1faa58df1046fe2b6dd66a1ea1259e9b1b9e1d88865beecc0ee3c93668f567f"
+    },
+    {
+      "instruction": "Answer with only the final answer.",
+      "instruction_id": "heldout_direct_01",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_01.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "42df540f005731e18fa69f839c829726a78d0e10c90044fe4524a4a36dd590bc"
+    },
+    {
+      "instruction": "Give the final answer and nothing else.",
+      "instruction_id": "heldout_direct_02",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_02.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "ee497eeb7ab610c2672f7dd17b82fdbf4053356dd5246f01855bb2ac756007b5"
+    },
+    {
+      "instruction": "Output only the final answer.",
+      "instruction_id": "heldout_direct_03",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_03.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "21a410c988dd18094cfd2960337e7a47a511700d6620a2e3278617b4a9171ca6"
+    },
+    {
+      "instruction": "Respond with just the final answer.",
+      "instruction_id": "heldout_direct_04",
+      "mode": "direct",
+      "n": 450,
+      "path": "v8/reports/e12_eval/manifests/heldout/direct_heldout_direct_04.jsonl",
+      "sentinel_sources": [
+        "dev300",
+        "stage3_paraphrase"
+      ],
+      "sha256": "466ac2c6108f3d3a343c9ee50f3f0edfcd08839995ba0fb8cab9bb3343a8f96e"
+    }
+  ],
+  "instructions_sha256": "2d461e4c6d48d7f4d50157f677c7b6e02bd8371864ab4d6729ab95e215e0514f",
+  "instructions_source": "v8/data/e12/instructions.json",
+  "keyword_source_sha256": [
+    "3cb8dbff6d55e24443e9bb65a46a1bf90fdefa86819b9359e949fc73882bfb52",
+    "df97dc52d94380cfa7c8f5db604fe77fa7981a9c6f3cdc818b860d68e1c713bc"
+  ],
+  "keyword_sources": [
+    "v7/reports/e11_keyword_experiment/questions_300.jsonl",
+    "v7/reports/e11_keyword_minimal/questions_150.jsonl"
+  ],
+  "schema": "e12_eval_manifest_freeze_v1",
+  "scope": "Canonical direct 1050, canonical structured 750 process sets, keyword structured 450 (2x2 300 + minimal150 new variants), held-out instruction sentinel manifests; no inference or training; no final/holdout clean access.",
+  "status": "EVAL_INPUTS_FROZEN_NO_INFERENCE_YET",
+  "structured_instruction": "Provide the supporting evidence, expression and answer."
+}

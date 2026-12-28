@@ -1,0 +1,46 @@
+/mnt/hdd/lhy/env/chart_focus/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+25/1050 acc=0.0000 errors=0
+50/1050 acc=0.0000 errors=0
+75/1050 acc=0.0000 errors=0
+100/1050 acc=0.0000 errors=0
+125/1050 acc=0.0000 errors=0
+150/1050 acc=0.0000 errors=0
+175/1050 acc=0.0000 errors=0
+200/1050 acc=0.0000 errors=0
+225/1050 acc=0.0000 errors=0
+250/1050 acc=0.0000 errors=0
+275/1050 acc=0.0000 errors=0
+300/1050 acc=0.0000 errors=0
+325/1050 acc=0.0000 errors=0
+350/1050 acc=0.0000 errors=0
+375/1050 acc=0.0000 errors=0
+400/1050 acc=0.0000 errors=0
+425/1050 acc=0.0000 errors=0
+450/1050 acc=0.0000 errors=0
+475/1050 acc=0.0000 errors=0
+500/1050 acc=0.0000 errors=0
+525/1050 acc=0.0000 errors=0
+550/1050 acc=0.0000 errors=0
+575/1050 acc=0.0000 errors=0
+600/1050 acc=0.0000 errors=0
+625/1050 acc=0.0000 errors=0
+650/1050 acc=0.0000 errors=0
+675/1050 acc=0.0000 errors=0
+700/1050 acc=0.0000 errors=0
+725/1050 acc=0.0000 errors=0
+750/1050 acc=0.0000 errors=0
+775/1050 acc=0.0000 errors=0
+800/1050 acc=0.0000 errors=0
+825/1050 acc=0.0000 errors=0
+850/1050 acc=0.0000 errors=0
+875/1050 acc=0.0000 errors=0
+900/1050 acc=0.0000 errors=0
+925/1050 acc=0.0000 errors=0
+950/1050 acc=0.0000 errors=0
+975/1050 acc=0.0000 errors=0
+1000/1050 acc=0.0000 errors=0
+1025/1050 acc=0.0000 errors=0
+1050/1050 acc=0.0000 errors=0
+{"out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/control_canonical_direct_1050", "metrics": {"n": 1050, "relaxed_accuracy": 0.0, "exact_match": 0.0, "strict_relaxed_accuracy": 0.0, "strict_exact_match": 0.0, "answer_accuracy": 0.7714285714285715, "unit_aware_accuracy": 0.7752380952380953, "strict_joint_accuracy": 0.0, "unit_review_rate": 0.14476190476190476, "format_compliance_rate": null, "evidence_present_rate": 0.0, "expression_present_rate": 0.0, "truncation_rate": 0.0, "strict_parse_failure_rate": 0.0, "relaxed_ci95": {"low": 0.0, "high": 0.0}}, "runtime": {"n": 1050, "errors": 0, "latency_ms_mean": 665.1096952380952, "latency_ms_p50": 667.81, "latency_ms_p95": 813.255, "latency_ms_max": 1378.01, "preprocess_ms_mean": 21.68029523809524, "image_tokens_mean": 463.46666666666664, "input_tokens_mean": 499.18285714285713, "output_tokens_mean": 10.856190476190477, "parse_empty": 0}}

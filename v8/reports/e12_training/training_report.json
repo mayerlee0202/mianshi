@@ -1,0 +1,304 @@
+{
+  "all_pass": true,
+  "arms": {
+    "control": {
+      "all_pass": true,
+      "checkpoint_adapter_sha256": "6c9ab856711c4d926a50afe74ae3be368530037ebe7c1bc0fc8bfe46034b2c52",
+      "checkpoint_path": "v8/runs/full_e12_control_s42/checkpoint-432",
+      "checks": [
+        {
+          "detail": "0",
+          "name": "rc_zero",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "trainer_banner_present",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "no_traceback_or_oom",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "dataset_matches_frozen_config",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "fresh_lora_base_no_smoke_init",
+          "pass": true
+        },
+        {
+          "detail": {},
+          "name": "args_match_frozen_config_hyperparameters",
+          "pass": true
+        },
+        {
+          "detail": {
+            "n": 8
+          },
+          "name": "checkpoints_54_to_432_complete",
+          "pass": true
+        },
+        {
+          "detail": {
+            "epoch": 2.0,
+            "global_step": 432,
+            "max_steps": 432
+          },
+          "name": "checkpoint432_432_steps_epoch2",
+          "pass": true
+        },
+        {
+          "detail": 3448,
+          "name": "loss_rows_3448_calls_1_to_3448",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "loss_no_nonfinite",
+          "pass": true
+        },
+        {
+          "detail": {
+            "denom_counts": {
+              "4": 8,
+              "8": 3440
+            }
+          },
+          "name": "tail_denominator_8_normal_4_tail",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "loss_types_e10a_no_plan",
+          "pass": true
+        },
+        {
+          "detail": {
+            "n": 432
+          },
+          "name": "logging_432_steps_finite",
+          "pass": true
+        },
+        {
+          "detail": {
+            "epoch": 2.0,
+            "step": 432,
+            "total_flos": 4.304853368075059e+16,
+            "train_loss": 0.16986449753123992,
+            "train_runtime": 2240.4257,
+            "train_samples_per_second": 3.078,
+            "train_steps_per_second": 0.193
+          },
+          "name": "runtime_recorded",
+          "pass": true
+        }
+      ],
+      "dataset": {
+        "path": "v8/data/e12/control_unpaired_train_3448.jsonl",
+        "rows": 3448,
+        "sha256": "8ba56cdf31b983aacfaa6a3dfedf49fc45f15a09000f299be7a9ead3a5dd8eae"
+      },
+      "name": "E12_CONTROL",
+      "training": {
+        "epochs": 2,
+        "final_grad_norm": 0.9096187353134155,
+        "final_step_loss": 0.13551925122737885,
+        "final_token_acc": 0.9673202614379085,
+        "loss_rows": 3448,
+        "nonfinite_loss_rows": 0,
+        "optimizer_steps": 432,
+        "tail_denominators": {
+          "normal": 8,
+          "tail": 4,
+          "tail_calls": [
+            1721,
+            1722,
+            1723,
+            1724,
+            3445,
+            3446,
+            3447,
+            3448
+          ]
+        },
+        "train_loss": 0.16986449753123992,
+        "train_runtime_s": 2240.4257
+      }
+    },
+    "paired": {
+      "all_pass": true,
+      "checkpoint_adapter_sha256": "3d85dcd9aab9dce15e7dafaedecc70e3e35e6117f937f9e85888086fd2b8fbfd",
+      "checkpoint_path": "v8/runs/full_e12_paired_s42/checkpoint-432",
+      "checks": [
+        {
+          "detail": "0",
+          "name": "rc_zero",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "trainer_banner_present",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "no_traceback_or_oom",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "dataset_matches_frozen_config",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "fresh_lora_base_no_smoke_init",
+          "pass": true
+        },
+        {
+          "detail": {},
+          "name": "args_match_frozen_config_hyperparameters",
+          "pass": true
+        },
+        {
+          "detail": {
+            "n": 8
+          },
+          "name": "checkpoints_54_to_432_complete",
+          "pass": true
+        },
+        {
+          "detail": {
+            "epoch": 2.0,
+            "global_step": 432,
+            "max_steps": 432
+          },
+          "name": "checkpoint432_432_steps_epoch2",
+          "pass": true
+        },
+        {
+          "detail": 3448,
+          "name": "loss_rows_3448_calls_1_to_3448",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "loss_no_nonfinite",
+          "pass": true
+        },
+        {
+          "detail": {
+            "denom_counts": {
+              "4": 8,
+              "8": 3440
+            }
+          },
+          "name": "tail_denominator_8_normal_4_tail",
+          "pass": true
+        },
+        {
+          "detail": null,
+          "name": "loss_types_e10a_no_plan",
+          "pass": true
+        },
+        {
+          "detail": {
+            "n": 432
+          },
+          "name": "logging_432_steps_finite",
+          "pass": true
+        },
+        {
+          "detail": {
+            "epoch": 2.0,
+            "step": 432,
+            "total_flos": 4.305451150216397e+16,
+            "train_loss": 0.16973966969440138,
+            "train_runtime": 1451.3875,
+            "train_samples_per_second": 4.751,
+            "train_steps_per_second": 0.298
+          },
+          "name": "runtime_recorded",
+          "pass": true
+        }
+      ],
+      "dataset": {
+        "path": "v8/data/e12/e12_train_3448.jsonl",
+        "rows": 3448,
+        "sha256": "fdc5c257a8f83e1a7c5c5d45131e50276db1ad636a0ca5e1b9c7b078d4e57385"
+      },
+      "name": "E12_PAIRED",
+      "training": {
+        "epochs": 2,
+        "final_grad_norm": 0.900294303894043,
+        "final_step_loss": 0.1328359991312027,
+        "final_token_acc": 0.9545454545454546,
+        "loss_rows": 3448,
+        "nonfinite_loss_rows": 0,
+        "optimizer_steps": 432,
+        "tail_denominators": {
+          "normal": 8,
+          "tail": 4,
+          "tail_calls": [
+            1721,
+            1722,
+            1723,
+            1724,
+            3445,
+            3446,
+            3447,
+            3448
+          ]
+        },
+        "train_loss": 0.16973966969440138,
+        "train_runtime_s": 1451.3875
+      }
+    }
+  },
+  "boundary": {
+    "epochs": 2,
+    "fresh_base_lora_no_smoke_weights": true,
+    "no_extra_epoch_seed_or_arm": true,
+    "optimizer_steps_each": 432,
+    "run_dirs_ignored": true,
+    "seed": 42,
+    "two_arms_only": true,
+    "weights_committed_or_uploaded": false
+  },
+  "cross_arm_args_diff": {
+    "dataset": [
+      [
+        "/mnt/hdd/lhy/mianshi/v8/data/e12/e12_train_3448.jsonl"
+      ],
+      [
+        "/mnt/hdd/lhy/mianshi/v8/data/e12/control_unpaired_train_3448.jsonl"
+      ]
+    ],
+    "logging_dir": [
+      "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42/runs",
+      "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42/runs"
+    ],
+    "output_dir": [
+      "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42",
+      "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42"
+    ],
+    "run_name": [
+      "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42",
+      "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42"
+    ],
+    "training_args": [
+      "Seq2SeqTrainingArguments(output_dir='/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42', overwrite_output_dir=False, do_train=False, do_eval=False, do_predict=False, eval_strategy=<IntervalStrategy.NO: 'no'>, prediction_loss_only=False, per_device_train_batch_size=2, per_device_eval_batch_size=1, per_gpu_train_batch_size=None, per_gpu_eval_batch_size=None, gradient_accumulation_steps=8, eval_accumulation_steps=None, eval_delay=0, torch_empty_cache_steps=None, learning_rate=0.0001, weight_decay=0.01, adam_beta1=0.9, adam_beta2=0.95, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=2.0, max_steps=-1, lr_scheduler_type=<SchedulerType.COSINE: 'cosine'>, lr_scheduler_kwargs=None, warmup_ratio=0.05, warmup_steps=0, log_level='passive', log_level_replica='warning', log_on_each_node=True, logging_dir='/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42/runs', logging_strategy=<IntervalStrategy.STEPS: 'steps'>, logging_first_step=True, logging_steps=1, logging_nan_inf_filter=True, save_strategy=<SaveStrategy.STEPS: 'steps'>, save_steps=54, save_total_limit=10, save_safetensors=True, save_on_each_node=False, save_only_model=False, restore_callback_states_from_checkpoint=False, no_cuda=False, use_cpu=False, use_mps_device=False, seed=42, data_seed=42, jit_mode_eval=False, bf16=True, fp16=False, fp16_opt_level='O1', half_precision_backend='auto', bf16_full_eval=False, fp16_full_eval=False, tf32=None, local_rank=0, ddp_backend=None, tpu_num_cores=None, tpu_metrics_debug=False, debug=[], dataloader_drop_last=False, eval_steps=54.0, dataloader_num_workers=0, dataloader_prefetch_factor=None, past_index=-1, run_name='/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42', disable_tqdm=False, remove_unused_columns=False, label_names=None, load_best_model_at_end=False, metric_for_best_model='loss', greater_is_better=False, ignore_data_skip=False, fsdp=[], fsdp_min_num_params=0, fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_v2': False, 'xla_fsdp_grad_ckpt': False}, fsdp_transformer_layer_cls_to_wrap=None, accelerator_config=AcceleratorConfig(split_batches=False, dispatch_batches=False, even_batches=True, use_seedable_sampler=True, non_blocking=False, gradient_accumulation_kwargs=None, use_configured_state=False), parallelism_config=None, deepspeed=None, label_smoothing_factor=0.0, optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>, optim_args=None, adafactor=False, group_by_length=False, length_column_name='length', report_to=[], project='huggingface', trackio_space_id='trackio', ddp_find_unused_parameters=None, ddp_bucket_cap_mb=None, ddp_broadcast_buffers=None, dataloader_pin_memory=True, dataloader_persistent_workers=False, skip_memory_metrics=True, use_legacy_prediction_loop=False, push_to_hub=False, resume_from_checkpoint=None, hub_model_id=None, hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>, hub_token=None, hub_private_repo=None, hub_always_push=False, hub_revision=None, gradient_checkpointing=True, gradient_checkpointing_kwargs=None, include_inputs_for_metrics=False, include_for_metrics=[], eval_do_concat_batches=True, fp16_backend='auto', push_to_hub_model_id=None, push_to_hub_organization=None, push_to_hub_token=None, mp_parameters='', auto_find_batch_size=False, full_determinism=False, torchdynamo=None, ray_scope='last', ddp_timeout=18000000, torch_compile=False, torch_compile_backend=None, torch_compile_mode=None, include_tokens_per_second=None, include_num_input_tokens_seen=None, neftune_noise_alpha=None, optim_target_modules=None, batch_eval_metrics=False, eval_on_start=False, use_liger_kernel=False, liger_kernel_config=None, eval_use_gather_object=False, average_tokens_across_devices=None, sortish_sampler=False, predict_with_generate=False, generation_max_length=None, generation_num_beams=None, generation_config=None, tuner_backend='peft', vit_gradient_checkpointing=False, router_aux_loss_coef=0.0, enable_dft_loss=False, enable_channel_loss=False, safe_serialization=True, max_shard_size='5GB', dataloader_multiprocessing_context=None, check_model=True, acc_strategy='token', train_dataloader_shuffle=False, max_epochs=None, aligner_lr=None, vit_lr=None, use_logits_to_keep=None, ds3_gather_for_generation=True, resume_only_model=False, optimizer=None, loss_type='v10_e10_a', mrl_dims=None, eval_metric=None, callbacks=[], early_stop_interval=None, eval_use_evalscope=False, eval_dataset=[], eval_dataset_args=None, eval_limit=None, eval_generation_config=None, extra_eval_args=None, tuner_type='lora', use_galore=False, galore_target_modules=None, galore_rank=128, galore_update_proj_gap=50, galore_scale=1.0, galore_proj_type='std', galore_optim_per_parameter=False, galore_with_embedding=False, galore_quantization=False, galore_proj_quant=False, galore_proj_bits=4, galore_proj_group_size=256, galore_cos_threshold=0.4, galore_gamma_proj=2, galore_queue_size=5, lisa_activated_layers=0, lisa_step_interval=20, use_flash_ckpt=False)",
+      "Seq2SeqTrainingArguments(output_dir='/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42', overwrite_output_dir=False, do_train=False, do_eval=False, do_predict=False, eval_strategy=<IntervalStrategy.NO: 'no'>, prediction_loss_only=False, per_device_train_batch_size=2, per_device_eval_batch_size=1, per_gpu_train_batch_size=None, per_gpu_eval_batch_size=None, gradient_accumulation_steps=8, eval_accumulation_steps=None, eval_delay=0, torch_empty_cache_steps=None, learning_rate=0.0001, weight_decay=0.01, adam_beta1=0.9, adam_beta2=0.95, adam_epsilon=1e-08, max_grad_norm=1.0, num_train_epochs=2.0, max_steps=-1, lr_scheduler_type=<SchedulerType.COSINE: 'cosine'>, lr_scheduler_kwargs=None, warmup_ratio=0.05, warmup_steps=0, log_level='passive', log_level_replica='warning', log_on_each_node=True, logging_dir='/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42/runs', logging_strategy=<IntervalStrategy.STEPS: 'steps'>, logging_first_step=True, logging_steps=1, logging_nan_inf_filter=True, save_strategy=<SaveStrategy.STEPS: 'steps'>, save_steps=54, save_total_limit=10, save_safetensors=True, save_on_each_node=False, save_only_model=False, restore_callback_states_from_checkpoint=False, no_cuda=False, use_cpu=False, use_mps_device=False, seed=42, data_seed=42, jit_mode_eval=False, bf16=True, fp16=False, fp16_opt_level='O1', half_precision_backend='auto', bf16_full_eval=False, fp16_full_eval=False, tf32=None, local_rank=0, ddp_backend=None, tpu_num_cores=None, tpu_metrics_debug=False, debug=[], dataloader_drop_last=False, eval_steps=54.0, dataloader_num_workers=0, dataloader_prefetch_factor=None, past_index=-1, run_name='/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42', disable_tqdm=False, remove_unused_columns=False, label_names=None, load_best_model_at_end=False, metric_for_best_model='loss', greater_is_better=False, ignore_data_skip=False, fsdp=[], fsdp_min_num_params=0, fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_v2': False, 'xla_fsdp_grad_ckpt': False}, fsdp_transformer_layer_cls_to_wrap=None, accelerator_config=AcceleratorConfig(split_batches=False, dispatch_batches=False, even_batches=True, use_seedable_sampler=True, non_blocking=False, gradient_accumulation_kwargs=None, use_configured_state=False), parallelism_config=None, deepspeed=None, label_smoothing_factor=0.0, optim=<OptimizerNames.ADAMW_TORCH: 'adamw_torch'>, optim_args=None, adafactor=False, group_by_length=False, length_column_name='length', report_to=[], project='huggingface', trackio_space_id='trackio', ddp_find_unused_parameters=None, ddp_bucket_cap_mb=None, ddp_broadcast_buffers=None, dataloader_pin_memory=True, dataloader_persistent_workers=False, skip_memory_metrics=True, use_legacy_prediction_loop=False, push_to_hub=False, resume_from_checkpoint=None, hub_model_id=None, hub_strategy=<HubStrategy.EVERY_SAVE: 'every_save'>, hub_token=None, hub_private_repo=None, hub_always_push=False, hub_revision=None, gradient_checkpointing=True, gradient_checkpointing_kwargs=None, include_inputs_for_metrics=False, include_for_metrics=[], eval_do_concat_batches=True, fp16_backend='auto', push_to_hub_model_id=None, push_to_hub_organization=None, push_to_hub_token=None, mp_parameters='', auto_find_batch_size=False, full_determinism=False, torchdynamo=None, ray_scope='last', ddp_timeout=18000000, torch_compile=False, torch_compile_backend=None, torch_compile_mode=None, include_tokens_per_second=None, include_num_input_tokens_seen=None, neftune_noise_alpha=None, optim_target_modules=None, batch_eval_metrics=False, eval_on_start=False, use_liger_kernel=False, liger_kernel_config=None, eval_use_gather_object=False, average_tokens_across_devices=None, sortish_sampler=False, predict_with_generate=False, generation_max_length=None, generation_num_beams=None, generation_config=None, tuner_backend='peft', vit_gradient_checkpointing=False, router_aux_loss_coef=0.0, enable_dft_loss=False, enable_channel_loss=False, safe_serialization=True, max_shard_size='5GB', dataloader_multiprocessing_context=None, check_model=True, acc_strategy='token', train_dataloader_shuffle=False, max_epochs=None, aligner_lr=None, vit_lr=None, use_logits_to_keep=None, ds3_gather_for_generation=True, resume_only_model=False, optimizer=None, loss_type='v10_e10_a', mrl_dims=None, eval_metric=None, callbacks=[], early_stop_interval=None, eval_use_evalscope=False, eval_dataset=[], eval_dataset_args=None, eval_limit=None, eval_generation_config=None, extra_eval_args=None, tuner_type='lora', use_galore=False, galore_target_modules=None, galore_rank=128, galore_update_proj_gap=50, galore_scale=1.0, galore_proj_type='std', galore_optim_per_parameter=False, galore_with_embedding=False, galore_quantization=False, galore_proj_quant=False, galore_proj_bits=4, galore_proj_group_size=256, galore_cos_threshold=0.4, galore_gamma_proj=2, galore_queue_size=5, lisa_activated_layers=0, lisa_step_interval=20, use_flash_ckpt=False)"
+    ]
+  },
+  "cross_arm_only_dataset_output_paths_differ": true,
+  "n_checks": 29,
+  "n_failed": 0,
+  "schema": "e12_training_report_v2",
+  "status": "E12_FORMAL_TRAINING_COMPLETE"
+}

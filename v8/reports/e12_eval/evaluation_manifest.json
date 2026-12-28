@@ -1,0 +1,373 @@
+{
+  "boundary": {
+    "no_final_clean_holdout": true,
+    "no_training_during_eval": true,
+    "not_internal_reasoning_claim": true,
+    "seen_diagnostic_sets_only": true,
+    "single_seed_42": true
+  },
+  "comparisons_count": 31,
+  "heldout_files": [],
+  "keyword_gaps": [
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "A_minus_series",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "synthetic_minimal",
+      "model": "E12_PAIRED",
+      "model_name": "E12-PAIRED",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "A"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "D_minus_series",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "natural_minimal",
+      "model": "E12_PAIRED",
+      "model_name": "E12-PAIRED",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "D"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "B",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "synthetic_2x2",
+      "model": "E12_PAIRED",
+      "model_name": "E12-PAIRED",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "A"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "C",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "natural_2x2",
+      "model": "E12_PAIRED",
+      "model_name": "E12-PAIRED",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "D"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "A_minus_series",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "synthetic_minimal",
+      "model": "E12_CONTROL",
+      "model_name": "E12-CONTROL",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "A"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "D_minus_series",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "natural_minimal",
+      "model": "E12_CONTROL",
+      "model_name": "E12-CONTROL",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "D"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "B",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "synthetic_2x2",
+      "model": "E12_CONTROL",
+      "model_name": "E12-CONTROL",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "A"
+    },
+    {
+      "abs_gap": 0.0,
+      "absent_coverage": 1.0,
+      "absent_variant": "C",
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "contrast": "natural_2x2",
+      "model": "E12_CONTROL",
+      "model_name": "E12-CONTROL",
+      "n_clusters": 75,
+      "n_pairs": 75,
+      "present_coverage": 1.0,
+      "present_minus_absent": 0.0,
+      "present_variant": "D"
+    }
+  ],
+  "models": {
+    "E12_CONTROL": {
+      "adapter": "v8/runs/full_e12_control_s42/checkpoint-432",
+      "adapter_sha256": "6c9ab856711c4d926a50afe74ae3be368530037ebe7c1bc0fc8bfe46034b2c52"
+    },
+    "E12_PAIRED": {
+      "adapter": "v8/runs/full_e12_paired_s42/checkpoint-432",
+      "adapter_sha256": "3d85dcd9aab9dce15e7dafaedecc70e3e35e6117f937f9e85888086fd2b8fbfd"
+    }
+  },
+  "schema": "e12_eval_summary_v1",
+  "status": "CORE_CANONICAL_AND_KEYWORD_EVALUATED",
+  "targets": [
+    {
+      "dataset": "stage3_paraphrase",
+      "met": true,
+      "metric": "parseable_process_coverage",
+      "model": "E12_PAIRED",
+      "rule": ">=",
+      "run": "canonical_structured_750",
+      "target": "structured_process_coverage",
+      "threshold": 0.9,
+      "value": 0.9733333333333334
+    },
+    {
+      "dataset": "all_1050",
+      "met": true,
+      "metric": "direct_compliance",
+      "model": "E12_PAIRED",
+      "rule": ">=",
+      "run": "canonical_direct_1050",
+      "target": "direct_answer_only_compliance",
+      "threshold": 0.95,
+      "value": 1.0
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": true,
+      "metric": "evidence_f1_all_samples",
+      "model": "E12_PAIRED",
+      "rule": ">=",
+      "run": "canonical_structured_750",
+      "target": "naturalized_evidence_f1",
+      "threshold": 0.65,
+      "value": 0.74
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": true,
+      "metric": "answer_accuracy",
+      "model": "E12_PAIRED",
+      "rule": ">=",
+      "run": "canonical_structured_750",
+      "target": "naturalized_answer_accuracy_structured",
+      "threshold": 0.92,
+      "value": 0.94
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": false,
+      "metric": "answer_accuracy",
+      "model": "E12_PAIRED",
+      "rule": ">=",
+      "run": "canonical_direct_1050",
+      "target": "naturalized_answer_accuracy_direct",
+      "threshold": 0.92,
+      "value": 0.8533333333333334
+    },
+    {
+      "dataset": "dev300",
+      "met": true,
+      "metric": "answer_accuracy",
+      "model": "E12_PAIRED",
+      "rule": ">=",
+      "run": "canonical_direct_1050",
+      "target": "dev300_direct_answer_accuracy",
+      "threshold": 0.76,
+      "value": 0.7766666666666666
+    },
+    {
+      "dataset": "keyword_structured_450",
+      "met": true,
+      "metric": "abs_structured_process_coverage_gap_A_vs_A_minus_series",
+      "model": "E12_PAIRED",
+      "rule": "<=",
+      "run": "keyword_structured_450",
+      "target": "keyword_gap_synthetic_minimal",
+      "threshold": 0.1,
+      "value": 0.0
+    },
+    {
+      "dataset": "keyword_structured_450",
+      "met": true,
+      "metric": "abs_structured_process_coverage_gap_D_vs_D_minus_series",
+      "model": "E12_PAIRED",
+      "rule": "<=",
+      "run": "keyword_structured_450",
+      "target": "keyword_gap_natural_minimal",
+      "threshold": 0.1,
+      "value": 0.0
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": true,
+      "metric": "parseable_process_coverage",
+      "model": "E12_CONTROL",
+      "rule": ">=",
+      "run": "canonical_structured_750",
+      "target": "structured_process_coverage",
+      "threshold": 0.9,
+      "value": 0.94
+    },
+    {
+      "dataset": "all_1050",
+      "met": true,
+      "metric": "direct_compliance",
+      "model": "E12_CONTROL",
+      "rule": ">=",
+      "run": "canonical_direct_1050",
+      "target": "direct_answer_only_compliance",
+      "threshold": 0.95,
+      "value": 1.0
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": true,
+      "metric": "evidence_f1_all_samples",
+      "model": "E12_CONTROL",
+      "rule": ">=",
+      "run": "canonical_structured_750",
+      "target": "naturalized_evidence_f1",
+      "threshold": 0.65,
+      "value": 0.7533333333333333
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": true,
+      "metric": "answer_accuracy",
+      "model": "E12_CONTROL",
+      "rule": ">=",
+      "run": "canonical_structured_750",
+      "target": "naturalized_answer_accuracy_structured",
+      "threshold": 0.92,
+      "value": 0.9466666666666667
+    },
+    {
+      "dataset": "stage3_paraphrase",
+      "met": false,
+      "metric": "answer_accuracy",
+      "model": "E12_CONTROL",
+      "rule": ">=",
+      "run": "canonical_direct_1050",
+      "target": "naturalized_answer_accuracy_direct",
+      "threshold": 0.92,
+      "value": 0.8333333333333334
+    },
+    {
+      "dataset": "dev300",
+      "met": true,
+      "metric": "answer_accuracy",
+      "model": "E12_CONTROL",
+      "rule": ">=",
+      "run": "canonical_direct_1050",
+      "target": "dev300_direct_answer_accuracy",
+      "threshold": 0.76,
+      "value": 0.7633333333333333
+    },
+    {
+      "dataset": "keyword_structured_450",
+      "met": true,
+      "metric": "abs_structured_process_coverage_gap_A_vs_A_minus_series",
+      "model": "E12_CONTROL",
+      "rule": "<=",
+      "run": "keyword_structured_450",
+      "target": "keyword_gap_synthetic_minimal",
+      "threshold": 0.1,
+      "value": 0.0
+    },
+    {
+      "dataset": "keyword_structured_450",
+      "met": true,
+      "metric": "abs_structured_process_coverage_gap_D_vs_D_minus_series",
+      "model": "E12_CONTROL",
+      "rule": "<=",
+      "run": "keyword_structured_450",
+      "target": "keyword_gap_natural_minimal",
+      "threshold": 0.1,
+      "value": 0.0
+    }
+  ],
+  "validation": {
+    "E12_CONTROL:canonical_direct_1050": {
+      "adapter_sha_match": true,
+      "ids_match": true,
+      "manifest_sha_match": true,
+      "n_pred": true,
+      "predictions_no_error": true,
+      "sampling_controls": true
+    },
+    "E12_CONTROL:canonical_structured_750": {
+      "adapter_sha_match": true,
+      "ids_match": true,
+      "manifest_sha_match": true,
+      "n_pred": true,
+      "predictions_no_error": true,
+      "sampling_controls": true
+    },
+    "E12_CONTROL:keyword_structured_450": {
+      "adapter_sha_match": true,
+      "ids_match": true,
+      "manifest_sha_match": true,
+      "n_pred": true,
+      "predictions_no_error": true,
+      "sampling_controls": true
+    },
+    "E12_PAIRED:canonical_direct_1050": {
+      "adapter_sha_match": true,
+      "ids_match": true,
+      "manifest_sha_match": true,
+      "n_pred": true,
+      "predictions_no_error": true,
+      "sampling_controls": true
+    },
+    "E12_PAIRED:canonical_structured_750": {
+      "adapter_sha_match": true,
+      "ids_match": true,
+      "manifest_sha_match": true,
+      "n_pred": true,
+      "predictions_no_error": true,
+      "sampling_controls": true
+    },
+    "E12_PAIRED:keyword_structured_450": {
+      "adapter_sha_match": true,
+      "ids_match": true,
+      "manifest_sha_match": true,
+      "n_pred": true,
+      "predictions_no_error": true,
+      "sampling_controls": true
+    }
+  }
+}
