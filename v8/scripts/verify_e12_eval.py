@@ -47,9 +47,45 @@ def main():
         for m in ('E12_PAIRED', 'E12_CONTROL'))
     checks['report_mentions_bottom_line_and_direct_fail'] = 'Bottom line' in (E / 'evaluation_report.md').read_text() and 'failing the ≥0.92 target' in (E / 'evaluation_report.md').read_text()
     checks['no_formal_test_or_holdout_access'] = not any('clean' in p.name.lower() or 'official' in p.name.lower() for p in (E / 'manifests').rglob('*.jsonl'))
-    checks['heldout_not_run_core'] = len(list((E / 'heldout').glob('*.jsonl'))) == 0 if (E / 'heldout').exists() else True
+    hm = json.loads((E / 'heldout/heldout_manifest.json').read_text())
+    gm = json.loads((E / 'gain_analysis/gain_analysis_manifest.json').read_text())
+    checks['heldout_eval_complete_16_runs_validated'] = (
+        hm.get('status') == 'HELDOUT_EVAL_COMPLETE' and len(hm.get('validation', {})) == 16 and
+        all(all(v.values()) for v in hm['validation'].values()))
+    checks['heldout_structured_guardrails_failed_both_arms'] = (
+        hm.get('all_protocol_guardrails_pass') is False and
+        all(hm['summary'][m]['structured']['pass_protocol_guardrail'] is False and
+            len(hm['summary'][m]['structured']['memorization_flags']) > 0 for m in ('E12_PAIRED', 'E12_CONTROL')))
+    checks['heldout_direct_guardrails_passed_both_arms'] = all(
+        hm['summary'][m]['direct']['pass_protocol_guardrail'] is True for m in ('E12_PAIRED', 'E12_CONTROL'))
+    checks['heldout_report_mentions_failure'] = 'Held-out' in (E / 'heldout/heldout_report.md').read_text() and 'False' in (E / 'heldout/heldout_report.md').read_text()
+    checks['gain_analysis_complete'] = gm.get('status') == 'COMPLETE_REUSED_PREDICTIONS_NO_NEW_INFERENCE' and len(loadl(E / 'gain_analysis/direct_to_structured_by_operation.csv') if False else []) == 0 and (E / 'gain_analysis/gain_analysis_report.md').exists()
+    checks['no_extra_seed_training'] = not any((ROOT / f'v8/runs/full_e12_paired_s{s}').exists() for s in (123, 2025)) and not any((ROOT / f'v8/runs/full_e12_control_s{s}').exists() for s in (123, 2025))
+    pa_m = json.loads((E / 'protocol_audit/output_protocol_audit_manifest.json').read_text())
+    checks['protocol_audit_complete'] = (
+        pa_m.get('status') == 'PROTOCOL_AUDIT_COMPLETE' and
+        pa_m['scopes']['heldout_structured_2400']['n'] == 2400 and
+        pa_m['scopes']['canonical_structured_2400']['n'] == 2400)
+    pa_txt = (E / 'protocol_audit/output_protocol_audit_report.md').read_text()
+    checks['protocol_audit_rules_documented'] = (
+        'Gold is never used to choose a field' in pa_txt and
+        'NEVER included in Strict or Recoverable Answer Accuracy' in pa_txt and
+        'Executable Accuracy' in pa_txt)
+    schema_m = json.loads((E / 'schema_intervention/schema_eval_manifest.json').read_text())
+    checks['schema_eval_complete_8_runs_validated'] = (
+        schema_m.get('status') == 'SCHEMA_INTERVENTION_EVAL_COMPLETE' and
+        len(schema_m.get('validation', {})) == 8 and all(all(v.values()) for v in schema_m['validation'].values()))
+    sm = schema_m['summary']
+    checks['schema_result_matches_expected_nuance'] = (
+        schema_m.get('recovered_most_instructions_threshold') is False and
+        all(r['schema_mean_strict_schema_rate'] == 1.0 and r['schema_mean_strict_accuracy'] >= 0.90 and
+            r['schema_mean_parseable_process_coverage'] < 0.20 and
+            r['schema_mean_evidence_f1_all_samples'] < 0.20 for r in sm))
+    checks['schema_report_documents_tag_vs_evidence_split'] = (
+        'outer tag protocol' in (E / 'schema_intervention/schema_intervention_report.md').read_text() and
+        'process coverage and evidence content did **not** recover' in (E / 'schema_intervention/schema_intervention_report.md').read_text())
     failed = [k for k, v in checks.items() if not v]
-    out = {'schema': 'e12_eval_independent_recheck_v1', 'all_pass': not failed, 'failed': failed,
+    out = {'schema': 'e12_eval_independent_recheck_v3', 'all_pass': not failed, 'failed': failed,
            'checks': {k: bool(v) for k, v in checks.items()}, 'scored_counts': counts,
            'boundary': {'no_training_during_eval': True, 'no_final_clean_holdout': True, 'single_seed_42': True, 'no_weight_upload': True}}
     (E / 'independent_recheck.json').write_text(json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')

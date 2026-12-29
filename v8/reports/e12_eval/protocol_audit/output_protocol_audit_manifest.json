@@ -1,0 +1,45 @@
+{
+  "definitions": {
+    "compatible_tags": [
+      "answer",
+      "final_answer",
+      "final-answer",
+      "final answer",
+      "final",
+      "result",
+      "final_answer_attr",
+      "answer_attr"
+    ],
+    "executable_accuracy": "calculate only: execute model-generated evidence and expression and compare to gold arithmetic reference; not counted as model-generated answer",
+    "recoverable_answer_accuracy": "unique explicit answer from predefined compatible tags; gold never used to select field; ambiguous excluded",
+    "strict_accuracy": "standard schema exact + explicit answer correct (no executor, no gold-based extraction)"
+  },
+  "files": {
+    "output_protocol_audit_report.md": 7437,
+    "protocol_error_taxonomy.csv": 6583,
+    "protocol_examples.jsonl": 31666,
+    "protocol_metrics_by_run.csv": 2973,
+    "protocol_metrics_summary.csv": 1514
+  },
+  "run_rows": 12,
+  "schema": "e12_output_protocol_audit_v1",
+  "scopes": {
+    "canonical_structured_2400": {
+      "models": [
+        "E12_CONTROL",
+        "E12_PAIRED"
+      ],
+      "n": 2400
+    },
+    "heldout_structured_2400": {
+      "models": [
+        "E12_CONTROL",
+        "E12_PAIRED"
+      ],
+      "n": 2400
+    }
+  },
+  "status": "PROTOCOL_AUDIT_COMPLETE",
+  "summary_rows": 6,
+  "taxonomy_rows": 78
+}

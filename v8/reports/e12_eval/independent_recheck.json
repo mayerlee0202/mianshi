@@ -28,12 +28,17 @@
     "no_extra_seed_training": true,
     "no_formal_test_or_holdout_access": true,
     "paired_targets_met_7_of_8": true,
+    "protocol_audit_complete": true,
+    "protocol_audit_rules_documented": true,
     "report_mentions_bottom_line_and_direct_fail": true,
+    "schema_eval_complete_8_runs_validated": true,
+    "schema_report_documents_tag_vs_evidence_split": true,
+    "schema_result_matches_expected_nuance": true,
     "target_count_16": true,
     "training_all_pass": true
   },
   "failed": [],
-  "schema": "e12_eval_independent_recheck_v2",
+  "schema": "e12_eval_independent_recheck_v3",
   "scored_counts": {
     "E12_CONTROL:canonical_direct_1050": 1050,
     "E12_CONTROL:canonical_structured_750": 750,

@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "total": 6,
+  "done": 6,
+  "failed": [],
+  "results": [
+    {
+      "run_name": "control_schema_heldout_structured_01",
+      "arm": "control",
+      "manifest": "/mnt/hdd/lhy/mianshi/v8/reports/e12_eval/schema_intervention/manifests/schema_heldout_structured_01.jsonl",
+      "manifest_sha256": "142186d1be91fe943acfced2fec5169d57f1a1324422c93eca2dbca43960bd6a",
+      "adapter": "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42/checkpoint-432",
+      "out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/control_schema_heldout_structured_01",
+      "gpu": "2",
+      "rc": 0,
+      "elapsed_s": 644.77,
+      "log": "v8/reports/e12_eval/logs/control_schema_heldout_structured_01_stdout.txt"
+    },
+    {
+      "run_name": "control_schema_heldout_structured_03",
+      "arm": "control",
+      "manifest": "/mnt/hdd/lhy/mianshi/v8/reports/e12_eval/schema_intervention/manifests/schema_heldout_structured_03.jsonl",
+      "manifest_sha256": "0baadee36a63579c7333a5fbf5b1fc75d4dcd73509cecc4fbc1fa3ef9d4f64f7",
+      "adapter": "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42/checkpoint-432",
+      "out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/control_schema_heldout_structured_03",
+      "gpu": "3",
+      "rc": 0,
+      "elapsed_s": 693.85,
+      "log": "v8/reports/e12_eval/logs/control_schema_heldout_structured_03_stdout.txt"
+    },
+    {
+      "run_name": "control_schema_heldout_structured_04",
+      "arm": "control",
+      "manifest": "/mnt/hdd/lhy/mianshi/v8/reports/e12_eval/schema_intervention/manifests/schema_heldout_structured_04.jsonl",
+      "manifest_sha256": "f32d11a1de0674315f184091ece2f75d347b665005687c22f1a7f9cdf35aa125",
+      "adapter": "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_control_s42/checkpoint-432",
+      "out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/control_schema_heldout_structured_04",
+      "gpu": "3",
+      "rc": 0,
+      "elapsed_s": 698.17,
+      "log": "v8/reports/e12_eval/logs/control_schema_heldout_structured_04_stdout.txt"
+    },
+    {
+      "run_name": "paired_schema_heldout_structured_02",
+      "arm": "paired",
+      "manifest": "/mnt/hdd/lhy/mianshi/v8/reports/e12_eval/schema_intervention/manifests/schema_heldout_structured_02.jsonl",
+      "manifest_sha256": "0f52e5d2c5bc5efc5b4f5a1362d61fe0df8c9d1780dcc42a9b2271bd537443c2",
+      "adapter": "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42/checkpoint-432",
+      "out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/paired_schema_heldout_structured_02",
+      "gpu": "2",
+      "rc": 0,
+      "elapsed_s": 610.62,
+      "log": "v8/reports/e12_eval/logs/paired_schema_heldout_structured_02_stdout.txt"
+    },
+    {
+      "run_name": "paired_schema_heldout_structured_03",
+      "arm": "paired",
+      "manifest": "/mnt/hdd/lhy/mianshi/v8/reports/e12_eval/schema_intervention/manifests/schema_heldout_structured_03.jsonl",
+      "manifest_sha256": "0baadee36a63579c7333a5fbf5b1fc75d4dcd73509cecc4fbc1fa3ef9d4f64f7",
+      "adapter": "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42/checkpoint-432",
+      "out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/paired_schema_heldout_structured_03",
+      "gpu": "3",
+      "rc": 0,
+      "elapsed_s": 676.05,
+      "log": "v8/reports/e12_eval/logs/paired_schema_heldout_structured_03_stdout.txt"
+    },
+    {
+      "run_name": "paired_schema_heldout_structured_04",
+      "arm": "paired",
+      "manifest": "/mnt/hdd/lhy/mianshi/v8/reports/e12_eval/schema_intervention/manifests/schema_heldout_structured_04.jsonl",
+      "manifest_sha256": "f32d11a1de0674315f184091ece2f75d347b665005687c22f1a7f9cdf35aa125",
+      "adapter": "/mnt/hdd/lhy/mianshi/v8/runs/full_e12_paired_s42/checkpoint-432",
+      "out_dir": "/mnt/hdd/lhy/mianshi/v8/runs/e12_eval/paired_schema_heldout_structured_04",
+      "gpu": "3",
+      "rc": 0,
+      "elapsed_s": 663.56,
+      "log": "v8/reports/e12_eval/logs/paired_schema_heldout_structured_04_stdout.txt"
+    }
+  ]
+}
