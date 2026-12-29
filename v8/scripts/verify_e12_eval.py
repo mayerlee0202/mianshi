@@ -99,8 +99,24 @@ def main():
         'Strict-chain Executable Accuracy' in (E / 'scoring_supplement.md').read_text() and
         'Expression Instance Numeric Accuracy' in (E / 'scoring_supplement.md').read_text() and
         'never counted as model-generated answers' in (E / 'scoring_supplement.md').read_text())
+    import csv as _csv
+    with open(E / 'schema2_intervention/s2_structural_defects.csv', encoding='utf-8') as f:
+        sd = {r['model']: r for r in _csv.DictReader(f)}
+    checks['s2_structural_defects_audited'] = (
+        int(sd['E12_PAIRED']['lookup_nonempty_expression_count']) == 367 and
+        int(sd['E12_CONTROL']['lookup_nonempty_expression_count']) == 283 and
+        int(sd['E12_PAIRED']['calculate_duplicate_evidence_tag_count']) == 47 and
+        int(sd['E12_CONTROL']['calculate_duplicate_evidence_tag_count']) == 69 and
+        (E / 'schema2_intervention/s2_structural_defects_report.md').exists())
+    checks['final_archive_docs_exist'] = all((ROOT / p).exists() for p in [
+        'README.md', 'docs/TECHNICAL_REPORT.md', 'docs/RESUME_PROJECT.md', 'docs/INTERVIEW_SCRIPT_QA.md',
+        'v8/reports/final_archive/final_results_archive.md', 'v8/reports/final_archive/eval_dedup_audit.md'])
+    seed_cfg = json.loads((ROOT / 'v8/reports/e12_stability/seed_config_freeze.json').read_text())
+    checks['seed_configs_frozen'] = (
+        seed_cfg.get('status') == 'SEED123_2025_CONFIGS_FROZEN' and len(seed_cfg.get('configs', {})) == 4 and
+        all((ROOT / 'v8/configs' / n).exists() for n in seed_cfg['configs']))
     failed = [k for k, v in checks.items() if not v]
-    out = {'schema': 'e12_eval_independent_recheck_v4', 'all_pass': not failed, 'failed': failed,
+    out = {'schema': 'e12_eval_independent_recheck_v5', 'all_pass': not failed, 'failed': failed,
            'checks': {k: bool(v) for k, v in checks.items()}, 'scored_counts': counts,
            'boundary': {'no_training_during_eval': True, 'no_final_clean_holdout': True, 'single_seed_42': True, 'no_weight_upload': True}}
     (E / 'independent_recheck.json').write_text(json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')

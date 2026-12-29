@@ -1,0 +1,43 @@
+{
+  "arms": [
+    "E12_PAIRED",
+    "E12_CONTROL"
+  ],
+  "base": {
+    "control": "v8/configs/e12_control_s42.json",
+    "note": "Frozen seed42 hyperparameters/data/loss unchanged; only seed, data_seed, output dir, and seed-stability authorization differ.",
+    "paired": "v8/configs/e12_paired_s42.json"
+  },
+  "configs": {
+    "e12_control_s123.json": {
+      "arm": "control",
+      "output_dir": "v8/runs/full_e12_control_s123",
+      "seed": 123,
+      "sha256": "29cfbdaae48b1ee62b562132b99e43e7e377745faaebd7cdb1a8a768d5d51740"
+    },
+    "e12_control_s2025.json": {
+      "arm": "control",
+      "output_dir": "v8/runs/full_e12_control_s2025",
+      "seed": 2025,
+      "sha256": "9bbd85f9f3af92d100472018a8c9cd6ec7a62f32b5acda016eb3ec95a0b1987d"
+    },
+    "e12_paired_s123.json": {
+      "arm": "paired",
+      "output_dir": "v8/runs/full_e12_paired_s123",
+      "seed": 123,
+      "sha256": "d42f1ad2c85467e60c731389aaa2a3be6f2240c62b24e5c53eee0efbee9231f4"
+    },
+    "e12_paired_s2025.json": {
+      "arm": "paired",
+      "output_dir": "v8/runs/full_e12_paired_s2025",
+      "seed": 2025,
+      "sha256": "bf9d25fec95933357f63b60e86f675338437c9ae317c17d54ac745d5401da24a"
+    }
+  },
+  "schema": "e12_seed_stability_config_freeze_v1",
+  "seeds": [
+    123,
+    2025
+  ],
+  "status": "SEED123_2025_CONFIGS_FROZEN"
+}

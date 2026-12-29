@@ -1,0 +1,226 @@
+{
+  "final_freeze_guidance": {
+    "final_aggregate_rule": "Report raw per-dataset metrics and deduplicated item-level metrics separately; cluster inference by parent_chart_id; never claim the 2,400 repeated instruction outputs are independent.",
+    "fresh_blind_test_sets": [],
+    "previously_viewed_project_test_sets": [
+      "ChartQA Clean/Official (v4/v5/v6 reports)",
+      "ChartQAPro Holdout (v5 report)"
+    ],
+    "raw_metric_counts_preserved": true,
+    "seen_diagnostic_sets": [
+      "stage3_original",
+      "stage3_paraphrase",
+      "h_full",
+      "h_lookup",
+      "dev300",
+      "keyword_control_450",
+      "heldout_instruction_sentinels",
+      "S1/S2_sentinels"
+    ]
+  },
+  "gold_eval_1050": {
+    "by_dataset": {
+      "dev300": {
+        "n": 300,
+        "unique_iq": 300,
+        "unique_parents": 300
+      },
+      "h_full": {
+        "n": 300,
+        "unique_iq": 300,
+        "unique_parents": 150
+      },
+      "h_lookup": {
+        "n": 150,
+        "unique_iq": 150,
+        "unique_parents": 150
+      },
+      "stage3_original": {
+        "n": 150,
+        "unique_iq": 150,
+        "unique_parents": 150
+      },
+      "stage3_paraphrase": {
+        "n": 150,
+        "unique_iq": 150,
+        "unique_parents": 150
+      }
+    },
+    "dedup_unique_900_n": 900,
+    "dedup_unique_900_rule": "first occurrence by (image, question) in gold file order",
+    "duplicate_example_pairs": [
+      {
+        "datasets": [
+          "stage3_original",
+          "h_lookup"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P001",
+          "h_lookup:h_lookup_0001"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_82959.png",
+        "question": "Identify the value associated with 2010 in the Expenditure on innovation in billion euros series."
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_lookup"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P002",
+          "h_lookup:h_lookup_0002"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_103532.png",
+        "question": "Look up Czech in the Views compared to world* series and state its value."
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_full"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P003",
+          "h_full:v4_h_0003_unseen"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_100113.png",
+        "question": "What value lies halfway between 2009 and 2010 in the Export value in TIV in millions column?"
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_lookup"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P004",
+          "h_lookup:h_lookup_0004"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_42278.png",
+        "question": "Look up Domestic tourism in the Losses in million U.S. dollars series and state its value."
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_full"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P005",
+          "h_full:v4_h_0005_seen"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_61470.png",
+        "question": "What do 2016 and 2017 add up to in the National debt in relation to GDP column?"
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_full"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P006",
+          "h_full:v4_h_0006_seen"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_22165.png",
+        "question": "What is the difference between Canada and Austria in the Number of Nobel Prizes awarded for economics column?"
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_lookup"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P007",
+          "h_lookup:h_lookup_0007"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_82294.png",
+        "question": "Identify the value associated with Center (5) in the Share of respondents series."
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_full"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P008",
+          "h_full:v4_h_0008_unseen"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/multi_col_542.png",
+        "question": "If you add Apple Pay and Google Pay in 2020*, what is the total?"
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_full"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P009",
+          "h_full:v4_h_0009_seen"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_24557.png",
+        "question": "How many times is 2014 compared with 2015 in the Revenue in million U.S. dollars column?"
+      },
+      {
+        "datasets": [
+          "stage3_original",
+          "h_lookup"
+        ],
+        "eval_ids": [
+          "stage3_original:S3P010",
+          "h_lookup:h_lookup_0010"
+        ],
+        "image": "ChartQA/ChartQA Dataset/train/png/two_col_41781.png",
+        "question": "Look up 2007 in the Index score* series and state its value."
+      }
+    ],
+    "duplicate_image_question_groups": 150,
+    "duplicate_records_beyond_first": 150,
+    "pairwise_exact_iq_overlap": {
+      "h_full|dev300": 0,
+      "h_full|h_lookup": 0,
+      "h_lookup|dev300": 0,
+      "stage3_original|dev300": 0,
+      "stage3_original|h_full": 75,
+      "stage3_original|h_lookup": 75,
+      "stage3_original|stage3_paraphrase": 0,
+      "stage3_paraphrase|dev300": 0,
+      "stage3_paraphrase|h_full": 0,
+      "stage3_paraphrase|h_lookup": 0
+    },
+    "pairwise_parent_overlap": {
+      "h_full|dev300": 0,
+      "h_full|h_lookup": 150,
+      "h_lookup|dev300": 0,
+      "stage3_original|dev300": 0,
+      "stage3_original|h_full": 150,
+      "stage3_original|h_lookup": 150,
+      "stage3_original|stage3_paraphrase": 150,
+      "stage3_paraphrase|dev300": 0,
+      "stage3_paraphrase|h_full": 150,
+      "stage3_paraphrase|h_lookup": 150
+    },
+    "process_750_raw": 750,
+    "process_dedup_iq_n": 600,
+    "raw_records": 1050,
+    "unique_eval_ids": 1050,
+    "unique_image_question": 900,
+    "unique_parent_charts": 450
+  },
+  "heldout_instruction_sentinels": {
+    "items_per_instruction": 300,
+    "repeat_across_4_instructions": "2 models x 4 instructions x 300 records = 2,400 model outputs / 300 unique items / 150 parent charts; treat as repeated measures, not independent rows.",
+    "repeated_across_S1_S2": "S0/S1/S2 each reuse the same 300 sentinel items x 4 instructions; never pool across instructions as independent samples.",
+    "unique_eval_ids": 300,
+    "unique_image_question": 300,
+    "unique_parent_charts": 150
+  },
+  "keyword_controls": {
+    "exact_iq_overlap_with_gold1050": 0,
+    "note": "Keyword variants are distinct question texts on 75 parent charts that are the same parent set used by 75 H-lookup parents; they are not independent of those parent charts for clustered inference.",
+    "parent_overlap_with_gold1050": 75,
+    "parent_overlap_with_h_lookup": 75,
+    "raw_records_300_plus_150": 450,
+    "unique_ids": 450,
+    "unique_image_question": 450,
+    "unique_parent_charts": 75
+  },
+  "schema": "final_eval_dedup_audit_v1",
+  "status": "DEDUP_AUDIT_COMPLETE"
+}

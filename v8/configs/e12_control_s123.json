@@ -1,0 +1,147 @@
+{
+  "arm": "CONTROL_UNPAIRED",
+  "authorization": {
+    "formal_training": true,
+    "no_weight_upload": true,
+    "scope": "seed123 stability arm only"
+  },
+  "boundary": {
+    "e12_paired_byte_unchanged_v1": true,
+    "no_final_clean_holdout_access": true,
+    "no_formal_training_authorized": true,
+    "no_weight_upload": true
+  },
+  "data": {
+    "assignment_constraints": "six unordered two-of-four style pairs balanced randomized via seed42 MILP; per-style Direct bases 122 globally and 61 per task; per-operation style direct rows floor/ceil(n/2); assistant target multiset and supervised target token totals identical to E12_PAIRED",
+    "control_pair_assignment": "v8/data/e12/control_pair_assignment.json",
+    "control_pair_assignment_sha256": "6678b27aac0116ec8799fc7554984874b4948fa3ef9a933f9a37e7d77d4f6dd2",
+    "counts": {
+      "direct_synthetic": 976,
+      "natural_auxiliary_rows": 1496,
+      "structured_synthetic": 976,
+      "synthetic_mode_rows": 1952,
+      "total": 3448
+    },
+    "data_manifest": "v8/data/e12/manifest_freeze.json",
+    "data_manifest_schema": "e12_data_manifest_freeze_v2",
+    "data_manifest_sha256": "dac4cad08ecf175c930261f846a36aba21edc121e0c153118449ebf12d24ee68",
+    "dataset": "v8/data/e12/control_unpaired_train_3448.jsonl",
+    "dataset_sha256": "8ba56cdf31b983aacfaa6a3dfedf49fc45f15a09000f299be7a9ead3a5dd8eae",
+    "fixed_order": true,
+    "index": "v8/data/e12/control_unpaired_index_3448.jsonl",
+    "index_sha256": "6367a5b61e0e5d0b5a89634e0242c3405ea3ebf605411787654dd3edb66e3342",
+    "odd_operation_tolerance": "difference=37 and average=31 odd base counts -> style-level Direct rows differ by at most 1 row from paired; per-operation Direct/Structured totals exact",
+    "per_base_balance": "4 Direct + 4 Structured rows per base; 4 keyword-present + 4 keyword-absent; two styles Direct-only x2 and complementary two styles Structured-only x2; no base has zero Direct or zero Structured supervision",
+    "plan_prefix": false,
+    "role": "corrected equal-budget unpaired-modes control (v2 balanced per base)"
+  },
+  "formal_plan": {
+    "authorized": true,
+    "comparison_roles": {
+      "historical_secondary": [
+        "E12_PAIRED vs E10-A (full scheme practical value)",
+        "E12_PAIRED vs E11 (keyword dependence mitigation)"
+      ],
+      "primary": "E12_PAIRED vs CONTROL_UNPAIRED_v2 (paired instruction value)"
+    },
+    "note": "Fresh base + fresh LoRA, seed123, 2 epochs, 432 optimizer steps, identical frozen E12 data/config as seed42 except seed/data_seed/output_dir.",
+    "output_dir": "v8/runs/full_e12_control_s123",
+    "phase": "full",
+    "same_hyperparameters_as_e10a_e11": true
+  },
+  "generated_at": "2026-12-27",
+  "hyperparameters": {
+    "add_version": false,
+    "attn_impl": "sdpa",
+    "bf16": true,
+    "data_seed": 123,
+    "dataloader_num_workers": 0,
+    "dataset_num_proc": 1,
+    "dataset_shuffle": false,
+    "effective_batch_size": 16,
+    "epochs": 2,
+    "fp16": false,
+    "freeze_aligner": true,
+    "freeze_vit": true,
+    "gradient_accumulation_steps": 8,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0001,
+    "logging_steps": 1,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_rank": 16,
+    "lr_scheduler_type": "cosine",
+    "max_grad_norm": 1.0,
+    "max_length": 4096,
+    "max_steps": -1,
+    "microbatches_per_epoch": 1724,
+    "microbatches_total": 3448,
+    "optimizer": "adamw_torch",
+    "optimizer_steps_per_epoch": 216,
+    "optimizer_steps_total": 432,
+    "packing": false,
+    "per_device_train_batch_size": 2,
+    "report_to": "none",
+    "samples_per_epoch": 3448,
+    "save_steps": 54,
+    "save_strategy": "steps",
+    "save_total_limit": 10,
+    "seed": 123,
+    "split_dataset_ratio": 0.0,
+    "tail_accum_microbatches_per_epoch": 4,
+    "tail_accum_steps": [
+      216,
+      432
+    ],
+    "target_modules": "all-linear",
+    "torch_dtype": "bfloat16",
+    "train_dataloader_shuffle": false,
+    "vit_gradient_checkpointing": false,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 0,
+    "weight_decay": 0.01
+  },
+  "loss": {
+    "evidence_field_weights": {
+      "category": 1.0,
+      "evidence_tag": 1.0,
+      "separator": 1.0,
+      "series": 1.0,
+      "unit": 4.0,
+      "value": 1.0,
+      "value_separator": 3.0,
+      "variable": 1.0
+    },
+    "natural_supervision": "1496 unchanged E10-A natural answer-only rows shared identically across arms",
+    "plan_loss": false,
+    "segment_weights": {
+      "answer": 0.5,
+      "evidence": 0.3,
+      "expression": 0.2
+    },
+    "type": "v10_e10_a",
+    "weights_modified": false
+  },
+  "model": {
+    "base_model": "/mnt/hdd/lhy/mianshi/qwen/Qwen3-VL-2B-Instruct",
+    "init": "original base model, fresh LoRA (no checkpoint resume, no adapter init from E10/E11)",
+    "loss_class": "v6/scripts/e10_loss.py::E10ALoss (unmodified E9 field loss weights)",
+    "loss_type": "v10_e10_a",
+    "trainer_script_sha256": "43bc898b3701d55e2b691bf21360dd1c0f0363b39a932968a062b8b5e894f3ea",
+    "training_script": "v8/scripts/train_e12.py"
+  },
+  "schema": "e12_training_config_v2",
+  "seed_stability": true,
+  "smoke": {
+    "authorized": false,
+    "command": null,
+    "epochs": 1,
+    "max_steps": 5,
+    "note": "Smoke already completed on seed42; seed stability uses fresh base formal training only.",
+    "output_dir": null,
+    "phase": "smoke",
+    "save_steps": 5,
+    "save_total_limit": 1
+  },
+  "status": "SEED_STABILITY_TRAINING_AUTHORIZED_FORMAL"
+}
