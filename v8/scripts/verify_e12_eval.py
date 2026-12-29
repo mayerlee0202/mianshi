@@ -84,8 +84,23 @@ def main():
     checks['schema_report_documents_tag_vs_evidence_split'] = (
         'outer tag protocol' in (E / 'schema_intervention/schema_intervention_report.md').read_text() and
         'process coverage and evidence content did **not** recover' in (E / 'schema_intervention/schema_intervention_report.md').read_text())
+    s2_m = json.loads((E / 'schema2_intervention/schema2_eval_manifest.json').read_text())
+    checks['s2_eval_complete_8_runs_validated'] = (
+        s2_m.get('status') == 'S2_FULL_SCHEMA_EVAL_COMPLETE' and
+        len(s2_m.get('validation', {})) == 8 and all(all(v.values()) for v in s2_m['validation'].values()))
+    checks['s2_predictions_2400_present'] = all(
+        len(loadl(E / 'schema2_intervention' / 'predictions' / m / f'heldout_structured_{i:02d}.jsonl')) == 300
+        for m in ('E12_PAIRED', 'E12_CONTROL') for i in range(1, 5))
+    checks['s2_targets_expected_partial_and_not_all_met'] = (
+        s2_m.get('targets_all_met_both_models') is False and len(s2_m.get('targets', [])) == 10 and
+        all(t['met'] is False for t in s2_m['targets']))
+    checks['scoring_supplement_present_and_defines_metrics'] = (
+        (E / 'scoring_supplement.md').exists() and
+        'Strict-chain Executable Accuracy' in (E / 'scoring_supplement.md').read_text() and
+        'Expression Instance Numeric Accuracy' in (E / 'scoring_supplement.md').read_text() and
+        'never counted as model-generated answers' in (E / 'scoring_supplement.md').read_text())
     failed = [k for k, v in checks.items() if not v]
-    out = {'schema': 'e12_eval_independent_recheck_v3', 'all_pass': not failed, 'failed': failed,
+    out = {'schema': 'e12_eval_independent_recheck_v4', 'all_pass': not failed, 'failed': failed,
            'checks': {k: bool(v) for k, v in checks.items()}, 'scored_counts': counts,
            'boundary': {'no_training_during_eval': True, 'no_final_clean_holdout': True, 'single_seed_42': True, 'no_weight_upload': True}}
     (E / 'independent_recheck.json').write_text(json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')

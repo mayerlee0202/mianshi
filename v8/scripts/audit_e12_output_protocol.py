@@ -148,6 +148,13 @@ def summarize(items):
         'recoverable_ambiguous_count': n_amb, 'recoverable_ambiguous_rate': rate(n_amb, n),
         'executable_calculate_count': len(calc), 'executable_calculate_correct_count': n_exe_ok,
         'executable_accuracy_calculate': rate(n_exe_ok, len(calc)),
+        'strict_chain_executable_accuracy_calculate': rate(n_exe_ok, len(calc)),
+        'expression_instance_numeric_accuracy_calculate': rate(sum(1 for x in calc if x.get('expression_instance_correct') is True), len(calc)),
+        'expression_instance_numeric_correct_count': sum(1 for x in calc if x.get('expression_instance_correct') is True),
+        'evidence_parse_failure_calculate_count': sum(1 for x in calc if x.get('evidence_parse_valid') is not True),
+        'evidence_parse_failure_expression_numeric_correct_count': sum(1 for x in calc if x.get('evidence_parse_valid') is not True and x.get('expression_instance_correct') is True),
+        'evidence_parse_failure_expression_numeric_correct_rate_calculate': rate(sum(1 for x in calc if x.get('evidence_parse_valid') is not True and x.get('expression_instance_correct') is True), len(calc)),
+        'calculation_answer_accuracy': rate(sum(1 for x in calc if x.get('answer_correct') is True), len(calc)),
         'executable_accuracy_given_executable': None,
         'evidence_f1_all_samples': (sum(float(x['evidence_f1']) for x in items if x.get('evidence_f1') is not None) / max(1, sum(1 for x in items if x.get('evidence_f1') is not None))),
         'semantic_process_fidelity': rate(sum(1 for x in items if x.get('semantic_process_fidelity') is True), sum(1 for x in items if x.get('semantic_process_fidelity') is not None)),
@@ -163,11 +170,19 @@ def taxonomy(items):
     cl = [classify(x) for x in items]; n = len(items); calc_n = sum(1 for x in items if x.get('task_type') == 'calculate')
     keys = ['tag_error_answer_correct', 'evidence_expr_correct_answer_missing', 'evidence_wrong', 'evidence_missing_or_invalid',
             'expression_semantic_wrong_calculate', 'execution_wrong_calculate', 'operation_error_calculate',
-            'answer_present_no_complete_process', 'answer_present_not_strict_schema',
+            'expression_numeric_correct_evidence_parse_failed_calculate',
+            'evidence_parse_failed_calculate', 'answer_present_no_complete_process', 'answer_present_not_strict_schema',
             'executor_correct_model_answer_wrong', 'executor_correct_answer_missing', 'no_recoverable_answer', 'ambiguous_recoverable']
     out = {}
+    calc_items = [x for x in items if x.get('task_type') == 'calculate']
     for k in keys:
-        c = sum(1 for x in cl if x[k]); den = calc_n if 'calculate' in k else n
+        if k == 'expression_numeric_correct_evidence_parse_failed_calculate':
+            c = sum(1 for x in calc_items if x.get('evidence_parse_valid') is not True and x.get('expression_instance_correct') is True)
+        elif k == 'evidence_parse_failed_calculate':
+            c = sum(1 for x in calc_items if x.get('evidence_parse_valid') is not True)
+        else:
+            c = sum(1 for x in cl if x[k])
+        den = calc_n if 'calculate' in k else n
         out[k] = {'count': c, 'denominator': den, 'rate': rate(c, den)}
     return out
 
@@ -242,7 +257,8 @@ def main():
           '- Reference scope: **2,400 canonical Structured outputs** (2 models × canonical Structured 750 + keyword Structured 450).',
           '- **Strict Accuracy** = exact standard `<evidence>...</evidence><expression>...</expression><answer>...</answer>` tag sequence (one each, correct order, no extra tags/text) AND explicit standard-tag answer correct.',
           '- **Recoverable Answer Accuracy** = accuracy of a unique explicit answer extracted by a fixed, pre-defined compatible-tag list (`answer`, `final_answer`, `final-answer`, `final answer`, `final`, `result`, and `final answer=VALUE`/`answer=VALUE` attribute forms). Gold is never used to choose a field; multiple distinct candidates are marked ambiguous and not counted as recoverable.',
-          '- **Executable Accuracy** = for calculate items only, execute the model-generated evidence and model-generated expression with safe arithmetic, then compare the executor result to the gold arithmetic reference value. Executor results are never counted as model-generated correct answers; they are reported as a separate diagnostic. Lookup items have no arithmetic execution (not applicable).', '',
+          '- **Executable Accuracy (strict chain)** = for calculate items only, require parseable model evidence + parseable model expression, execute them with safe arithmetic, then compare the executor result to the gold arithmetic reference value. Executor results are never counted as model-generated correct answers; they are reported as a separate diagnostic. Lookup items have no arithmetic execution (not applicable).',
+          '- **Scoring supplement — Expression Instance Numeric Accuracy** = metric_v2 expression-instance check (predicted expression executed against its declared predicted variables; pure numeric expressions can execute even when evidence parsing fails). This measures numerical expression capability without requiring a complete verifiable evidence-expression chain and is distinct from strict-chain Executable Accuracy; neither is counted as a model-generated answer.', '',
           '## Key metrics (held-out Structured 2,400)', '',
           '| Model | N | Strict schema | Strict Accuracy | Recoverable answer present | Recoverable Accuracy | Executable Accuracy (calc) | Evidence F1 | Semantic PF |',
           '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
@@ -264,6 +280,11 @@ def main():
         if row['scope'] != 'heldout_structured_2400':
             continue
         md.append(f"| {row['model']} | {row['run']} | {row['n']} | {fmt(row['strict_schema_rate'])} | {fmt(row['strict_accuracy'])} | {fmt(row['recoverable_answer_accuracy'])} | {fmt(row['executable_accuracy_calculate'])} | {fmt(row['evidence_f1_all_samples'])} | {fmt(row['semantic_process_fidelity'])} |")
+    md += ['', '## Scoring supplement: strict chain vs expression numerical execution', '',
+           '| Scope | Model | N calc | Strict-chain Executable Accuracy | Expression Instance Numeric Accuracy | Evidence parse failures | Evidence parse fail but numeric expr correct | Final answer accuracy (calc) |',
+           '|---|---|---:|---:|---:|---:|---:|---:|']
+    for row in summary_rows:
+        md.append(f"| {row['scope']} | {row['model']} | {row['executable_calculate_count']} | {fmt(row['strict_chain_executable_accuracy_calculate'])} | {fmt(row['expression_instance_numeric_accuracy_calculate'])} | {row['evidence_parse_failure_calculate_count']} | {row['evidence_parse_failure_expression_numeric_correct_count']} | {fmt(row['calculation_answer_accuracy'])} |")
     md += ['', '## Error / distinction taxonomy (held-out Structured 2,400)', '',
            '| Model | Category | Count | Denominator | Rate |', '|---|---|---:|---:|---:|']
     for row in tax_rows:
@@ -276,6 +297,7 @@ def main():
            '- `operation_error_calculate` = calculate item where the generated expression is not semantically correct or executing the generated evidence+expression fails/mismatches the gold arithmetic reference; evidence_wrong is reported separately (categories may overlap).',
            '- `answer_present_no_complete_process` = a compatible answer is present but parseable structured process coverage is false; `answer_present_not_strict_schema` uses strict schema failure instead of parseable coverage.',
            '- `executor_correct_model_answer_wrong` and `executor_correct_answer_missing` explicitly expose cases where the executor result is right but the model did not generate a correct answer; these are NEVER included in Strict or Recoverable Answer Accuracy.',
+           '- `expression_numeric_correct_evidence_parse_failed_calculate` reports expression-instance numerical correctness when evidence parsing failed (e.g., pure numeric expression); it is a supplementary capability diagnostic, not strict-chain execution and not a model-generated answer.',
            '- Canonical Structured reference is aggregated from canonical structured 750 + keyword structured 450 per model (1,200/model); it is not the same distribution as held-out Structured and is for diagnostic comparison only.',
            '- No final Clean/Official Test or ChartQAPro Holdout access; no new training; no claim about internal reasoning.', '']
     (OUT / 'output_protocol_audit_report.md').write_text('\n'.join(md) + '\n', encoding='utf-8')

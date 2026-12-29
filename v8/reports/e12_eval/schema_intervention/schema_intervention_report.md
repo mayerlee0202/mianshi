@@ -39,6 +39,13 @@ For lookup questions, leave the expression empty.
 | E12-CONTROL | semantic_process_fidelity | 0.2692 | 0.0767 | 0.7600 | — | -0.3922 |
 | E12-CONTROL | answer_accuracy | 0.3342 | 0.9625 | 0.9700 | heldout_structured_02 (0.9533) | 0.9882 |
 
+## Scoring supplement (pooled over 4 instructions; calculate items only)
+
+| Model | Calculate N | Strict-chain Executable Accuracy | Expression Instance Numeric Accuracy | Evidence parse failures | Evidence parse fail but numeric expression correct | Final answer accuracy (calc) |
+|---|---:|---:|---:|---:|---:|---:|
+| E12-PAIRED | 300 | 0.1933 | 0.5800 | 217 | 116 | 0.8567 |
+| E12-CONTROL | 300 | 0.2333 | 0.6533 | 205 | 126 | 0.8933 |
+
 ## Per-instruction process coverage / strict schema / answer accuracy / Evidence F1
 
 | Model | Instruction | N | Process cov before | Process cov schema | Process cov canonical | Strict schema before | Strict schema schema | Answer acc before | Answer acc schema | Evidence F1 before | Evidence F1 schema | Strict Acc schema | Recoverable Acc schema | Executable Acc schema (calc) |

@@ -15,11 +15,11 @@
     "strict_accuracy": "standard schema exact + explicit answer correct (no executor, no gold-based extraction)"
   },
   "files": {
-    "output_protocol_audit_report.md": 7437,
-    "protocol_error_taxonomy.csv": 6583,
+    "output_protocol_audit_report.md": 9494,
+    "protocol_error_taxonomy.csv": 7818,
     "protocol_examples.jsonl": 31666,
-    "protocol_metrics_by_run.csv": 2973,
-    "protocol_metrics_summary.csv": 1514
+    "protocol_metrics_by_run.csv": 3927,
+    "protocol_metrics_summary.csv": 2232
   },
   "run_rows": 12,
   "schema": "e12_output_protocol_audit_v1",
@@ -41,5 +41,5 @@
   },
   "status": "PROTOCOL_AUDIT_COMPLETE",
   "summary_rows": 6,
-  "taxonomy_rows": 78
+  "taxonomy_rows": 90
 }

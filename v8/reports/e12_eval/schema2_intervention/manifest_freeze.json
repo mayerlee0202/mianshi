@@ -1,0 +1,49 @@
+{
+  "files": {
+    "full_schema_heldout_structured_01": {
+      "first_id": "heldout:stage3_paraphrase:S3P001",
+      "last_id": "heldout:kwm:S3P149:D_minus_series",
+      "n": 300,
+      "original_instruction": "Show the supporting evidence and expression, then give the answer.",
+      "original_instruction_id": "heldout_structured_01",
+      "path": "v8/reports/e12_eval/schema2_intervention/manifests/full_schema_heldout_structured_01.jsonl",
+      "schema_suffix": "Use exactly these XML tags in this order:\n\n<evidence>...</evidence>\n<expression>...</expression>\n<answer>...</answer>\n\nEvidence format:\nvariable=category|series|value|unit\n\nUse a, b, c as variable names.\nSeparate multiple evidence entries with \"; \".\nEach evidence entry must contain all four fields.\nLeave the unit field empty when no unit is available.\n\nFor lookup questions:\n- Provide exactly one evidence entry.\n- Leave the expression empty.\n\nFor calculation questions:\n- Provide all required evidence entries.\n- Write an arithmetic expression using the evidence variables.\n- Do not replace evidence variables with literal chart values.\n\nAlways include the final answer inside <answer>.\nDo not output additional explanations.",
+      "sha256": "5b8bc66cb94f4605432a6f41439def93c606053c836ccd703bfc996063b0ea40"
+    },
+    "full_schema_heldout_structured_02": {
+      "first_id": "heldout:stage3_paraphrase:S3P001",
+      "last_id": "heldout:kwm:S3P149:D_minus_series",
+      "n": 300,
+      "original_instruction": "Provide the evidence, expression, and final answer.",
+      "original_instruction_id": "heldout_structured_02",
+      "path": "v8/reports/e12_eval/schema2_intervention/manifests/full_schema_heldout_structured_02.jsonl",
+      "schema_suffix": "Use exactly these XML tags in this order:\n\n<evidence>...</evidence>\n<expression>...</expression>\n<answer>...</answer>\n\nEvidence format:\nvariable=category|series|value|unit\n\nUse a, b, c as variable names.\nSeparate multiple evidence entries with \"; \".\nEach evidence entry must contain all four fields.\nLeave the unit field empty when no unit is available.\n\nFor lookup questions:\n- Provide exactly one evidence entry.\n- Leave the expression empty.\n\nFor calculation questions:\n- Provide all required evidence entries.\n- Write an arithmetic expression using the evidence variables.\n- Do not replace evidence variables with literal chart values.\n\nAlways include the final answer inside <answer>.\nDo not output additional explanations.",
+      "sha256": "24b7a151d1b096a2914e3678ffb993cca4848b33550c7bcb2e6554c930e04d90"
+    },
+    "full_schema_heldout_structured_03": {
+      "first_id": "heldout:stage3_paraphrase:S3P001",
+      "last_id": "heldout:kwm:S3P149:D_minus_series",
+      "n": 300,
+      "original_instruction": "Give supporting evidence and a calculation expression before the final answer.",
+      "original_instruction_id": "heldout_structured_03",
+      "path": "v8/reports/e12_eval/schema2_intervention/manifests/full_schema_heldout_structured_03.jsonl",
+      "schema_suffix": "Use exactly these XML tags in this order:\n\n<evidence>...</evidence>\n<expression>...</expression>\n<answer>...</answer>\n\nEvidence format:\nvariable=category|series|value|unit\n\nUse a, b, c as variable names.\nSeparate multiple evidence entries with \"; \".\nEach evidence entry must contain all four fields.\nLeave the unit field empty when no unit is available.\n\nFor lookup questions:\n- Provide exactly one evidence entry.\n- Leave the expression empty.\n\nFor calculation questions:\n- Provide all required evidence entries.\n- Write an arithmetic expression using the evidence variables.\n- Do not replace evidence variables with literal chart values.\n\nAlways include the final answer inside <answer>.\nDo not output additional explanations.",
+      "sha256": "e5572c7c7933771518ba137a18ed560b994146860de4398c80167f1596140ea7"
+    },
+    "full_schema_heldout_structured_04": {
+      "first_id": "heldout:stage3_paraphrase:S3P001",
+      "last_id": "heldout:kwm:S3P149:D_minus_series",
+      "n": 300,
+      "original_instruction": "State the evidence and expression along with the answer.",
+      "original_instruction_id": "heldout_structured_04",
+      "path": "v8/reports/e12_eval/schema2_intervention/manifests/full_schema_heldout_structured_04.jsonl",
+      "schema_suffix": "Use exactly these XML tags in this order:\n\n<evidence>...</evidence>\n<expression>...</expression>\n<answer>...</answer>\n\nEvidence format:\nvariable=category|series|value|unit\n\nUse a, b, c as variable names.\nSeparate multiple evidence entries with \"; \".\nEach evidence entry must contain all four fields.\nLeave the unit field empty when no unit is available.\n\nFor lookup questions:\n- Provide exactly one evidence entry.\n- Leave the expression empty.\n\nFor calculation questions:\n- Provide all required evidence entries.\n- Write an arithmetic expression using the evidence variables.\n- Do not replace evidence variables with literal chart values.\n\nAlways include the final answer inside <answer>.\nDo not output additional explanations.",
+      "sha256": "a8e8e4eccb338ba62d066e6d2d141a5f9101522e9762d2e19c0d3bd9e14e04c0"
+    }
+  },
+  "schema": "e12_schema2_manifests_v1",
+  "schema_suffix": "Use exactly these XML tags in this order:\n\n<evidence>...</evidence>\n<expression>...</expression>\n<answer>...</answer>\n\nEvidence format:\nvariable=category|series|value|unit\n\nUse a, b, c as variable names.\nSeparate multiple evidence entries with \"; \".\nEach evidence entry must contain all four fields.\nLeave the unit field empty when no unit is available.\n\nFor lookup questions:\n- Provide exactly one evidence entry.\n- Leave the expression empty.\n\nFor calculation questions:\n- Provide all required evidence entries.\n- Write an arithmetic expression using the evidence variables.\n- Do not replace evidence variables with literal chart values.\n\nAlways include the final answer inside <answer>.\nDo not output additional explanations.",
+  "scope": "S2 full field-schema suffix after 4 unseen Structured instructions; 300 same sentinel items; both E12 models; no demonstrations with answers; no training; no changes to S0/S1 predictions.",
+  "source_heldout_manifest_freeze_sha256": "034d0bae25d873d55f5de137cbc7b534784520663ba76bd132084627bba66040",
+  "status": "S2_FULL_SCHEMA_MANIFESTS_FROZEN_NO_INFERENCE_YET"
+}

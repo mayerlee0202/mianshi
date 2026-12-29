@@ -1,0 +1,11 @@
+model,model_name,target,metric,value,threshold,rule,met,canonical_reference,S0_baseline,S1_baseline
+E12_PAIRED,E12-PAIRED,outer_tag_compliance,strict_schema_rate,0.96,0.98,>=,False,1.0,0.36,1.0
+E12_PAIRED,E12-PAIRED,valid_process_coverage,parseable_process_coverage,0.5033333333333333,0.9,>=,False,0.9866666666666667,0.355,0.10666666666666667
+E12_PAIRED,E12-PAIRED,evidence_f1,evidence_f1_all_samples,0.46870370370370373,0.7,>=,False,0.81,0.8095833333333333,0.08944444444444444
+E12_PAIRED,E12-PAIRED,semantic_process_correctness,semantic_process_fidelity,0.32,0.6,>=,False,0.75,0.28,0.0775
+E12_PAIRED,E12-PAIRED,final_answer_accuracy,answer_accuracy,0.8533333333333334,0.9,>=,False,0.9666666666666667,0.35083333333333333,0.9375
+E12_CONTROL,E12-CONTROL,outer_tag_compliance,strict_schema_rate,0.9383333333333334,0.98,>=,False,1.0,0.33666666666666667,1.0
+E12_CONTROL,E12-CONTROL,valid_process_coverage,parseable_process_coverage,0.4816666666666667,0.9,>=,False,0.97,0.3308333333333333,0.09583333333333334
+E12_CONTROL,E12-CONTROL,evidence_f1,evidence_f1_all_samples,0.41805555555555557,0.7,>=,False,0.8133333333333334,0.8013888888888888,0.08527777777777777
+E12_CONTROL,E12-CONTROL,semantic_process_correctness,semantic_process_fidelity,0.29583333333333334,0.6,>=,False,0.76,0.26916666666666667,0.07666666666666666
+E12_CONTROL,E12-CONTROL,final_answer_accuracy,answer_accuracy,0.8633333333333333,0.9,>=,False,0.97,0.33416666666666667,0.9625

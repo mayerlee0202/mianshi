@@ -75,6 +75,11 @@ def metrics(items):
         'strict_schema_rate': s['strict_schema_rate'], 'strict_accuracy': s['strict_accuracy'],
         'recoverable_answer_present_rate': s['recoverable_answer_present_rate'], 'recoverable_answer_accuracy': s['recoverable_answer_accuracy'],
         'executable_accuracy_calculate': s['executable_accuracy_calculate'],
+        'strict_chain_executable_accuracy_calculate': s['strict_chain_executable_accuracy_calculate'],
+        'expression_instance_numeric_accuracy_calculate': s['expression_instance_numeric_accuracy_calculate'],
+        'evidence_parse_failure_calculate_count': s['evidence_parse_failure_calculate_count'],
+        'evidence_parse_failure_expression_numeric_correct_count': s['evidence_parse_failure_expression_numeric_correct_count'],
+        'calculation_answer_accuracy': s['calculation_answer_accuracy'],
         'evidence_f1_all_samples': s['evidence_f1_all_samples'], 'semantic_process_fidelity': s['semantic_process_fidelity'],
         'answer_accuracy': s['answer_accuracy_existing'],
         'direct_compliance': rate(sum(1 for x in items if x.get('direct_compliance') is True), len(items)),
@@ -243,6 +248,11 @@ def main():
         for k in ['parseable_process_coverage', 'strict_schema_rate', 'strict_accuracy', 'recoverable_answer_accuracy', 'executable_accuracy_calculate', 'evidence_f1_all_samples', 'semantic_process_fidelity', 'answer_accuracy']:
             worst = row[f'worst_schema_process_instruction'] + f" ({row['worst_schema_process_coverage']:.4f})" if k == 'parseable_process_coverage' and row['worst_schema_process_coverage'] is not None else f"{row['worst_schema_strict_instruction']} ({row['worst_schema_strict_schema_rate']:.4f})" if k == 'strict_schema_rate' and row['worst_schema_strict_schema_rate'] is not None else f"{row['worst_schema_answer_instruction']} ({row['worst_schema_answer_accuracy']:.4f})" if k == 'answer_accuracy' and row['worst_schema_answer_accuracy'] is not None else '—'
             md.append(f"| {row['model_name']} | {k} | {fmt(row['baseline_mean_'+k])} | {fmt(row['schema_mean_'+k])} | {fmt(row['canonical_'+k])} | {worst} | {fmt(row['recovery_fraction_'+k])} |")
+    md += ['', '## Scoring supplement (pooled over 4 instructions; calculate items only)', '',
+           '| Model | Calculate N | Strict-chain Executable Accuracy | Expression Instance Numeric Accuracy | Evidence parse failures | Evidence parse fail but numeric expression correct | Final answer accuracy (calc) |',
+           '|---|---:|---:|---:|---:|---:|---:|']
+    for row in summary_rows:
+        md.append(f"| {row['model_name']} | {row['schema_pooled_n_calculate']} | {fmt(row['schema_pooled_strict_chain_executable_accuracy_calculate'])} | {fmt(row['schema_pooled_expression_instance_numeric_accuracy_calculate'])} | {row['schema_pooled_evidence_parse_failure_calculate_count']} | {row['schema_pooled_evidence_parse_failure_expression_numeric_correct_count']} | {fmt(row['schema_pooled_calculation_answer_accuracy'])} |")
     md += ['', '## Per-instruction process coverage / strict schema / answer accuracy / Evidence F1', '',
            '| Model | Instruction | N | Process cov before | Process cov schema | Process cov canonical | Strict schema before | Strict schema schema | Answer acc before | Answer acc schema | Evidence F1 before | Evidence F1 schema | Strict Acc schema | Recoverable Acc schema | Executable Acc schema (calc) |',
            '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
